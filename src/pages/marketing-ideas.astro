@@ -50,6 +50,13 @@ const breadcrumbSchema = {
       </div>
     </section>
 
+    <section class="ideas-featured ideas-shell" aria-labelledby="featured-engine-title">
+      <a class="ideas-feature-link" href="/marketing-ideas/ai-seo-content-engine/">
+        <div><p class="ideas-eyebrow">Featured field guide</p><h2 id="featured-engine-title">The AI SEO<br /><em>Content Engine.</em></h2><p class="ideas-feature-copy">A visual workflow for turning a buyer’s question into useful, evidence-led content. AI moves the work. Expert marketers make the calls.</p><span class="ideas-feature-action">Explore the full workflow <span aria-hidden="true">↗</span></span></div>
+        <div class="ideas-feature-map" aria-hidden="true"><span>Research</span><i>↓</i><span>Brief <b>Human decision</b></span><i>↓</i><span>Draft + visuals</span><i>↓</i><span>Review <b>Human decision</b></span><i>↓</i><span>Publish + learn <i>↺</i></span></div>
+      </a>
+    </section>
+
     <section class="ideas-library ideas-shell" id="idea-library" aria-labelledby="library-heading">
       <div class="ideas-library-heading">
         <div><p class="ideas-eyebrow">The repository</p><h2 id="library-heading">Choose your next experiment.</h2></div>
@@ -191,4 +198,18 @@ const breadcrumbSchema = {
   @media (prefers-reduced-motion: reduce) {
     .ideas-page * { scroll-behavior: auto; transition: none; }
   }
+
+  .ideas-featured { padding-top:60px; }
+  .ideas-feature-link { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(220px,.65fr); gap:70px; padding:42px 46px; border:1px solid #b4b6b6; background:#edf4ea; align-items:center; }
+  .ideas-feature-link h2 { font-size:clamp(2.8rem,5vw,4.5rem); line-height:1; }
+  .ideas-feature-copy { margin-top:22px; max-width:560px; font-size:.95rem; line-height:1.8; }
+  .ideas-feature-action { display:inline-flex; align-items:center; gap:25px; min-height:48px; margin-top:20px; font-size:.85rem; text-decoration:underline; text-underline-offset:5px; }
+  .ideas-feature-map { display:flex; flex-direction:column; align-items:center; gap:6px; padding-left:36px; border-left:1px solid #b4b6b6; }
+  .ideas-feature-map>span { width:100%; padding:9px 12px; border:1px solid #b4b6b6; font-size:.7rem; line-height:1.6; }
+  .ideas-feature-map b { display:block; font-size:.55rem; font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
+  .ideas-feature-map i { font-style:normal; font-size:.8rem; }
+  .ideas-feature-map>span:last-child { background:#0f1213; color:#f5f5f1; }
+  .ideas-feature-map>span:last-child i { float:right; color:#69d254; }
+  .ideas-feature-link:hover .ideas-feature-action { text-decoration-thickness:2px; }
+  @media(max-width:800px) { .ideas-featured { padding-top:38px; } .ideas-feature-link { gap:30px; padding:28px; grid-template-columns:1fr; } .ideas-feature-map { display:none; } }
 </style>

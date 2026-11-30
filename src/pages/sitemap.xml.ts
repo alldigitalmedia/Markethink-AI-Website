@@ -23,6 +23,11 @@ type SitemapPage = {
 
 const staticPages: SitemapPage[] = [
   {
+    path: "/marketing-ideas/ai-seo-content-engine/",
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
     path: "/integrations/google-ads/",
     priority: "0.8",
     changefreq: "monthly",
