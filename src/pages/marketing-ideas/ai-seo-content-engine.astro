@@ -1,0 +1,294 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+const title = "The AI SEO Content Engine: A 21-Step Editorial Workflow | Markethink";
+const description = "A visual, six-stage workflow for AI-assisted SEO content: research, brief, draft, visuals, human review, and publishing with a learning loop.";
+const canonical = "https://markethink.ai/marketing-ideas/ai-seo-content-engine/";
+const overviewUrl = "https://dashboard.markethink.ai/generated/landing/markethink/ai-seo-content-engine/overview-v2.png";
+const articleSchema = {
+  "@context": "https://schema.org", "@type": "Article", headline: "The AI SEO Content Engine",
+  description, url: canonical, inLanguage: "en", author: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" },
+  about: ["AI-assisted content", "Editorial workflows", "Search engine optimization"],
+  citation: ["https://x.com/shannholmberg/status/2127061819911283028", "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content", "https://support.google.com/webmasters/answer/7576553?hl=en"],
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" },
+    { "@type": "ListItem", position: 2, name: "Marketing Ideas", item: "https://markethink.ai/marketing-ideas/" },
+    { "@type": "ListItem", position: 3, name: "The AI SEO Content Engine", item: canonical },
+  ],
+};
+---
+<Layout title={title} description={description} canonical={canonical} image={overviewUrl} imageAlt="The six-stage AI SEO content workflow, with expert direction and human approval." imageWidth={1536} imageHeight={1024} type="article" structuredData={[articleSchema, breadcrumbSchema]}>
+  <Navbar />
+<a class="engine-skip" href="#workflow">Skip to the workflow</a>
+<main class="engine-page">
+  <article>
+    <header class="engine-hero">
+      <div class="engine-shell">
+        <nav class="engine-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/marketing-ideas/">Marketing Ideas</a><span aria-hidden="true">/</span><span aria-current="page">The AI SEO Content Engine</span></nav>
+        <p class="engine-eyebrow">The practical field guide · By Markethink</p>
+        <div class="engine-hero-grid"><div><h1>The AI SEO<br />Content <em>Engine.</em></h1><p class="engine-dek">From a buyer’s question to an article worth finding. A visual workflow for AI-assisted content, with expert judgment built in.</p><a class="engine-primary" href="#workflow">Explore the full workflow <span aria-hidden="true">↓</span></a></div>
+        <aside class="hero-principle"><span class="principle-orbit" aria-hidden="true">↻</span><p>AI moves<br />the work.</p><p><em>People make<br />the calls.</em></p><span class="principle-caption">Research → create → review → learn</span></aside></div>
+        <div class="engine-hero-foot"><p>6 stages <span aria-hidden="true">/</span> 21 steps <span aria-hidden="true">/</span> 2 human decisions</p><a href="#use-the-engine">How to use it <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </header>
+
+    <section class="engine-intro engine-shell" aria-labelledby="intro-title"><h2 id="intro-title">More useful content.<br /><em>Not more content.</em></h2><div><p>The weak version of an SEO engine turns a keyword into a page. The useful version finds an unanswered question, adds evidence only your business can contribute, and improves after publication.</p><p>This is a proposed editorial workflow, not a claim that every data source or publishing connection is already in place. AI can support the work. Expert marketers own the direction and the release.</p></div></section>
+
+    <section class="engine-overview engine-shell" aria-labelledby="overview-title"><div class="overview-heading"><div><p class="engine-eyebrow">At a glance</p><h2 id="overview-title">Keep the whole system in view.</h2></div><a href="https://dashboard.markethink.ai/generated/landing/markethink/ai-seo-content-engine/overview-v2.png" class="engine-text-link">Open the full-size overview <span aria-hidden="true">↗</span></a></div><figure><img src="https://dashboard.markethink.ai/generated/landing/markethink/ai-seo-content-engine/overview-v2.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Workflow overview: Research, Brief, expert direction, Draft, Visuals, Review, human approval, then Publish and learn, looping back to Research. Read the 21-step version below." /><figcaption>An original overview of the six-stage process. Read the top row left to right, then the lower row right to left. The detailed, readable workflow follows below.</figcaption></figure></section>
+
+    <section class="workflow-wrap" id="workflow" aria-labelledby="workflow-title">
+      <div class="engine-shell workflow-paper">
+        <div class="poster-topline"><span>Markethink / Field notes</span><span>01 · Content systems</span></div>
+        <header class="poster-heading"><p class="engine-eyebrow">The complete map</p><h2 id="workflow-title">A question in.<br /><em>A better answer out.</em></h2><p>Follow the numbered sequence through six stages. The last step starts the next cycle.</p></header>
+        <nav class="engine-map" aria-label="Workflow stages"><ol><li><a href="#research"><span class="map-dot">01</span><strong>Research</strong><small>01–06</small></a></li><li><a href="#brief"><span class="map-dot">02</span><strong>Brief</strong><small>07–09</small></a></li><li><a href="#draft"><span class="map-dot">03</span><strong>Draft</strong><small>10–12</small></a></li><li><a href="#visuals"><span class="map-dot">04</span><strong>Visuals</strong><small>13–15</small></a></li><li><a href="#review"><span class="map-dot">05</span><strong>Review</strong><small>16–18</small></a></li><li><a href="#publish"><span class="map-dot">06</span><strong>Publish + learn</strong><small>19–21</small></a></li></ol><div class="map-return"><span aria-hidden="true">↶</span> Results and unanswered questions feed the next brief</div></nav>
+        <div class="map-key"><span><i class="key-dot" aria-hidden="true"></i>AI-assisted work</span><span><i class="key-diamond" aria-hidden="true"></i>Human approval between stages</span></div>
+        <div class="engine-stages"><section class="engine-stage" id="research" aria-labelledby="research-title" data-stage="1">
+      <header class="stage-heading"><span class="stage-index">01</span><p class="stage-name">Research</p><h3 id="research-title">Find the question worth answering.</h3><p class="stage-output"><span>Output</span>A sourced opportunity, not a keyword pile.</p></header>
+      <ol class="stage-steps" start="1"><li id="step-01" data-step="1"><span class="step-number">01</span><div><h4>Choose a buyer question</h4><p>Start with a real decision, objection or recurring question from the people you want to reach.</p></div></li><li id="step-02" data-step="2"><span class="step-number">02</span><div><h4>Assess the search opportunity</h4><p>Check related queries, estimated demand and difficulty. Separate estimates from your own search data.</p></div></li><li id="step-03" data-step="3"><span class="step-number">03</span><div><h4>Inspect the live results</h4><p>Review current pages, intent and formats. Record what they explain well and what a buyer still needs.</p></div></li><li id="step-04" data-step="4"><span class="step-number">04</span><div><h4>Map useful coverage</h4><p>Find missing explanations, examples and visual evidence. Do not stitch together competitor paragraphs.</p></div></li><li id="step-05" data-step="5"><span class="step-number">05</span><div><h4>Gather first-party evidence</h4><p>Use permissioned customer questions, expert notes, product documents and Search Console queries.</p></div></li><li id="step-06" data-step="6"><span class="step-number">06</span><div><h4>Verify source claims</h4><p>Open the original sources. Save links, dates and limits for every material factual claim.</p></div></li></ol>
+      <aside class="stage-art" aria-label="Research: illustrative output"><span class="artifact-label">The working artifact</span><div class="source-stack"><span>Buyer questions <b>01</b></span><span>Live search results <b>02</b></span><span>First-party evidence <b>03</b></span></div><div class="artifact-arrow">↓</div><div class="artifact-result">One useful opportunity</div></aside>
+    </section><section class="engine-stage" id="brief" aria-labelledby="brief-title" data-stage="2">
+      <header class="stage-heading"><span class="stage-index">02</span><p class="stage-name">Brief</p><h3 id="brief-title">Decide what only you can add.</h3><p class="stage-output"><span>Output</span>An angle with evidence and a clear reader.</p></header>
+      <ol class="stage-steps" start="7"><li id="step-07" data-step="7"><span class="step-number">07</span><div><h4>Ask the subject expert</h4><p>Resolve what research cannot: real trade-offs, failure modes and examples from direct experience.</p></div></li><li id="step-08" data-step="8"><span class="step-number">08</span><div><h4>Choose the angle</h4><p>Name the reader, the question and the useful difference. A marketer approves the direction before drafting.</p></div></li><li id="step-09" data-step="9"><span class="step-number">09</span><div><h4>Plan the visual evidence</h4><p>Decide what needs a diagram, comparison, screenshot or original image. Define what each must explain.</p></div></li></ol>
+      <aside class="stage-art" aria-label="Brief: illustrative output"><span class="artifact-label">The working artifact</span><div class="brief-sheet"><span class="micro-kicker">The editorial brief</span><dl><div><dt>Reader</dt><dd>Who needs the answer?</dd></div><div><dt>Angle</dt><dd>What can we add?</dd></div><div><dt>Evidence</dt><dd>Why should they trust it?</dd></div></dl></div></aside>
+    </section><aside class="human-gate" data-human-gate="1" aria-label="Human decision 1"><span class="gate-diamond" aria-hidden="true"></span><span class="gate-label">Human decision 01</span><strong>Approve the angle</strong><p>An expert marketer confirms the question, evidence and point of view.</p></aside><section class="engine-stage" id="draft" aria-labelledby="draft-title" data-stage="3">
+      <header class="stage-heading"><span class="stage-index">03</span><p class="stage-name">Draft</p><h3 id="draft-title">Build the answer before the prose.</h3><p class="stage-output"><span>Output</span>One structured draft with traceable support.</p></header>
+      <ol class="stage-steps" start="10"><li id="step-10" data-step="10"><span class="step-number">10</span><div><h4>Structure the answer</h4><p>Lead with the answer. Order the explanation around the buyer’s decision and mark the visual slots.</p></div></li><li id="step-11" data-step="11"><span class="step-number">11</span><div><h4>Draft in the brand voice</h4><p>Use AI to organize and draft. Preserve expert nuance; remove filler and unsupported certainty.</p></div></li><li id="step-12" data-step="12"><span class="step-number">12</span><div><h4>Place the evidence links</h4><p>Attach sources to the claims they support. Keep missing evidence visible to the reviewer, not the reader.</p></div></li></ol>
+      <aside class="stage-art" aria-label="Draft: illustrative output"><span class="artifact-label">The working artifact</span><div class="draft-sheet"><span class="micro-kicker">Answer-first structure</span><div class="draft-title">The useful answer</div><div class="text-line long"></div><div class="text-line"></div><div class="visual-slot">A visual that explains</div><div class="text-line long"></div><span class="evidence-link">Source attached ↗</span></div></aside>
+    </section><section class="engine-stage" id="visuals" aria-labelledby="visuals-title" data-stage="4">
+      <header class="stage-heading"><span class="stage-index">04</span><p class="stage-name">Visuals</p><h3 id="visuals-title">Make the hard part easier to see.</h3><p class="stage-output"><span>Output</span>Original visuals that earn their place.</p></header>
+      <ol class="stage-steps" start="13"><li id="step-13" data-step="13"><span class="step-number">13</span><div><h4>Choose the right visual</h4><p>Use a flow for a process, a comparison for a choice and a screenshot for a real interface.</p></div></li><li id="step-14" data-step="14"><span class="step-number">14</span><div><h4>Create the original graphic</h4><p>Build or generate from the approved brief. Use authorized assets and label illustrative examples.</p></div></li><li id="step-15" data-step="15"><span class="step-number">15</span><div><h4>Inspect visual accuracy</h4><p>Check every label, relationship and number. Test small-screen readability, contrast and alt text.</p></div></li></ol>
+      <aside class="stage-art" aria-label="Visuals: illustrative output"><span class="artifact-label">The working artifact</span><div class="mini-flow"><span>A buyer’s question</span><i>↓</i><div><span>Explain</span><i>→</i><span>Compare</span></div><i>↓</i><strong>A clearer decision</strong></div><p class="micro-caption">Illustrate the relationship.<br />Not just the headline.</p></aside>
+    </section><section class="engine-stage" id="review" aria-labelledby="review-title" data-stage="5">
+      <header class="stage-heading"><span class="stage-index">05</span><p class="stage-name">Review</p><h3 id="review-title">Put judgment back in the loop.</h3><p class="stage-output"><span>Output</span>A single review version, ready for a decision.</p></header>
+      <ol class="stage-steps" start="16"><li id="step-16" data-step="16"><span class="step-number">16</span><div><h4>Check the claims</h4><p>Fact-check sources, dates and quotations. Remove invented examples, misleading certainty and unsupported promises.</p></div></li><li id="step-17" data-step="17"><span class="step-number">17</span><div><h4>Edit for usefulness</h4><p>Cut repetition. Test the answer, internal links and visuals on a phone. Ask what the reader can do next.</p></div></li><li id="step-18" data-step="18"><span class="step-number">18</span><div><h4>Approve the final version</h4><p>An accountable editor reviews the complete article and visuals together, then approves that exact version.</p></div></li></ol>
+      <aside class="stage-art" aria-label="Review: illustrative output"><span class="artifact-label">The working artifact</span><div class="review-sheet"><span class="micro-kicker">One complete review</span><div><span class="check-symbol">✓</span> Claims trace to sources</div><div><span class="check-symbol">✓</span> Visuals match the article</div><div><span class="check-symbol">✓</span> The answer is useful</div><div class="review-signoff">Human judgment required</div></div></aside>
+    </section><aside class="human-gate" data-human-gate="2" aria-label="Human decision 2"><span class="gate-diamond" aria-hidden="true"></span><span class="gate-label">Human decision 02</span><strong>Approve publication</strong><p>The accountable editor signs off on the final article and visuals.</p></aside><section class="engine-stage" id="publish" aria-labelledby="publish-title" data-stage="6">
+      <header class="stage-heading"><span class="stage-index">06</span><p class="stage-name">Publish + learn</p><h3 id="publish-title">Ship the answer. Keep the learning.</h3><p class="stage-output"><span>Output</span>A verified page and a question for the next cycle.</p></header>
+      <ol class="stage-steps" start="19"><li id="step-19" data-step="19"><span class="step-number">19</span><div><h4>Prepare search and sharing</h4><p>Check title, description, slug, canonical, internal links, alt text and only relevant, truthful schema.</p></div></li><li id="step-20" data-step="20"><span class="step-number">20</span><div><h4>Publish when approved</h4><p>Use the authorized CMS or website route. Verify the public page, links and mobile reading experience.</p></div></li><li id="step-21" data-step="21"><span class="step-number">21</span><div><h4>Measure and improve</h4><p>Review search discovery, on-page behavior and qualified inquiries. Bring unanswered questions back to research.</p></div></li></ol>
+      <aside class="stage-art" aria-label="Publish + learn: illustrative output"><span class="artifact-label">The working artifact</span><div class="signal-path"><span>Search Console <small>Discovery</small></span><i>↓</i><span>GA4 <small>Page behavior</small></span><i>↓</i><span>Qualified inquiries <small>Business relevance</small></span></div><p class="micro-caption">Connected evidence, not<br />automatic attribution.</p></aside>
+    </section></div>
+        <a class="learning-return" href="#research"><span class="return-symbol" aria-hidden="true">↰</span><div><span>Back to research</span><strong>Keep the insight. Improve the next answer.</strong><p>New queries, sales questions and content gaps become the next research input.</p></div><span aria-hidden="true">↑</span></a>
+        <footer class="poster-footer"><span>A proposed process, not a promise of rankings.</span><span>Powered by AI. Managed by experts.</span></footer>
+      </div>
+    </section>
+
+    <section class="engine-usage engine-shell" id="use-the-engine" aria-labelledby="usage-title"><header><p class="engine-eyebrow">Put the map to work</p><h2 id="usage-title">Start with one<br /><em>important question.</em></h2><p>Choose a question your sales or service team hears repeatedly. Work through the engine once before deciding what to automate.</p><a class="engine-text-link" href="/downloads/markethink-ai-seo-content-engine.md" download>Download the full workflow <span aria-hidden="true">↓</span></a><p class="download-note">Plain-text Markdown. All 21 steps, outputs and decision points.</p></header><div class="usage-details">
+      <details open><summary>What belongs in the first brief?<span aria-hidden="true">+</span></summary><div><p>Record the reader, their question, your proposed angle, the source links, the expert who can add experience and one decision the article should help them make.</p><p class="example-note"><strong>Illustrative example:</strong> Instead of “CRM software,” answer “What should a small sales team migrate before switching CRMs?” Add a real migration checklist and a comparison of the trade-offs.</p></div></details>
+      <details><summary>What needs access before it can run?<span aria-hidden="true">+</span></summary><div><p>Search estimates need a research source. First-party analysis needs permissioned documents and account access. Search Console, GA4 and publishing each need their own authorized connection. A team can complete the same workflow manually where a connection is not available.</p></div></details>
+      <details><summary>When should a draft go back?<span aria-hidden="true">+</span></summary><div><p>Return to research when the evidence is thin. Return to the brief when the angle is generic. Return to drafting when the structure hides the answer. Do not send a weak article forward just because every step has a checkmark.</p></div></details>
+    </div></section>
+
+    <section class="engine-measure" aria-labelledby="measure-title"><div class="engine-shell measure-grid"><header><p class="engine-eyebrow">Close the loop</p><h2 id="measure-title">Measure the answer.<br /><em>Not the output count.</em></h2><p>Use a consistent page, date window and audience. Look for evidence that explains what to improve, not a dashboard that makes activity look like impact.</p></header><dl class="measurement-list"><div><dt><span>01</span>Can people find it?</dt><dd>Search Console: review the page’s queries, impressions and clicks. Separate branded discovery from new topic demand where the data allows.</dd></div><div><dt><span>02</span>Does it help them?</dt><dd>GA4: review engaged visits and the next relevant action on the page. Check the event definition before treating it as a meaningful conversion.</dd></div><div><dt><span>03</span>Does it reach the right people?</dt><dd>Qualified inquiries: record the question, the relevant page and confirmed source when known. Keep assisted influence, confirmed attribution and unknown origins separate.</dd></div></dl></div></section>
+
+    <section class="engine-sources engine-shell" aria-labelledby="sources-title"><div><p class="engine-eyebrow">Context, not shortcuts</p><h2 id="sources-title">Original work.<br /><em>Grounded in sources.</em></h2><p>The diagram and workflow on this page are an original Markethink interpretation. They teach a process, not a guaranteed search outcome.</p></div><ol><li><span>Inspiration</span><a href="https://x.com/shannholmberg/status/2127061819911283028">Shann Holmberg’s SEO-engine post <span aria-hidden="true">↗</span></a><p>The starting point for this editorial exploration. The graphic and wording have not been reproduced.</p></li><li><span>Google Search Central</span><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">Guidance on generative AI content <span aria-hidden="true">↗</span></a><p>Prioritize original value, accuracy and review. Generating pages at scale without added value can violate Google’s spam policies.</p></li><li><span>Search Console Help</span><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Understand the Search performance report <span aria-hidden="true">↗</span></a><p>What clicks, impressions, queries and page-level search evidence can tell you.</p></li></ol></section>
+    <footer class="engine-article-footer engine-shell"><a href="/marketing-ideas/">← Back to Marketing Ideas</a><p>A useful next read: <a href="/ai-marketing-strategies/seo-aio-playbook/">the SEO + AI search playbook ↗</a></p></footer>
+  </article>
+</main>
+  <Footer />
+</Layout>
+<style is:global>
+body:has(.engine-page) { background:#f5f5f1; color:#0f1213; }
+body:has(.engine-page) .mt-site-header { background:#0f1213!important; }
+</style>
+<style>
+
+.engine-page { --ink:#0f1213; --paper:#f5f5f1; --wash:#edf4ea; --green:#69d254; --muted:#686b6c; color:var(--ink); background:var(--paper); }
+.engine-page *, .engine-page *::before, .engine-page *::after { box-sizing:border-box; }
+.engine-page :is(h1,h2,h3,h4,p,ol,dl,dd) { margin:0; }
+.engine-page :is(h1,h2,h3) { font-family:"Instrument Serif",Georgia,serif; font-weight:400; }
+.engine-page :is(h1,h2,h3) em { font-weight:400; }
+.engine-page a { color:inherit; }
+.engine-page :is(a,summary):focus-visible { outline:3px solid currentColor; outline-offset:5px; }
+.engine-page [id] { scroll-margin-top:100px; }
+.engine-shell { width:min(1240px,calc(100% - 64px)); margin-inline:auto; }
+.engine-skip { position:fixed; top:10px; left:10px; padding:14px 20px; z-index:10000; background:#69d254; color:#0f1213; transform:translateY(-200%); }
+.engine-skip:focus { transform:none; }
+.engine-hero { padding:132px 0 0; background:var(--wash); }
+.engine-breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:12px; margin-bottom:52px; }
+.engine-breadcrumb a { min-height:32px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:4px; }
+.engine-eyebrow { font-family:Inter,system-ui,sans-serif; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.14em; line-height:1.6; }
+.engine-hero-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(240px,.65fr); gap:70px; align-items:center; margin-top:24px; }
+.engine-hero h1 { font-size:clamp(72px,8.5vw,124px); letter-spacing:-.047em; line-height:.92; }
+.engine-dek { max-width:620px; margin-top:30px!important; font-size:19px; line-height:1.65; }
+.engine-primary { display:inline-flex; align-items:center; justify-content:space-between; gap:32px; min-height:52px; padding:14px 24px; margin-top:30px; background:var(--green); border-radius:40px; font-size:14px; font-weight:600; text-decoration:none; }
+.hero-principle { position:relative; padding:45px 0 40px 34px; border-left:1px solid #b4b6b6; }
+.hero-principle p { font-family:"Instrument Serif",Georgia,serif; font-size:clamp(34px,3.6vw,51px); letter-spacing:-.03em; line-height:1.05; }
+.hero-principle p+p { margin-top:16px!important; }
+.principle-orbit { display:block; font-family:Georgia,serif; font-size:82px; line-height:.9; margin-bottom:30px; }
+.principle-caption { display:block; margin-top:25px; max-width:220px; font-size:11px; line-height:1.6; }
+.engine-hero-foot { display:flex; justify-content:space-between; gap:20px; padding:24px 0; margin-top:65px; border-top:1px solid #b4b6b6; font-size:12px; }
+.engine-hero-foot p { display:flex; flex-wrap:wrap; gap:14px; }
+.engine-hero-foot a { text-decoration:underline; text-underline-offset:4px; }
+.engine-intro { display:grid; grid-template-columns:1fr 1fr; gap:100px; padding-block:80px; }
+.engine-page h2 { font-size:clamp(40px,4.7vw,64px); letter-spacing:-.035em; line-height:1.02; }
+.engine-intro p { font-size:16px; line-height:1.8; }
+.engine-intro p+p { margin-top:20px!important; }
+.engine-overview { padding-bottom:60px; }
+.overview-heading { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:25px; }
+.engine-page .overview-heading h2 { font-size:clamp(32px,3.5vw,46px); margin-top:12px; }
+.overview-heading .engine-text-link { font-size:12px; flex-shrink:0; }
+.engine-overview figure { margin:0; }
+.engine-overview img { display:block; width:100%; height:auto; border:1px solid #b4b6b6; }
+.engine-overview figcaption { max-width:800px; font-size:11px; line-height:1.8; color:#686b6c; margin-top:13px; }
+@media(max-width:800px) { .overview-heading { display:block; } .engine-overview { padding-bottom:40px; } }
+.workflow-wrap { padding:0 0 80px; }
+.workflow-paper { border:1px solid #b4b6b6; background:#f5f5f1; padding:30px 46px 24px; box-shadow:0 12px 24px rgba(15,18,19,.035); }
+.poster-topline { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid #b4b6b6; padding-bottom:18px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; }
+.poster-heading { display:grid; grid-template-columns:1.5fr 1fr; gap:12px 70px; padding-top:48px; align-items:end; }
+.poster-heading .engine-eyebrow { grid-column:1/-1; }
+.poster-heading h2 { font-size:clamp(46px,5vw,76px); }
+.poster-heading>p:last-child { font-size:14px; line-height:1.7; max-width:320px; padding-bottom:5px; }
+.engine-map { margin-top:42px; padding:26px 0 20px; border-block:1px solid #b4b6b6; }
+.engine-map ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); list-style:none; padding:0; }
+.engine-map li { min-width:0; position:relative; }
+.engine-map li:not(:last-child)::after { content:""; position:absolute; top:16px; left:36px; right:-2px; border-top:1px solid #b4b6b6; }
+.engine-map a { display:flex; flex-direction:column; align-items:flex-start; gap:7px; min-height:92px; position:relative; text-decoration:none; }
+.map-dot { display:flex; align-items:center; justify-content:center; width:33px; height:33px; border-radius:50%; border:1px solid var(--ink); background:var(--paper); font-size:10px; position:relative; z-index:1; }
+.engine-map strong { font-size:12px; font-weight:600; }
+.engine-map small { font-size:10px; color:var(--muted); }
+.map-return { display:flex; justify-content:center; gap:10px; padding:15px 12px 0; margin:10px 16px 0; border:1px solid #b4b6b6; border-top:0; border-radius:0 0 12px 12px; font-size:11px; text-align:center; }
+.map-key { display:flex; justify-content:flex-end; gap:24px; margin:18px 0 35px; font-size:10px; line-height:1.5; }
+.map-key>span { display:flex; gap:8px; align-items:center; }
+.key-dot { width:7px; height:7px; border:1px solid var(--ink); border-radius:50%; }
+.key-diamond { width:7px; height:7px; border:1px solid var(--ink); transform:rotate(45deg); background:var(--green); }
+.engine-stage { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr) minmax(0,.9fr); column-gap:40px; padding:42px 0; border-top:1px solid #b4b6b6; position:relative; }
+.stage-heading { position:relative; }
+.stage-index { font-family:"Instrument Serif",Georgia,serif; font-size:68px; line-height:.9; letter-spacing:-.05em; }
+.stage-name { margin-top:13px!important; font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:600; }
+.stage-heading h3 { font-size:31px; line-height:1.07; letter-spacing:-.025em; margin-top:16px!important; max-width:210px; }
+.stage-output { margin-top:22px!important; padding-top:12px; border-top:1px solid #b4b6b6; font-size:11px; line-height:1.6; max-width:195px; }
+.stage-output>span { display:block; font-size:9px; text-transform:uppercase; font-weight:600; letter-spacing:.1em; margin-bottom:5px; }
+.stage-steps { list-style:none; padding:0; }
+.stage-steps>li { display:grid; grid-template-columns:25px minmax(0,1fr); gap:12px; padding:0 0 19px; }
+.stage-steps>li:last-child { padding-bottom:0; }
+.step-number { font-size:10px; line-height:1.8; border-top:1px solid #b4b6b6; padding-top:3px; font-variant-numeric:tabular-nums; }
+.engine-page .stage-steps h4 { font-family:Inter,system-ui,sans-serif; font-size:13px; line-height:1.4; font-weight:600; padding-top:2px; }
+.stage-steps p { font-size:12px; line-height:1.7; margin-top:5px!important; color:#3e4444; }
+.stage-art { align-self:center; min-width:0; }
+.artifact-label { display:block; margin-bottom:18px; font-size:9px; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); }
+.source-stack { display:grid; gap:7px; }
+.source-stack>span { display:flex; justify-content:space-between; align-items:center; border:1px solid #b4b6b6; padding:12px; font-size:10px; background:var(--wash); }
+.source-stack b { font-weight:400; font-size:9px; }
+.artifact-arrow { text-align:center; font-size:22px; margin:10px 0; }
+.artifact-result { background:var(--ink); color:var(--paper); padding:14px 10px; font-size:11px; text-align:center; }
+.brief-sheet,.draft-sheet,.review-sheet { border:1px solid #b4b6b6; padding:17px; background:var(--wash); }
+.micro-kicker { display:block; font-size:9px; text-transform:uppercase; letter-spacing:.1em; padding-bottom:15px; border-bottom:1px solid #b4b6b6; }
+.brief-sheet dl>div { padding-top:15px; }
+.brief-sheet dt { font-size:9px; text-transform:uppercase; font-weight:600; }
+.brief-sheet dd { font-size:11px; line-height:1.6; margin-top:3px!important; }
+.draft-title { font-family:"Instrument Serif",Georgia,serif; font-size:24px; line-height:1; margin:18px 0; }
+.text-line { width:72%; height:3px; background:#b4b6b6; margin-top:8px; }
+.text-line.long { width:100%; }
+.visual-slot { padding:22px 8px; border:1px dashed #686b6c; text-align:center; font-size:10px; margin:20px 0; }
+.evidence-link { display:inline-block; font-size:9px; border-bottom:1px solid #686b6c; margin-top:17px; }
+.mini-flow { display:flex; flex-direction:column; align-items:center; gap:9px; font-size:10px; }
+.mini-flow>span,.mini-flow>strong { border:1px solid #686b6c; padding:13px 12px; width:100%; text-align:center; font-weight:400; }
+.mini-flow>strong { background:var(--ink); color:var(--paper); }
+.mini-flow>div { display:flex; align-items:center; gap:8px; width:100%; }
+.mini-flow>div>span { flex:1; border:1px solid #b4b6b6; text-align:center; padding:14px 3px; }
+.mini-flow i,.signal-path i { font-size:15px; font-style:normal; line-height:1; }
+.micro-caption { text-align:center; font-size:10px; line-height:1.6; margin-top:16px!important; color:var(--muted); }
+.review-sheet>div { display:flex; gap:7px; margin-top:17px; font-size:10px; line-height:1.5; }
+.check-symbol { font-weight:600; }
+.review-sheet .review-signoff { border-top:1px solid #b4b6b6; padding-top:13px; font-size:9px; }
+.signal-path { display:flex; flex-direction:column; align-items:center; gap:7px; }
+.signal-path>span { width:100%; padding:11px; border:1px solid #b4b6b6; font-size:11px; background:var(--wash); }
+.signal-path small { display:block; font-size:9px; margin-top:3px; color:var(--muted); }
+.human-gate { display:grid; grid-template-columns:14px 155px 1fr; gap:7px 20px; padding:19px 22px; margin:0 0 0 0; background:var(--wash); border-block:1px solid var(--ink); align-items:center; }
+.gate-diamond { width:12px; height:12px; transform:rotate(45deg); border:1px solid var(--ink); background:var(--green); }
+.gate-label { font-size:9px; text-transform:uppercase; letter-spacing:.09em; }
+.human-gate strong { font-family:"Instrument Serif",Georgia,serif; font-size:28px; line-height:1.1; font-weight:400; }
+.human-gate p { grid-column:3; font-size:11px; line-height:1.7; }
+.learning-return { display:flex; align-items:center; gap:25px; padding:28px; background:var(--ink); color:var(--paper)!important; text-decoration:none; }
+.return-symbol { font-family:Georgia,serif; font-size:56px; color:var(--green); }
+.learning-return>div { flex:1; }
+.learning-return div>span { display:block; text-transform:uppercase; font-size:9px; letter-spacing:.12em; color:#b4b6b6; margin-bottom:7px; }
+.learning-return strong { display:block; font-family:"Instrument Serif",Georgia,serif; font-size:30px; font-weight:400; line-height:1.1; }
+.learning-return p { font-size:11px; line-height:1.7; margin-top:7px!important; color:#b4b6b6; }
+.poster-footer { display:flex; gap:18px; justify-content:space-between; padding-top:22px; font-size:9px; line-height:1.6; color:var(--muted); }
+.engine-usage { display:grid; grid-template-columns:1fr 1.1fr; gap:100px; padding:20px 0 85px; }
+.engine-usage h2,.engine-measure h2,.engine-sources h2 { margin-top:18px!important; }
+.engine-usage header>p:not(.engine-eyebrow) { max-width:430px; font-size:15px; line-height:1.8; margin-top:24px!important; }
+.engine-text-link { display:inline-flex; gap:25px; align-items:center; min-height:48px; margin-top:20px; font-size:14px; text-decoration:underline; text-underline-offset:5px; }
+.engine-usage header>p.download-note { font-size:11px; color:var(--muted); margin-top:4px!important; }
+.usage-details { border-top:1px solid #b4b6b6; }
+.usage-details details { border-bottom:1px solid #b4b6b6; }
+.usage-details summary { display:flex; gap:16px; justify-content:space-between; padding:22px 0; min-height:64px; font-size:15px; font-weight:500; line-height:1.6; cursor:pointer; list-style:none; }
+.usage-details summary::-webkit-details-marker { display:none; }
+.usage-details summary>span { flex-shrink:0; font-size:21px; font-weight:400; }
+.usage-details details[open] summary>span { transform:rotate(45deg); }
+.usage-details details>div { padding:0 0 25px; }
+.usage-details p { font-size:14px; line-height:1.8; }
+.usage-details .example-note { border-left:2px solid #686b6c; margin-top:20px!important; padding-left:18px; }
+.engine-measure { background:var(--ink); color:var(--paper); padding:76px 0; }
+.measure-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:100px; }
+.engine-measure header>p:last-child { font-size:15px; color:#b4b6b6; line-height:1.8; margin-top:26px!important; max-width:430px; }
+.measurement-list>div { border-top:1px solid #686b6c; padding:22px 0 26px; }
+.measurement-list dt { display:flex; gap:17px; font-size:15px; font-weight:500; }
+.measurement-list dt span { font-size:10px; padding-top:4px; color:#b4b6b6; }
+.measurement-list dd { margin-top:12px!important; font-size:13px; line-height:1.8; color:#b4b6b6; padding-left:30px; }
+.engine-sources { display:grid; grid-template-columns:1fr 1.1fr; gap:100px; padding-block:85px 60px; }
+.engine-sources>div>p:last-child { margin-top:24px!important; font-size:14px; line-height:1.8; max-width:420px; }
+.engine-sources ol { list-style:none; padding:0; }
+.engine-sources li { padding:22px 0; border-top:1px solid #b4b6b6; }
+.engine-sources li>span { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:10px; }
+.engine-sources a { display:inline; font-size:15px; text-decoration:underline; text-underline-offset:4px; line-height:1.7; }
+.engine-sources li p { font-size:12px; line-height:1.8; margin-top:9px!important; }
+.engine-article-footer { display:flex; gap:25px; justify-content:space-between; align-items:center; border-top:1px solid #b4b6b6; padding-block:26px 160px; font-size:12px; line-height:1.8; }
+.engine-article-footer a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:4px; }
+@media(min-width:1400px) { .stage-steps p { font-size:13px; } .engine-page .stage-steps h4 { font-size:14px; } }
+@media(max-width:1050px) { .engine-hero-grid { gap:35px; } .engine-stage { column-gap:24px; grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.85fr); } .workflow-paper { padding-inline:30px; } .engine-intro,.engine-usage,.measure-grid,.engine-sources { gap:50px; } .stage-heading h3 { font-size:27px; } }
+@media(max-width:800px) {
+ .engine-shell { width:calc(100% - 36px); }
+ .engine-hero { padding-top:112px; } .engine-breadcrumb { margin-bottom:36px; }
+ .engine-hero-grid { grid-template-columns:1fr; gap:32px; } .engine-hero h1 { font-size:clamp(65px,12vw,94px); }
+ .engine-dek { font-size:17px; max-width:600px; } .hero-principle { display:none; }
+ .engine-hero-foot { margin-top:40px; flex-wrap:wrap; }
+ .engine-intro,.engine-usage,.measure-grid,.engine-sources { grid-template-columns:1fr; gap:32px; }
+ .engine-intro { padding-block:50px; } .engine-page h2 { font-size:46px; }
+ .workflow-paper { padding:22px 24px; } .poster-heading { grid-template-columns:1fr; gap:16px; padding-top:30px; }
+ .poster-heading h2 { font-size:55px; } .poster-heading>p:last-child { max-width:440px; }
+ .engine-map { margin-top:28px; } .engine-map ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 10px; }
+ .engine-map li:nth-child(3)::after { display:none; } .map-key { justify-content:flex-start; flex-wrap:wrap; gap:9px 18px; margin-bottom:24px; }
+ .engine-stage { grid-template-columns:1fr minmax(0,1.55fr); gap:24px; padding-block:32px; }
+ .stage-heading { grid-column:1/-1; display:grid; grid-template-columns:48px 1fr; gap:8px 20px; }
+ .stage-index { font-size:52px; grid-row:1/3; } .stage-name { margin-top:0!important; } .stage-heading h3 { font-size:34px; max-width:none; margin-top:0!important; }
+ .stage-output { grid-column:2; max-width:none; margin-top:5px!important; } .stage-output>span { display:inline; margin-right:9px; }
+ .stage-steps { grid-column:2; grid-row:2; } .stage-art { grid-column:1; grid-row:2; align-self:start; }
+ .stage-steps p { font-size:13px; } .engine-page .stage-steps h4 { font-size:14px; }
+ .human-gate { grid-template-columns:12px 1fr; padding:18px; gap:10px 14px; }
+ .human-gate strong,.human-gate p { grid-column:2; } .human-gate strong { font-size:29px; }
+ .learning-return { padding:24px 18px; gap:16px; } .learning-return strong { font-size:27px; }
+ .poster-footer { flex-direction:column; gap:5px; } .engine-usage { padding-block:0 55px; }
+ .engine-measure { padding-block:55px; } .engine-sources { padding-block:55px 35px; }
+ .engine-article-footer { flex-direction:column; align-items:flex-start; gap:8px; padding-bottom:135px; }
+}
+@media(max-width:540px) {
+ .engine-shell { width:calc(100% - 28px); } .engine-hero h1 { font-size:clamp(57px,14vw,76px); }
+ .engine-hero-foot { font-size:11px; } .engine-hero-foot p { gap:8px; } .engine-breadcrumb { font-size:10px; gap:5px 9px; }
+ .engine-page h2 { font-size:42px; } .engine-intro p { font-size:15px; }
+ .workflow-paper { padding:18px 18px 20px; } .poster-topline { font-size:8px; letter-spacing:.07em; gap:10px; }
+ .poster-heading h2 { font-size:44px; } .poster-heading>p:last-child { font-size:13px; }
+ .engine-map { padding-top:18px; } .engine-map ol { grid-template-columns:1fr; gap:0; }
+ .engine-map li::after { display:none; } .engine-map li:not(:last-child)::before { content:""; position:absolute; top:24px; bottom:-1px; left:12px; border-left:1px solid #b4b6b6; }
+ .engine-map a { display:grid; grid-template-columns:26px 1fr auto; align-items:center; gap:12px; min-height:44px; padding-block:6px; }
+ .map-dot { width:26px; height:26px; font-size:9px; } .engine-map strong { font-size:12px; } .map-return { margin:15px 0 0; padding:12px 4px 0; font-size:10px; }
+ .map-key { font-size:9px; } .engine-stage { display:block; padding-block:30px; } .stage-heading { grid-template-columns:38px 1fr; gap:7px 14px; }
+ .stage-index { font-size:46px; } .stage-heading h3 { font-size:33px; } .stage-name { font-size:10px; }
+ .stage-output { font-size:11px; padding-top:9px; } .stage-steps { margin-top:26px!important; }
+ .stage-steps>li { grid-template-columns:23px 1fr; gap:10px; padding-bottom:20px; }
+ .engine-page .stage-steps h4 { font-size:14px; } .stage-steps p { font-size:13px; line-height:1.75; }
+ .stage-art { margin:24px 0 0 33px; padding:18px; border:1px solid #b4b6b6; background:var(--wash); }
+ .artifact-label { margin-bottom:12px; } .brief-sheet,.draft-sheet,.review-sheet { padding:12px; background:var(--paper); }
+ .source-stack>span { background:var(--paper); } .human-gate { padding-inline:12px; }
+ .learning-return { gap:12px; padding:22px 14px; } .return-symbol { font-size:36px; } .learning-return strong { font-size:25px; }
+ .learning-return>span:last-child { display:none; } .learning-return p { font-size:10px; }
+ .engine-sources a { font-size:14px; } .engine-primary { font-size:13px; padding:14px 20px; gap:24px; }
+}
+@media(prefers-reduced-motion:reduce) { .engine-page *, .engine-page { scroll-behavior:auto; transition:none; } }
+@media print { .engine-hero,.engine-intro,.engine-usage,.engine-measure,.engine-sources,.engine-article-footer,.engine-skip { display:none!important; } .workflow-paper { width:100%; box-shadow:none; border:0; } .engine-stage { break-inside:avoid; } }
+
+</style>
