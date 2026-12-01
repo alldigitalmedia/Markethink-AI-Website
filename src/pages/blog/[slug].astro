@@ -57,7 +57,7 @@ const relatedPosts = post.relatedSlugs?.length
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: post.title,
+  headline: isRepresentativeAgencyGuide ? post.seoTitle : post.title,
   description: post.description,
   image: {
     "@type": "ImageObject",
@@ -115,7 +115,7 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 3,
-      name: post.title,
+      name: isRepresentativeAgencyGuide ? post.seoTitle : post.title,
       item: canonical,
     },
   ],
@@ -149,11 +149,11 @@ const breadcrumbSchema = {
               <p class="article-kicker">{post.category}</p>
             </div>
             <h1>{post.title}</h1>
-            <p class="article-excerpt">{post.excerpt}</p>
+            {!isRepresentativeAgencyGuide && <p class="article-excerpt">{post.excerpt}</p>}
             <div class="article-meta" aria-label="Article details">
               <span data-blog-byline>By {resolvedAuthor.name}, {resolvedAuthor.title}</span>
               <span>{post.readingTime}</span>
-              <span
+              {isRepresentativeAgencyGuide ? <time datetime={post.updatedDate}>Updated {new Date(`${post.updatedDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time> : <span
                 >Updated {
                   new Date(post.updatedDate).toLocaleDateString("en-US", {
                     month: "long",
@@ -161,7 +161,7 @@ const breadcrumbSchema = {
                     year: "numeric",
                   })
                 }</span
-              >
+              >}
             </div>
           </div>
           <div class:list={["article-hero-image", "animate-scale-in", { "article-hero-image--protected-mobile": hasProtectedP04Mobile }]}>
@@ -193,7 +193,7 @@ const breadcrumbSchema = {
               {
                 post.sections.map((section, index) => (
                   <li>
-                    <a href={`#section-${index + 1}`}>{section.heading}</a>
+                    <a href={`#${section.id ?? `section-${index + 1}`}`}>{section.heading}</a>
                   </li>
                 ))
               }
@@ -248,17 +248,6 @@ const breadcrumbSchema = {
                 )
               )
             }
-            {
-              isRepresentativeAgencyGuide && (
-                <p class="article-hub-link article-hub-link--roadmap">
-                  As a public working example, Markethink's <a href="/seo-aio-strategy/">ongoing SEO and AIO strategy</a>{" "}
-                  shows how scoped planning, implementation, verification, lessons, and carry-forward work can be documented without claiming proven business results.
-                </p>
-              )
-            }
-            {isRepresentativeAgencyGuide && (
-              <p class="article-hub-link"><a href="/blog/outsourced-marketing-vs-in-house-small-business/">Compare an in-house marketing hire with an outsourced team</a> if your question is who should own the work and what each model actually costs.</p>
-            )}
           </section>
 
           {
@@ -272,8 +261,24 @@ const breadcrumbSchema = {
               <AiLogoBrandIdentityGuide />
             ) : (
               post.sections.map((section, index) => (
-                <section id={`section-${index + 1}`} class="article-section">
-                  <h2>{section.heading}</h2>
+                <section id={section.id ?? `section-${index + 1}`} class="article-section">
+                  <h2 id={isRepresentativeAgencyGuide ? `${section.id ?? `section-${index + 1}`}-heading` : undefined}>{section.heading}</h2>
+                  {isRepresentativeAgencyGuide && section.blocks?.map((block) => (
+                    block.type === "paragraph" ? (
+                      <p>{block.link ? <>{block.text.slice(0, block.text.indexOf(block.link.anchor))}<a class="agency-context-link" href={block.link.href}>{block.link.anchor}</a>{block.text.slice(block.text.indexOf(block.link.anchor) + block.link.anchor.length)}</> : block.text}</p>
+                    ) : block.type === "heading" ? (
+                      <h3 class="agency-responsibility-heading">{block.text}</h3>
+                    ) : block.type === "list" ? (
+                      block.ordered ? <ol class="agency-list">{block.items.map((item) => <li>{item}</li>)}</ol> : <ul class="agency-list">{block.items.map((item) => <li>{item}</li>)}</ul>
+                    ) : (
+                      <div class="agency-table-scroll" role="region" aria-labelledby={`${section.id}-heading`} tabindex="0">
+                        <table class="agency-comparison" aria-labelledby={`${section.id}-heading`}>
+                          <thead><tr>{block.headers.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+                          <tbody>{block.rows.map((row) => <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
+                        </table>
+                      </div>
+                    )
+                  ))}
                   {section.body.map((paragraph) => (
                     <p>{paragraph}</p>
                   ))}
@@ -285,6 +290,8 @@ const breadcrumbSchema = {
                       <img
                         src={section.image}
                         alt={section.imageAlt ?? ""}
+                        width={isRepresentativeAgencyGuide ? 1536 : undefined}
+                        height={isRepresentativeAgencyGuide ? 1024 : undefined}
                         loading="lazy"
                         decoding="async"
                       />
@@ -315,10 +322,12 @@ const breadcrumbSchema = {
           )}
 
           {!isAiLogoBrandIdentityGuide && !isOutsourcingBuyerGuide && <section class="article-cta">
-            <p class="article-cta-label">Markethink perspective</p>
+            {!isRepresentativeAgencyGuide && <p class="article-cta-label">Markethink perspective</p>}
             <h2>
               {
-                isAiMarketingPracticalGuide
+                isRepresentativeAgencyGuide && post.articleClosing
+                  ? post.articleClosing.heading
+                  : isAiMarketingPracticalGuide
                   ? "Build a marketing operation that ships and keeps getting sharper."
                   : isAiSearchInteractiveGuide
                     ? "Turn AI-search visibility into an operating plan."
@@ -331,7 +340,9 @@ const breadcrumbSchema = {
             </h2>
             <p>
               {
-                isAiMarketingPracticalGuide
+                isRepresentativeAgencyGuide && post.articleClosing
+                  ? post.articleClosing.body
+                  : isAiMarketingPracticalGuide
                   ? "Markethink is an AI marketing system managed by expert marketers. It learns your business, runs the day-to-day marketing work, connects campaigns to leads and follow-up, and improves with every approval, correction, and result."
                   : isAiSearchInteractiveGuide
                     ? "Markethink is an AI marketing system managed by expert marketers. It connects website improvements, answer-ready content, approvals, measurement, leads, CRM, and follow-up so search visibility supports the pipeline instead of becoming another isolated SEO project."
@@ -360,7 +371,7 @@ const breadcrumbSchema = {
             }
           </section>}
 
-          <BlogAuthor author={resolvedAuthor} />
+          <BlogAuthor author={isRepresentativeAgencyGuide ? { ...resolvedAuthor, bio: post.author.bio } : resolvedAuthor} />
         </div>
       </div>
     </article>
@@ -425,6 +436,25 @@ const breadcrumbSchema = {
 </style>
 
 <style>
+
+  .agency-context-link { color: #315b28; text-decoration: underline; text-underline-offset: 0.18em; }
+  .agency-context-link:focus-visible,
+  .agency-table-scroll:focus-visible { outline: 2px solid #315b28; outline-offset: 4px; }
+  .agency-responsibility-heading { margin: 1.7rem 0 0.7rem; color: var(--article-ink); font: 650 1.06rem/1.4 Inter, sans-serif; }
+  .agency-list { display: grid; gap: 0.8rem; margin: 1.3rem 0; padding: 1.5rem 1.5rem 1.5rem 2.4rem; border: 1px solid rgba(49,91,40,0.18); border-radius: 1rem; background: #eaf2e6; }
+  .agency-list + p { margin-top: 1.3rem; }
+  .agency-table-scroll { max-width: 100%; margin: 1.5rem 0; overflow-x: auto; border: 1px solid rgba(49,91,40,0.23); border-radius: 0.8rem; }
+  .agency-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; color: #303a31; font-size: 0.9rem; line-height: 1.5; }
+  .agency-comparison th, .agency-comparison td { padding: 0.8rem 0.65rem; border-bottom: 1px solid rgba(49,91,40,0.18); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .agency-comparison th + th, .agency-comparison td { border-left: 1px solid rgba(49,91,40,0.14); }
+  .agency-comparison thead { background: #e0edda; }
+  .agency-comparison tbody th { background: #eaf2e6; font-weight: 650; }
+  .agency-comparison tbody tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 600px) {
+    .agency-comparison { font-size: 0.76rem; line-height: 1.45; }
+    .agency-comparison th, .agency-comparison td { padding: 0.65rem 0.35rem; }
+  }
+
   .article-page {
     background: var(--bg-primary);
   }
