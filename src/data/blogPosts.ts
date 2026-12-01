@@ -21,7 +21,15 @@ export type BlogPost = {
   author: BlogAuthorInput;
   intro: string[];
   methodNote?: string;
+  articleClosing?: { heading: string; body: string; label: string };
   sections: {
+    id?: string;
+    blocks?: (
+      | { type: "paragraph"; text: string; link?: { anchor: string; href: string } }
+      | { type: "heading"; text: string }
+      | { type: "list"; items: string[]; ordered?: boolean }
+      | { type: "table"; headers: string[]; rows: string[][] }
+    )[];
     heading: string;
     body: string[];
     bullets?: string[];
@@ -330,16 +338,16 @@ export const insightPosts: BlogPost[] = [
   },
   {
     slug: "what-is-an-ai-marketing-agency",
-    title: "What Is an AI Marketing Agency? What It Actually Manages",
-    seoTitle: "What Is an AI Marketing Agency? A Buyer’s Guide | Markethink",
+    title: "What Is an AI Marketing Agency? What You're Actually Buying",
+    seoTitle: "What Is an AI Marketing Agency? (And How to Vet One)",
     description:
-      "Learn what an AI marketing agency does, what expert marketers should still own, and how website, content, campaigns, leads, CRM, and follow-up connect.",
+      "What an AI marketing agency actually manages, where expert marketers stay in charge, and 8 questions to tell real execution apart from a repackaged prompt.",
     excerpt:
-      "A practical buyer’s guide to what an AI marketing agency should manage, where expert judgment belongs, and how the work should connect to your pipeline.",
+      "What an AI marketing agency actually manages, where expert marketers stay in charge, and 8 questions to tell real execution apart from a repackaged prompt.",
     label: "BUYER’S GUIDE",
     ...editorialImage("/blog/what-is-an-ai-marketing-agency/"),
     publishedDate: "2026-08-30",
-    updatedDate: "2026-08-30",
+    updatedDate: "2026-12-01",
     readingTime: "12 min read",
     category: "AI Marketing",
     keywords: [
@@ -353,23 +361,15 @@ export const insightPosts: BlogPost[] = [
     author: {
       name: "Markethink Editorial Team",
       title: "AI marketing systems managed by expert marketers",
+      bio: "About the author: Santiago Sosa is the founder of Markethink.ai, with more than 20 years of experience in marketing, digital strategy, and growth.",
     },
     intro: [
-      "An AI marketing agency uses AI to make research, production, organization, and repetitive execution faster. But speed is only useful when someone still owns the strategy, reviews the work, protects the brand, and stays accountable for what reaches the market.",
-      "The best model is not a collection of generators working in isolation. It is a managed marketing operation. Website updates, social content, campaigns, advertising, lead capture, CRM context, follow-up, and results should move through one connected rhythm instead of restarting in separate tools and conversations.",
-      "That distinction matters because every campaign launched without shared context creates more review work and another disconnected trail of decisions for the next campaign to reconstruct.",
-      "This guide explains what an AI marketing agency should actually manage, which decisions belong to expert marketers and the business, and what to ask before choosing a provider.",
+      "Search \"AI marketing agency\" today and you'll run into two extremes. Half the results are traditional shops that slapped \"AI\" onto their homepage without changing how they deliver. The other half are operators reselling raw prompts with nobody checking strategy, brand voice, or accuracy.",
+      "Neither one solves the actual problem a growing business has.",
+      "An AI marketing agency uses AI to speed up research, production, organization, and repeat execution, while real marketers still direct the strategy, review the work, protect your brand, and stay accountable for what goes live.",
+      "Instead of leaving you with disconnected tools and half-finished drafts, a capable agency runs one connected marketing operation across your website, content, social media, campaigns, ads, lead capture, CRM, and follow-up.",
+      "Here's what a real one manages day to day, where human judgment still belongs, and how to vet a provider before you sign a retainer."
     ],
-    seoHubLink: {
-      copy: "If you are evaluating a provider rather than only learning the category, see how Markethink operates as an",
-      anchor: "AI marketing agency managed by expert marketers",
-      href: "/",
-    },
-    recommendedGuide: {
-      copy: "For a step-by-step operating workflow, continue with",
-      anchor: "How to Use AI for Marketing: A Practical Guide for Small Businesses",
-      href: "/blog/how-to-use-ai-for-marketing-small-business/",
-    },
     relatedSlugs: [
       "how-to-use-ai-for-marketing-small-business",
       "consistent-marketing-beats-chasing-ai-tools",
@@ -377,130 +377,387 @@ export const insightPosts: BlogPost[] = [
     ],
     sections: [
       {
-        heading: "An AI marketing agency should manage an operation, not just generate assets",
-        body: [
-          "Many businesses first encounter AI marketing through a narrow task: write a post, create an image, summarize research, or produce several ad variations. Those uses can save time, but they do not automatically create better marketing.",
-          "Marketing becomes useful when the work is tied to a business goal, reaches the right audience, gives the buyer a clear next step, and creates information the team can use afterward. That requires coordination across more than one asset.",
-          "A capable AI marketing agency should therefore manage the path from priority to result. The job starts with the business objective and continues through the brief, production, expert review, approval, launch, lead handling, measurement, and the next decision. AI supports the pace and continuity. Expert marketers own the judgment and accountability.",
-        ],
-        bullets: [
-          "One business goal and buyer action for each campaign",
-          "A connected asset plan instead of unrelated drafts",
-          "Expert review before important work ships",
-          "A defined approval path for the business",
-          "Lead capture, follow-up, and learning after launch",
-        ],
+        "id": "agency-model-comparison",
+        "heading": "AI Tool vs. Traditional Agency vs. AI Marketing Agency",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Before getting into the workflow, it helps to separate the three models buyers usually compare:"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "What You're Buying",
+              "Self-Serve AI Tool",
+              "Traditional Agency",
+              "AI Marketing Agency (Expert-Managed)"
+            ],
+            "rows": [
+              [
+                "Who drives strategy",
+                "You and your team",
+                "Agency strategists",
+                "Expert marketers directing the system"
+              ],
+              [
+                "Speed & repeat work",
+                "Fast, yet manual to coordinate",
+                "Slower, tied to billable hours",
+                "Fast production inside one connected loop"
+              ],
+              [
+                "Brand memory",
+                "Resets in every new chat",
+                "Lives in slides or account managers' heads",
+                "Saved across briefs, approvals, and feedback"
+              ],
+              [
+                "Quality & claim review",
+                "Entirely on you",
+                "Human review, often slow",
+                "Expert review + your sign-off before launch"
+              ],
+              [
+                "Lead & CRM connection",
+                "Separate tools to wire up",
+                "Often stops at clicks or forms",
+                "Tied directly to lead capture, CRM, and follow-up"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "If your bigger question is hiring versus outsourcing altogether, compare an in-house marketing hire with an outsourced team to weigh ownership and real cost.",
+            "link": {
+              "anchor": "compare an in-house marketing hire with an outsourced team",
+              "href": "https://markethink.ai/blog/outsourced-marketing-vs-in-house-small-business/"
+            }
+          }
+        ]
       },
       {
-        heading: "The work begins with business context and a clear campaign brief",
-        body: [
-          "Before content is produced, the agency should understand the business well enough to make useful choices. That includes the offer, audience, positioning, brand voice, approved proof, current priorities, sales process, and the action a buyer should take next.",
-          "AI can organize this context and make it easier to reuse. An expert marketer still has to decide which customer problem matters, what promise is supportable, which channel deserves attention, and what should not be said. The business remains responsible for pricing, risk, customer commitments, and final approval.",
-          "A good campaign brief makes those responsibilities visible. It defines the objective, audience, offer, message, proof, assets, channels, CTA, approval owner, lead destination, and success signal. Without that brief, faster production usually creates more review work rather than more progress.",
-        ],
+        "id": "section-1",
+        "heading": "Fast drafts won't fix disconnected marketing",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Most businesses first try AI on one isolated task: write a social post, generate an image, summarize research, or spin up ad variations. That saves a few minutes, yet rarely moves revenue."
+          },
+          {
+            "type": "paragraph",
+            "text": "Marketing only pays off when those pieces point at the same business goal, reach the right buyer, give them one clear next step, and feed real feedback back to your team."
+          },
+          {
+            "type": "paragraph",
+            "text": "When a blog post gets drafted in one chat, a landing page edited in another doc, and approvals buried in email threads, faster output just creates more review work for you."
+          },
+          {
+            "type": "paragraph",
+            "text": "A capable AI marketing agency manages the full path from priority to result:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "One business goal and buyer action behind every campaign",
+              "Connected assets built together instead of random one-off drafts",
+              "Expert review before anything important reaches customers",
+              "A clear approval step so your business stays in control",
+              "Lead capture, follow-up, and takeaways fed into the next cycle"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "AI brings the pace and consistency. Expert marketers own the judgment and accountability. If you're building this for a lean company, our AI marketing for small business guide breaks down how tools, content, approvals, and follow-up fit into one repeatable system.",
+            "link": {
+              "anchor": "AI marketing for small business guide",
+              "href": "https://markethink.ai/ai-marketing-for-small-business/"
+            }
+          }
+        ]
       },
       {
-        heading: "Website, content, social, campaigns, and advertising should work together",
-        body: [
-          "An AI marketing agency should be able to turn one approved priority into the right combination of web and channel work. A campaign may need a landing-page update, a useful article, social content, email support, paid-media creative, and a clear conversion destination. It may not need every channel at once.",
-          "The important distinction is coordination. The website should explain the same offer the campaign promotes. The article should answer the questions that block a decision. Social content should create a reason to visit. Advertising should use approved claims and lead to a relevant page. Each asset should have a job inside the same buyer path.",
-          "AI helps create and adapt the work efficiently. Expert marketers choose the angle, review the claims, protect the creative standard, and decide whether the asset is ready. The result should feel like one campaign, not several unrelated outputs produced by different systems.",
-        ],
-        image: "/images/ai-marketing-agency-guide/ai-marketing-agency-connected-work.svg",
-        imageAlt:
-          "A connected marketing work map showing website, content, social, campaigns, and advertising flowing into leads, CRM, and follow-up",
+        "id": "section-2",
+        "heading": "Everything starts with a brief that actually knows your business",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Generic AI copy usually fails before anyone writes a word, because the brief was empty."
+          },
+          {
+            "type": "paragraph",
+            "text": "Before producing anything, a serious agency documents your offer, audience, positioning, brand voice, approved proof, current priorities, sales process, and the exact action a buyer takes next."
+          },
+          {
+            "type": "paragraph",
+            "text": "AI is great at organizing that context so nobody has to re-explain the business every week. Still, an expert marketer has to decide which customer problem matters right now, which claims hold up, which channel deserves attention, and what stays off-limits. Your business keeps final say on pricing, risk, customer commitments, and approvals."
+          },
+          {
+            "type": "paragraph",
+            "text": "A solid campaign brief puts all of that in plain view: objective, audience, offer, message, proof, assets, channels, CTA, approval owner, lead destination, and what success looks like. Want the step-by-step operating sequence? See How to Use AI for Marketing: A Practical Guide for Small Businesses.",
+            "link": {
+              "anchor": "How to Use AI for Marketing: A Practical Guide for Small Businesses",
+              "href": "https://markethink.ai/blog/how-to-use-ai-for-marketing-small-business/"
+            }
+          }
+        ]
       },
       {
-        heading: "Marketing should connect to leads, CRM, and follow-up",
-        body: [
-          "Publishing is not the end of the marketing job. When a visitor submits a form, replies to a campaign, books a call, or signals interest, the next step should be clear. The inquiry needs source context, an owner, a status, and a follow-up action.",
-          "An AI-supported operation can organize lead details, summarize the campaign context, prepare response drafts, flag missing information, and remind the team about the next step. It should not pretend to own sensitive relationship decisions or send high-risk messages without approval.",
-          "This connection matters because marketing quality cannot be judged only by the volume of posts or drafts. The business needs to see whether the work creates qualified visits, useful conversations, completed next steps, and better information for the next campaign. Keeping CRM and follow-up connected makes that learning possible.",
+        "id": "section-3",
+        "heading": "How website, content, social, and ads stay on the same page",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "One business priority rarely lives on a single channel. Launching an offer or pushing a core service might call for a landing-page update, a buyer-focused article, social posts, email support, and paid ads. You won't always need every channel at once, though the ones you run have to tell the same story."
+          },
+          {
+            "type": "paragraph",
+            "text": "Coordination is where scattered tools break down:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Your website explains the exact offer the campaign promotes.",
+              "Your articles answer the real questions stalling a buyer's decision.",
+              "Your social posts give the right person a reason to click and read.",
+              "Your ads stick to approved claims and land on a matching page."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "AI speeds up drafting and adapting assets across formats. Expert marketers pick the angle, verify every claim, protect the creative bar, and decide when work is ready to ship. Everything lands as one campaign instead of separate tools pulling in different directions."
+          },
+          {
+            "type": "paragraph",
+            "text": "For a public look at how scoped planning, execution, verification, and carry-forward notes get documented openly, you can read Markethink's ongoing SEO and AIO strategy (shared as a working process example, without claiming unproven results).",
+            "link": {
+              "anchor": "Markethink's ongoing SEO and AIO strategy",
+              "href": "https://markethink.ai/seo-aio-strategy/"
+            }
+          }
         ],
-        bullets: [
-          "Capture the source, campaign, offer, and requested next step",
-          "Keep each opportunity’s owner, status, and follow-up date current",
-          "Prepare responses with the relevant business and campaign context",
-          "Return recurring objections and questions to the content plan",
-        ],
+        "image": "/images/ai-marketing-agency-guide/ai-marketing-agency-connected-work.svg",
+        "imageAlt": "A connected marketing work map showing website, content, social, campaigns, and advertising flowing into leads, CRM, and follow-up"
       },
       {
-        heading: "Expert marketers should own strategy, review, and accountability",
-        body: [
-          "A credible AI marketing agency should be precise about what AI does and what people still own. AI is strong at organizing information, producing first drafts, adapting approved material, maintaining continuity, and completing repetitive work. It can surface patterns and prepare options. It does not remove the need for judgment.",
-          "Expert marketers should own positioning, campaign strategy, channel priorities, creative direction, claim review, major budget recommendations, and quality control. They should be able to explain why the work exists, how it supports the business, and what should change when the result is weak.",
-          "The business should retain final authority over the offer, pricing posture, legal or reputation risk, important relationship decisions, and publishing approval. The exact review depth can vary by asset, but responsibility should never become vague simply because AI helped produce the work.",
-        ],
+        "id": "section-4",
+        "heading": "What happens after someone clicks (leads, CRM, and follow-up)",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Getting a campaign live is only half the work."
+          },
+          {
+            "type": "paragraph",
+            "text": "When a prospect fills out a form, replies to a post, or books a call, the handoff has to be obvious. Every inquiry needs source context, an owner, a clear status, and a real next step."
+          },
+          {
+            "type": "paragraph",
+            "text": "An AI-supported marketing operation keeps that handoff from falling through the cracks:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Logs the source, campaign, offer, and requested next step automatically",
+              "Keeps each opportunity's owner, status, and follow-up date current",
+              "Prepares draft replies grounded in the exact campaign context",
+              "Feeds recurring buyer objections and questions straight back into your content plan"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "AI organizes records and preps drafts, while people still own sensitive relationship calls and approve high-risk customer messages. Connecting marketing to CRM and follow-up also fixes how you judge performance. Instead of counting how many posts went out, you can see whether campaigns bring qualified visits, useful conversations, and completed next steps."
+          }
+        ]
       },
       {
-        heading: "Approvals and results should improve the next round of work",
-        body: [
-          "Most marketing teams lose useful context between campaigns. A headline is rejected, a visual direction is approved, a buyer objection appears repeatedly, or a follow-up message earns better replies, but the learning stays in a thread or someone’s memory.",
-          "A managed AI marketing operation should record the useful part of those decisions. The next brief can begin with approved references, known corrections, performance history, and the current business priority. This does not mean blindly repeating previous work. It means starting with better context and making a more informed next decision.",
-          "The learning loop is straightforward: the agency prepares the work, experts review it, the business approves it, the campaign ships, real responses are collected, and the next priority is adjusted. Over time, this reduces repeated explanations and makes the operation more consistent without removing human control.",
-        ],
-        image: "/images/ai-marketing-agency-guide/ai-marketing-agency-approval-results-loop.svg",
-        imageAlt:
-          "A continuous marketing loop connecting expert review, business approval, shipped work, real results, and the next decision",
+        "id": "section-5",
+        "heading": "What AI handles well, and what expert marketers still own",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Any agency worth hiring can draw a clean line between software speed and human responsibility. If their pitch blurs that line, keep looking."
+          },
+          {
+            "type": "heading",
+            "text": "Where AI pulls its weight:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Organizing brand context, research, and past decisions",
+              "Producing structured first drafts and channel adaptations",
+              "Keeping calendars, CRM records, and follow-up reminders current",
+              "Spotting recurring patterns across campaigns and inquiries"
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Where expert marketers stay in charge:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Positioning, campaign strategy, and channel priorities",
+              "Creative direction and final quality bar",
+              "Fact and claim review before anything goes public",
+              "Budget recommendations and diagnosing why a campaign underperformed"
+            ]
+          },
+          {
+            "type": "heading",
+            "text": "Where your business keeps final authority:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Offer structure and pricing posture",
+              "Legal, compliance, or reputation risk",
+              "Key customer relationships and final publishing sign-off"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Review depth can flex depending on the asset, yet accountability stays clear even when AI helped produce the work. For current data on AI adoption, trust, and human-review practices, explore our AI Marketing Statistics 2026 research ledger.",
+            "link": {
+              "anchor": "AI Marketing Statistics 2026",
+              "href": "https://markethink.ai/ai-marketing-statistics/"
+            }
+          }
+        ]
       },
       {
-        heading: "What an AI marketing agency should not promise",
-        body: [
-          "The presence of AI does not guarantee rankings, leads, revenue, conversion lifts, or viral reach. Results depend on the offer, market, audience, proof, budget, execution, sales process, and many conditions outside a marketing provider’s control.",
-          "A responsible provider should also avoid implying that every integration, internal application, or unusual data workflow is included in a standard engagement. Heavy custom integrations, complex data movement, and specialist implementation work should be assessed and scoped separately.",
-          "The safest sign is operational clarity. You should know what is being managed, who reviews it, what requires approval, where leads go, how results are interpreted, and what happens when the work misses the mark.",
+        "id": "section-6",
+        "heading": "How approvals and results make every next round sharper",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Most businesses lose marketing context between campaigns. You reject an off-brand headline in chat, approve a strong visual direction by email, or hear the same pricing objection from buyers all week, and next month the team forgets it happened."
+          },
+          {
+            "type": "paragraph",
+            "text": "A connected AI marketing operation captures those decisions so they stick. The next brief starts with approved references, past corrections, real campaign responses, and your current priority."
+          },
+          {
+            "type": "paragraph",
+            "text": "The loop stays straightforward: the team prepares the work, experts review it, you approve it, the campaign ships, real responses come back, and the next priority adjusts. Over time, you spend far less time repeating yourself while keeping full control over what represents your company."
+          }
         ],
+        "image": "/images/ai-marketing-agency-guide/ai-marketing-agency-approval-results-loop.svg",
+        "imageAlt": "A continuous marketing loop connecting expert review, business approval, shipped work, real results, and the next decision"
       },
       {
-        heading: "Questions to ask before choosing an AI marketing agency",
-        body: [
-          "The right questions reveal whether you are buying connected marketing management or only faster asset production. Ask the provider to walk through one campaign from business objective to follow-up and show where people make the important decisions.",
-        ],
-        bullets: [
-          "How will you learn our offer, audience, voice, proof, and approval rules?",
-          "Who owns strategy, creative direction, claim review, and final quality?",
-          "How do website, content, social, advertising, and campaigns stay connected?",
-          "What happens after a lead or inquiry arrives?",
-          "How are corrections and approved preferences used in future work?",
-          "Which publishing, budget, and customer-facing actions require our approval?",
-          "What work is included, and what custom implementation is scoped separately?",
-          "How will we review results and choose the next priority?",
-        ],
+        "id": "section-7",
+        "heading": "Red flags: what an honest AI marketing agency won't promise",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "AI improves speed and continuity. It can't control your market, offer strength, pricing, budget, or sales close rate. Walk away from any provider guaranteeing rankings, lead volume, revenue, conversion lifts, or viral reach."
+          },
+          {
+            "type": "paragraph",
+            "text": "Watch out for vague scope promises, too. Heavy custom integrations, unusual internal data pipelines, and one-off engineering work rarely belong inside a standard monthly marketing retainer. A straight-shooting provider flags custom implementation early and scopes it separately."
+          },
+          {
+            "type": "paragraph",
+            "text": "The healthiest green flag is plain operational clarity: you know what gets managed, who reviews it, what needs your approval, where leads land, how results are read, and what changes when a campaign misses."
+          }
+        ]
       },
       {
-        heading: "Choose the operating model that matches the problem",
-        body: [
-          "A self-serve AI tool can be enough when your team already owns strategy, production, review, publishing, lead handling, and measurement. A traditional agency can be a strong fit when you need specialist thinking or outsourced execution. An AI marketing agency is most useful when you want the speed and continuity of AI combined with expert direction and a connected day-to-day operation.",
-          "The key is not the label. It is whether the provider can keep the work moving from priority to campaign, from campaign to inquiry, and from real results to the next approved decision. That is the standard buyers should use to evaluate the category.",
-        ],
+        "id": "section-8",
+        "heading": "8 questions to ask before hiring an AI marketing agency",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Ask a provider to walk you through one real campaign from business goal to lead follow-up, and bring these eight questions to the call:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "How do you learn our offer, audience, voice, approved proof, and approval rules?",
+              "Who owns strategy, creative direction, claim checks, and final quality?",
+              "How do website updates, content, social media, and ads stay aligned on one campaign?",
+              "What happens the moment a lead or inquiry comes in?",
+              "How do our corrections and approved preferences carry into future work?",
+              "Which publishing, budget, and customer-facing actions require our sign-off?",
+              "What's included in standard management, and what custom work gets scoped separately?",
+              "How do we review results together and pick the next priority?"
+            ],
+            "ordered": true
+          },
+          {
+            "type": "paragraph",
+            "text": "Listen for specifics. Vague answers usually mean you're buying a prompt wrapper with an agency markup."
+          }
+        ]
       },
+      {
+        "id": "section-9",
+        "heading": "Choosing the operating model that fits your business",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A self-serve AI tool can be plenty if your team already owns strategy, production, review, publishing, lead handling, and measurement."
+          },
+          {
+            "type": "paragraph",
+            "text": "A traditional agency fits well when you mainly want specialist creative thinking or classic outsourced execution."
+          },
+          {
+            "type": "paragraph",
+            "text": "An AI marketing agency makes sense when you want AI's speed and continuity paired with expert marketing direction and one connected day-to-day operation."
+          },
+          {
+            "type": "paragraph",
+            "text": "Labels matter far less than execution. Look at whether the partner can reliably move work from business priority to shipped campaign, from campaign to real inquiry, and from live results to the next approved decision."
+          },
+          {
+            "type": "paragraph",
+            "text": "If you're actively evaluating partners, see how Markethink operates as an AI marketing agency managed by expert marketers.",
+            "link": {
+              "anchor": "how Markethink operates as an AI marketing agency managed by expert marketers",
+              "href": "https://markethink.ai/"
+            }
+          }
+        ]
+      }
     ],
+    articleClosing: {
+      "heading": "How Markethink runs it",
+      "body": "Marketing gets sharper when the system remembers the work. Markethink combines brand intelligence, campaign workflow, content production, approvals, and lead opportunities in one operation powered by AI and managed by experts.",
+      "label": "Book a Walkthrough"
+    },
     faq: [
       {
-        question: "What is an AI marketing agency?",
-        answer:
-          "An AI marketing agency uses AI to support research, production, organization, adaptation, and repetitive execution while expert marketers direct strategy, review the work, exercise judgment, and remain accountable. A strong agency connects campaigns to website work, content, advertising, leads, CRM, follow-up, and measurement.",
+        "question": "What is an AI marketing agency?",
+        "answer": "An AI marketing agency uses AI to speed up research, drafting, organization, adaptation, and repeat execution, while expert marketers direct strategy, review quality, exercise judgment, and stay accountable. A strong one connects campaigns across your website, content, social media, ads, leads, CRM, and follow-up."
       },
       {
-        question: "What does an AI marketing agency do?",
-        answer:
-          "It can manage business and brand context, campaign briefs, website updates, content, social media, advertising coordination, lead capture, CRM organization, follow-up support, approvals, reporting, and the next campaign decision. The exact scope should be stated clearly before engagement.",
+        "question": "What does an AI marketing agency do?",
+        "answer": "Depending on scope, it manages brand context, campaign briefs, website updates, articles, social media, ad coordination, lead capture, CRM updates, follow-up drafts, approvals, reporting, and next-campaign planning. Ask for the exact scope in writing before you start."
       },
       {
-        question: "Is an AI marketing agency the same as an AI marketing tool?",
-        answer:
-          "No. A tool helps with a specific task and usually depends on your team to provide strategy, context, review, publishing, and follow-up. An AI marketing agency should manage a broader operating path and provide expert direction and accountability around the AI-supported work.",
+        "question": "Is an AI marketing agency the same as an AI marketing tool?",
+        "answer": "No. A tool helps with a single task and leaves your team to handle strategy, brand context, quality checks, publishing, and lead follow-up. An AI marketing agency runs the connected day-to-day operation with expert marketers directing and reviewing the work."
       },
       {
-        question: "Does an AI marketing agency remove the need for human marketers?",
-        answer:
-          "No. The strongest model supports the existing business or marketing team with faster production, better organization, and more continuity while people remain responsible for strategy, judgment, approval, and important customer relationships.",
+        "question": "Does an AI marketing agency remove the need for human marketers?",
+        "answer": "No. The strongest setup gives your business or marketing team faster production, cleaner organization, and better memory between campaigns, while real people stay responsible for strategy, judgment, approvals, and key customer relationships."
       },
       {
-        question: "How do I evaluate an AI marketing agency?",
-        answer:
-          "Ask how the agency learns your business, who owns strategy and quality, how campaigns connect across channels, what requires approval, where leads and follow-up are managed, how results inform the next decision, and which custom work is scoped separately.",
-      },
+        "question": "How do I evaluate an AI marketing agency?",
+        "answer": "Ask how they learn your business, who owns strategy and review, how channels stay coordinated, what requires your approval, where leads and follow-up live, how real results shape the next brief, and what custom work is scoped separately."
+      }
     ],
   },
   {
