@@ -46,6 +46,18 @@ function htmlToMarkdown(html, canonicalUrl) {
   content = removeElement(content, /<(script|style|svg|noscript|nav|footer|header|form|button)\b[^>]*>[\s\S]*?<\/\1>/gi);
   content = removeElement(content, /<([a-z][\w:-]*)\b(?=[^>]*(?:aria-hidden=["']true["']|\bhidden(?:\s|=|>)|class=["'][^"']*(?:honeypot|hidden-field|sr-only)[^"']*["']|style=["'][^"']*display\s*:\s*none))[^>]*>[\s\S]*?<\/\1>/gi);
   content = content.replace(/<(?:input|select|textarea)\b[^>]*>[\s\S]*?<\/(?:select|textarea)>/gi, "").replace(/<(?:input|select|textarea)\b[^>]*\/?\s*>/gi, "");
+  if (canonicalUrl === "https://markethink.ai/blog/what-is-an-ai-marketing-agency/") {
+    const heading = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[0] ?? "";
+    content = `${heading}\n${content}`;
+    content = content.replace(/<table\b[^>]*>([\s\S]*?)<\/table>/gi, (_, table) => {
+      const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
+        [...row[1].matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/gi)].map((cell) => stripTags(cell[1]).replace(/\|/g, "\\|"))
+      );
+      if (!rows.length) return "";
+      const format = (cells) => `| ${cells.join(" | ")} |`;
+      return `\n\n${[format(rows[0]), format(rows[0].map(() => "---")), ...rows.slice(1).map(format)].join("\n")}\n\n`;
+    });
+  }
   content = content.replace(/<img\b[^>]*>/gi, (tag) => {
     const src = absoluteUrl(attribute(tag, "src"), canonicalUrl);
     const alt = decodeEntities(attribute(tag, "alt")).trim();
