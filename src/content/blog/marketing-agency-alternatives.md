@@ -38,15 +38,47 @@ No single operating model fits every stage of business, because each option trad
 
 The public vendor examples below were checked directly on December 8, 2026.
 
-| Alternative | Who does the work | Verified public pricing signals (checked Dec 8, 2026) | Best fit | Where it usually stalls |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. AI marketing agency managed by expert marketers** | Dedicated AI marketing system backed by experienced human marketers who direct strategy, review drafts, and ship weekly | Scoped monthly partnership (packages depend on scope, set after a walkthrough and marketing audit) | Growing businesses that want web, SEO and AI search, content, social, ads, leads, and CRM follow-up moving every week without managing vendors | Not built for buyers who want a one-off logo, a standalone self-serve tool seat, or on-site film production |
-| **2. Self-serve AI marketing software (DIY)** | You or an internal teammate prompting software and publishing assets | Pomo publishes self-serve tiers at $99, $299, and $1,999 per month (checked Dec 8, 2026) | Early-stage founders with spare hours testing initial positioning on a strict cash budget | Output drops to zero the moment client delivery or sales gets busy, because nobody owns quality control or follow-up |
-| **3. Managed single-desk AI + marketer** | One assigned marketer running ads, social, and short creative through a software desk | Pomo Growth Desk lists $1,500 or $2,500 per month before ad spend on a 3-month commitment (checked Dec 8, 2026) | Teams focused mainly on recurring ad creative and social posts that handle custom website work and CRM separately | Stops short of full-funnel ownership when website updates, technical SEO, and CRM follow-up require separate vendors |
-| **4. Specialized freelancers** | Independent contractors hired for one channel such as paid search, copywriting, or web code | Hourly or per-project rates per specialist; total spend scales with each added channel | Companies with an internal marketing lead who writes tight briefs, checks quality, and ties channels together | The owner becomes the agency coordinator; half the week goes to finding, briefing, and syncing contractors who never read each other's work |
-| **5. Fractional CMO** | A senior marketing executive working part-time on positioning, priorities, and vendor oversight | Part-time executive retainer plus separate budget for execution staff or contractors | Revenue-generating companies that already have execution hands but lack senior direction | Great quarterly roadmaps with nobody building pages, search content, or weekly campaigns underneath them |
-| **6. Full-time in-house generalist** | One dedicated employee working 40 hours a week inside your company | Fixed full-time salary plus payroll taxes, benefits, recruiting cost, software stack, and specialist backup | Companies with steady daily workload and proven acquisition channels that need daily internal context | One person rarely excels across technical SEO, paid media buying, design, web code, and CRM ops, so weaker channels stall |
-| **7. Creative subscription or fixed-scope studio** | Pooled or dedicated designers working a request queue, or a boutique team on one milestone | Design Pickle lists always-on creative crews starting from $2,200 per month (checked Dec 8, 2026); project studios quote per milestone | Teams that already run strategy and acquisition in-house and need high-volume creative or a one-time rebrand | Folders fill up with graphics or a new site launches, then weekly demand stalls because nobody owns distribution, search, or leads |
+### 1. AI marketing agency managed by expert marketers
+- **Who does the work:** Dedicated AI marketing system backed by experienced human marketers who direct strategy, review drafts, and ship weekly.
+- **Pricing structure:** Scoped monthly partnership (packages depend on scope, set after a walkthrough and marketing audit).
+- **Best fit:** Growing businesses that want web, SEO and AI search, content, social, ads, leads, and CRM follow-up moving every week without managing vendors.
+- **Where it usually stalls:** Not built for buyers who want a one-off logo, a standalone self-serve tool seat, or on-site film production.
+
+### 2. Self-serve AI marketing software (DIY)
+- **Who does the work:** You or an internal teammate prompting software and publishing assets.
+- **Verified public pricing (checked Dec 8, 2026):** Pomo publishes self-serve tiers at $99, $299, and $1,999 per month.
+- **Best fit:** Early-stage founders with spare hours testing initial positioning on a strict cash budget.
+- **Where it usually stalls:** Output drops to zero the moment client delivery or sales gets busy, because nobody owns quality control or follow-up.
+
+### 3. Managed single-desk AI + marketer
+- **Who does the work:** One assigned marketer running ads, social, and short creative through a software desk.
+- **Verified public pricing (checked Dec 8, 2026):** Pomo Growth Desk lists $1,500 or $2,500 per month before ad spend on a 3-month commitment.
+- **Best fit:** Teams focused mainly on recurring ad creative and social posts that handle custom website work and CRM separately.
+- **Where it usually stalls:** Stops short of full-funnel ownership when website updates, technical SEO, and CRM follow-up require separate vendors.
+
+### 4. Specialized freelancers
+- **Who does the work:** Independent contractors hired for one channel such as paid search, copywriting, or web code.
+- **Pricing structure:** Hourly or per-project rates per specialist; total spend scales with each added channel.
+- **Best fit:** Companies with an internal marketing lead who writes tight briefs, checks quality, and ties channels together.
+- **Where it usually stalls:** The owner becomes the agency coordinator; half the week goes to finding, briefing, and syncing contractors who never read each other's work.
+
+### 5. Fractional CMO
+- **Who does the work:** A senior marketing executive working part-time on positioning, priorities, and vendor oversight.
+- **Pricing structure:** Part-time executive retainer plus separate budget for execution staff or contractors.
+- **Best fit:** Revenue-generating companies that already have execution hands but lack senior direction.
+- **Where it usually stalls:** Great quarterly roadmaps with nobody building pages, search content, or weekly campaigns underneath them.
+
+### 6. Full-time in-house generalist
+- **Who does the work:** One dedicated employee working 40 hours a week inside your company.
+- **Pricing structure:** Fixed full-time salary plus payroll taxes, benefits, recruiting cost, software stack, and specialist backup.
+- **Best fit:** Companies with steady daily workload and proven acquisition channels that need daily internal context.
+- **Where it usually stalls:** One person rarely excels across technical SEO, paid media buying, design, web code, and CRM ops, so weaker channels stall.
+
+### 7. Creative subscription or fixed-scope studio
+- **Who does the work:** Pooled or dedicated designers working a request queue, or a boutique team on one milestone.
+- **Verified public pricing (checked Dec 8, 2026):** Design Pickle lists always-on creative crews starting from $2,200 per month; project studios quote per milestone.
+- **Best fit:** Teams that already run strategy and acquisition in-house and need high-volume creative or a one-time rebrand.
+- **Where it usually stalls:** Folders fill up with graphics or a new site launches, then weekly demand stalls because nobody owns distribution, search, or leads.
 
 ## What sets an AI marketing agency managed by expert marketers apart
 
