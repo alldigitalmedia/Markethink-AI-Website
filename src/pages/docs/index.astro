@@ -1,0 +1,207 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const lastUpdated = "December 10, 2026";
+const structuredData = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" },
+      { "@type": "ListItem", position: 2, name: "Docs", item: "https://markethink.ai/docs/" },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Markethink Docs | How Working With Markethink Works"
+  description="Explore the Markethink Client Handbook: how onboarding, Brand Brain, review cards, weekly approvals, and account ownership work from day one."
+  canonical="https://markethink.ai/docs/"
+  structuredData={structuredData}
+>
+  <Navbar />
+  <main class="docs-page">
+    <section class="docs-hero">
+      <div class="container docs-hero-inner animate-fade-up">
+        <p class="subtitle">MARKETHINK DOCS · CLIENT HANDBOOK</p>
+        <h1>How working with Markethink works.</h1>
+        <p class="hero-copy">
+          Plain-English documentation for active clients, incoming teams, and partners. See how your Brand Brain learns your business, how weekly review cards work, and how every channel stays under your control.
+        </p>
+        <div class="hero-actions">
+          <a href="/docs/review-cards-and-approvals/" class="button">Review Cards &amp; Approvals</a>
+          <a href="/schedule-a-walkthrough/" class="button is-secondary">Schedule a Walkthrough</a>
+        </div>
+        <p class="last-updated">Updated {lastUpdated}</p>
+      </div>
+    </section>
+
+    <section class="docs-content section light-green">
+      <div class="container docs-layout">
+        <aside class="docs-sidebar animate-fade-up" aria-label="Documentation navigation">
+          <p class="sidebar-label">Client Handbook</p>
+          <a href="/docs/" class="active">Overview</a>
+          <a href="/docs/review-cards-and-approvals/">Review Cards &amp; Approvals</a>
+          <a href="/docs/ownership-and-privacy/">Account Ownership &amp; Privacy</a>
+          <p class="sidebar-label secondary">Explore Markethink</p>
+          <a href="/features/">Features</a>
+          <a href="/who-we-help/">Who We Help</a>
+          <a href="/blog/marketing-agency-alternatives/">Agency Alternatives</a>
+        </aside>
+
+        <article class="docs-card animate-fade-up">
+          <section id="what-is-markethink" class="docs-section">
+            <h2>What is Markethink?</h2>
+            <p>
+              Markethink is a managed marketing operation, powered by AI and managed by expert marketers. We do not sell standalone self-serve software licenses or one-off posts. Instead, a dedicated marketing system and experienced human team run your websites, search content, creative, social channels, campaigns, lead research, CRM updates, and follow-up on a predictable weekly cadence, with owner approval required before anything goes live.
+            </p>
+            <p>
+              Packages depend on scope and start with a focused walkthrough built around your actual marketing gaps.
+            </p>
+          </section>
+
+          <section id="choose-your-path" class="docs-section">
+            <h2>Choose your path</h2>
+            <div class="path-grid">
+              <a href="/docs/review-cards-and-approvals/" class="path-card">
+                <h3>Review Cards &amp; Approvals</h3>
+                <p>See how staged drafts, evidence notes, plain-English revisions, and one-click publishing approvals work inside your app.</p>
+              </a>
+              <a href="/docs/ownership-and-privacy/" class="path-card">
+                <h3>Account Ownership &amp; Privacy</h3>
+                <p>Learn how your domains, website, ad accounts, analytics, and CRM remain strictly in your company's name with clear permission boundaries.</p>
+              </a>
+              <a href="/features/" class="path-card">
+                <h3>Explore Managed Capabilities</h3>
+                <p>Review every channel Markethink manages across web, SEO and AI search, creative, social, ads, leads, and CRM follow-up.</p>
+              </a>
+              <a href="/schedule-a-walkthrough/" class="path-card">
+                <h3>Request a Walkthrough</h3>
+                <p>Walk through your current website, content rhythm, and conversion paths with our team to map the right starting scope.</p>
+              </a>
+            </div>
+          </section>
+
+          <section id="core-concepts" class="docs-section">
+            <h2>Four core concepts</h2>
+            <ul>
+              <li><strong>Brand Brain:</strong> Your persistent record of positioning, voice rules, ideal buyers, approved references, visual palette, and past campaign learnings. Every edit and approval makes the next week's work sharper instead of resetting to zero.</li>
+              <li><strong>Review Cards:</strong> Every draft, website edit, blog post, visual, or campaign arrives in your app as a structured card showing the deliverable, preview, and a short "Why this" evidence note.</li>
+              <li><strong>Weekly Operating Cadence:</strong> Active accounts run on a repeatable loop of proposed priorities, owner approvals, shipped work, and memory updates so marketing keeps moving in roughly 15 minutes of owner review time per week.</li>
+              <li><strong>Connected Pipeline:</strong> Campaigns connect directly to landing pages, lead capture forms, prospect research, CRM updates, and timely follow-up so marketing is tied to real client opportunities.</li>
+            </ul>
+          </section>
+
+          <section id="onboarding-flow" class="docs-section">
+            <h2>How an engagement moves from first call to weekly shipping</h2>
+            <ol>
+              <li><strong>Walkthrough call:</strong> Our team shows how Markethink operates anchored on your actual website, channels, and bottlenecks.</li>
+              <li><strong>Marketing audit:</strong> We inventory your offers, audience, content rhythm, conversion paths, and highest-leverage gaps.</li>
+              <li><strong>Scoped proposal:</strong> You receive a clear recommendation on which surfaces Markethink takes on first and what days 30, 60, and 90 look like.</li>
+              <li><strong>Onboarding session:</strong> We load your positioning, voice, ideal buyers, visual identity, and approved sample work into your Brand Brain.</li>
+              <li><strong>Active weekly cadence:</strong> Proposals, review cards, owner approvals, shipped campaigns, and memory updates run every week.</li>
+            </ol>
+          </section>
+
+          <section id="next-steps" class="docs-section">
+            <h2>Where to go next</h2>
+            <p>
+              Continue to <a href="/docs/review-cards-and-approvals/">Review Cards, Edits, and Publishing Approvals</a>, inspect <a href="/docs/ownership-and-privacy/">Account Ownership and Data Privacy</a>, or read <a href="/blog/marketing-agency-alternatives/">Marketing Agency Alternatives</a> on our Insights blog to compare operating models.
+            </p>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .docs-page { background: var(--bg-primary); color: var(--text-invert); }
+  .docs-hero {
+    padding: 10rem 0 4.5rem;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(105, 210, 84, 0.18), transparent 28rem),
+      linear-gradient(180deg, #0f1213 0%, #171b1c 100%);
+  }
+  .docs-hero-inner { max-width: 860px; }
+  .docs-hero h1 {
+    max-width: 820px;
+    margin-top: 1rem;
+    font-size: clamp(2.8rem, 6.5vw, 5.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+  .hero-copy {
+    max-width: 720px;
+    margin-top: 1.5rem;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+  .last-updated { margin-top: 1.5rem; color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; }
+  .docs-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .docs-sidebar {
+    position: sticky;
+    top: 7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.35rem;
+    border: 1px solid rgba(15, 18, 19, 0.08);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .sidebar-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(15, 18, 19, 0.45);
+  }
+  .sidebar-label.secondary { margin-top: 0.75rem; }
+  .docs-sidebar a { color: rgba(15, 18, 19, 0.68); font-size: 0.92rem; font-weight: 600; transition: color 0.2s ease; }
+  .docs-sidebar a:hover, .docs-sidebar a.active { color: var(--text-primary); }
+  .docs-card {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgba(15, 18, 19, 0.08);
+    border-radius: 28px;
+    background: #f5f5f1;
+    box-shadow: 0 24px 70px rgba(15, 18, 19, 0.08);
+  }
+  .docs-section { padding: 2.25rem 0; border-bottom: 1px solid rgba(15, 18, 19, 0.1); }
+  .docs-section:first-child { padding-top: 0; }
+  .docs-section:last-child { padding-bottom: 0; border-bottom: 0; }
+  .docs-section h2 { margin-bottom: 1rem; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -0.025em; }
+  .docs-section p, .docs-section li { color: rgba(15, 18, 19, 0.76); font-size: 1rem; line-height: 1.8; }
+  .docs-section p + p, .docs-section p + ul, .docs-section p + ol { margin-top: 1rem; }
+  .docs-section ul, .docs-section ol { padding-left: 1.25rem; }
+  .docs-section li + li { margin-top: 0.65rem; }
+  .docs-section strong { color: var(--text-primary); }
+  .docs-section a { color: var(--text-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  .path-card {
+    display: block;
+    padding: 1.35rem;
+    border: 1px solid rgba(15, 18, 19, 0.1);
+    border-radius: 18px;
+    background: #ffffff;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .path-card:hover { transform: translateY(-2px); border-color: #69d254; }
+  .path-card h3 { font-size: 1.45rem; line-height: 1.15; color: var(--text-primary); margin-bottom: 0.5rem; }
+  .path-card p { font-size: 0.94rem; line-height: 1.6; font-weight: 400; color: rgba(15, 18, 19, 0.72); }
+  @media (max-width: 900px) {
+    .docs-layout { grid-template-columns: 1fr; }
+    .docs-sidebar { position: static; }
+    .path-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .docs-hero { padding: 8rem 0 3.5rem; }
+    .docs-hero h1 { font-size: 2.75rem; }
+  }
+</style>

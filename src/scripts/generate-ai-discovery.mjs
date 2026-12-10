@@ -86,7 +86,7 @@ function htmlToMarkdown(html, canonicalUrl) {
 
   const lines = decodeEntities(content)
     .replace(/\\([*_`])/g, "$1")
-    .replace(/\*\*([^*\n]+?)\s*\*\*\s*\*\*([^*\n]+?)\*\*/g, "**$1**: **$2**")
+    .replace(/\*\*([^* \n][^*\n]*?)\s*\*\*\s*\*\*([^* \n][^*\n]*?)\*\*/g, "**$1**: **$2**")
     .replace(/[ \t]+/g, " ")
     .replace(/ *\n */g, "\n")
     .replace(/\n{3,}/g, "\n\n")
@@ -141,8 +141,12 @@ function mirrorPathFor(canonicalUrl) {
 
 function compactIndex(pages, language) {
   const isSpanish = language === "es";
-  const corePages = pages.filter((page) => !new URL(page.canonicalUrl).pathname.startsWith("/blog/"));
+  const docsPages = pages.filter((page) => new URL(page.canonicalUrl).pathname.startsWith("/docs/"));
   const articlePages = pages.filter((page) => new URL(page.canonicalUrl).pathname.startsWith("/blog/") && new URL(page.canonicalUrl).pathname !== "/blog/");
+  const corePages = pages.filter((page) => {
+    const pathname = new URL(page.canonicalUrl).pathname;
+    return !pathname.startsWith("/blog/") && !pathname.startsWith("/docs/");
+  });
   const linkLine = (page) => `- [${page.title}](${page.markdownUrl})${page.description ? `: ${page.description}` : ""}`;
   const fullHref = isSpanish ? `${SITE_URL}/llms-full-es.txt` : `${SITE_URL}/llms-full.txt`;
   return [
@@ -150,6 +154,7 @@ function compactIndex(pages, language) {
     isSpanish ? "> Tu operación de marketing, impulsada por IA y gestionada por expertos." : "> Your marketing operation, powered by AI and managed by experts.", "",
     isSpanish ? "Markethink es una agencia de marketing con IA gestionada por expertos. Aprende cada negocio, ejecuta el marketing día a día, conecta campañas, sitio web, prospectos, CRM y seguimiento con el proceso comercial, y mejora con cada aprobación, corrección y resultado." : "Markethink is an AI marketing system managed by expert marketers. It learns each business, runs marketing day to day, connects marketing to the pipeline, and improves with every approval, correction, and result.", "",
     isSpanish ? "## Páginas principales" : "## Core pages", "", ...corePages.map(linkLine),
+    ...(docsPages.length ? ["", isSpanish ? "## Documentación" : "## Docs", "", ...docsPages.map(linkLine)] : []),
     ...(articlePages.length ? ["", isSpanish ? "## Ideas" : "## Insights", "", ...articlePages.map(linkLine)] : []),
     "", isSpanish ? "## Contenido completo del sitio" : "## Complete site content", "",
     `- [${isSpanish ? "Colección completa en Markdown" : "Full Markdown collection"}](${fullHref}): ${isSpanish ? "Contenido combinado y legible por máquinas de cada página pública e indexable en español." : "Combined machine-readable content for every public, indexable Markethink page."}`, "",

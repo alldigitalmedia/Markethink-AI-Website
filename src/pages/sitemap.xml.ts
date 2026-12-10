@@ -34,6 +34,36 @@ const staticPages: SitemapPage[] = [
     lastmod: "2026-11-17",
   },
   {
+    path: "/compare/alternatives-to-a-marketing-agency/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-10",
+  },
+  {
+    path: "/compare/markethink-vs-freelancer/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-10",
+  },
+  {
+    path: "/docs/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-10",
+  },
+  {
+    path: "/docs/review-cards-and-approvals/",
+    priority: "0.7",
+    changefreq: "monthly",
+    lastmod: "2026-12-10",
+  },
+  {
+    path: "/docs/ownership-and-privacy/",
+    priority: "0.7",
+    changefreq: "monthly",
+    lastmod: "2026-12-10",
+  },
+  {
     path: "/",
     priority: "1.0",
     changefreq: "weekly",
