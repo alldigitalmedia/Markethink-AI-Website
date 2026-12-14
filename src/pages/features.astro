@@ -66,7 +66,8 @@ const featureVisuals: Record<string, { image: string; alt: string; label: string
               <div class="capability-grid">{group.features.map((feature, index) => <article class="capability-card">
                 <FeatureDeliverable group={group.id} index={index} />
                 <div class="capability-copy"><h4>{featureTools[feature.title] && <ToolLogo id={featureTools[feature.title]} />}<span class="capability-link-label">{feature.title}</span></h4>
-                <p>{feature.description}</p><span class="capability-detail">{feature.detail}</span></div>
+                <p>{feature.description}</p><span class="capability-detail">{feature.detail}</span>
+                {feature.title === 'AI-search visibility' && <a class="aio-service" href="/ai-search-optimization/">Explore AI Search Optimization ↗</a>}</div>
               </article>)}</div>
             </div>
           </section>)}</div>
