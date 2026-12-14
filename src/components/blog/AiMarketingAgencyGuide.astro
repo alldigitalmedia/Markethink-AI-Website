@@ -1,0 +1,1944 @@
+---
+const serviceCards = [
+  {
+    number: "01",
+    title: "SEO and AI search visibility",
+    aiRole: "Audits live search results, maps buyer intent, checks technical crawlability, and monitors citations across Google AI Overviews, ChatGPT, Gemini, and Perplexity.",
+    humanRole: "Prioritizes commercial topics, verifies claims against real sources, and decides how pages should connect to revenue.",
+  },
+  {
+    number: "02",
+    title: "Website and landing pages",
+    aiRole: "Drafts conversion copy, structures FAQs, flags broken forms or mobile layout friction, and prepares rapid page iterations.",
+    humanRole: "Shapes positioning, protects visual craft, checks offer accuracy, and signs off before changes go live.",
+  },
+  {
+    number: "03",
+    title: "Content and brand production",
+    aiRole: "Turns one approved brief into buyer guides, social campaigns, email updates, and visual variants using shared brand memory.",
+    humanRole: "Sets the editorial angle, removes generic phrasing, adds firsthand proof, and protects brand voice.",
+  },
+  {
+    number: "04",
+    title: "Paid search and social ads",
+    aiRole: "Reviews search terms daily, flags wasted spend, generates structured ad variants, and checks ad-to-landing-page alignment.",
+    humanRole: "Controls budgets, sets offer guardrails, interprets conversion quality, and approves any spend shift.",
+  },
+  {
+    number: "05",
+    title: "Lead capture, CRM, and follow-up",
+    aiRole: "Logs source attribution, summarizes new inquiries, prepares fast first-reply drafts, and flags overdue pipeline steps.",
+    humanRole: "Qualifies high-value deals, owns client relationships, and approves sensitive outbound communication.",
+  },
+  {
+    number: "06",
+    title: "Reporting and weekly iteration",
+    aiRole: "Consolidates traffic, search, lead, and pipeline signals into clear weekly snapshots instead of static month-end decks.",
+    humanRole: "Separates real signal from noise and chooses the next test that actually moves qualified inquiries.",
+  },
+];
+
+const workflowSteps = [
+  {
+    step: "01",
+    title: "Business and brand intake",
+    copy: "Document your offers, ideal buyers, approved proof, pricing posture, brand voice, and banned claims once so every campaign starts with real context.",
+  },
+  {
+    step: "02",
+    title: "Weekly priority and brief",
+    copy: "An expert marketer picks the highest-leverage move for the week and defines the exact audience, message, proof, and buyer action before drafting starts.",
+  },
+  {
+    step: "03",
+    title: "AI-accelerated production",
+    copy: "Connected workflows produce the full campaign set together: landing page updates, search articles, ad angles, social posts, and follow-up drafts.",
+  },
+  {
+    step: "04",
+    title: "Expert review and verification",
+    copy: "Human marketers fact-check every figure, edit out generic AI phrasing, verify layout quality on desktop and phone, and confirm every link works.",
+  },
+  {
+    step: "05",
+    title: "Owner approval gate",
+    copy: "Finished work arrives in one clear review view so you approve messaging, offers, and budget before anything reaches customers.",
+  },
+  {
+    step: "06",
+    title: "Launch, follow-up, and memory",
+    copy: "Campaigns ship live, inquiries route into your CRM with full source context, and every edit or outcome feeds back into brand memory for the next cycle.",
+  },
+];
+
+const vsTraditionalRows = [
+  [
+    "How output scales",
+    "Adds account managers, junior writers, and billable hours as scope grows.",
+    "Pairs senior marketers with AI workflows so research, drafting, and monitoring scale without bloated headcount.",
+  ],
+  [
+    "Turnaround speed",
+    "Often two to four weeks from kickoff to a live landing page or campaign batch.",
+    "Days from approved brief to review-ready assets across web, search, social, and email.",
+  ],
+  [
+    "Brand memory",
+    "Lives in slide decks and staff notes; resets whenever an account manager leaves.",
+    "Stored in a living brand record updated with every approval, edit, and customer objection.",
+  ],
+  [
+    "Lead and CRM handoff",
+    "Usually stops at ad clicks, impressions, or raw form fills.",
+    "Connects pages and campaigns directly to lead capture, CRM stage tracking, and follow-up.",
+  ],
+  [
+    "Monthly cost posture",
+    "Typically $4,000 to $15,000+ per month for multi-channel retainers.",
+    "Often $1,500 to $8,000 per month for small and mid-sized scopes, depending on channel count and paid media.",
+  ],
+  [
+    "Where it usually stalls",
+    "Slow revision cycles, high management overhead, and disconnect between marketing clicks and sales follow-up.",
+    "When an agency skips human review, lacks real business context, or sells raw automation without strategic direction.",
+  ],
+];
+
+const vsDiyRows = [
+  [
+    "Direct monthly spend",
+    "Low software subscriptions ($20 to $300 per month across AI and marketing tools).",
+    "Predictable monthly agency fee covering both system workflows and expert marketing time.",
+  ],
+  [
+    "Owner time required",
+    "High: prompting, fact-checking, designing visuals, publishing pages, and wiring CRM follow-up every week.",
+    "Focused on one short weekly review and approval window instead of daily production.",
+  ],
+  [
+    "Strategic direction",
+    "Entirely on the founder or internal generalist.",
+    "Directed by experienced marketers who decide priorities, messaging angles, and channel sequencing.",
+  ],
+  [
+    "Consistency after week three",
+    "Often drops off the moment client delivery or operations get busy.",
+    "Runs on a fixed weekly shipping cadence even during peak operational weeks.",
+  ],
+  [
+    "Where it usually stalls",
+    "Scattered chats, repetitive generic copy, unverified claims, and unfinished drafts that never ship.",
+    "When a business has not yet validated its core offer or cannot spare 15 minutes a week to give honest feedback.",
+  ],
+];
+
+const pricingTiers = [
+  {
+    tier: "Starter / Single-Channel AI Retainer",
+    range: "$1,000 to $2,500 / month",
+    fit: "Local businesses or lean teams fixing one clear bottleneck first.",
+    includes: "One core lane such as SEO and AI search content, social media production, or automated lead follow-up with human QA.",
+    watchFor: "Confirm whether website updates and reporting are included or billed separately.",
+  },
+  {
+    tier: "Full-Funnel Small Business AI Agency",
+    range: "$2,500 to $6,000 / month",
+    fit: "Growing service firms and B2B companies that want one connected weekly operation.",
+    includes: "Website updates, SEO and AI visibility articles, social campaigns, email follow-up, CRM connection, and weekly expert review.",
+    watchFor: "Check that you keep full admin ownership of your domain, website, CRM, and content.",
+  },
+  {
+    tier: "Growth Multi-Channel + Paid Media",
+    range: "$6,000 to $12,000+ / month",
+    fit: "Established teams scaling paid search, paid social, conversion landing pages, and outbound.",
+    includes: "Everything in full-funnel plus daily ad optimization, creative testing sprints, conversion experiments, and pipeline attribution.",
+    watchFor: "Ad spend should be billed directly to your own Google or Meta ad account with zero hidden media markup.",
+  },
+  {
+    tier: "Enterprise / Custom AI Systems",
+    range: "$12,000 to $25,000+ / month",
+    fit: "Multi-location brands or large teams needing custom workflows and governance.",
+    includes: "Dedicated strategists, custom CRM and data pipelines, multi-region compliance review, and proprietary reporting.",
+    watchFor: "Require clear 90-day milestones before signing long annual commitments.",
+  },
+];
+
+const walkthroughScenarios = [
+  {
+    id: "interior-design",
+    label: "Interior design",
+    request: "We want to attract more homeowners interested in remodeling their kitchens.",
+    steps: [
+      {
+        num: "01",
+        stage: "Marketing brief",
+        summary: "Audience: homeowners planning $75k+ kitchen remodels within 6 months. Primary proof: finished kitchen portfolio, transparent timeline, and design-build process. Goal: booked design consultations.",
+      },
+      {
+        num: "02",
+        stage: "Landing page",
+        summary: "Dedicated Kitchen Remodeling page featuring finished project photography, clear budget range expectations, process timeline, and one prominent consultation form above the fold.",
+      },
+      {
+        num: "03",
+        stage: "Advertising creative",
+        summary: "Local Google Search ads targeting kitchen renovation intent paired with Meta before-and-after carousel ads routed straight to the new Kitchen Remodeling page.",
+      },
+      {
+        num: "04",
+        stage: "SEO and AIO article",
+        summary: "Structured buyer guide: 'Kitchen Remodel Costs, Timelines, and What to Expect Before Hiring a Designer,' formatted with direct answers for Google and AI search.",
+      },
+      {
+        num: "05",
+        stage: "Social media campaign",
+        summary: "Short walkthrough Reels and Instagram carousels highlighting layout fixes, cabinet choices, and lighting details from real projects.",
+      },
+      {
+        num: "06",
+        stage: "Lead capture form",
+        summary: "Four-field consultation form capturing neighborhood, target remodel window, estimated scope, and campaign source automatically.",
+      },
+      {
+        num: "07",
+        stage: "Automated follow-up",
+        summary: "Instant confirmation email with a kitchen planning checklist, followed by a human-reviewed reply with two consultation times within 60 minutes.",
+      },
+      {
+        num: "08",
+        stage: "Human review and approval",
+        summary: "Expert marketer checks design language, budget wording, and image rights; the studio owner approves every asset in one review card before launch.",
+      },
+    ],
+  },
+  {
+    id: "luxury-real-estate",
+    label: "Luxury real estate",
+    request: "We want more direct inquiries for private villa stays and luxury listings instead of relying only on third-party portals.",
+    steps: [
+      {
+        num: "01",
+        stage: "Marketing brief",
+        summary: "Audience: high-net-worth travelers and property owners comparing boutique hospitality against generic listing platforms. Goal: direct concierge inquiries.",
+      },
+      {
+        num: "02",
+        stage: "Landing page",
+        summary: "Destination showcase highlighting curated properties, concierge inclusions, availability signals, and a frictionless direct inquiry flow.",
+      },
+      {
+        num: "03",
+        stage: "Advertising creative",
+        summary: "High-intent seasonal destination search ads paired with editorial visual social ads featuring signature properties.",
+      },
+      {
+        num: "04",
+        stage: "SEO and AIO article",
+        summary: "Destination guide answering exact traveler questions on group size, private chef services, neighborhoods, and seasonal booking windows.",
+      },
+      {
+        num: "05",
+        stage: "Social media campaign",
+        summary: "Editorial destination Reels, carousel features, and a curated email newsletter showcasing featured villas and local experiences.",
+      },
+      {
+        num: "06",
+        stage: "Lead capture form",
+        summary: "Concierge inquiry form recording travel dates, party size, destination preference, and exact campaign source.",
+      },
+      {
+        num: "07",
+        stage: "Automated follow-up",
+        summary: "Immediate white-glove acknowledgment plus a tailored property shortlist drafted for the concierge advisor to review and send.",
+      },
+      {
+        num: "08",
+        stage: "Human review and approval",
+        summary: "Senior marketer audits tone for quiet-luxury restraint and verifies property details; leadership approves every campaign before publishing.",
+      },
+    ],
+  },
+  {
+    id: "law-firm",
+    label: "Law firm",
+    request: "We want more qualified local consultations for estate planning and business succession.",
+    steps: [
+      {
+        num: "01",
+        stage: "Marketing brief",
+        summary: "Audience: business owners and families in the firm's licensed state comparing trusts vs. wills. Strict rule: educational clarity only, no legal guarantees.",
+      },
+      {
+        num: "02",
+        stage: "Landing page",
+        summary: "Practice-area page with attorney credentials, clear consultation process, transparent fee structure overview, and local office details.",
+      },
+      {
+        num: "03",
+        stage: "Advertising creative",
+        summary: "Compliant local search campaigns targeting high-intent planning queries with strict negative-keyword filtering to cut irrelevant clicks.",
+      },
+      {
+        num: "04",
+        stage: "SEO and AIO article",
+        summary: "Plain-English guide comparing revocable trusts, wills, and probate timelines in the firm's state, structured with clear FAQ answers.",
+      },
+      {
+        num: "05",
+        stage: "Social media campaign",
+        summary: "Weekly LinkedIn posts from the managing partner breaking down common business succession mistakes in plain business language.",
+      },
+      {
+        num: "06",
+        stage: "Lead capture form",
+        summary: "Confidential intake form capturing matter type, county, and preferred callback window without collecting sensitive case details upfront.",
+      },
+      {
+        num: "07",
+        stage: "Automated follow-up",
+        summary: "Instant receipt with consultation expectations and office directions, paired with an intake alert so staff replies within one business hour.",
+      },
+      {
+        num: "08",
+        stage: "Human review and approval",
+        summary: "Every word is checked against bar advertising rules and approved by the partner before going live.",
+      },
+    ],
+  },
+  {
+    id: "local-service",
+    label: "Local service business",
+    request: "We want steady commercial maintenance contracts across our metro area.",
+    steps: [
+      {
+        num: "01",
+        stage: "Marketing brief",
+        summary: "Audience: property managers and facility directors responsible for multi-unit buildings and offices. Goal: booked on-site walkthrough quotes.",
+      },
+      {
+        num: "02",
+        stage: "Landing page",
+        summary: "Service-area and industry pages listing exact coverage cities, response commitments, safety standards, and a fast walkthrough request form.",
+      },
+      {
+        num: "03",
+        stage: "Advertising creative",
+        summary: "Geo-targeted Google Search ads focused on commercial service terms paired with LinkedIn outreach to local facility managers.",
+      },
+      {
+        num: "04",
+        stage: "SEO and AIO article",
+        summary: "Practical facility manager checklist comparing contract scopes, inspection frequencies, and SLA benchmarks.",
+      },
+      {
+        num: "05",
+        stage: "Social media campaign",
+        summary: "Short before-and-after site clips, crew spotlight posts, and Google Business Profile updates showing active local reliability.",
+      },
+      {
+        num: "06",
+        stage: "Lead capture form",
+        summary: "Quote intake recording building type, square footage range, city, and desired service frequency.",
+      },
+      {
+        num: "07",
+        stage: "Automated follow-up",
+        summary: "Instant confirmation plus an estimator notification and a personalized walkthrough scheduling email sent within an hour.",
+      },
+      {
+        num: "08",
+        stage: "Human review and approval",
+        summary: "Operations and marketing verify service areas, licensing details, and pricing language before publishing.",
+      },
+    ],
+  },
+  {
+    id: "ecommerce",
+    label: "Ecommerce",
+    request: "We want stronger organic discovery and higher repeat purchases for our flagship product line.",
+    steps: [
+      {
+        num: "01",
+        stage: "Marketing brief",
+        summary: "Audience: comparison shoppers researching materials and durability, plus past buyers 45 days after first order. Goal: profitable direct orders.",
+      },
+      {
+        num: "02",
+        stage: "Landing page",
+        summary: "Comparison-ready product page adding verified spec tables, care details, customer review themes, and clear shipping and return terms.",
+      },
+      {
+        num: "03",
+        stage: "Advertising creative",
+        summary: "Shopping feed cleanup and short problem-solution video ads testing three buyer angles against live ROAS thresholds.",
+      },
+      {
+        num: "04",
+        stage: "SEO and AIO article",
+        summary: "Structured buying guide answering exact product-comparison questions so AI assistants cite accurate dimensions, materials, and pricing.",
+      },
+      {
+        num: "05",
+        stage: "Social media campaign",
+        summary: "Product demonstration Reels, creator-style unboxings, and concise educational carousels aligned with seasonal launches.",
+      },
+      {
+        num: "06",
+        stage: "Lead capture form",
+        summary: "High-intent email capture offering a product fit guide rather than training customers to wait for steep discounts.",
+      },
+      {
+        num: "07",
+        stage: "Automated follow-up",
+        summary: "Post-purchase care sequence and timely replenishment emails segmented by what the customer actually bought.",
+      },
+      {
+        num: "08",
+        stage: "Human review and approval",
+        summary: "Marketers check margin math, inventory status, and brand tone; the founder signs off on offers and promotions before launch.",
+      },
+    ],
+  },
+];
+
+const realProofCards = [
+  {
+    category: "Live Client Portfolio",
+    title: "What Markethink Clients Shipped",
+    work: "Inspect approved websites, social media creative, and editorial email newsletters shipped across hospitality, interior design, B2B services, and technology.",
+    href: "/shipped/",
+    action: "Explore shipped work",
+  },
+  {
+    category: "Open Operating Proof",
+    title: "Markethink Public SEO and AIO Roadmap",
+    work: "See how we document scoped search planning, page builds, live verification, and weekly carry-forward notes openly without unproven claims.",
+    href: "/seo-aio-strategy/",
+    action: "Read the roadmap",
+  },
+  {
+    category: "Primary Research Ledger",
+    title: "AI Marketing Statistics 2026",
+    work: "Browse sourced adoption, buyer-trust, and human-review figures compiled into a transparent citation ledger for marketing leaders.",
+    href: "/ai-marketing-statistics/",
+    action: "Open research ledger",
+  },
+  {
+    category: "Approval Governance",
+    title: "Review Cards and Weekly Approvals",
+    work: "Walk through the exact owner approval step every deliverable passes before anything reaches your website, social channels, or ad budget.",
+    href: "/docs/review-cards-and-approvals/",
+    action: "See approval workflow",
+  },
+];
+
+const scorecardQuestions = [
+  {
+    id: "q1",
+    title: "Specific AI workflow and human review boundaries",
+    detail: "Can they show exactly where AI handles research or drafting and which experienced marketer reviews every deliverable before it ships?",
+  },
+  {
+    id: "q2",
+    title: "100% client account and data ownership",
+    detail: "Do you retain admin ownership of your domain, website code, ad accounts, analytics, CRM, and content if you leave?",
+  },
+  {
+    id: "q3",
+    title: "Verifiable shipped client work",
+    detail: "Can they walk you through live websites, campaigns, or content they actually shipped rather than only slide decks or prompt demos?",
+  },
+  {
+    id: "q4",
+    title: "Explicit owner approval before launch or spend",
+    detail: "Does every public post, page edit, email send, and budget change clear your sign-off before reaching customers?",
+  },
+  {
+    id: "q5",
+    title: "Connection from marketing to leads and follow-up",
+    detail: "Do their campaigns connect directly to your forms, CRM stages, and response speed rather than stopping at clicks or impressions?",
+  },
+  {
+    id: "q6",
+    title: "Transparent monthly pricing with no hidden ad markup",
+    detail: "Are management fees separated clearly from ad spend, with plain scope expectations and reasonable notice terms?",
+  },
+  {
+    id: "q7",
+    title: "Honest measurement without guaranteed ranking claims",
+    detail: "Do they track organic visibility, AI citations, and qualified inquiries honestly without promising guaranteed #1 rankings?",
+  },
+  {
+    id: "q8",
+    title: "Brand memory that gets sharper every month",
+    detail: "Does their process record your edits, approved proof, and sales objections so month six requires far less rework than month one?",
+  },
+];
+---
+
+<div class="agency-guide" data-agency-guide>
+  <section id="what-is-an-ai-marketing-agency" class="guide-section">
+    <p class="eyebrow">01 / CATEGORY DEFINITION</p>
+    <h2>What is an AI marketing agency?</h2>
+    <p>An AI marketing agency uses artificial intelligence inside its core operating workflow to research markets, draft campaigns, optimize channels, and connect lead data, while human marketers direct strategy, verify accuracy, and stay accountable for results. Because there is no single industry certification behind the label, buyers generally encounter three very different business models using the same name.</p>
+
+    <div class="spectrum-grid" aria-label="Three types of agencies using the AI label">
+      <article>
+        <span>Type 01</span>
+        <h3>AI-assisted traditional agency</h3>
+        <p>Uses tools like ChatGPT behind the scenes to speed up outlines or ad ideas, while keeping classic agency pricing, slow handoffs, and disconnected channel silos.</p>
+      </article>
+      <article>
+        <span>Type 02</span>
+        <h3>AI automation agency (AAA)</h3>
+        <p>Focuses mainly on technical workflows such as chatbots, webhook automations, and CRM triggers, without owning brand positioning, website conversion, SEO, or creative direction.</p>
+      </article>
+      <article class="is-highlighted">
+        <span>Type 03</span>
+        <h3>Expert-managed AI marketing agency</h3>
+        <p>Runs one connected marketing operation across web, search, content, social, ads, and lead follow-up, combining persistent brand memory with senior human review and owner approvals.</p>
+      </article>
+    </div>
+
+    <div class="callout-card">
+      <h3>Why some buyers call it a buzzword (and how to tell the difference)</h3>
+      <p>Skepticism is healthy. Almost every traditional agency now says it uses AI. The real difference is operational, not cosmetic. A genuine AI marketing agency can show you three concrete things: a persistent brand knowledge base so you stop repeating yourself every month, measurably faster turnaround from brief to live asset, and a clean link between published campaigns and CRM lead follow-up.</p>
+    </div>
+  </section>
+
+  <section id="what-does-it-do" class="guide-section">
+    <p class="eyebrow">02 / SERVICES</p>
+    <h2>What does an AI marketing agency actually do?</h2>
+    <p>AI marketing agency services cover the same revenue-driving channels a growing business already relies on, delivered inside one coordinated system instead of fragmented vendors. The distinction is how each channel divides execution speed from human judgment.</p>
+
+    <div class="service-grid">
+      {serviceCards.map((service) => (
+        <article class="service-card">
+          <span class="service-num">{service.number}</span>
+          <h3>{service.title}</h3>
+          <p><strong>AI accelerates:</strong> {service.aiRole}</p>
+          <p><strong>Marketers own:</strong> {service.humanRole}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="section-note">Looking specifically at search and answer-engine visibility? See our practical guide on <a href="/blog/how-to-show-up-in-ai-search/">how to get your business to show up in AI search</a> and our public <a href="/seo-aio-strategy/">SEO and AIO roadmap</a>.</p>
+  </section>
+
+  <section id="how-it-works" class="guide-section">
+    <p class="eyebrow">03 / OPERATING WORKFLOW</p>
+    <h2>How does an AI marketing agency work?</h2>
+    <p>A well-run AI marketing agency replaces sporadic campaign bursts with one repeatable weekly operating loop. Every campaign starts from verified business context, passes through expert review and owner approval, and feeds live performance back into the next week's priorities.</p>
+
+    <div class="loop-grid" aria-label="Six-step AI marketing agency workflow">
+      {workflowSteps.map((item) => (
+        <article class="loop-card">
+          <span>{item.step}</span>
+          <h3>{item.title}</h3>
+          <p>{item.copy}</p>
+        </article>
+      ))}
+    </div>
+
+    <p>That approval and memory step is what stops quality from drifting. You can inspect how Markethink structures <a href="/docs/review-cards-and-approvals/">review cards and weekly approvals</a> as well as <a href="/docs/ownership-and-privacy/">account ownership and data privacy</a> in our public client handbook.</p>
+  </section>
+
+  <section id="vs-traditional-agency" class="guide-section">
+    <p class="eyebrow">04 / COMPARISON</p>
+    <h2>AI marketing agency vs. traditional marketing agency</h2>
+    <p>The clearest difference between an AI marketing agency and a traditional agency is how work scales and how quickly campaigns connect to revenue. Traditional retainers scale by adding people and hours; AI-native agencies scale research, drafting, and monitoring through software while concentrating human hours on strategy and quality control.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>AI marketing agency vs. traditional marketing agency</caption>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Traditional marketing agency</th>
+            <th>AI marketing agency (expert-managed)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {vsTraditionalRows.map(([dimension, traditional, aiAgency]) => (
+            <tr>
+              <th scope="row">{dimension}</th>
+              <td data-label="Traditional agency">{traditional}</td>
+              <td data-label="AI marketing agency">{aiAgency}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="neutral-box">
+      <strong>When a traditional agency is still the better fit:</strong>
+      <p>If your primary need is a once-a-decade corporate rebrand, broadcast television or commercial film production, major trade-show fabrication, or sensitive executive crisis PR, a specialized traditional creative or PR agency is usually the stronger choice.</p>
+    </div>
+  </section>
+
+  <section id="vs-diy-chatgpt" class="guide-section">
+    <p class="eyebrow">05 / BUILD VS. HIRE</p>
+    <h2>AI marketing agency vs. doing it yourself with ChatGPT</h2>
+    <p>Self-serve AI tools make drafting a single post or email easy, yet most small businesses stall when they try to run full-funnel marketing on their own. The hidden cost is not the software subscription; it is the owner's weekly coordination time across prompts, editing, visuals, website updates, and lead follow-up.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Doing it yourself with AI tools vs. hiring an AI marketing agency</caption>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>DIY with ChatGPT and AI tools</th>
+            <th>AI marketing agency</th>
+          </tr>
+        </thead>
+        <tbody>
+          {vsDiyRows.map(([dimension, diy, agency]) => (
+            <tr>
+              <th scope="row">{dimension}</th>
+              <td data-label="DIY with AI tools">{diy}</td>
+              <td data-label="AI marketing agency">{agency}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="neutral-box">
+      <strong>When doing it yourself makes more sense:</strong>
+      <p>If you are pre-revenue, still validating your core offer, or already have a capable in-house marketer who simply wants faster drafting, start with our <a href="/blog/how-to-use-ai-for-marketing-small-business/">practical DIY AI marketing guide</a>. If you are weighing agencies, freelancers, and an internal hire side by side, compare all models in our <a href="/compare/alternatives-to-a-marketing-agency/">marketing agency alternatives guide</a> or our <a href="/blog/outsourced-marketing-vs-in-house-small-business/">in-house vs. outsourced marketing cost breakdown</a>.</p>
+    </div>
+  </section>
+
+  <section id="how-much-does-it-cost" class="guide-section">
+    <p class="eyebrow">06 / PRICING TRANSPARENCY</p>
+    <h2>How much does an AI marketing agency cost?</h2>
+    <p>Most small and mid-sized businesses in the United States spend between <strong>$1,500 and $8,000 per month</strong> for an AI marketing agency in late 2026, with single-channel starter retainers beginning around $1,000 per month and enterprise multi-channel programs exceeding $12,000 per month. Paid advertising spend is typically billed directly by Google or Meta on top of management fees.</p>
+
+    <div class="pricing-grid" aria-label="Typical AI marketing agency monthly pricing tiers">
+      {pricingTiers.map((item) => (
+        <article class="pricing-card">
+          <div class="pricing-top">
+            <h3>{item.tier}</h3>
+            <p class="pricing-range">{item.range}</p>
+          </div>
+          <p><strong>Best fit:</strong> {item.fit}</p>
+          <p><strong>Typical scope:</strong> {item.includes}</p>
+          <p class="pricing-watch"><strong>Watch for:</strong> {item.watchFor}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="callout-card">
+      <h3>Three pricing traps to check before you sign</h3>
+      <ul>
+        <li><strong>Hidden ad-spend markups:</strong> Insist that Google Ads and Meta Ads bill directly to your company card inside accounts you own, not through an opaque agency account.</li>
+        <li><strong>Locked websites or proprietary templates:</strong> Confirm in writing that you keep full ownership of your domain, website files, copy, and customer database if you cancel.</li>
+        <li><strong>Vague "AI setup" fees without deliverables:</strong> Any onboarding fee should map to concrete Week 1 and Week 2 outputs such as brand intake, tracking fixes, and your first live campaign.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="real-examples" class="guide-section">
+    <p class="eyebrow">07 / INTERACTIVE WALKTHROUGH AND REAL WORK</p>
+    <h2>See an AI marketing agency in action</h2>
+    <p>Most articles describe AI marketing in the abstract. Below, you can walk through a complete campaign from initial business request to human approval across five industries (clearly labeled as workflow illustrations), followed by Markethink's public portfolio and documented operating proof.</p>
+
+    <div class="walkthrough-shell" data-walkthrough>
+      <div class="walkthrough-header">
+        <div>
+          <span class="badge-pill">Interactive workflow illustration</span>
+          <h3>Choose a business type to follow one campaign end to end</h3>
+        </div>
+        <div class="walkthrough-tabs" role="tablist" aria-label="Choose a business type">
+          {walkthroughScenarios.map((scenario, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={["walkthrough-tab", idx === 0 && "is-active"]}
+              data-scenario-tab={scenario.id}
+              aria-selected={idx === 0 ? "true" : "false"}
+            >
+              {scenario.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {walkthroughScenarios.map((scenario, sIdx) => (
+        <div
+          class="walkthrough-panel"
+          data-scenario-panel={scenario.id}
+          hidden={sIdx !== 0}
+        >
+          <div class="request-banner">
+            <span class="request-label">Business request</span>
+            <blockquote>"{scenario.request}"</blockquote>
+          </div>
+
+          <div class="step-controls">
+            <p class="step-status" data-step-status>Step 1 of 8: Marketing brief</p>
+            <div class="step-buttons">
+              <button type="button" class="step-btn" data-step-prev>Previous</button>
+              <button type="button" class="step-btn is-primary" data-step-next>Next step</button>
+              <button type="button" class="step-btn" data-step-all>Reveal all 8</button>
+            </div>
+          </div>
+
+          <ol class="walkthrough-steps">
+            {scenario.steps.map((st, stepIdx) => (
+              <li
+                class:list={["walkthrough-step", stepIdx === 0 && "is-current", stepIdx <= 0 && "is-visible"]}
+                data-step-index={stepIdx}
+              >
+                <button type="button" class="step-trigger" data-step-select={stepIdx}>
+                  <span class="step-num">{st.num}</span>
+                  <span class="step-title">{st.stage}</span>
+                </button>
+                <p class="step-copy">{st.summary}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+
+    <div class="shipped-block">
+      <div class="shipped-head">
+        <div>
+          <span class="badge-pill is-verified">Verified public proof</span>
+          <h3>Inspect real shipped work and live operating records</h3>
+          <p>Separate from the illustrative campaign walkthrough above, you can inspect Markethink's published client work, search roadmap, research ledger, and approval docs directly.</p>
+        </div>
+        <a href="/shipped/" class="shipped-all-link">View full portfolio</a>
+      </div>
+
+      <div class="shipped-grid">
+        {realProofCards.map((item) => (
+          <a href={item.href} class="shipped-card">
+            <div class="shipped-body">
+              <span class="shipped-cat">{item.category}</span>
+              <h4>{item.title}</h4>
+              <p>{item.work}</p>
+              <span class="shipped-action">{item.action} &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="pros-and-cons" class="guide-section">
+    <p class="eyebrow">08 / TRADEOFFS</p>
+    <h2>What are the advantages and disadvantages?</h2>
+    <p>An AI marketing agency delivers real operational leverage when strategy and review are tight, and real brand risk when automation runs unchecked. Weigh both sides honestly before committing.</p>
+
+    <div class="pros-cons-grid">
+      <article class="pros-card">
+        <h3>Advantages</h3>
+        <ul>
+          <li><strong>Faster time to live work:</strong> Campaigns move from brief to approved landing pages, posts, and ads in days instead of waiting weeks in an agency queue.</li>
+          <li><strong>Higher output per dollar:</strong> AI absorbs repetitive research, formatting, and monitoring so your budget funds senior judgment rather than billable busywork.</li>
+          <li><strong>Consistent brand memory:</strong> Positioning, approved proof, and past edits carry forward across every channel instead of resetting each month.</li>
+          <li><strong>Connected lead follow-up:</strong> Website forms, ad sources, and CRM follow-up stay wired together so fewer warm inquiries go cold.</li>
+          <li><strong>Faster visibility into search shifts:</strong> Continuous monitoring catches ranking drops, wasted ad terms, and AI answer changes early.</li>
+        </ul>
+      </article>
+      <article class="cons-card">
+        <h3>Disadvantages and risks</h3>
+        <ul>
+          <li><strong>Generic output without real inputs:</strong> If an agency skips deep onboarding and brand rules, AI quickly produces bland copy that sounds like every competitor.</li>
+          <li><strong>Accuracy and claim risk:</strong> Unchecked generative tools invent statistics or overstate service promises; rigorous human review is non-negotiable.</li>
+          <li><strong>Noisy market with inconsistent quality:</strong> Many self-proclaimed AI agencies are solo prompt resellers with little real marketing experience.</li>
+          <li><strong>Over-automation in high-trust sales:</strong> Automated outreach or chatbots that block human contact can hurt reputation in consultative industries.</li>
+          <li><strong>No guaranteed search or AI rankings:</strong> Google explicitly states that special AI markup files are unnecessary and that original, useful content wins over shortcuts.</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="section-note">For primary guidance on how Google evaluates pages for AI search features, see <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google Search Central's AI features documentation</a>. For sourced industry adoption and human-review benchmarks, browse our <a href="/ai-marketing-statistics/">AI Marketing Statistics 2026 research ledger</a>.</p>
+  </section>
+
+  <section id="is-it-right-for-you" class="guide-section">
+    <p class="eyebrow">09 / BUYER FIT</p>
+    <h2>Is an AI marketing agency right for your business?</h2>
+    <p>An AI marketing agency is the right fit when you already have a proven offer and need consistent, multi-channel execution without hiring a full internal department or managing scattered freelancers.</p>
+
+    <div class="fit-grid">
+      <article class="fit-card is-yes">
+        <h3>Strong fit if you...</h3>
+        <ul>
+          <li>Have a validated service or product and want steady, predictable weekly execution.</li>
+          <li>Are tired of paying retainers where simple website or campaign updates take weeks.</li>
+          <li>Want website, SEO, AI search visibility, social media, and lead follow-up connected in one place.</li>
+          <li>Can spend 10 to 15 minutes a week reviewing finished work and giving direct feedback.</li>
+        </ul>
+      </article>
+      <article class="fit-card is-wait">
+        <h3>Wait or choose another model if you...</h3>
+        <ul>
+          <li>Are still testing your basic product-market fit and have not closed initial customers yet.</li>
+          <li>Only need one narrow creative deliverable, such as a standalone logo or commercial film shoot.</li>
+          <li>Want a hands-off vendor that publishes without any owner input or approval checks.</li>
+          <li>Already employ a full in-house marketing team that only needs software licenses.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="how-to-choose" class="guide-section">
+    <p class="eyebrow">10 / EVALUATION SCORECARD</p>
+    <h2>How to choose the right AI marketing agency</h2>
+    <p>Skip generic top-ten lists and test any agency you are considering against eight concrete operating standards. Use the interactive scorecard below during sales calls, then print or save your results as a PDF to compare agencies side by side.</p>
+
+    <div class="scorecard-shell" data-scorecard>
+      <div class="scorecard-header">
+        <div>
+          <span class="badge-pill">Free interactive tool</span>
+          <h3>The 8-Question AI Marketing Agency Scorecard</h3>
+          <p>Check every standard an agency clearly demonstrates with real proof before you sign.</p>
+        </div>
+        <div class="scorecard-meter" aria-live="polite">
+          <strong data-score-value>0 / 8</strong>
+          <span data-score-verdict>Check criteria to score an agency</span>
+        </div>
+      </div>
+
+      <div class="scorecard-list">
+        {scorecardQuestions.map((item, idx) => (
+          <label class="scorecard-item">
+            <input type="checkbox" data-score-check value={item.id} />
+            <div>
+              <strong>{idx + 1}. {item.title}</strong>
+              <span>{item.detail}</span>
+            </div>
+          </label>
+        ))}
+      </div>
+
+      <div class="scorecard-actions">
+        <button type="button" class="score-btn is-print" data-score-print>Print / Save Scorecard PDF</button>
+        <button type="button" class="score-btn" data-score-reset>Reset checks</button>
+      </div>
+    </div>
+
+    <div class="url-cta-box" data-url-cta>
+      <p class="url-cta-kicker">SEE IT ON YOUR OWN BUSINESS</p>
+      <h3>What could an AI marketing agency prioritize for your business?</h3>
+      <p>Enter your website below. We will review your live positioning, search gaps, and lead-capture flow and walk through the top three priorities we would ship first.</p>
+      <form class="url-cta-form" data-url-form novalidate>
+        <label for="agency-guide-url" class="sr-only">Your website URL</label>
+        <input
+          id="agency-guide-url"
+          name="website"
+          type="text"
+          inputmode="url"
+          placeholder="yourcompany.com"
+          autocomplete="url"
+          required
+          data-url-input
+        />
+        <button type="submit" class="url-cta-submit">Show me &rarr;</button>
+      </form>
+      <p class="url-cta-note" data-url-note>Opens our walkthrough scheduler with your site pre-filled so we come prepared. No spam, no obligation.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  function initAgencyGuide() {
+    const root = document.querySelector<HTMLElement>("[data-agency-guide]");
+    if (!root || root.dataset.ready === "true") return;
+    root.dataset.ready = "true";
+
+    const walkthrough = root.querySelector<HTMLElement>("[data-walkthrough]");
+    if (walkthrough) {
+      const tabs = Array.from(walkthrough.querySelectorAll<HTMLButtonElement>("[data-scenario-tab]"));
+      const panels = Array.from(walkthrough.querySelectorAll<HTMLElement>("[data-scenario-panel]"));
+
+      const bindPanel = (panel: HTMLElement) => {
+        const steps = Array.from(panel.querySelectorAll<HTMLElement>("[data-step-index]"));
+        const status = panel.querySelector<HTMLElement>("[data-step-status]");
+        const prevBtn = panel.querySelector<HTMLButtonElement>("[data-step-prev]");
+        const nextBtn = panel.querySelector<HTMLButtonElement>("[data-step-next]");
+        const allBtn = panel.querySelector<HTMLButtonElement>("[data-step-all]");
+        let current = 0;
+        let revealedUpTo = 0;
+
+        const render = () => {
+          steps.forEach((stepEl, idx) => {
+            stepEl.classList.toggle("is-current", idx === current);
+            stepEl.classList.toggle("is-visible", idx <= revealedUpTo);
+          });
+          const activeTitle = steps[current]?.querySelector(".step-title")?.textContent || "";
+          if (status) {
+            status.textContent = `Step ${current + 1} of ${steps.length}: ${activeTitle}`;
+          }
+          if (prevBtn) prevBtn.disabled = current === 0;
+          if (nextBtn) {
+            nextBtn.textContent = current >= steps.length - 1 ? "Restart steps" : "Next step";
+          }
+        };
+
+        prevBtn?.addEventListener("click", () => {
+          if (current > 0) {
+            current -= 1;
+            render();
+          }
+        });
+
+        nextBtn?.addEventListener("click", () => {
+          if (current >= steps.length - 1) {
+            current = 0;
+            revealedUpTo = 0;
+          } else {
+            current += 1;
+            if (current > revealedUpTo) revealedUpTo = current;
+          }
+          render();
+        });
+
+        allBtn?.addEventListener("click", () => {
+          revealedUpTo = steps.length - 1;
+          current = steps.length - 1;
+          render();
+        });
+
+        steps.forEach((stepEl, idx) => {
+          const trigger = stepEl.querySelector<HTMLButtonElement>("[data-step-select]");
+          trigger?.addEventListener("click", () => {
+            current = idx;
+            if (idx > revealedUpTo) revealedUpTo = idx;
+            render();
+          });
+        });
+
+        render();
+      };
+
+      panels.forEach(bindPanel);
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetId = tab.dataset.scenarioTab;
+          tabs.forEach((btn) => {
+            const active = btn.dataset.scenarioTab === targetId;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", String(active));
+          });
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.scenarioPanel !== targetId;
+          });
+        });
+      });
+    }
+
+    const scorecard = root.querySelector<HTMLElement>("[data-scorecard]");
+    if (scorecard) {
+      const checks = Array.from(scorecard.querySelectorAll<HTMLInputElement>("[data-score-check]"));
+      const valueEl = scorecard.querySelector<HTMLElement>("[data-score-value]");
+      const verdictEl = scorecard.querySelector<HTMLElement>("[data-score-verdict]");
+      const printBtn = scorecard.querySelector<HTMLButtonElement>("[data-score-print]");
+      const resetBtn = scorecard.querySelector<HTMLButtonElement>("[data-score-reset]");
+
+      const updateScore = () => {
+        const count = checks.filter((c) => c.checked).length;
+        if (valueEl) valueEl.textContent = `${count} / ${checks.length}`;
+        if (verdictEl) {
+          if (count === 0) verdictEl.textContent = "Check criteria to score an agency";
+          else if (count >= 7) verdictEl.textContent = "Strong operating standard (7 to 8 / 8)";
+          else if (count >= 4) verdictEl.textContent = "Mixed signals: clarify missing items before signing";
+          else verdictEl.textContent = "High risk: too many unproven claims or missing guardrails";
+        }
+      };
+
+      checks.forEach((box) => box.addEventListener("change", updateScore));
+      printBtn?.addEventListener("click", () => window.print());
+      resetBtn?.addEventListener("click", () => {
+        checks.forEach((box) => { box.checked = false; });
+        updateScore();
+      });
+      updateScore();
+    }
+
+    const form = root.querySelector<HTMLFormElement>("[data-url-form]");
+    const input = root.querySelector<HTMLInputElement>("[data-url-input]");
+    const note = root.querySelector<HTMLElement>("[data-url-note]");
+    if (form && input) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const raw = input.value.trim();
+        if (!raw || !raw.includes(".")) {
+          if (note) note.textContent = "Enter your website domain (for example, yourcompany.com) to continue.";
+          input.focus();
+          return;
+        }
+        const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+        const destination = `/schedule-a-walkthrough/?website=${encodeURIComponent(normalized)}&source=what-is-an-ai-marketing-agency`;
+        window.location.href = destination;
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", initAgencyGuide);
+  if (document.readyState !== "loading") initAgencyGuide();
+</script>
+
+<style>
+  .agency-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .guide-section {
+    padding: 2.8rem 0;
+    scroll-margin-top: 6.5rem;
+    color: #0f1213;
+  }
+
+  .guide-section + .guide-section {
+    border-top: 1px solid rgba(15, 18, 19, 0.12);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem !important;
+    color: #2f6224 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .guide-section h2 {
+    margin: 0 0 1.15rem;
+    color: #0f1213;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .guide-section > p {
+    margin: 0 0 1.2rem;
+    color: #363c37 !important;
+    font-size: 1.03rem;
+    line-height: 1.76;
+  }
+
+  .guide-section a {
+    color: #26541d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .section-note {
+    margin-top: 1.4rem !important;
+    font-size: 0.94rem !important;
+    color: #4a524b !important;
+  }
+
+  .spectrum-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0;
+  }
+
+  .spectrum-grid article {
+    padding: 1.35rem;
+    border: 1px solid rgba(15, 18, 19, 0.14);
+    border-radius: 1.1rem;
+    background: #fbfaf5;
+  }
+
+  .spectrum-grid article.is-highlighted {
+    border-color: #2f6224;
+    background: #0f1213;
+    color: #f5f5f1;
+  }
+
+  .spectrum-grid span {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: #2f6224;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .spectrum-grid article.is-highlighted span {
+    color: #69d254;
+  }
+
+  .spectrum-grid h3 {
+    margin: 0 0 0.55rem;
+    color: #0f1213;
+    font-size: 1.06rem;
+    line-height: 1.3;
+  }
+
+  .spectrum-grid article.is-highlighted h3 {
+    color: #f5f5f1;
+  }
+
+  .spectrum-grid p {
+    margin: 0;
+    color: #4b524c !important;
+    font-size: 0.9rem;
+    line-height: 1.58;
+  }
+
+  .spectrum-grid article.is-highlighted p {
+    color: rgba(245, 245, 241, 0.8) !important;
+  }
+
+  .callout-card,
+  .neutral-box {
+    margin: 1.6rem 0;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid rgba(47, 98, 36, 0.22);
+    border-radius: 1.15rem;
+    background: #eaf2e6;
+  }
+
+  .neutral-box {
+    border-color: rgba(15, 18, 19, 0.14);
+    background: #fbfaf5;
+  }
+
+  .callout-card h3,
+  .neutral-box strong {
+    display: block;
+    margin: 0 0 0.55rem;
+    color: #0f1213;
+    font-size: 1.04rem;
+  }
+
+  .callout-card p,
+  .neutral-box p {
+    margin: 0;
+    color: #363c37 !important;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .callout-card ul {
+    margin: 0.8rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.55rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .callout-card li {
+    color: #363c37 !important;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0;
+  }
+
+  .service-card {
+    padding: 1.35rem;
+    border: 1px solid rgba(15, 18, 19, 0.13);
+    border-radius: 1.1rem;
+    background: #fbfaf5;
+  }
+
+  .service-num {
+    display: inline-block;
+    color: #2f6224;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .service-card h3 {
+    margin: 0.4rem 0 0.7rem;
+    color: #0f1213;
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .service-card p {
+    margin: 0 0 0.55rem;
+    color: #464d47 !important;
+    font-size: 0.9rem;
+    line-height: 1.56;
+  }
+
+  .service-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .loop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 1.6rem 0;
+    overflow: hidden;
+    border: 1px solid rgba(15, 18, 19, 0.18);
+    border-radius: 1.2rem;
+    background: rgba(245, 245, 241, 0.14);
+  }
+
+  .loop-card {
+    padding: 1.35rem;
+    background: #0f1213;
+    color: #f5f5f1;
+  }
+
+  .loop-card span {
+    color: #69d254;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .loop-card h3 {
+    margin: 0.55rem 0 0.45rem;
+    color: #f5f5f1;
+    font-size: 1.02rem;
+    line-height: 1.3;
+  }
+
+  .loop-card p {
+    margin: 0;
+    color: rgba(245, 245, 241, 0.76) !important;
+    font-size: 0.87rem;
+    line-height: 1.55;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.6rem 0;
+    border: 1px solid rgba(15, 18, 19, 0.14);
+    border-radius: 1.1rem;
+    background: #fbfaf5;
+  }
+
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+  }
+
+  .table-wrap caption {
+    padding: 1rem 1.2rem;
+    background: #0f1213;
+    color: #f5f5f1;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid rgba(15, 18, 19, 0.1);
+    color: #2c322d !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .table-wrap thead th {
+    background: #eaf2e6;
+    color: #0f1213 !important;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .table-wrap tbody th {
+    width: 24%;
+    background: #f4f1e8;
+    color: #0f1213 !important;
+    font-weight: 700;
+  }
+
+  .table-wrap tbody tr:last-child th,
+  .table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0;
+  }
+
+  .pricing-card {
+    padding: 1.4rem;
+    border: 1px solid rgba(15, 18, 19, 0.14);
+    border-radius: 1.15rem;
+    background: #fbfaf5;
+  }
+
+  .pricing-top {
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(15, 18, 19, 0.1);
+  }
+
+  .pricing-top h3 {
+    margin: 0 0 0.35rem;
+    color: #0f1213;
+    font-size: 1.05rem;
+  }
+
+  .pricing-range {
+    margin: 0 !important;
+    color: #2f6224 !important;
+    font-size: 1.2rem !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .pricing-card p {
+    margin: 0 0 0.55rem;
+    color: #464d47 !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .pricing-watch {
+    margin-bottom: 0 !important;
+    color: #363c37 !important;
+  }
+
+  .walkthrough-shell {
+    margin: 1.8rem 0 2.4rem;
+    padding: 1.6rem;
+    border: 1px solid rgba(15, 18, 19, 0.16);
+    border-radius: 1.4rem;
+    background: #0f1213;
+    color: #f5f5f1;
+  }
+
+  .badge-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(105, 210, 84, 0.16);
+    color: #8ee67b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge-pill.is-verified {
+    background: #eaf2e6;
+    color: #26541d;
+  }
+
+  .walkthrough-header h3 {
+    margin: 0.65rem 0 1rem;
+    color: #f5f5f1;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    line-height: 1.2;
+  }
+
+  .walkthrough-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .walkthrough-tab {
+    padding: 0.58rem 0.95rem;
+    border: 1px solid rgba(245, 245, 241, 0.22);
+    border-radius: 999px;
+    background: rgba(245, 245, 241, 0.05);
+    color: rgba(245, 245, 241, 0.84);
+    font: 600 0.82rem/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .walkthrough-tab:hover,
+  .walkthrough-tab:focus-visible {
+    border-color: #69d254;
+    color: #fff;
+    outline: none;
+  }
+
+  .walkthrough-tab.is-active {
+    border-color: #69d254;
+    background: #69d254;
+    color: #0f1213;
+    font-weight: 700;
+  }
+
+  .request-banner {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid rgba(105, 210, 84, 0.35);
+    border-radius: 1rem;
+    background: rgba(105, 210, 84, 0.09);
+    margin-bottom: 1.2rem;
+  }
+
+  .request-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #8ee67b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .request-banner blockquote {
+    margin: 0;
+    color: #f5f5f1;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .step-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .step-status {
+    margin: 0 !important;
+    color: rgba(245, 245, 241, 0.76) !important;
+    font-size: 0.84rem !important;
+    font-weight: 600;
+  }
+
+  .step-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .step-btn {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(245, 245, 241, 0.24);
+    border-radius: 999px;
+    background: transparent;
+    color: #f5f5f1;
+    font: 600 0.78rem/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  .step-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .step-btn.is-primary {
+    border-color: #69d254;
+    background: #69d254;
+    color: #0f1213;
+    font-weight: 700;
+  }
+
+  .walkthrough-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .walkthrough-step {
+    padding: 0.95rem 1.05rem;
+    border: 1px solid rgba(245, 245, 241, 0.14);
+    border-radius: 0.95rem;
+    background: rgba(245, 245, 241, 0.03);
+    opacity: 0.56;
+    transition: opacity 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+
+  .walkthrough-step.is-visible {
+    opacity: 1;
+    border-color: rgba(245, 245, 241, 0.24);
+    background: rgba(245, 245, 241, 0.06);
+  }
+
+  .walkthrough-step.is-current {
+    opacity: 1;
+    border-color: #69d254;
+    background: rgba(105, 210, 84, 0.11);
+  }
+
+  .step-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f5f5f1;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    flex: 0 0 1.7rem;
+    border-radius: 50%;
+    background: rgba(105, 210, 84, 0.18);
+    color: #69d254;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .step-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #f5f5f1;
+  }
+
+  .step-copy {
+    margin: 0.6rem 0 0 !important;
+    color: rgba(245, 245, 241, 0.8) !important;
+    font-size: 0.85rem !important;
+    line-height: 1.52 !important;
+  }
+
+  .shipped-block {
+    margin-top: 2rem;
+  }
+
+  .shipped-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .shipped-head h3 {
+    margin: 0.55rem 0 0.3rem;
+    color: #0f1213;
+    font-size: 1.35rem;
+  }
+
+  .shipped-head p {
+    margin: 0;
+    color: #4b524c !important;
+    font-size: 0.92rem;
+  }
+
+  .shipped-all-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgba(15, 18, 19, 0.22);
+    border-radius: 999px;
+    color: #0f1213 !important;
+    font-size: 0.82rem;
+    text-decoration: none !important;
+  }
+
+  .shipped-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .shipped-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(15, 18, 19, 0.14);
+    border-radius: 1.15rem;
+    background: #fbfaf5;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .shipped-card:hover,
+  .shipped-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: #2f6224;
+  }
+
+  .shipped-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .shipped-cat {
+    color: #2f6224;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .shipped-body h4 {
+    margin: 0;
+    color: #0f1213;
+    font-size: 1.08rem;
+  }
+
+  .shipped-body p {
+    margin: 0;
+    color: #4b524c !important;
+    font-size: 0.88rem;
+    line-height: 1.54;
+  }
+
+  .shipped-action {
+    margin-top: 0.55rem;
+    color: #26541d;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .pros-cons-grid,
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0;
+  }
+
+  .pros-card,
+  .cons-card,
+  .fit-card {
+    padding: 1.4rem;
+    border: 1px solid rgba(15, 18, 19, 0.14);
+    border-radius: 1.15rem;
+    background: #fbfaf5;
+  }
+
+  .pros-card,
+  .fit-card.is-yes {
+    border-color: rgba(47, 98, 36, 0.28);
+    background: #eaf2e6;
+  }
+
+  .pros-card h3,
+  .cons-card h3,
+  .fit-card h3 {
+    margin: 0 0 0.85rem;
+    color: #0f1213;
+    font-size: 1.12rem;
+  }
+
+  .pros-card ul,
+  .cons-card ul,
+  .fit-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.65rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .pros-card li,
+  .cons-card li,
+  .fit-card li {
+    color: #363c37 !important;
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .scorecard-shell {
+    margin: 1.6rem 0 2rem;
+    padding: 1.55rem;
+    border: 1px solid rgba(15, 18, 19, 0.16);
+    border-radius: 1.3rem;
+    background: #fbfaf5;
+  }
+
+  .scorecard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(15, 18, 19, 0.12);
+  }
+
+  .scorecard-header h3 {
+    margin: 0.55rem 0 0.3rem;
+    color: #0f1213;
+    font-size: 1.35rem;
+  }
+
+  .scorecard-header p {
+    margin: 0;
+    color: #4b524c !important;
+    font-size: 0.92rem;
+  }
+
+  .scorecard-meter {
+    min-width: 12.5rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.95rem;
+    background: #0f1213;
+    color: #f5f5f1;
+  }
+
+  .scorecard-meter strong {
+    display: block;
+    color: #69d254;
+    font-size: 1.45rem;
+    line-height: 1.1;
+  }
+
+  .scorecard-meter span {
+    display: block;
+    margin-top: 0.3rem;
+    color: rgba(245, 245, 241, 0.82);
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .scorecard-list {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1.2rem 0;
+  }
+
+  .scorecard-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    align-items: start;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(15, 18, 19, 0.12);
+    border-radius: 0.9rem;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .scorecard-item input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    accent-color: #2f6224;
+  }
+
+  .scorecard-item strong {
+    display: block;
+    color: #0f1213;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .scorecard-item span {
+    display: block;
+    margin-top: 0.25rem;
+    color: #4b524c;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .scorecard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .score-btn {
+    padding: 0.65rem 1.1rem;
+    border: 1px solid rgba(15, 18, 19, 0.22);
+    border-radius: 999px;
+    background: transparent;
+    color: #0f1213;
+    font: 700 0.82rem/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  .score-btn.is-print {
+    border-color: #0f1213;
+    background: #0f1213;
+    color: #f5f5f1;
+  }
+
+  .url-cta-box {
+    margin-top: 2rem;
+    padding: 1.85rem;
+    border-radius: 1.35rem;
+    background: #0f1213;
+    color: #f5f5f1;
+  }
+
+  .url-cta-kicker {
+    margin: 0 0 0.55rem !important;
+    color: #69d254 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .url-cta-box h3 {
+    margin: 0 0 0.65rem;
+    color: #f5f5f1;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.12;
+  }
+
+  .url-cta-box > p {
+    margin: 0 0 1.25rem;
+    color: rgba(245, 245, 241, 0.8) !important;
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+
+  .url-cta-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem;
+  }
+
+  .url-cta-form input {
+    min-height: 3.1rem;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(245, 245, 241, 0.26);
+    border-radius: 999px;
+    background: rgba(245, 245, 241, 0.08);
+    color: #f5f5f1;
+    font: 500 0.95rem/1 Inter, system-ui, sans-serif;
+  }
+
+  .url-cta-form input::placeholder {
+    color: rgba(245, 245, 241, 0.52);
+  }
+
+  .url-cta-submit {
+    min-height: 3.1rem;
+    padding: 0 1.5rem;
+    border: 1px solid #69d254;
+    border-radius: 999px;
+    background: #69d254;
+    color: #0f1213;
+    font: 700 0.9rem/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .url-cta-note {
+    margin: 0.8rem 0 0 !important;
+    color: rgba(245, 245, 241, 0.65) !important;
+    font-size: 0.8rem !important;
+  }
+
+  @media (max-width: 820px) {
+    .spectrum-grid,
+    .service-grid,
+    .loop-grid,
+    .pricing-grid,
+    .walkthrough-steps,
+    .shipped-grid,
+    .pros-cons-grid,
+    .fit-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .url-cta-form {
+      grid-template-columns: 1fr;
+    }
+
+    .walkthrough-shell,
+    .scorecard-shell,
+    .url-cta-box {
+      padding: 1.2rem;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .table-wrap {
+      overflow: visible;
+      border: 0;
+      background: transparent;
+    }
+    .table-wrap table {
+      display: block;
+      min-width: 0;
+    }
+    .table-wrap caption {
+      display: block;
+      border-radius: 0.9rem 0.9rem 0 0;
+    }
+    .table-wrap thead {
+      display: none;
+    }
+    .table-wrap tbody {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .table-wrap tr {
+      display: block;
+      overflow: hidden;
+      border: 1px solid rgba(15, 18, 19, 0.14);
+      border-radius: 0.9rem;
+      background: #fbfaf5;
+    }
+    .table-wrap tbody th {
+      display: block;
+      width: auto;
+      padding: 0.8rem 0.95rem;
+    }
+    .table-wrap td {
+      display: grid;
+      grid-template-columns: minmax(90px, 0.36fr) 1fr;
+      gap: 0.65rem;
+      padding: 0.8rem 0.95rem;
+    }
+    .table-wrap td::before {
+      content: attr(data-label);
+      color: #2f6224;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .walkthrough-tab,
+    .walkthrough-step,
+    .shipped-card {
+      transition: none;
+    }
+  }
+</style>
