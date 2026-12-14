@@ -1,0 +1,282 @@
+---
+const question = "Who installs motorized shades in Brickell condos?";
+---
+<section id="example" class="audit-story" aria-labelledby="example-title">
+  <div class="story-stage">
+    <div class="story-content">
+      <p class="overline"><span></span> Inside an audit</p>
+      <h2 id="example-title">
+        <span>Start with <em>the question.</em></span>
+        <span>Find the <em>missing details.</em></span>
+        <span>Let the page <em>answer.</em></span>
+      </h2>
+      <div class="workbench">
+        <div class="buyer-prompt">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M12 2C13 10 15 13 24 15C15 16 13 19 12 27C10 19 8 16 0 15C8 13 10 10 12 2M23 0Q23 5 28 5Q23 6 23 11Q22 6 17 5Q22 5 23 0"/></svg>
+          <span class="type-line"><span>{question}</span><span aria-hidden="true" class="typed">{question}</span></span>
+        </div>
+        <div class="documents">
+          <div class="proof map-card">
+            <span class="label">Service area</span>
+            <svg viewBox="0 0 240 168" role="img" aria-label="Illustration of Brickell on the Miami waterfront">
+              <defs>
+                <pattern id="blocks" width="35" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+                  <rect width="35" height="22" fill="#fafbf6"/>
+                  <rect width="31" height="18" rx="2" fill="#e5e8dd"/>
+                </pattern>
+              </defs>
+              <rect width="240" height="168" fill="url(#blocks)"/>
+              <path d="M66 96l38 -17 9 22 -38 18zM28 17l30 -13 5 14 -28 14zM100 148l59 -26 14 40 -55 14z" fill="#c7e2bb"/>
+              <path d="M-8 150L234 45M49 -10l83 188M0 67l134 -60" stroke="white" stroke-width="6"/>
+              <path d="M-6 14C44 1 43 58 99 32S143 47 175 14L178 -2H245V182H188L163 114 170 99 155 66 163 60 154 42Q140 46 123 39C80 32 72 82 30 39Q12 20 -6 31Z" fill="#acdadc"/>
+              <path d="M164 49Q189 14 209 46T191 96L179 73Z" fill="url(#blocks)"/>
+              <path d="M156 85L194 68" stroke="white" stroke-width="5"/>
+              <g class="pin"><path d="M125 95Q89 53 125 50Q161 53 125 95" fill="#245f3b"/><circle cx="125" cy="67" r="7" fill="white"/></g>
+            </svg>
+            <strong>Brickell, Miami</strong>
+          </div>
+          <div class="proof facts">
+            <span class="label">Owner confirmed</span>
+            {["Motorized shades", "Condo installation", "On-site measuring"].map(fact =>
+              <p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12l5 5 9-10"/></svg>{fact}</p>
+            )}
+          </div>
+          <div class="sheet">
+            <div class="window-bar"><i aria-hidden="true"></i>Service page</div>
+            <div class="split">
+              <div class="version original">
+                <img src="/images/ai-search/brickell.webp" width="1160" height="773" alt="Shades in an illustrative Miami condo" />
+                <div><span class="label">Original copy</span><p>Custom window treatments for South Florida homes.</p></div>
+              </div>
+              <div class="version proposed">
+                <img src="/images/ai-search/brickell.webp" width="1160" height="773" alt="" />
+                <div><span class="label">Suggested edit</span><p>We measure and install <mark>motorized shades</mark> in <mark>Brickell condos.</mark> Request an on-site measurement.</p></div>
+              </div>
+              <div class="divider" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-5 5 5 5M22 13l5 5-5 5"/></svg>
+              </div>
+              <input type="range" aria-label="Compare original and suggested service page" min="0" max="100" value="100" hidden />
+            </div>
+          </div>
+        </div>
+        <div class="compare-controls" hidden>
+          <button type="button" aria-pressed="false">Before</button>
+          <button type="button" aria-pressed="true">After</button>
+        </div>
+      </div>
+      <div class="caption">
+        <span>Sample audit · Fictional business</span>
+        <a href="#audit">Request an audit →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .audit-story {
+    --fan:0; --lift:1; --inked:1; --split:100%; --enter:1;
+    --first:0; --second:0; --third:1; --progress:1;
+    background:#f4f6ef;
+  }
+  .story-stage { position:relative; overflow:clip; isolation:isolate }
+  .story-stage::before {
+    content:""; position:absolute; inset:-12%; z-index:-1;
+    background:radial-gradient(ellipse at center,#fff 4%,#ffffff00 62%),url('/images/ai-search/tide.webp') center bottom / 100% 96% no-repeat;
+    transform:translate3d(calc((var(--progress) - .5) * -12%),calc(8% - var(--progress) * 15%),0) scale(1.12);
+    opacity:calc(.34 + var(--fan) * .3);
+  }
+  .story-content {
+    margin:auto; padding:clamp(86px,11svh,130px) 0 36px; width:min(100%,1500px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:translateY(calc((1 - var(--enter)) * 54px)) scale(calc(.96 + var(--enter) * .04));
+    opacity:calc(.15 + var(--enter) * .85);
+  }
+  .overline,.label { text-transform:uppercase; font:650 10px/1.3 Inter,sans-serif; letter-spacing:.13em; color:var(--leaf) }
+  .overline { display:flex; align-items:center; gap:10px; font-size:11px }
+  .overline span { width:55px; height:2px; background:linear-gradient(to right,var(--leaf) calc(100% * var(--progress)),#d6e0d3 0) }
+  .story-content h2 { display:grid; font-size:clamp(42px,min(5.7vw,8.2svh),88px); line-height:1.03; text-align:center; margin:1.6svh 0 3.5svh }
+  .story-content h2 em { display:inline }
+  .story-content h2 span { grid-area:1/1; opacity:calc(var(--on) * var(--on)); transform:translateY(calc((1 - var(--on)) * var(--by))) }
+  .story-content h2 span:first-child { --on:var(--first); --by:-86% }
+  .story-content h2 span:nth-child(2) { --on:var(--second); --by:calc(86% - 172% * var(--third)) }
+  .story-content h2 span:last-child { --on:var(--third); --by:86% }
+  .workbench { display:grid; justify-items:center; width:100%; perspective:1200px }
+  .buyer-prompt {
+    position:relative; z-index:4; display:flex; align-items:center; gap:14px; padding:15px 22px; border-radius:20px;
+    background:#fff; border:1px solid #1f41201a; box-shadow:0 14px 33px -12px #0b241d32,0 2px 4px #121a1206;
+    max-width:90%; font-size:clamp(15px,1.3vw,21px); font-weight:500; line-height:1.32;
+    transform:translateY(calc((1 - var(--lift)) * 13svh)) scale(calc(1.22 - var(--lift) * .22));
+  }
+  .buyer-prompt svg { color:var(--leaf); flex:none }
+  .type-line { display:grid }
+  .type-line span { grid-area:1/1 }
+  .type-line span:first-child { opacity:0 }
+  .typing .typed::after { content:""; border-right:2px solid var(--leaf); margin-left:1px }
+  .documents { width:min(49vw,72svh,688px); height:clamp(310px,43svh,454px); margin-top:-10px; position:relative; perspective:1100px }
+  .sheet,.proof { position:absolute; background:white; border-radius:22px; border:1px solid #2139211c; box-shadow:0 22px 56px -20px #0e2d203d,0 3px 6px #121a1209 }
+  .sheet {
+    inset:0; overflow:hidden; display:grid; grid-template-rows:42px 1fr;
+    transform:translateY(calc((1 - var(--lift)) * 9%)) rotateX(calc((1 - var(--lift)) * 10deg)) scale(calc(.79 + .21 * var(--lift) - var(--fan) * .09));
+  }
+  .window-bar { position:relative; display:grid; place-items:center; font-size:12px; font-weight:550; color:var(--muted); padding-top:4px }
+  .window-bar i { width:8px; height:8px; border-radius:50%; background:#d6ded8; position:absolute; left:18px; box-shadow:13px 0 #d6ded8,26px 0 #d6ded8 }
+  .split { position:relative; min-height:0; overflow:hidden }
+  .version { position:absolute; inset:0; display:grid; grid-template-rows:55% 45%; background:white }
+  .version img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 54% }
+  .original img { filter:grayscale(1); opacity:.72 }
+  .proposed { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+  .version > div { align-self:center; padding:0 5% }
+  .version p { margin-top:5px; font:400 clamp(21px,min(2.15vw,3.4svh),34px)/1.1 "Instrument Serif",Georgia,serif; letter-spacing:-.01em; text-wrap:pretty }
+  .version mark { background-size:calc(var(--inked) * 100%) 86% }
+  .divider { position:absolute; pointer-events:none; left:var(--split); height:100%; width:2px; transform:translateX(-50%); background:var(--ink); opacity:var(--handle,0) }
+  .divider svg { position:absolute; top:34%; transform:translate(-50%,-50%); border-radius:100%; background:#fff; box-shadow:0 2px 10px #12231638 }
+  .split input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; touch-action:pan-y }
+  .split:has(:focus-visible) { outline:3px solid var(--leaf); outline-offset:-4px }
+  .proof {
+    --side:1; width:min(25vw,315px); top:50%; left:50%; padding:clamp(16px,1.7vw,28px);
+    transform:translate(-50%,-50%) translateX(calc(var(--side) * var(--fan) * min(33.8vw,475px))) rotate(calc(var(--side) * 7deg * var(--fan))) scale(calc(.72 + .28 * var(--fan)));
+    opacity:clamp(0,calc(var(--fan) * 3),1);
+  }
+  .map-card { --side:-1 }
+  .map-card > svg { display:block; border-radius:12px; margin:14px 0; width:100% }
+  .map-card strong { display:block; font-size:clamp(16px,1.5vw,22px); font-weight:550; letter-spacing:-.035em }
+  .pin { transform-origin:125px 95px; transform:scale(var(--point,1)) }
+  .facts .label { display:block; padding-bottom:12px }
+  .facts p { display:flex; align-items:center; gap:10px; font-size:clamp(14px,1.2vw,18px); font-weight:500; padding:16px 0; border-top:1px solid var(--rule) }
+  .facts svg { background:#dcf7d1; color:var(--leaf); flex:none; border-radius:50% }
+  .facts path { stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--check,1)) }
+  .compare-controls { display:flex; gap:3px; padding:4px; margin-top:2.8svh; border:1px solid #1b311b1c; background:#ffffffd9; border-radius:40px }
+  .compare-controls button { padding:10px 21px; border-radius:30px; background:transparent; border:0; font:550 14px/1.2 Inter,sans-serif }
+  .compare-controls [aria-pressed=true] { background:var(--ink); color:white }
+  .caption { display:flex; align-items:center; gap:18px; color:#404f44; font-size:13px; margin-top:2.3svh }
+  .caption a { font-weight:650; color:#124425 }
+  .caption a:hover { text-decoration:underline }
+  .pinned { height:365svh }
+  .pinned .story-stage { position:sticky; top:0; height:100svh; display:grid; align-items:center }
+  @media(max-width:950px) {
+    .documents { width:min(78vw,64svh,555px) }
+    .proof { z-index:2; top:67%; width:min(42vw,255px); padding:16px; transform:translate(-50%,-50%) translateX(calc(var(--side) * min(22vw,137px) * var(--fan))) translateY(calc(45% * (1 - var(--fan)))) rotate(calc(var(--side) * 5deg * var(--fan))) scale(calc(.75 + .25 * var(--fan))); opacity:var(--fan); pointer-events:none }
+    .buyer-prompt { transform:translateY(calc((1 - var(--lift)) * 13svh)) }
+  }
+  @media(max-width:680px) {
+    .pinned { height:325svh }
+    .story-content { padding:78px 0 16px }
+    .story-content h2 { font-size:clamp(36px,min(10.3vw,5.8svh),52px); margin:12px 0 20px }
+    .story-content h2 em { display:block }
+    .documents { width:90vw; height:clamp(260px,39svh,385px) }
+    .window-bar { font-size:11px }
+    .buyer-prompt { padding:13px 15px; font-size:14px; gap:10px; max-width:86%; border-radius:16px }
+    .buyer-prompt svg { width:21px }
+    .version { grid-template-rows:49% 51% }
+    .version p { font-size:clamp(18px,min(5.6vw,2.7svh),25px) }
+    .proof { width:45vw; padding:12px; border-radius:15px; transform:translate(-50%,-50%) translateX(calc(var(--side) * 23vw * var(--fan))) translateY(calc(45% * (1 - var(--fan)))) rotate(calc(var(--side) * 4deg * var(--fan))) scale(calc(.78 + .22 * var(--fan))) }
+    .map-card > svg { margin:9px 0 }
+    .facts p { font-size:12px; gap:5px; padding:10px 0 }
+    .facts svg { width:17px; height:17px }
+    .label { font-size:9px }
+    .caption { font-size:12px; gap:12px; margin-top:14px }
+    .compare-controls { margin-top:16px }
+  }
+  @media(max-width:359px) {
+    .caption { font-size:11px; gap:8px }
+    .version p { font-size:17px }
+  }
+</style>
+
+<script>
+  const story = document.querySelector<HTMLElement>("#example.audit-story")!;
+  const stage = story.querySelector<HTMLElement>(".story-stage")!;
+  const content = story.querySelector<HTMLElement>(".story-content")!;
+  const typed = story.querySelector<HTMLElement>(".typed")!;
+  const question = typed.textContent!;
+  const checks = story.querySelectorAll<HTMLElement>(".facts p");
+  const slider = story.querySelector<HTMLInputElement>("input[type=range]")!;
+  const controls = story.querySelector<HTMLElement>(".compare-controls")!;
+  const choices = controls.querySelectorAll("button");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const set = (name: string, value: number) => story.style.setProperty("--" + name, value.toFixed(4));
+  const ease = (value: number, start: number, end: number) => {
+    const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+    return t * t * (3 - 2 * t);
+  };
+
+  let manualAt: number | undefined;
+  let pinned = false;
+  let frame = 0;
+  let displayed: number | undefined;
+  let previousTime = 0;
+
+  function compare(amount: number) {
+    const percent = Math.round(amount * 100);
+    story.style.setProperty("--split", percent + "%");
+    set("handle", percent > 0 && percent < 100 ? 1 : 0);
+    set("inked", ease(amount, .48, .97));
+    slider.value = String(percent);
+    slider.setAttribute("aria-valuetext", percent === 100 ? "Suggested edit" : percent === 0 ? "Original page" : percent + "% of the suggested edit visible");
+    choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(percent === i * 100)));
+  }
+
+  // Each frame is a function of the current position, including on reverse scroll.
+  function draw(progress: number, entry: number, split = ease(progress, .66, .92)) {
+    const evidence = ease(progress, .19, .31);
+    const edit = ease(progress, .56, .68);
+    const letters = Math.round(question.length * ease(progress, -.22, .11));
+    if (typed.textContent?.length !== letters) typed.textContent = question.slice(0, letters);
+    story.classList.toggle("typing", letters < question.length);
+    set("progress", Math.max(0, Math.min(1, progress)));
+    set("enter", entry);
+    set("first", 1 - evidence);
+    set("second", evidence - edit);
+    set("third", edit);
+    set("lift", ease(progress, .06, .31));
+    set("fan", ease(progress, .22, .4) - ease(progress, .55, .7));
+    set("point", ease(progress, .37, .44));
+    checks.forEach((line, i) => line.style.setProperty("--check", String(ease(progress, .36 + i * .05, .43 + i * .05))));
+    compare(split);
+  }
+
+  function update(now: number) {
+    frame = 0;
+    if (!pinned) return;
+    const box = story.getBoundingClientRect();
+    const height = stage.offsetHeight;
+    if (manualAt !== undefined && Math.abs(scrollY - manualAt) < 32) return;
+    manualAt = undefined;
+    const target = Math.max(-.45, Math.min(1, -box.top / (box.height - height)));
+    if (target === displayed) return;
+    // Smooth wheel increments without changing scroll speed or capturing the scroll gesture.
+    const delta = target - (displayed ?? target);
+    const elapsed = Math.min(32, now - previousTime);
+    previousTime = now;
+    displayed = Math.abs(delta) < .00015 ? target : target - delta * Math.exp(-elapsed / 55);
+    draw(displayed, ease(1 - box.top / height, .05, .75));
+    if (displayed !== target) schedule();
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function layout() {
+    story.classList.toggle("pinned", motion.matches);
+    // A short screen or enlarged text should always get the complete, unpinned example.
+    pinned = motion.matches && content.offsetHeight <= stage.offsetHeight;
+    story.classList.toggle("pinned", pinned);
+    manualAt = undefined;
+    displayed = undefined;
+    if (pinned) schedule();
+    else draw(1, 1);
+  }
+  function takeControl(amount: number) {
+    manualAt = scrollY;
+    displayed = undefined;
+    draw(1, 1, amount);
+  }
+
+  controls.hidden = slider.hidden = false;
+  slider.addEventListener("input", () => takeControl(slider.valueAsNumber / 100));
+  choices.forEach((button, i) => button.addEventListener("click", () => takeControl(i)));
+  motion.addEventListener("change", layout);
+  addEventListener("resize", layout);
+  addEventListener("scroll", schedule, { passive:true });
+  layout();
+  document.fonts.ready.then(layout);
+</script>

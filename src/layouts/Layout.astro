@@ -164,9 +164,8 @@ const schemaGraph = {
       const lenis = new Lenis({
         duration: 1.2,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        // The features page drives its own scroll-linked motion; Lenis' smoothed
-        // wheel fights its ScrollTrigger pins and hash jumps.
-        smoothWheel: !document.querySelector(".features-page"),
+        // Keep native scrolling for the feature pins and the AI search comparisons.
+        smoothWheel: !document.querySelector(".features-page, .aio"),
       });
 
       lenis.on("scroll", ScrollTrigger.update);

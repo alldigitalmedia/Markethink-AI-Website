@@ -177,6 +177,11 @@ const staticPages: SitemapPage[] = [
     lastmod: "2026-09-12",
   },
   {
+    path: "/ai-search-optimization/",
+    priority: "0.9",
+    changefreq: "monthly",
+  },
+  {
     path: "/seo-aio-strategy/",
     priority: "0.8",
     changefreq: "weekly",

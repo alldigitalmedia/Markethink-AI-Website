@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+---
+<Layout title="AI visibility audit request received | Markethink" noindex>
+  <Navbar />
+  <main>
+    <h1>We received your audit request.</h1>
+    <p>A marketer will review your website and email you to confirm scope and pricing. You haven’t signed up for a subscription.</p>
+    <a class="button" href="/blog/how-to-show-up-in-ai-search/">Read the AI search guide ↗</a>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  main { width:min(90%, 660px); margin:auto; padding:clamp(124px,16vh,210px) 0; }
+  h1 { font-size:clamp(48px,7vw,84px); line-height:1; margin-bottom:24px; }
+  p { max-width:48ch; margin-bottom:36px; }
+</style>

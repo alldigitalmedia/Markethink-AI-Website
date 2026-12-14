@@ -1,0 +1,266 @@
+.aio-site-header { position:sticky; top:0; z-index:80; height:0 }
+.aio-site-header .mt-site-header { background:#0f1213f5 }
+.aio-site-header .mt-desktop-nav [aria-current],.aio-site-header .mt-mobile-menu-nav [aria-current] { color:var(--accent); opacity:1 }
+@media(max-width:980px) {
+  .aio-site-header .mt-site-header { gap:8px; padding-right:6px }
+  .aio-site-header .mt-nav-logo { width:min(29vw,124px) }
+  .aio-site-header .mt-nav-cta { display:inline-flex; margin-left:auto; min-height:39px; padding-inline:clamp(9px,3.2vw,18px) }
+  .aio-site-header .mt-mobile-menu-toggle { margin-left:0 }
+}
+.aio {
+  padding-top:76px;
+  --leaf:#286343; --paper:#f8f8f4; --ink:#111713; --muted:#505954; --rule:#d9ded7;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color:var(--ink); background:var(--paper); letter-spacing:-.021em;
+  --space:clamp(72px,9vw,148px);
+}
+.aio .bound { width:min(89%,1280px); margin-inline:auto }
+.aio .visually-hidden,.aio-skip:not(:focus) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+.aio-skip:focus { position:absolute; top:8px; left:8px; padding:12px; z-index:100; background:white; color:#111713 }
+.aio :focus-visible { outline:3px solid #308555; outline-offset:4px }
+.aio button,.aio input,.aio textarea { font:inherit; letter-spacing:inherit }
+.aio button,.aio summary { cursor:pointer }
+.aio .tools,.aio .query,.aio .engines .bound,.aio .engine,.aio .tag,.aio .start:not([hidden]),.aio .switcher:not([hidden]) { display:flex; align-items:center }
+.aio :is(a,button,input,textarea,summary) { scroll-margin-top:86px }
+.aio .text-link:hover { color:var(--leaf); text-decoration:underline; text-underline-offset:5px }
+.aio .pill { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:46px; padding:12px 22px; background:var(--ink); color:white; font:550 14px/1.2 Inter,sans-serif; letter-spacing:-.018em; border:0; border-radius:60px; transition:background .2s }
+.aio .pill span { font-size:19px; line-height:1; transition:transform .22s }
+.aio .pill:hover { background:var(--leaf) }
+.aio .pill:hover span { transform:translateX(3px) }
+.aio .hero { position:relative; isolation:isolate; overflow:hidden }
+.aio .hero::before,.aio .band::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url('/images/ai-search/tide.webp') center bottom / 100% 100% no-repeat;
+}
+.aio .intro,.aio .process,.aio .faq,.aio .intake { display:grid; grid-template-columns: .95fr 1.05fr; gap:7%; align-items:center }
+.aio .intro { padding:clamp(52px,5.8vw,92px) 0 clamp(95px,9.5vw,160px); gap:5%; grid-template-columns:1fr 1.04fr }
+.aio .pitch { padding-bottom:1.5vw }
+.aio .tag,.aio .line-label { font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:650; line-height:1.45; gap:10px }
+.aio .signal { width:9px; height:9px; background:#31824c; border-radius:50%; box-shadow:0 0 0 4px #448a4721; margin-left:4px }
+.aio h1,.aio h2 { letter-spacing:-.044em; line-height:.98; margin:24px 0; text-wrap:balance }
+.aio h1 { font-size:clamp(60px,6.62vw,96px) }
+.aio h2 { font-size:clamp(52px,5.2vw,78px) }
+.aio em { display:block; color:var(--leaf); font-weight:400 }
+.aio .lead { color:var(--muted); font-size:clamp(17px,1.38vw,20px); line-height:1.55; max-width:44ch; text-wrap:pretty }
+.aio .lead + .lead { margin-top:16px }
+.aio .start { gap:8px; max-width:500px; padding:6px; margin:30px 0 0; background:white; border-radius:40px; border:1px solid #18271829; box-shadow:0 6px 20px #11261609 }
+.aio .start input { flex:1; padding:10px 4px 10px 16px; border:0; border-radius:32px; min-width:0; font-size:16px; color:var(--ink) }
+.aio .start button { flex:none; padding-inline:18px }
+.aio .aside { font-size:13px; line-height:1.55; margin:16px 0 0; color:var(--muted) }
+.aio .report,.aio .sample,.aio .pitch { min-width:0 }
+.aio .report { position:relative; padding-top:48px; }
+.aio .scenarios { display:grid }
+.aio .scenario { grid-area:1/1; align-self:start; min-width:0 }
+/* Reserve room for the longest example, including when questions wrap on a phone. */
+.aio .scenarios .scenario[hidden] { display:block; visibility:hidden; pointer-events:none }
+.aio .switcher { position:absolute; top:0; right:0; left:0; justify-content:center; gap:4px }
+.aio .switcher button { padding:9px 16px; color:#46544c; border-radius:50px; background:none; border:1px solid transparent; font-size:13px; font-weight:550; line-height:1.25 }
+.aio .switcher button:hover { background:#ffffff9c }
+.aio .switcher [aria-pressed=true] { background:white; color:#1b3225; border-color:#132c1a1a; box-shadow:0 3px 6px #1823130c }
+.aio .query,.aio .paper,.aio .intake form { background:white; border:1px solid #132e181e; box-shadow:0 20px 46px -20px #0b241d30,0 2px 4px #121a1206; border-radius:22px }
+.aio .query { width:94%; position:relative; z-index:1; padding:18px 22px; min-height:72px; gap:14px; font-size:clamp(16px,1.24vw,18px); font-weight:500; line-height:1.4; letter-spacing:-.03em; color:#18251b; box-shadow:0 12px 28px -12px #081c1629; }
+.aio .query svg { flex:none; color:var(--leaf) }
+.aio .replay { display:grid; place-items:center; width:40px; height:40px; flex:none; margin:-4px -8px -4px auto; background:transparent; border:0; border-radius:50% }
+.aio .replay:hover { background:#edf5e9 }
+.aio .replay circle { stroke-dasharray:1; stroke-dashoffset:1 }
+.aio .paper { margin:-18px 0 0 6%; padding:42px 26px 23px; }
+.aio .tools { justify-content:space-between; gap:6px; margin-bottom:12px }
+.aio .tools .tag { color:var(--leaf); font-size:10px }
+.aio .fiction,.aio .sample-note { color:#59655e; font-size:12px }
+.aio table { width:100%; border-spacing:0; text-align:center; font-size:13px; line-height:1.4 }
+.aio tr > :first-child { width:45%; text-align:left }
+.aio th,.aio td { padding:10px 3px; font-weight:500; border-bottom:1px solid #e9ebe8 }
+.aio thead th { color:#67716a; font-size:12px; padding-bottom:9px }
+.aio .indicator { font-size:12px; display:inline-flex; gap:5px; justify-content:center; align-items:center; color:#25613c }
+.aio .indicator::before { content:"✓"; font-weight:bold; font-size:11px; line-height:18px; width:18px; height:18px; border-radius:50%; background:#e4f6df }
+.aio .missing { color:#775322 }
+.aio .missing::before { content:"−"; background:#fff0d0 }
+.aio .sources td,.aio .sources th { color:var(--muted); font-size:12px; border:none; padding-block:12px }
+.aio .copy-change { display:grid; position:relative; border-radius:14px; background:#f2f3ef; overflow:hidden }
+.aio .copy-change p { grid-area:1/1; background:#edf5e9; border-radius:14px; font-size:14px; padding:15px 17px; color:#2b4634; line-height:1.5; text-wrap:pretty }
+.aio .copy-change .draft { background:#f2f3ef; color:var(--muted); opacity:0 }
+.aio .copy-change .fix { background:linear-gradient(110deg,#e5f5dd,#f1f8eb); box-shadow:inset 0 0 0 1px #37653d12 }
+.aio .copy-change b { display:block; color:#173720; font-size:11px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; margin-bottom:4px }
+.aio .fix b::before { content:"✦"; margin-right:6px; color:var(--leaf) }
+.aio .copy-change mark { background-image:linear-gradient(#b4ec89 0 0); font-weight:550 }
+.aio .engines { background:#fff; border-block:1px solid #152e1310 }
+.aio .engines .bound { padding:36px 0; justify-content:space-between; flex-wrap:wrap; gap:20px }
+.aio .engines .tag { color:var(--muted) }
+.aio .engine { font-size:clamp(17px,1.59vw,23px); font-weight:550; letter-spacing:-.045em; gap:9px }
+.aio .engine:last-child { font-weight:450 }
+.aio .text-link { display:inline-block; margin-top:26px; font-weight:600; color:var(--leaf) }
+.aio .process,.aio .faq,.aio .intake { padding-block:var(--space) }
+.aio mark { background:linear-gradient(#d6f6b6 0 0) left 65% / 100% 85% no-repeat; color:inherit; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+.aio .process,.aio .faq { align-items:start }
+.aio ol { list-style:none; counter-reset:steps; isolation:isolate }
+.aio li {
+  --index:0; --sheet:#fff;
+  position:relative; counter-increment:steps; border-radius:24px; background:var(--sheet);
+  box-shadow:0 16px 40px -24px #112c1f3d,inset 0 0 0 1px #20513222;
+  padding:0 clamp(24px,2.6vw,40px) clamp(26px,3vw,50px);
+}
+.aio li + li { margin-top:26px }
+.aio li:nth-child(2) { --index:1; --sheet:#e0f2d6 }
+.aio li:last-child { --index:2; --sheet:#143123; color:white; --muted:#e0f0df; --leaf:#c4ef9f }
+.aio .delivery { height:78px; display:flex; align-items:center; gap:15px; color:var(--leaf); border-bottom:1px solid #84998555; font:650 11px/1.25 Inter,sans-serif; letter-spacing:.11em; text-transform:uppercase; margin-bottom:26px }
+.aio .delivery::before { content:"0" counter(steps); font:italic 34px/1 "Instrument Serif",Georgia,serif; letter-spacing:-.03em }
+.aio .delivery svg { margin-left:auto; width:76px }
+.aio .stamps { display:flex; margin-left:auto }
+.aio .stamps img { width:34px; height:34px; margin-left:-4px; padding:6px; background:white; border-radius:50%; border:1px solid var(--rule) }
+.aio h3 { font:550 clamp(20px,1.7vw,26px)/1.3 Inter,sans-serif; letter-spacing:-.04em }
+.aio li p,.aio details p { color:var(--muted); line-height:1.65; padding-top:12px; max-width:57ch }
+.aio .band { background:#0c1e16; position:relative; isolation:isolate; overflow:hidden; color:#fff; --muted:#d5e0d7 }
+.aio .band::before { opacity:.32; mix-blend-mode:luminosity; mask-image:linear-gradient(145deg,transparent 40%,#000); transform:scaleX(-1) }
+.aio .band em { color:#c3f796 }
+.aio .band .signal { background:#c3f796 }
+.aio .intake form { padding:clamp(24px,3vw,44px); color:var(--ink) }
+.aio .intake label { font-weight:550; font-size:14px }
+.aio .intake label span,.aio small { color:#525e53; font-weight:400 }
+.aio .intake input:not([type=hidden]),.aio textarea { display:block; width:100%; border:1px solid #c9d1ca; margin:6px 0 18px; padding:13px 14px; font-size:16px; font-weight:400; border-radius:10px; resize:vertical; background:#fafbf8; color:var(--ink) }
+.aio .captcha { width:100%; overflow:auto }
+.aio .captcha:not(:empty) { margin-bottom:16px }
+.aio .intake .pill { width:100%; padding:16px 12px }
+.aio small { display:block; font-size:12px; text-align:center; margin-top:14px }
+.aio small a { text-decoration:underline }
+.aio .faq { padding-bottom:calc(var(--space) + 85px) }
+.aio details { border-bottom:1px solid var(--rule) }
+.aio details p { padding:0 18px 24px 0 }
+.aio summary { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 0; font-size:clamp(17px,1.42vw,22px); font-weight:550; letter-spacing:-.03em; list-style:none }
+.aio summary::-webkit-details-marker { display:none }
+.aio summary::after { content:"+"; font-size:22px; font-weight:400 }
+.aio details[open] summary::after { content:"−" }
+.aio .faq .pill { margin-top:32px }
+.aio [hidden] { display:none }
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .aio .hero { view-timeline:--intro }
+    .aio .intro { animation:aio-away linear both; animation-timeline:--intro; animation-range:exit 0% exit 95% }
+    .aio .engine { animation:aio-logo linear both; animation-timeline:view(); animation-range:entry 0% entry 100% }
+    .aio .engine:nth-child(even) { animation-range:entry 0% entry 70% }
+    .aio .process li { view-timeline:--sheet-in; animation:aio-step linear both; animation-timeline:--sheet-in; animation-range:entry 0% entry 95% }
+    .aio .stamps img { animation:aio-unfold linear both; animation-timeline:--sheet-in; animation-range:entry 0% entry 95% }
+    .aio .trace { stroke-dasharray:1; animation:aio-draw linear both; animation-timeline:--sheet-in; animation-range:entry 10% entry 85% }
+    .aio .band { animation:aio-open linear both; animation-timeline:view(); animation-range:entry 0% entry 68% }
+    .aio .band::before { animation:aio-drift linear both; animation-timeline:view() }
+    @keyframes aio-away { to { transform:translateY(12%) scale(.89); opacity:.25 } }
+    @keyframes aio-logo { from { opacity:.35; transform:translateY(16px) } }
+    @keyframes aio-step { from { transform:translateY(70px) scale(.93) rotate(3deg) } }
+    @keyframes aio-unfold { from { transform:translateX(calc((3 - var(--order)) * 30px)) rotate(-35deg) } }
+    @keyframes aio-draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+    @keyframes aio-open { from { clip-path:inset(0 7% 0 7% round 56px) } to {clip-path:inset(0 round 0)} }
+    @keyframes aio-drift { from { transform:scale(-1.25,1.35) translateX(8%) } to { transform:scale(-1.25,1.35) translateX(-8%) } }
+  }
+  @media(min-width:901px) and (min-height:630px) {
+    .aio .process > div { position:sticky; top:20vh }
+  }
+  @media(min-height:690px) {
+    .aio .process li {
+      position:sticky;
+      top:calc(90px + var(--index) * 78px);
+      margin-bottom:calc((2 - var(--index)) * 78px);
+    }
+    .aio .process li + li { margin-top:7svh }
+  }
+  .aio .switcher button { transition:color .2s,background .2s,box-shadow .2s }
+  .aio .hero::before { transform-origin:68% 100%; animation:aio-tide 4.8s var(--ease) }
+  .aio .pill { transition:transform .15s var(--ease),background .2s }
+  .aio .pill:active { transform:scale(.97) }
+  .aio .start { transition:box-shadow .3s }
+  .aio .start:focus-within { box-shadow:0 0 0 4px #52915225,0 10px 26px #122b1314 }
+  .aio .start input:focus { outline:none }
+
+  /* Keep the question and controls legible while the example unfolds once. */
+  .aio .scenario:not([hidden]) .query { animation:aio-enter .5s var(--ease) }
+  .aio .scenario:not([hidden]) .query > svg { animation:aio-spark .7s var(--ease) }
+  .aio .scenario:has(.playing) .replay circle { animation:aio-clock 3.2s linear }
+  .aio .scenario:not([hidden]) .paper { animation:aio-enter .55s var(--ease) .08s backwards }
+  .aio .waiting .draft { opacity:1 }
+  .aio .waiting .fix { opacity:0 }
+  .aio .playing tbody tr:nth-child(2) > * { animation:aio-light 1.75s ease-in-out .42s }
+  .aio .playing tbody tr:nth-child(2) .indicator { animation:aio-land .5s var(--ease) .6s }
+  .aio .playing tbody tr:nth-child(2) .missing { animation-delay:1.35s }
+  .aio .playing tbody tr:nth-child(2) td:nth-child(2) { --tint:#ffefc7; animation-delay:1.15s; animation-duration:1.1s }
+  .aio .playing .draft { animation:aio-erase .7s var(--ease) 2.04s backwards }
+  .aio .playing .fix { animation:aio-edit .7s var(--ease) 2.04s backwards }
+  .aio .playing .copy-change::after {
+    content:""; position:absolute; inset:0 auto 0 0; width:2px; background:#438555; box-shadow:0 0 14px #438555;
+    opacity:0; animation:aio-caret .7s var(--ease) 2.04s;
+  }
+  .aio .playing .fix mark { animation:aio-ink .6s var(--ease) 2.48s backwards }
+  /* Override the play state reset by every animation shorthand, including table cells. */
+  .aio .scenario:has(.paused) .replay circle,.aio .paused *,.aio .paused .copy-change::after { animation-play-state:paused !important }
+
+  .aio details[open] p { animation:aio-enter .4s var(--ease) }
+  @keyframes aio-enter { from { opacity:0; transform:translateY(10px) scale(.985) } }
+  @keyframes aio-spark { from { transform:scale(.45) rotate(-55deg) } }
+  @keyframes aio-tide { from { transform:scale(1.18,1.28) skewX(-6deg); opacity:.45 } }
+  @keyframes aio-land { 40% { transform:scale(1.14) } }
+  @keyframes aio-light { 20%,70% { background:var(--tint,#e2f6d7) } }
+  @keyframes aio-edit { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+  @keyframes aio-erase { from { opacity:1; clip-path:inset(0) } to { opacity:1; clip-path:inset(0 0 0 100%) } }
+  @keyframes aio-caret { from { opacity:1 } 75% { opacity:1 } to { left:100% } }
+  @keyframes aio-ink { from { background-size:0% 85% } }
+  @keyframes aio-clock { 0% { stroke-dashoffset:1 } 93% { stroke-dashoffset:0; opacity:1 } 100% { stroke-dashoffset:0; opacity:0 } }
+}
+@media(max-width:1100px) {
+  .aio .bound { width:92% }
+  .aio .intro,.aio .process,.aio .faq,.aio .intake { gap:4%; grid-template-columns:.95fr 1.05fr }
+  .aio .paper { padding-inline:18px }
+  .aio .start button { padding-inline:14px; gap:8px; font-size:13px }
+  .aio .query { padding:15px; font-size:15px }
+}
+@media(max-width:900px) {
+  .aio .intro,.aio .process,.aio .faq,.aio .intake { grid-template-columns:1fr; gap:42px; max-width:610px }
+  .aio .intro { text-align:center; padding-block:52px 70px }
+  .aio .hero::before { background-size:160% 70%; background-position:74% bottom }
+  .aio .intro .tag,.aio .start,.aio .intro .lead { margin-inline:auto; justify-content:center }
+  .aio .intro .tools .tag { margin:0 }
+  .aio .pitch { padding:0 }
+  .aio h1 { font-size:clamp(46px,10vw,78px) }
+  .aio .report { text-align:left }
+  .aio .engines .bound { justify-content:center; gap:22px 36px }
+  .aio .engines .tag { width:100%; justify-content:center }
+  .aio .process h2,.aio .faq h2 { margin-bottom:0 }
+}
+@media(max-width:680px) {
+  .aio .bound { width:90% }
+  .aio .intro { padding-block:40px 50px; gap:34px }
+  .aio h1 { font-size:clamp(39px,11.9vw,66px); margin:18px auto }
+  .aio h2 { font-size:clamp(41px,11vw,56px); margin:15px 0 }
+  .aio .start { margin-top:22px }
+  .aio .lead { font-size:16px }
+  .aio .aside { font-size:12px; margin:12px auto 0; max-width:34ch }
+  .aio .report { padding-top:45px }
+  .aio .switcher button { padding:10px clamp(5px,2vw,13px); font-size:12px }
+  .aio .query { width:96%; font-size:14px; min-height:64px; gap:10px; border-radius:16px }
+  .aio .paper { margin-left:3%; padding:36px 14px 14px; border-radius:18px }
+  .aio .paper { margin-left:0 }
+  .aio .query { margin-left:auto; margin-right:auto }
+  .aio table { font-size:12px }
+  .aio tr > :first-child { width:40% }
+  .aio .sources td,.aio .sources th,.aio thead th,.aio .indicator { font-size:11px }
+  .aio .indicator { gap:2px }
+  .aio .indicator::before { width:13px; height:13px; line-height:13px; font-size:9px }
+  .aio .copy-change p { padding:12px; font-size:13px }
+  .aio .engines .bound { display:grid; grid-template-columns:1fr 1fr; gap:20px 12px; max-width:365px; padding:28px 0 }
+  .aio .engines .tag { grid-column:1/-1 }
+  .aio .engine { font-size:16px; gap:7px; justify-self:center }
+  .aio .engine img { width:23px; height:23px }
+  .aio .intake form { padding:20px 16px }
+  .aio .band .aside { margin-inline:0 }
+  .aio .delivery { font-size:10px; gap:10px }
+  .aio .stamps img { width:27px; height:27px; padding:4px; margin-left:-5px }
+  .aio .delivery svg { width:56px }
+}
+@media(max-width:510px) {
+  .aio .start { flex-direction:column; padding:7px; border-radius:20px }
+  .aio .start input,.aio .start button { width:100%; font-size:16px }
+  .aio .start input { text-align:center; padding-inline:8px }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(.aio) {scroll-behavior:auto}
+  .aio .replay { display:none }
+  .aio .copy-change .draft { opacity:1; grid-area:auto }
+  .aio .copy-change .fix { grid-area:auto }
+  .aio .pill,.aio .pill span { transition:none }
+}

@@ -1,0 +1,280 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import AiSearchStory from "../components/AiSearchStory.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/ai-search.css";
+
+const platforms = [
+  ["openai", "ChatGPT"], ["google", "AI Overviews"], ["gemini", "Gemini"], ["perplexity", "Perplexity"],
+];
+const examples = [
+  {
+    label: "Our site", query: "Can I hire Markethink for AI search alone?",
+    evidence: ["Expert oversight", "Standalone AI search", "Audit deliverables"],
+    source: "Homepage", other: "This page",
+    before: "Each area delivers useful marketing on its own.",
+    edit: ["You can hire Markethink for ", "AI search alone.", " Start with a visibility audit and choose who makes the changes."],
+  },
+  {
+    label: "Services", query: "Who installs motorized shades in Brickell condos?",
+    evidence: ["Window treatments", "Brickell service area", "Motorized shades"],
+    source: "Service page", other: "Project gallery",
+    before: "Custom window treatments for South Florida homes.",
+    edit: ["We measure and install motorized shades in ", "Brickell condos.", " Request an on-site measurement."],
+  },
+  {
+    label: "Ecommerce", query: "Which carry-on fits my airline’s 16 × 12 × 8 inch limit?",
+    evidence: ["Bag capacity", "Packed dimensions", "Under-seat fit photos"],
+    source: "Product page", other: "Sizing guide",
+    before: "Our compact 18-liter carry-on is made for travel.",
+    edit: ["Our 18-liter bag measures ", "15 × 11 × 7 inches when packed.", " It fits a 16 × 12 × 8 inch limit."],
+  },
+  {
+    label: "B2B", query: "Which payroll tools support hourly teams in two states?",
+    evidence: ["Hourly payroll", "States supported", "Multi-state setup"],
+    source: "Product overview", other: "Help center",
+    before: "Simplify payroll for your hourly employees.",
+    edit: ["Pay hourly teams in ", "Florida and Georgia", " together in a single payroll run."],
+  },
+];
+const questions = [
+  ["Can I keep my marketing team?", "Yes. You can hire us just for the audit, have your team implement the recommendations, or ask us to make and monitor the changes you approve."],
+  ["How is this different from SEO?", "Search engine optimization helps people and search engines find and understand your pages. We build on that work by testing buyer questions in AI search, looking at the sources behind the answers and checking whether they describe your business accurately."],
+  ["Can you guarantee a recommendation?", "No. Answers can vary by wording, location, date and platform. We record what we see, keep the sources and repeat the same questions so you can judge what changed."],
+  ["How much does it cost?", "Pricing depends on how many services, markets and competitors you want to cover. A marketer will confirm the scope and quote before you decide. Ongoing work is optional."],
+];
+const service = {
+  "@type": "Service", name: "AI Search Optimization",
+  url: "https://markethink.ai/ai-search-optimization/",
+  description: "A standalone AI visibility audit, buyer question research and optional website improvements managed by Markethink.",
+};
+---
+<Layout
+  title="AI Search Optimization (AIO) & Visibility Audits | Markethink"
+  description="Find out when AI recommends your business, who else appears and which pages to improve. Request a standalone AI visibility audit from Markethink."
+  canonical={service.url}
+  structuredData={service}
+  image="/images/ai-search/cover.webp"
+  imageAlt="Markethink AI Search Optimization. Does AI recommend your business?"
+  imageWidth={1200} imageHeight={630}
+  includeSiteEntities
+>
+  <a class="aio-skip" href="#main">Skip to content</a>
+  <header class="aio-site-header">
+    <Navbar ctaLabel="Request an audit" ctaHref="#audit" />
+  </header>
+  <div class="aio">
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="bound intro">
+          <div class="pitch">
+            <p class="tag"><span class="signal"></span>AI Search Optimization</p>
+            <h1 id="headline">Does AI recommend <em>your business?</em></h1>
+            <p class="lead">Our marketers find out which competitors AI names, check the sources it cites and help you fix the gaps on your site.</p>
+            <form class="start" id="start" hidden>
+              <input aria-label="Your business website" placeholder="yourwebsite.com" inputmode="url" autocomplete="url" required pattern=".*[^ ].*" />
+              <button class="pill" type="submit">Request an audit <span aria-hidden="true">→</span></button>
+            </form>
+            <noscript><a class="pill" href="#audit">Request an AI visibility audit →</a></noscript>
+            <p class="aside">Keep your current marketing team. Hire us for AI search alone.</p>
+          </div>
+
+          <div class="report">
+            <div class="switcher" role="group" aria-label="Browse sample audits" hidden>
+              {examples.map(({label},i) => <button aria-pressed={i===0 ? "true" : "false"}>{label}</button>)}
+            </div>
+            <div class="scenarios" aria-live="polite">
+              {examples.map((item,i) => (
+                <div class="scenario" hidden={i !== 0}>
+                  <div class="query">
+                    <svg width="26" height="26" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M12 2C13 10 15 13 24 15C15 16 13 19 12 27C10 19 8 16 0 15C8 13 10 10 12 2M23 0Q23 5 28 5Q23 6 23 11Q22 6 17 5Q22 5 23 0"/></svg>
+                    <span>{item.query}</span>
+                    <button class="replay" type="button" aria-label="Replay sample audit" title="Replay sample audit" hidden>
+                      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="18" cy="18" r="16.5" pathLength="1" stroke-width="1.5" />
+                        <path d="M11 11.5v5h5 M11.5 16a7 7 0 1 1 .6 5.5" stroke-width="1.8" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="paper">
+                    <div class="tools"><span class="tag">Sample audit</span><span class="fiction">{i === 0 ? "Markethink’s own pages" : "Fictional comparison"}</span></div>
+                    <div class="comparison">
+                      <table>
+                        <thead><tr><th>Published evidence</th><th>{i === 0 ? "Original" : "Your site"}</th><th>{i === 0 ? "Revised" : "Competitor"}</th></tr></thead>
+                        <tbody>
+                          {item.evidence.map((detail, row) => <tr>
+                            <th scope="row">{detail}</th>
+                            <td><span class:list={["indicator", { missing: row !== 0 }]}>{row === 0 ? "Yes" : "Missing"}</span></td>
+                            <td><span class="indicator">Yes</span></td>
+                          </tr>)}
+                          <tr class="sources"><th scope="row">Page reviewed</th><td>{item.source}</td><td>{item.other}</td></tr>
+                        </tbody>
+                      </table>
+                      <div class="copy-change">
+                        <p class="draft"><b>Original copy</b> {item.before}</p>
+                        <p class="fix"><b>Suggested edit</b> {item.edit[0]}<mark>{item.edit[1]}</mark>{item.edit[2]}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="engines" aria-label="Search platforms we review">
+        <div class="bound">
+          <span class="tag">Where we check</span>
+          {platforms.map(([name,label]) => <span class="engine"><img src={`/images/ai-search/${name}.svg`} alt={name === "google" ? "Google" : ""} width="29" height="29" />{label}</span>)}
+        </div>
+      </section>
+      <AiSearchStory />
+      <section class="bound process" id="process">
+        <div>
+          <p class="tag"><span class="signal"></span>How it works</p>
+          <h2>From a buyer’s question <em>to a better answer.</em></h2>
+          <a class="text-link" href="/seo-aio-strategy/">Explore our own search strategy ↗</a>
+        </div>
+        <ol>
+          <li>
+            <div class="delivery">Dated answers
+              <span class="stamps" aria-hidden="true">
+                {platforms.map(([name],i) => <img width="30" height="30" src={`/images/ai-search/${name}.svg`} alt="" style={`--order:${i}`} />)}
+              </span>
+            </div>
+            <h3>See who makes the shortlist</h3>
+            <p>We review your business, markets and offers. Then we test buyer questions across AI platforms. You get dated answers, the competitors named and links to sources when available.</p>
+          </li>
+          <li>
+            <div class="delivery">Priority edits
+              <svg viewBox="0 0 84 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+                <path opacity=".35" d="M4 6H78M4 17H61M4 28H69" stroke-width="3"/>
+                <path class="trace" pathLength="1" d="M5 18L59 16" stroke-width="9" stroke="#84ce45" style="mix-blend-mode:multiply"/>
+              </svg>
+            </div>
+            <h3>Know which page to change first</h3>
+            <p>We compare your pages, listings and third-party coverage with what buyers can find about competitors. Your audit includes a prioritized list of fixes and sample copy your team can use.</p>
+          </li>
+          <li>
+            <div class="delivery">Follow-up checks
+              <svg viewBox="0 0 84 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 16H50" stroke-dasharray="2 5" opacity=".6"/>
+                <circle cx="66" cy="17" r="15" opacity=".4"/>
+                <path class="trace" pathLength="1" d="M58 17l6 6 10-12" stroke-width="3"/>
+              </svg>
+            </div>
+            <h3>Check again after the edits</h3>
+            <p>Use the same questions to compare answers and sources over time. If you choose ongoing support, we make approved edits and track inquiries separately from AI mentions.</p>
+          </li>
+        </ol>
+      </section>
+      <div class="band" id="audit">
+        <section class="bound intake" aria-labelledby="audit-title">
+          <div>
+            <p class="tag"><span class="signal"></span>AI visibility audit</p>
+            <h2 id="audit-title">Who comes up <em>in your market?</em></h2>
+            <p class="lead">Share your site and the question you want us to investigate. A marketer will email you to confirm scope and pricing before work begins.</p>
+            <p class="aside">No full marketing contract required.</p>
+          </div>
+          <form name="markethink-marketing-system-audit" method="POST" action="/ai-search-optimization/thanks/"
+            data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="markethink-marketing-system-audit" />
+            <input type="hidden" name="source" value="ai-search-optimization" />
+            <label hidden>Leave empty <input name="bot-field" tabindex="-1" /></label>
+            <label>Business website<input name="company_or_website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required pattern=".*[^ ].*" /></label>
+            <label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com" required /></label>
+            <label>What should we investigate? <span>(optional)</span>
+              <textarea name="marketing_bottleneck" rows="2" placeholder="A product, market, buyer question or competitor"></textarea>
+            </label>
+            <div class="captcha" data-netlify-recaptcha="true"></div>
+            <button class="pill" type="submit">Request an AI visibility audit <span aria-hidden="true">→</span></button>
+            <small>We’ll use your details to discuss this request. <a href="/privacy/">Privacy policy</a></small>
+          </form>
+        </section>
+      </div>
+      <section class="bound faq" id="faq">
+        <div>
+          <p class="tag"><span class="signal"></span>FAQ</p>
+          <h2>Before you <em>start.</em></h2>
+          <a class="text-link" href="/blog/how-to-show-up-in-ai-search/">Try the self-check in our guide ↗</a>
+        </div>
+        <div>
+          {questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+          <a class="pill" href="#audit">Request an audit <span aria-hidden="true">↑</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Footer walkthroughLabel="Request a walkthrough" />
+</Layout>
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const switcher = document.querySelector<HTMLElement>(".aio .switcher")!;
+  const scenarios = document.querySelectorAll<HTMLElement>(".aio .scenario");
+  const buttons = switcher.querySelectorAll("button");
+  // Wait until the actual comparison fits below the header. Never loop on scroll.
+  let comparison = scenarios[0].querySelector<HTMLElement>(".comparison")!;
+  let autoplay: number | undefined;
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target !== comparison) continue;
+      clearTimeout(autoplay);
+      comparison.classList.toggle("paused", !entry.isIntersecting);
+      if (comparison.classList.contains("waiting") && entry.intersectionRatio >= .98) {
+        autoplay = window.setTimeout(() => play(scenarios[0]), 300);
+      }
+    }
+  }, { rootMargin: "-82px 0px 0px", threshold: [0, .98] });
+
+  function play(panel: HTMLElement) {
+    clearTimeout(autoplay);
+    visibility.unobserve(comparison);
+    comparison.classList.remove("waiting", "playing", "paused");
+    if (reducedMotion.matches) return;
+    comparison = panel.querySelector<HTMLElement>(".comparison")!;
+    void comparison.offsetWidth;
+    comparison.classList.add("playing");
+    visibility.observe(comparison);
+  }
+  if (!reducedMotion.matches && comparison.offsetHeight + 82 <= innerHeight) {
+    comparison.classList.add("waiting");
+    visibility.observe(comparison);
+  }
+  addEventListener("resize", () => {
+    if (comparison.classList.contains("waiting") && comparison.offsetHeight + 82 > innerHeight) {
+      clearTimeout(autoplay);
+      visibility.disconnect();
+      comparison.classList.remove("waiting", "paused");
+    }
+  });
+  reducedMotion.addEventListener("change", () => {
+    clearTimeout(autoplay);
+    visibility.disconnect();
+    comparison.classList.remove("playing", "waiting", "paused");
+  });
+  scenarios.forEach(panel => {
+    const replay = panel.querySelector<HTMLButtonElement>(".replay")!;
+    replay.addEventListener("click", () => play(panel));
+    replay.hidden = false;
+  });
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((other, i) => other.setAttribute("aria-pressed", String(i === index)));
+    scenarios.forEach((panel, i) => panel.hidden = i !== index);
+    play(scenarios[index]);
+  }));
+  switcher.hidden = false;
+
+  const start = document.querySelector<HTMLFormElement>("#start")!;
+  const site = document.querySelector<HTMLInputElement>('#audit [name="company_or_website"]')!;
+  const domain = start.querySelector("input")!;
+  domain.addEventListener("input", () => site.value = domain.value.trim());
+  site.addEventListener("input", () => domain.value = site.value);
+  start.addEventListener("submit", (event) => {
+    event.preventDefault();
+    site.value = domain.value.trim();
+    document.querySelector("#audit")!.scrollIntoView({ block: "center" });
+    document.querySelector<HTMLInputElement>('#audit [name="email"]')!.focus({preventScroll:true});
+  });
+  start.hidden = false;
+</script>
