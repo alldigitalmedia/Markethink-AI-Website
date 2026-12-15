@@ -1,0 +1,510 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const pageTitle = "Marketing para bufetes de abogados con IA, gestionado por expertos | Markethink";
+const pageDescription = "Marketing para bufetes en SEO, páginas de áreas de práctica, Google Ads, visibilidad local, contenido y seguimiento de consultas, dirigido por expertos y aprobado por tu firma.";
+const lastUpdated = "Diciembre 2026";
+const canonicalUrl = "https://markethink.ai/es/marketing-con-ia-para-bufetes/";
+const walkthroughHref = "/es/solicitar-demo/?source=es-marketing-con-ia-para-bufetes";
+const alternates = [
+  { lang: "en", href: "https://markethink.ai/ai-marketing-for-law-firms/" },
+  { lang: "es", href: canonicalUrl },
+  { lang: "x-default", href: "https://markethink.ai/ai-marketing-for-law-firms/" },
+];
+
+const painPoints = [
+  ["Los clientes potenciales necesitan claridad antes de llamar", "Un visitante puede comparar varios bufetes en una sola sesión. Si la página del área de práctica es vaga, la biografía del abogado suena genérica o el siguiente paso cuesta encontrarlo, gana la firma más fácil de entender."],
+  ["El conocimiento legal es valioso pero difícil de publicar con constancia", "Las respuestas que dan los abogados cada semana pueden alimentar páginas útiles, preguntas frecuentes, artículos, boletines y redes. Lo difícil es convertir ese conocimiento en marketing preciso y revisable sin sumar otro trabajo al día de la firma."],
+  ["Una consulta puede perder su origen y urgencia", "La recepción de consultas funciona mejor cuando el equipo ve qué página, búsqueda o campaña motivó el contacto, por qué servicio preguntó la persona, quién atiende la respuesta y qué sigue."],
+];
+
+const systemPieces = [
+  ["Páginas de áreas de práctica y servicios", "Planes de página, redacción, preguntas frecuentes, enlaces internos y llamados a la acción pensados alrededor de cómo buscan y deciden los clientes."],
+  ["Perfiles de abogados y visibilidad local", "Biografías más claras, dirección de páginas locales, contenido de confianza y recomendaciones para Perfil de Negocio en Google que reflejan fielmente a la firma."],
+  ["Soporte para búsqueda pagada", "Dirección de Google Ads, mensajes publicitarios y páginas de destino enfocadas y alineadas con la pregunta del usuario y el proceso de consultas del bufete."],
+  ["Artículos, boletines y redes sociales", "Contenido útil desarrollado a partir del conocimiento de los abogados, preguntas recurrentes, novedades de la firma y prioridades aprobadas."],
+  ["Recepción de consultas y seguimiento", "Notas de consulta con contexto de origen, borradores de respuesta, responsable asignado y siguientes pasos para que el contexto llegue a quien atiende al cliente."],
+  ["Revisión experta y aprobación del bufete", "La IA apoya investigación y producción. Expertos en marketing dirigen y revisan el trabajo, y el bufete aprueba todo lenguaje público sensible antes de publicar."],
+];
+
+const useCases = [
+  ["SEO legal y contenido listo para responder", "Planifica páginas útiles alrededor de búsquedas por área de práctica y preguntas reales de clientes. Mejora encabezados, enlaces internos, preguntas frecuentes y relevancia local para búsqueda tradicional y con IA."],
+  ["Sitio web y páginas de áreas de práctica", "Aclara servicios, fortalece perfiles de abogados, mejora rutas de consulta y convierte páginas confusas en explicaciones útiles."],
+  ["Google Ads y páginas de destino pagadas", "Alinea la intención del anuncio con una página enfocada, un motivo claro para contactar a la firma y un traspaso que conserva el origen de la campaña."],
+  ["Visibilidad local", "Coordina páginas por ubicación, recomendaciones para Perfil de Negocio en Google, solicitud de reseñas e información consistente de la firma."],
+  ["Contenido y campañas para abogados", "Desarrolla artículos, boletines, correos y publicaciones a partir del criterio real de la firma en lugar de textos legales genéricos."],
+  ["Seguimiento de consultas legales", "Lleva el origen de la consulta, el servicio solicitado, el responsable y el siguiente paso al seguimiento para que la primera respuesta sea informada y oportuna."],
+];
+
+const practiceAreas = [
+  "Derecho familiar",
+  "Derecho empresarial y corporativo",
+  "Planificación patrimonial",
+  "Derecho laboral",
+  "Inmigración",
+  "Derecho inmobiliario",
+  "Defensa penal",
+  "Lesiones personales",
+];
+
+const auditItems = [
+  ["Visibilidad en buscadores e IA", "Qué tan claro responde la firma a búsquedas prioritarias de áreas de práctica, ubicación y preguntas frecuentes."],
+  ["Claridad del sitio web", "Dónde las páginas de servicio, biografías, preguntas frecuentes, evidencia y llamados a la acción dificultan decidir."],
+  ["Visibilidad local", "Cómo las páginas de ubicación, datos de la firma, reseñas y Perfil de Negocio en Google sostienen una presencia local coherente."],
+  ["Preparación para búsqueda pagada", "Si la intención de Google Ads, las páginas de destino, los formularios y la atribución de origen trabajan en conjunto."],
+  ["Oportunidades de contenido", "Qué preguntas frecuentes y prioridades del bufete pueden convertirse en páginas, artículos, boletines, correos y redes útiles."],
+  ["Consultas y seguimiento", "Dónde se desconectan el origen del contacto, el contexto del asunto, el responsable de respuesta y la comunicación siguiente."],
+];
+
+const comparisonRows = [
+  ["Sitio web y SEO", "Planes de páginas de áreas de práctica, textos, preguntas frecuentes, enlaces internos, perfiles de abogados y dirección local.", "Tu bufete aporta el criterio de fondo y aprueba todo lenguaje público sensible."],
+  ["Búsqueda pagada", "Dirección de Google Ads, desarrollo de mensajes, páginas de destino y recomendaciones de recepción con origen.", "Tu bufete confirma prioridades, encaje del servicio y el flujo correcto de consultas."],
+  ["Contenido", "Artículos, boletines, redes, correos y piezas de campaña construidas desde temas reales de la firma.", "Los abogados o revisores designados validan la sustancia y aprueban la publicación."],
+  ["Seguimiento de consultas", "Borradores de respuesta recomendados, contexto de origen, responsable y pasos siguientes para nuevas consultas.", "Tu equipo decide la respuesta y deriva asuntos legales al abogado correspondiente."],
+];
+
+const implementationSteps = [
+  ["1", "Elegir la prioridad del negocio", "Comienza por el área de práctica, ubicación, oportunidad de búsqueda, campaña o problema de seguimiento más relevante para la firma."],
+  ["2", "Reunir material real de la firma", "Usa páginas existentes, aportes de abogados, lenguaje aprobado, preguntas frecuentes y datos de campañas actuales como fuente."],
+  ["3", "Preparar el trabajo conectado", "Desarrolla la página, campaña, contenido, anuncio o seguimiento alrededor de esa prioridad en lugar de crear borradores sueltos."],
+  ["4", "Revisar antes de publicar", "Expertos en marketing revisan claridad y consistencia; la firma aprueba afirmaciones sensibles y lenguaje público."],
+  ["5", "Guardar cada aprendizaje", "Las ediciones aprobadas, preferencias de voz y contexto guían la siguiente entrega dentro de un espacio estrictamente aislado para tu cuenta."],
+];
+
+const faqs = [
+  { question: "¿Qué debe priorizar el marketing de un bufete de abogados?", answer: "Empieza por lo que necesita decidir un cliente potencial: si el bufete atiende su asunto, por qué los abogados son confiables, cuál es el siguiente paso y qué tan rápido recibe una respuesta útil. SEO, visibilidad local, anuncios, contenido y seguimiento deben respaldar esas decisiones." },
+  { question: "¿Cómo funciona el SEO para bufetes de abogados?", answer: "Mejora la claridad técnica, el contenido, los enlaces internos, la relevancia local y la utilidad de las páginas que responden búsquedas por área de práctica y ciudad. No existen posiciones garantizadas; el trabajo mejora con revisión continua del rendimiento." },
+  { question: "¿Cómo puede un bufete mejorar su visibilidad en búsquedas con IA?", answer: "Publica respuestas claras y bien estructuradas a preguntas reales de clientes, mantén consistente la información de la firma y sus abogados, facilita el descubrimiento con enlaces internos y respalda cada afirmación con fuentes precisas." },
+  { question: "¿Cómo funciona la revisión experta?", answer: "La IA apoya investigación, esquemas, borradores y continuidad. Expertos en marketing definen la prioridad, pulen el mensaje y revisan calidad antes de enviar el material a aprobación de la firma." },
+  { question: "¿Cómo se mantiene el contenido en la voz del bufete?", answer: "Partimos de las páginas existentes, el criterio de los abogados, el lenguaje aprobado y las ediciones previas. Esas decisiones guían los borradores futuros para sonar coherentes sin caer en plantillas genéricas." },
+  { question: "¿Qué debe pasar después de que un posible cliente envía una consulta?", answer: "Un flujo práctico conserva el origen y el asunto consultado, asigna responsable y deja claro el siguiente paso. Los borradores acusan recibo y explican cómo continuar sin dar asesoría legal; el equipo del bufete decide la respuesta." },
+  { question: "¿Cómo empieza un bufete con Markethink?", answer: "Solicita horarios disponibles para una demo. Conversaremos sobre el sitio web, búsqueda, contenido, campañas pagadas, consultas y seguimiento para identificar el primer frente de mayor impacto." },
+];
+
+const structuredData = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para bufetes de abogados", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified: "2026-12-14", reviewedBy: { "@type": "Organization", name: "Equipo de marketing de Markethink" }, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "Service", name: "Marketing con IA para bufetes de abogados", serviceType: "Marketing para bufetes gestionado por expertos en SEO, contenido, búsqueda pagada, visibilidad local y seguimiento de consultas", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, audience: { "@type": "Audience", audienceType: "Bufetes de abogados y firmas legales" }, description: "Markethink apoya el marketing de bufetes en páginas de áreas de práctica, SEO, Google Ads, visibilidad local, contenido y seguimiento de consultas, dirigido por expertos y aprobado por la firma." },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" }, { "@type": "ListItem", position: 2, name: "Marketing con IA para bufetes", item: canonicalUrl }] },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-law-firms-hero-v3.svg" canonical={canonicalUrl} lang="es" alternates={alternates} structuredData={structuredData}>
+  <Navbar lang="es" ctaLabel="Solicitar una demo" ctaHref={walkthroughHref} alternatePath="/ai-marketing-for-law-firms/" />
+  <main class="law-page">
+    <section class="law-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="subtitle animate-fade-up">MARKETING CON IA PARA BUFETES</p>
+          <h1 class="animate-fade-up">Marketing para bufetes, impulsado por IA y gestionado por expertos.</h1>
+          <p class="hero-description animate-fade-up">
+            Markethink ayuda a los bufetes a transformar el conocimiento de sus abogados y las prioridades del negocio en mejores páginas de áreas de práctica, SEO legal, páginas para Google Ads, visibilidad local, contenido y seguimiento de consultas. La IA apoya investigación y producción; expertos dirigen y revisan el trabajo, y tu firma aprueba todo lenguaje público sensible.
+          </p>
+          <div class="button-group animate-fade-up">
+            <a href={walkthroughHref} class="button">Solicitar horarios disponibles</a>
+            <a href="#system" class="button is-secondary">Ver qué recibe tu bufete</a>
+          </div>
+          <div class="outcome-row animate-fade-up" aria-label="Capacidades de marketing legal">
+            <span>SEO + visibilidad local</span>
+            <span>Google Ads + consultas</span>
+            <span>IA gestionada por expertos</span>
+          </div>
+          <p class="review-line">Atendemos bufetes en Estados Unidos y América Latina · Actualizado {lastUpdated}</p>
+        </div>
+        <div class="hero-visual">
+          <img src="/images/ai-marketing-law-firms-hero-v3.svg" alt="Socios de bufetes y expertos en marketing revisando estrategia de búsqueda, campañas y seguimiento de consultas" width="1536" height="1024" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green intent-section">
+      <div class="container two-column">
+        <div>
+          <p class="subtitle">EL TRABAJO QUE IMPORTA</p>
+          <h2>¿Qué debe lograr realmente el marketing de un bufete?</h2>
+        </div>
+        <div class="rich-copy">
+          <p>El marketing legal debe facilitar que el cliente potencial adecuado encuentre la firma, comprenda sus servicios, confíe en las personas detrás y sepa qué hacer después.</p>
+          <p>Eso significa que cada página de área de práctica responda a la búsqueda que trajo al visitante, que cada perfil ayude a conocer al abogado con quien podría trabajar, que la página de anuncios continúe la promesa del clic y que cada consulta llegue con contexto claro.</p>
+          <p>La IA acelera investigación, esquemas, primeros borradores y continuidad. Expertos en marketing siguen decidiendo qué priorizar, mejorando el mensaje y revisando cada entrega. El bufete aprueba el lenguaje público sensible.</p>
+        </div>
+      </div>
+      <div class="container pain-grid animate-stagger">
+        {painPoints.map(([title, copy]) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section dark" id="system">
+      <div class="container">
+        <div class="section-header text-center">
+          <p class="subtitle">QUÉ RECIBE TU BUFETE</p>
+          <h2>Trabajo de marketing útil, preparado alrededor de tu firma.</h2>
+          <p class="section-description dark-copy">Partimos de los servicios reales, ubicaciones, abogados, prioridades y flujo de consultas de la firma. Cada entregable cumple un rol claro para el cliente potencial y para el bufete.</p>
+        </div>
+        <div class="system-stage">
+          <img src="/images/ai-marketing-law-firms-system-v3.svg" alt="Expertos en marketing y líderes legales revisando páginas, contenido y flujo de consultas" width="1536" height="1024" loading="lazy" />
+          <div class="system-caption">
+            <span>La IA respalda la ejecución</span>
+            <strong>Expertos en marketing la dirigen y revisan.</strong>
+          </div>
+        </div>
+        <div class="system-grid">
+          {systemPieces.map(([title, copy], index) => (
+            <article class="system-card">
+              <span class="card-number">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section visual-section">
+      <div class="container visual-grid">
+        <div class="workflow-visual">
+          <img src="/images/ai-marketing-law-firms-search-v2.svg" alt="Abogado y estratega organizando páginas de búsqueda y preguntas frecuentes del bufete" width="1536" height="1024" loading="lazy" />
+        </div>
+        <div class="workflow-copy">
+          <p class="subtitle">DÓNDE AYUDA LA IA</p>
+          <h2>La IA debe reducir la página en blanco, no reemplazar el criterio.</h2>
+          <p>Bien aplicada, la IA ayuda al equipo de marketing a revisar material fuente, ordenar temas, comparar páginas, armar esquemas, redactar variaciones y mantener el contexto aprobado entre entregas.</p>
+          <ul>
+            <li>Páginas de áreas de práctica basadas en búsquedas y preguntas reales.</li>
+            <li>Perfiles de abogados y preguntas frecuentes claros y fáciles de revisar.</li>
+            <li>Páginas de destino y campañas enfocadas en una audiencia y acción claras.</li>
+            <li>Mensajes de seguimiento que confirman la consulta y explican el siguiente paso.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green use-case-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">MARKETING DIARIO PARA BUFETES</p>
+          <h2>El trabajo central, desde la búsqueda hasta el seguimiento de consultas.</h2>
+          <p class="section-description">Markethink reúne el trabajo que una firma suele repartir entre distintos proveedores, herramientas y revisores internos. El objetivo no es más volumen, sino marketing más claro y conectado.</p>
+        </div>
+        <div class="use-case-grid">
+          {useCases.map(([title, copy], index) => (
+            <article>
+              <span class="service-keyword">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <div class="mid-page-cta">
+          <p>¿No sabes si la primera prioridad es SEO, pauta, contenido o recepción de consultas?</p>
+          <a href="#audit" class="button">Ver qué cubre la revisión</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section practice-section">
+      <div class="container two-column">
+        <div>
+          <p class="subtitle">CONTEXTO POR ÁREA DE PRÁCTICA</p>
+          <h2>El marketing debe reflejar los servicios que tu bufete atiende de verdad.</h2>
+          <p class="section-description">Organizamos el trabajo alrededor de tus servicios reales, ciudades, preguntas de clientes, abogados, tono y proceso de consulta. Estos son ejemplos del tipo de contexto que el sistema ordena, no una afirmación de asesoría legal.</p>
+        </div>
+        <div class="practice-grid" aria-label="Ejemplos de áreas de práctica">
+          {practiceAreas.map((area) => <span>{area}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="pipeline-section">
+      <div class="pipeline-image">
+        <img src="/images/ai-marketing-law-firms-pipeline-v2.svg" alt="Equipo legal organizando origen de consulta, responsable y seguimiento" width="1536" height="1024" loading="lazy" />
+      </div>
+      <div class="container pipeline-copy">
+        <p class="subtitle">DE LA CONSULTA AL SEGUIMIENTO</p>
+        <h2>Un mejor traspaso de consultas empieza con contexto útil.</h2>
+        <p>Un flujo práctico conserva el origen, la página o campaña, el servicio consultado, el responsable de responder y el siguiente paso. Los borradores confirman la recepción y explican qué sigue sin dar asesoría legal; tu equipo decide la respuesta y deriva asuntos sustantivos al abogado adecuado.</p>
+        <div class="pipeline-steps" aria-label="Flujo conectado de consultas legales">
+          <span>01 · Consulta</span><span>02 · Contexto de origen</span><span>03 · Responsable</span><span>04 · Siguiente paso</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark comparison-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">ENTREGABLES Y REVISIÓN</p>
+          <h2>¿Qué recibe un bufete de Markethink?</h2>
+          <p class="section-description dark-copy">La combinación exacta depende de las prioridades de la firma. Estas son las áreas de trabajo que Markethink prepara y las decisiones que siempre conserva el bufete.</p>
+        </div>
+        <div class="comparison-table">
+          <div class="table-head"><span>Área de trabajo</span><span>Qué se prepara</span><span>Cómo participa tu bufete</span></div>
+          {comparisonRows.map(([category, prepared, involvement]) => (
+            <div class="table-row"><span>{category}</span><span>{prepared}</span><span>{involvement}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green seo-section">
+      <div class="container two-column">
+        <div>
+          <p class="subtitle">SEO LEGAL Y BÚSQUEDA CON IA</p>
+          <h2>Cómo el SEO legal construye visibilidad útil.</h2>
+        </div>
+        <div class="rich-copy">
+          <p>El <strong>SEO para bufetes</strong> empieza con páginas que responden exactamente al motivo de búsqueda. Una buena página de área de práctica explica el servicio en lenguaje claro, responde dudas clave, presenta a los abogados y marca un siguiente paso directo.</p>
+          <p>Claridad técnica, enlaces internos, relevancia local, biografías, preguntas frecuentes e información consistente ayudan tanto a buscadores tradicionales como a respuestas con IA. Ningún truco técnico garantiza inclusión automática.</p>
+          <p>Markethink utiliza IA para apoyar investigación y redacción mientras expertos dirigen la estrategia SEO, revisan la calidad y preparan cada cambio para aprobación del bufete.</p>
+          <div class="supporting-link">
+            <p>Guías relacionadas:</p>
+            <ul>
+              <li><a href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">Cómo lograr que tu negocio aparezca en búsquedas con IA</a></li>
+              <li><a href="/es/marketing-con-ia-para-pequenas-empresas/">Marketing con IA para pequeñas empresas</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark process-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <p class="subtitle">CÓMO AVANZA EL TRABAJO</p>
+          <h2>Del conocimiento del bufete al marketing aprobado.</h2>
+          <p class="section-description dark-copy">Un flujo claro ofrece a los abogados una revisión enfocada en lugar de una página en blanco, mantiene a expertos responsables de la calidad y traslada cada decisión aprobada a la siguiente entrega.</p>
+        </div>
+        <div class="process-grid">
+          {implementationSteps.map(([number, title, copy]) => (
+            <article>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green fit-section">
+      <div class="container fit-grid">
+        <div class="fit-card">
+          <p class="subtitle">ENCAJE PRÁCTICO</p>
+          <h2>Para firmas listas para fortalecer el trabajo detrás de su marketing.</h2>
+          <ul>
+            <li>Tienes servicios definidos y buscas páginas de áreas de práctica, perfiles y visibilidad local más claros.</li>
+            <li>Quieres conectar campañas pagadas y contenido con la forma en que tu equipo atiende consultas.</li>
+            <li>Valoras producción más ágil, dirección experta y aprobación del bufete antes de publicar lenguaje sensible.</li>
+          </ul>
+        </div>
+        <div class="fit-card muted">
+          <p class="subtitle">NO ES UN ATAJO</p>
+          <h2>No encaja para promesas sin respaldo ni volumen genérico.</h2>
+          <ul>
+            <li>Buscas posiciones, casos, prospectos o ingresos garantizados que ningún proveedor honesto puede prometer.</li>
+            <li>Quieres grandes volúmenes de texto legal genérico sin revisión de abogados o de la firma.</li>
+            <li>Solo necesitas una herramienta de escritura de autoservicio sin dirección experta.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section audit-section" id="audit">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">REVISIÓN DE MARKETING PARA BUFETES</p>
+          <h2>Empieza por el cuello de botella más claro.</h2>
+          <p class="section-description dark-copy">Una revisión útil observa dónde encuentran al bufete los clientes potenciales, qué ven al llegar, cómo continúa el mensaje en campañas y qué pasa después de contactar a la firma.</p>
+        </div>
+        <div class="audit-grid">
+          {auditItems.map(([title, copy]) => (
+            <article><h3>{title}</h3><p>{copy}</p></article>
+          ))}
+        </div>
+        <div class="audit-action">
+          <p>Solicita una demo para conversar sobre el marketing actual de la firma, sus prioridades y su flujo de consultas.</p>
+          <a href={walkthroughHref} class="button">Solicitar horarios disponibles</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container faq-grid">
+        <div>
+          <p class="subtitle">PREGUNTAS FRECUENTES</p>
+          <h2>Preguntas que hacen socios y directores de bufetes.</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="law-final-cta">
+      <div class="container final-panel">
+        <p class="subtitle">SOLICITAR UNA DEMO</p>
+        <h2>Mira cómo Markethink respaldaría el marketing de tu bufete.</h2>
+        <p>Conversa sobre el sitio web, búsqueda, áreas de práctica prioritarias, Google Ads, contenido y seguimiento de consultas con los expertos que dirigirían el trabajo.</p>
+        <a href={walkthroughHref} class="button">Solicitar horarios disponibles</a>
+      </div>
+    </section>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<style>
+  .law-page { background: #f5f5f1; color: #0f1213; overflow: clip; }
+  .law-page .section { padding: clamp(6rem, 9vw, 9rem) 0; }
+  .law-hero { min-height: 960px; display: flex; align-items: center; position: relative; overflow: hidden; background: #0f1213; }
+  .law-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5,10,14,.98) 0%, rgba(5,10,14,.92) 28%, rgba(5,10,14,.48) 57%, rgba(5,10,14,.1) 100%), linear-gradient(0deg, rgba(5,10,14,.52), transparent 40%); pointer-events: none; }
+  .hero-grid { width: 100%; position: relative; z-index: 2; }
+  .hero-copy { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 1.25rem; max-width: min(48rem, 53vw); margin-left: clamp(1.25rem, 4vw, 4rem); padding: 9rem 0 5rem; }
+  .hero-copy h1 { color: #f5f5f1; font-size: clamp(3.25rem, 5.45vw, 5.7rem); line-height: .94; letter-spacing: -.055em; text-wrap: balance; }
+  .hero-description { max-width: 41rem; color: rgba(245,245,241,.76); font-size: 1.08rem; line-height: 1.75; }
+  .hero-visual { position: absolute; inset: 0; z-index: 0; }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .button-group, .outcome-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .outcome-row { margin-top: .5rem; }
+  .outcome-row span { border: 1px solid rgba(245,245,241,.2); border-radius: 999px; padding: .65rem .9rem; color: rgba(245,245,241,.82); background: rgba(7,14,23,.42); backdrop-filter: blur(12px); font-size: .78rem; letter-spacing: .04em; }
+  .hero-copy .subtitle { color: #aee8a0; }
+  .review-line { color: rgba(245,245,241,.48); font-size: .76rem; letter-spacing: .02em; }
+  .hero-grid, .two-column, .visual-grid, .fit-grid, .faq-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .section-header { max-width: 960px; margin-bottom: 3.2rem; }
+  .section-header h2, .workflow-copy h2, .fit-card h2, .faq-grid h2, .intent-section h2, .seo-section h2, .final-panel h2, .pipeline-copy h2 { font-size: clamp(2.7rem, 5.1vw, 5.35rem); line-height: .96; letter-spacing: -.052em; text-wrap: balance; }
+  .text-center { text-align: center; margin-left: auto; margin-right: auto; }
+  .section-description, .rich-copy, .workflow-copy { color: rgba(15,18,19,.7); line-height: 1.78; font-size: 1rem; }
+  .rich-copy p + p, .workflow-copy p + ul { margin-top: 1rem; }
+  .intent-section { background: #edf4ea; }
+  .pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 3.5rem; }
+  .pain-grid article, .use-case-grid article { border: 1px solid rgba(15,18,19,.11); border-radius: 1.35rem; background: rgba(245,245,241,.86); padding: 1.5rem; }
+  .pain-grid article { min-height: 13rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .pain-grid h3, .system-card h3, .use-case-grid h3, .process-grid h3 { font-family: var(--font-body); font-size: 1.08rem; margin-bottom: .7rem; }
+  .pain-grid p, .use-case-grid p { color: rgba(15,18,19,.68); line-height: 1.68; }
+  .section.dark { background: #0f1213; color: #f5f5f1; }
+  .dark-copy, .section.dark .section-description { color: rgba(245,245,241,.66); }
+  .system-stage { position: relative; border-radius: 2rem; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 36px 100px rgba(0,0,0,.35); }
+  .system-stage img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  .system-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,14,23,.86) 0%, transparent 48%); }
+  .system-caption { position: absolute; z-index: 2; left: clamp(1.4rem,4vw,3rem); bottom: clamp(1.4rem,4vw,2.6rem); display: flex; flex-direction: column; gap: .35rem; }
+  .system-caption span { color: #69d254; font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .system-caption strong { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.6rem); font-weight: 400; }
+  .system-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; position: relative; z-index: 3; margin-top: -1.5rem; padding: 0 1.5rem; }
+  .system-card, .process-grid article { border: 1px solid rgba(255,255,255,.13); border-radius: 1.3rem; background: rgba(20,25,28,.94); padding: 1.45rem; backdrop-filter: blur(12px); }
+  .system-card p, .process-grid p { color: rgba(245,245,241,.66); line-height: 1.65; font-size: .94rem; }
+  .card-number { display: block; color: #69d254; font-size: .75rem; font-weight: 800; letter-spacing: .08em; margin-bottom: 1rem; }
+  .visual-section { background: #f5f5f1; color: #0f1213; }
+  .visual-section .subtitle { color: rgba(15,18,19,.48); }
+  .visual-grid { gap: clamp(2.5rem,5vw,5rem); }
+  .workflow-visual { position: relative; }
+  .workflow-visual::before { content: "IA + REVISIÓN EXPERTA"; position: absolute; z-index: 2; left: 1rem; top: 1rem; border-radius: 999px; padding: .55rem .8rem; background: rgba(15,18,19,.84); color: #f5f5f1; font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+  .workflow-visual img { width: 100%; height: auto; border-radius: 2rem; box-shadow: 0 34px 100px rgba(15,18,19,.18); }
+  .workflow-copy ul, .fit-card ul { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-top: 1.25rem; }
+  .workflow-copy li, .fit-card li { position: relative; padding-left: 1.35rem; color: rgba(15,18,19,.72); line-height: 1.66; }
+  .workflow-copy li::before, .fit-card li::before { content: ""; position: absolute; left: 0; top: .7em; width: .45rem; height: .45rem; border-radius: 999px; background: #69d254; }
+  .use-case-section { background: #edf4ea; }
+  .use-case-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .use-case-grid article { min-height: 12rem; transition: transform .25s ease, box-shadow .25s ease; }
+  .use-case-grid article:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(15,18,19,.08); }
+  .service-keyword { display: block; color: #4aa63c; font-size: .72rem; font-weight: 800; letter-spacing: .1em; margin-bottom: 1rem; }
+  .mid-page-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: #0f1213; color: #f5f5f1; }
+  .mid-page-cta p { margin: 0; font-weight: 650; }
+  .practice-section { background: #f5f5f1; }
+  .practice-section .subtitle { color: rgba(15,18,19,.48); }
+  .practice-section .section-description { margin-top: 1rem; }
+  .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .practice-grid span { border: 1px solid rgba(15,18,19,.1); border-radius: 1rem; background: #fff; padding: 1rem 1.1rem; font-weight: 650; color: rgba(15,18,19,.78); }
+  .pipeline-section { min-height: 760px; position: relative; display: flex; align-items: flex-end; overflow: hidden; background: #0f1213; color: #f5f5f1; }
+  .pipeline-image { position: absolute; inset: 0; }
+  .pipeline-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .pipeline-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,14,23,.94) 0%, rgba(7,14,23,.6) 42%, rgba(7,14,23,.06) 78%), linear-gradient(0deg, rgba(7,14,23,.85), transparent 55%); }
+  .pipeline-copy { position: relative; z-index: 2; padding-bottom: clamp(4rem,7vw,6rem); margin-left: max(0px, calc((100vw - 1240px)/2)); max-width: min(46rem, 54vw); }
+  .pipeline-copy .subtitle { color: #aee8a0; }
+  .pipeline-copy p { max-width: 42rem; color: rgba(245,245,241,.76); line-height: 1.75; margin-top: 1rem; }
+  .pipeline-steps { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+  .pipeline-steps span { padding: .65rem .85rem; border: 1px solid rgba(245,245,241,.2); border-radius: 999px; background: rgba(7,14,23,.52); font-size: .76rem; letter-spacing: .04em; }
+  .comparison-section .section-header { max-width: 900px; }
+  .comparison-table { border: 1px solid rgba(255,255,255,.12); border-radius: 1.5rem; overflow: hidden; background: rgba(255,255,255,.035); }
+  .table-head, .table-row { display: grid; grid-template-columns: .9fr 1.1fr 1.4fr; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .table-head { color: #69d254; font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; }
+  .table-row:last-child { border-bottom: 0; }
+  .table-row span:first-child { font-weight: 700; color: #f5f5f1; }
+  .table-row span { color: rgba(255,255,255,.68); line-height: 1.6; }
+  .seo-section, .fit-section { background: #edf4ea; }
+  .supporting-link { margin-top: 1.2rem; border: 1px solid rgba(15,18,19,.1); border-radius: 1.2rem; background: #f5f5f1; padding: 1.1rem; }
+  .supporting-link p { margin: 0 0 .6rem; font-weight: 700; color: #0f1213; }
+  .supporting-link ul { display: grid; gap: .45rem; padding-left: 1rem; }
+  .supporting-link a { color: #0f1213; text-decoration: underline; text-decoration-color: rgba(105,210,84,.8); text-underline-offset: .18em; }
+  .process-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
+  .process-grid span { display: inline-flex; align-items: center; justify-content: center; width: 2.15rem; height: 2.15rem; border-radius: 999px; background: #69d254; color: #0f1213; font-weight: 800; margin-bottom: 1rem; }
+  .fit-grid { align-items: stretch; }
+  .fit-card { border: 1px solid rgba(15,18,19,.1); border-radius: 1.5rem; padding: clamp(1.5rem,4vw,2.2rem); background: #fff; min-height: 100%; }
+  .fit-card.muted { background: #171b1c; color: #f5f5f1; border-color: rgba(255,255,255,.1); }
+  .fit-card h2 { font-size: clamp(2.1rem,4vw,3.4rem); }
+  .fit-card.muted li { color: rgba(255,255,255,.66); }
+  .fit-card.muted li::before { background: rgba(255,255,255,.28); }
+  .audit-section { background: #0f1213; color: #f5f5f1; }
+  .audit-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .audit-grid article { border: 1px solid rgba(255,255,255,.12); border-radius: 1.25rem; background: rgba(255,255,255,.045); padding: 1.3rem; }
+  .audit-grid h3 { font-family: var(--font-body); font-size: 1.05rem; margin-bottom: .65rem; }
+  .audit-grid p { color: rgba(245,245,241,.66); line-height: 1.65; font-size: .92rem; }
+  .audit-action { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.5rem; padding: 1.25rem; border-radius: 1.25rem; background: #edf4ea; color: #0f1213; }
+  .audit-action p { max-width: 44rem; margin: 0; line-height: 1.65; }
+  .faq-section, .law-final-cta { background: #f5f5f1; color: #0f1213; }
+  .faq-list { display: grid; gap: .75rem; }
+  details { border: 1px solid rgba(15,18,19,.1); border-radius: 1.1rem; background: #fff; padding: 1rem 1.15rem; }
+  summary { cursor: pointer; font-weight: 700; color: #0f1213; }
+  details p { color: rgba(15,18,19,.68); line-height: 1.7; margin-top: .8rem; }
+  .law-final-cta { padding: 7rem 0; }
+  .final-panel { border-radius: 2rem; background: #0f1213; color: #f5f5f1; padding: clamp(2.2rem,6vw,4.5rem); text-align: center; box-shadow: 0 28px 90px rgba(15,18,19,.18); }
+  .final-panel p { max-width: 48rem; margin: 1rem auto 1.5rem; color: rgba(255,255,255,.72); line-height: 1.75; }
+  .final-panel .subtitle { color: rgba(255,255,255,.55); }
+  @media (max-width: 1080px) { .process-grid { grid-template-columns: repeat(3,1fr); } .hero-copy { max-width: 62vw; } }
+  @media (max-width: 980px) {
+    .hero-grid, .two-column, .visual-grid, .fit-grid, .faq-grid { grid-template-columns: 1fr; }
+    .system-grid, .pain-grid, .use-case-grid, .process-grid { grid-template-columns: 1fr 1fr; }
+    .law-hero { min-height: 900px; }
+    .hero-copy { max-width: 78vw; }
+    .law-hero::after { background: linear-gradient(90deg, rgba(5,10,14,.98) 0%, rgba(5,10,14,.82) 55%, rgba(5,10,14,.24) 100%), linear-gradient(0deg, rgba(5,10,14,.65), transparent 45%); }
+    .table-head { display: none; }
+    .table-row { grid-template-columns: 1fr; }
+    .table-row span:first-child { color: #69d254; }
+    .pipeline-copy { margin-left: 0; max-width: 68vw; }
+  }
+  @media (max-width: 640px) {
+    .law-page .section { padding: 5.25rem 0; }
+    .law-hero { min-height: 0; display: block; overflow: visible; background: #0f1213; }
+    .law-hero::after { display: none; }
+    .hero-grid { display: flex; flex-direction: column; width: 100%; gap: 0; }
+    .hero-visual { position: relative; inset: auto; order: 1; width: 100%; height: 460px; opacity: 1 !important; transform: none !important; }
+    .hero-visual::after { content: ""; position: absolute; inset: auto 0 0; height: 24%; background: linear-gradient(0deg, #0f1213 0%, rgba(15,18,19,0) 100%); pointer-events: none; }
+    .hero-visual img { object-position: 62% center; }
+    .hero-copy { order: 2; max-width: 100%; margin: 0; padding: 1.35rem 1rem 3.5rem; box-sizing: border-box; background: #0f1213; gap: 1rem; }
+    .hero-copy .animate-fade-up { opacity: 1 !important; transform: none !important; }
+    .hero-copy h1, .section-header h2, .workflow-copy h2, .fit-card h2, .faq-grid h2, .intent-section h2, .seo-section h2, .final-panel h2, .pipeline-copy h2 { font-size: clamp(2.35rem,12.2vw,3.5rem); }
+    .hero-description { font-size: .98rem; line-height: 1.65; }
+    .outcome-row { display: none; }
+    .system-grid, .pain-grid, .use-case-grid, .process-grid, .audit-grid { grid-template-columns: 1fr; padding-left: 0; padding-right: 0; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .mid-page-cta, .audit-action { align-items: flex-start; flex-direction: column; }
+    .system-stage { border-radius: 1.35rem; }
+    .system-stage img { aspect-ratio: 4/5; object-position: 68% center; }
+    .system-caption strong { max-width: 16rem; }
+    .pipeline-section { min-height: 820px; }
+    .pipeline-image img { object-position: 58% center; }
+    .pipeline-image::after { background: linear-gradient(0deg, rgba(7,14,23,.99) 0%, rgba(7,14,23,.9) 48%, rgba(7,14,23,.18) 100%); }
+    .pipeline-copy { max-width: 100%; padding: 0 1rem 3.5rem; box-sizing: border-box; }
+    .pipeline-copy p { font-size: .95rem; line-height: 1.65; }
+    .workflow-visual img { border-radius: 1.35rem; }
+  }
+</style>

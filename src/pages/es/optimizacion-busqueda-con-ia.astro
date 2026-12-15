@@ -1,0 +1,287 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import AiSearchStory from "../../components/AiSearchStory.astro";
+import Footer from "../../components/Footer.astro";
+import "../../styles/ai-search.css";
+
+const canonical = "https://markethink.ai/es/optimizacion-busqueda-con-ia/";
+const alternates = [
+  { lang: "en", href: "https://markethink.ai/ai-search-optimization/" },
+  { lang: "es", href: canonical },
+  { lang: "x-default", href: "https://markethink.ai/ai-search-optimization/" },
+];
+const platforms = [
+  ["openai", "ChatGPT"], ["google", "AI Overviews"], ["gemini", "Gemini"], ["perplexity", "Perplexity"],
+];
+const examples = [
+  {
+    label: "Nuestro sitio", query: "¿Puedo contratar a Markethink solo para búsqueda con IA?",
+    evidence: ["Revisión experta", "Servicio independiente de búsqueda con IA", "Entregables de la auditoría"],
+    source: "Inicio", other: "Esta página",
+    before: "Cada área aporta marketing útil por sí sola.",
+    edit: ["Puedes contratar a Markethink solo para ", "búsqueda con IA.", " Empieza con una auditoría de visibilidad y elige quién aplica los cambios."],
+  },
+  {
+    label: "Servicios", query: "¿Quién instala persianas motorizadas en condominios de Brickell?",
+    evidence: ["Persianas a medida", "Zona de servicio Brickell", "Persianas motorizadas"],
+    source: "Página de servicio", other: "Galería de proyectos",
+    before: "Cortinas y persianas a medida para hogares en el sur de Florida.",
+    edit: ["Medimos e instalamos persianas motorizadas en ", "condominios de Brickell.", " Solicita una medición a domicilio."],
+  },
+  {
+    label: "Ecommerce", query: "¿Qué maleta de mano cabe en el límite de 40 x 30 x 20 cm de mi aerolínea?",
+    evidence: ["Capacidad de la maleta", "Medidas empacada", "Fotos bajo el asiento"],
+    source: "Página de producto", other: "Guía de tallas",
+    before: "Nuestra maleta compacta de 18 litros está diseñada para viajar.",
+    edit: ["Nuestra maleta de 18 litros mide ", "38 x 28 x 18 cm empacada.", " Cumple con el límite de 40 x 30 x 20 cm."],
+  },
+  {
+    label: "B2B", query: "¿Qué herramientas de nómina soportan equipos por hora en dos estados?",
+    evidence: ["Nómina por hora", "Estados cubiertos", "Configuración multiestado"],
+    source: "Vista general del producto", other: "Centro de ayuda",
+    before: "Simplifica la nómina para tus empleados por hora.",
+    edit: ["Paga a equipos por hora en ", "Florida y Georgia", " juntos en una sola corrida de nómina."],
+  },
+];
+const questions = [
+  ["¿Puedo mantener mi equipo actual de marketing?", "Sí. Puedes contratarnos solo para la auditoría, dejar que tu equipo implemente las recomendaciones o pedirnos que apliquemos y monitoreemos los cambios que apruebes."],
+  ["¿En qué se diferencia esto del SEO?", "El SEO ayuda a que personas y buscadores encuentren y comprendan tus páginas. Construimos sobre esa base probando preguntas reales de compradores en búsqueda con IA, revisando las fuentes detrás de cada respuesta y verificando si describen tu negocio con precisión."],
+  ["¿Pueden garantizar una recomendación?", "No. Las respuestas cambian según la redacción, ubicación, fecha y plataforma. Documentamos lo que observamos, guardamos las fuentes y repetimos las mismas preguntas para que evalúes qué cambió."],
+  ["¿Cuánto cuesta?", "El precio depende de cuántos servicios, mercados y competidores quieras cubrir. Un experto en marketing confirmará alcance y cotización antes de que decidas. El seguimiento continuo es opcional."],
+];
+const service = {
+  "@type": "Service", name: "Optimización para búsqueda con IA",
+  url: canonical,
+  description: "Auditoría independiente de visibilidad en IA, investigación de preguntas de compradores y mejoras opcionales del sitio web gestionadas por Markethink.",
+};
+---
+<Layout
+  title="Optimización para búsqueda con IA (AIO) y auditorías de visibilidad | Markethink"
+  description="Descubre cuándo la IA recomienda tu negocio, quién más aparece y qué páginas mejorar. Solicita una auditoría independiente de visibilidad en IA con Markethink."
+  canonical={canonical}
+  lang="es"
+  alternates={alternates}
+  structuredData={service}
+  image="/images/ai-search/cover.webp"
+  imageAlt="Optimización para búsqueda con IA de Markethink. ¿La IA recomienda tu negocio?"
+  imageWidth={1200} imageHeight={630}
+  includeSiteEntities
+>
+  <a class="aio-skip" href="#main">Saltar al contenido</a>
+  <header class="aio-site-header">
+    <Navbar lang="es" ctaLabel="Solicitar auditoría" ctaHref="#audit" alternatePath="/ai-search-optimization/" />
+  </header>
+  <div class="aio">
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="bound intro">
+          <div class="pitch">
+            <p class="tag"><span class="signal"></span>Optimización para búsqueda con IA</p>
+            <h1 id="headline">¿La IA recomienda <em>tu negocio?</em></h1>
+            <p class="lead">Nuestros expertos revisan a qué competidores nombra la IA, analizan las fuentes que cita y te ayudan a cerrar las brechas en tu sitio web.</p>
+            <form class="start" id="start" hidden>
+              <input aria-label="Sitio web de tu negocio" placeholder="tunegocio.com" inputmode="url" autocomplete="url" required pattern=".*[^ ].*" />
+              <button class="pill" type="submit">Solicitar auditoría <span aria-hidden="true">→</span></button>
+            </form>
+            <noscript><a class="pill" href="#audit">Solicitar auditoría de visibilidad en IA →</a></noscript>
+            <p class="aside">Conserva tu equipo actual de marketing. Contrátanos solo para búsqueda con IA.</p>
+          </div>
+
+          <div class="report">
+            <div class="switcher" role="group" aria-label="Explorar auditorías de ejemplo" hidden>
+              {examples.map(({label},i) => <button aria-pressed={i===0 ? "true" : "false"}>{label}</button>)}
+            </div>
+            <div class="scenarios" aria-live="polite">
+              {examples.map((item,i) => (
+                <div class="scenario" hidden={i !== 0}>
+                  <div class="query">
+                    <svg width="26" height="26" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M12 2C13 10 15 13 24 15C15 16 13 19 12 27C10 19 8 16 0 15C8 13 10 10 12 2M23 0Q23 5 28 5Q23 6 23 11Q22 6 17 5Q22 5 23 0"/></svg>
+                    <span>{item.query}</span>
+                    <button class="replay" type="button" aria-label="Repetir auditoría de ejemplo" title="Repetir auditoría de ejemplo" hidden>
+                      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="18" cy="18" r="16.5" pathLength="1" stroke-width="1.5" />
+                        <path d="M11 11.5v5h5 M11.5 16a7 7 0 1 1 .6 5.5" stroke-width="1.8" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="paper">
+                    <div class="tools"><span class="tag">Auditoría de ejemplo</span><span class="fiction">{i === 0 ? "Páginas reales de Markethink" : "Comparación ficticia"}</span></div>
+                    <div class="comparison">
+                      <table>
+                        <thead><tr><th>Evidencia publicada</th><th>{i === 0 ? "Original" : "Tu sitio"}</th><th>{i === 0 ? "Revisada" : "Competidor"}</th></tr></thead>
+                        <tbody>
+                          {item.evidence.map((detail, row) => <tr>
+                            <th scope="row">{detail}</th>
+                            <td><span class:list={["indicator", { missing: row !== 0 }]}>{row === 0 ? "Sí" : "Falta"}</span></td>
+                            <td><span class="indicator">Sí</span></td>
+                          </tr>)}
+                          <tr class="sources"><th scope="row">Página revisada</th><td>{item.source}</td><td>{item.other}</td></tr>
+                        </tbody>
+                      </table>
+                      <div class="copy-change">
+                        <p class="draft"><b>Texto original</b> {item.before}</p>
+                        <p class="fix"><b>Edición sugerida</b> {item.edit[0]}<mark>{item.edit[1]}</mark>{item.edit[2]}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="engines" aria-label="Plataformas de búsqueda que revisamos">
+        <div class="bound">
+          <span class="tag">Dónde revisamos</span>
+          {platforms.map(([name,label]) => <span class="engine"><img src={`/images/ai-search/${name}.svg`} alt={name === "google" ? "Google" : ""} width="29" height="29" />{label}</span>)}
+        </div>
+      </section>
+      <AiSearchStory lang="es" />
+      <section class="bound process" id="process">
+        <div>
+          <p class="tag"><span class="signal"></span>Cómo funciona</p>
+          <h2>De la pregunta del comprador <em>a una mejor respuesta.</em></h2>
+          <a class="text-link" href="/es/estrategia-seo-y-busqueda-con-ia/">Explora nuestra propia estrategia de búsqueda ↗</a>
+        </div>
+        <ol>
+          <li>
+            <div class="delivery">Respuestas fechadas
+              <span class="stamps" aria-hidden="true">
+                {platforms.map(([name],i) => <img width="30" height="30" src={`/images/ai-search/${name}.svg`} alt="" style={`--order:${i}`} />)}
+              </span>
+            </div>
+            <h3>Descubre quién entra en la lista corta</h3>
+            <p>Revisamos tu negocio, mercados y ofertas. Luego probamos preguntas reales de compradores en plataformas de IA. Recibes respuestas fechadas, los competidores mencionados y enlaces a las fuentes cuando están disponibles.</p>
+          </li>
+          <li>
+            <div class="delivery">Cambios prioritarios
+              <svg viewBox="0 0 84 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+                <path opacity=".35" d="M4 6H78M4 17H61M4 28H69" stroke-width="3"/>
+                <path class="trace" pathLength="1" d="M5 18L59 16" stroke-width="9" stroke="#84ce45" style="mix-blend-mode:multiply"/>
+              </svg>
+            </div>
+            <h3>Sabe qué página cambiar primero</h3>
+            <p>Comparamos tus páginas, perfiles y menciones externas con lo que un comprador encuentra sobre tus competidores. Tu auditoría incluye una lista priorizada de ajustes y textos de ejemplo listos para usar.</p>
+          </li>
+          <li>
+            <div class="delivery">Verificaciones de seguimiento
+              <svg viewBox="0 0 84 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 16H50" stroke-dasharray="2 5" opacity=".6"/>
+                <circle cx="66" cy="17" r="15" opacity=".4"/>
+                <path class="trace" pathLength="1" d="M58 17l6 6 10-12" stroke-width="3"/>
+              </svg>
+            </div>
+            <h3>Vuelve a verificar tras las ediciones</h3>
+            <p>Repite las mismas preguntas para comparar respuestas y fuentes a lo largo del tiempo. Si eliges acompañamiento continuo, aplicamos los cambios aprobados y medimos consultas aparte de las menciones en IA.</p>
+          </li>
+        </ol>
+      </section>
+      <div class="band" id="audit">
+        <section class="bound intake" aria-labelledby="audit-title">
+          <div>
+            <p class="tag"><span class="signal"></span>Auditoría de visibilidad en IA</p>
+            <h2 id="audit-title">¿Quién aparece <em>en tu mercado?</em></h2>
+            <p class="lead">Comparte tu sitio web y la pregunta que quieres investigar. Un experto en marketing te escribirá para confirmar alcance y precio antes de empezar.</p>
+            <p class="aside">No requiere contrato de marketing completo.</p>
+          </div>
+          <form name="markethink-marketing-system-audit" method="POST" action="/es/optimizacion-busqueda-con-ia/gracias/"
+            data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="markethink-marketing-system-audit" />
+            <input type="hidden" name="source" value="es-ai-search-optimization" />
+            <label hidden>Dejar vacío <input name="bot-field" tabindex="-1" /></label>
+            <label>Sitio web del negocio<input name="company_or_website" type="text" inputmode="url" autocomplete="url" placeholder="tunegocio.com" required pattern=".*[^ ].*" /></label>
+            <label>Correo de trabajo<input name="email" type="email" autocomplete="email" placeholder="tu@tunegocio.com" required /></label>
+            <label>¿Qué deberíamos investigar? <span>(opcional)</span>
+              <textarea name="marketing_bottleneck" rows="2" placeholder="Un producto, mercado, pregunta de clientes o competidor"></textarea>
+            </label>
+            <div class="captcha" data-netlify-recaptcha="true"></div>
+            <button class="pill" type="submit">Solicitar auditoría de visibilidad en IA <span aria-hidden="true">→</span></button>
+            <small>Usaremos tus datos para responder a esta solicitud. <a href="/es/privacidad/">Política de privacidad</a></small>
+          </form>
+        </section>
+      </div>
+      <section class="bound faq" id="faq">
+        <div>
+          <p class="tag"><span class="signal"></span>Preguntas frecuentes</p>
+          <h2>Antes de <em>empezar.</em></h2>
+          <a class="text-link" href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">Prueba la autoevaluación en nuestra guía ↗</a>
+        </div>
+        <div>
+          {questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+          <a class="pill" href="#audit">Solicitar auditoría <span aria-hidden="true">↑</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Footer lang="es" />
+</Layout>
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const switcher = document.querySelector<HTMLElement>(".aio .switcher")!;
+  const scenarios = document.querySelectorAll<HTMLElement>(".aio .scenario");
+  const buttons = switcher.querySelectorAll("button");
+  let comparison = scenarios[0].querySelector<HTMLElement>(".comparison")!;
+  let autoplay: number | undefined;
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target !== comparison) continue;
+      clearTimeout(autoplay);
+      comparison.classList.toggle("paused", !entry.isIntersecting);
+      if (comparison.classList.contains("waiting") && entry.intersectionRatio >= .98) {
+        autoplay = window.setTimeout(() => play(scenarios[0]), 300);
+      }
+    }
+  }, { rootMargin: "-82px 0px 0px", threshold: [0, .98] });
+
+  function play(panel: HTMLElement) {
+    clearTimeout(autoplay);
+    visibility.unobserve(comparison);
+    comparison.classList.remove("waiting", "playing", "paused");
+    if (reducedMotion.matches) return;
+    comparison = panel.querySelector<HTMLElement>(".comparison")!;
+    void comparison.offsetWidth;
+    comparison.classList.add("playing");
+    visibility.observe(comparison);
+  }
+  if (!reducedMotion.matches && comparison.offsetHeight + 82 <= innerHeight) {
+    comparison.classList.add("waiting");
+    visibility.observe(comparison);
+  }
+  addEventListener("resize", () => {
+    if (comparison.classList.contains("waiting") && comparison.offsetHeight + 82 > innerHeight) {
+      clearTimeout(autoplay);
+      visibility.disconnect();
+      comparison.classList.remove("waiting", "paused");
+    }
+  });
+  reducedMotion.addEventListener("change", () => {
+    clearTimeout(autoplay);
+    visibility.disconnect();
+    comparison.classList.remove("playing", "waiting", "paused");
+  });
+  scenarios.forEach(panel => {
+    const replay = panel.querySelector<HTMLButtonElement>(".replay")!;
+    replay.addEventListener("click", () => play(panel));
+    replay.hidden = false;
+  });
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((other, i) => other.setAttribute("aria-pressed", String(i === index)));
+    scenarios.forEach((panel, i) => panel.hidden = i !== index);
+    play(scenarios[index]);
+  }));
+  switcher.hidden = false;
+
+  const start = document.querySelector<HTMLFormElement>("#start")!;
+  const site = document.querySelector<HTMLInputElement>('#audit [name="company_or_website"]')!;
+  const domain = start.querySelector("input")!;
+  domain.addEventListener("input", () => site.value = domain.value.trim());
+  site.addEventListener("input", () => domain.value = site.value);
+  start.addEventListener("submit", (event) => {
+    event.preventDefault();
+    site.value = domain.value.trim();
+    document.querySelector("#audit")!.scrollIntoView({ block: "center" });
+    document.querySelector<HTMLInputElement>('#audit [name="email"]')!.focus({preventScroll:true});
+  });
+  start.hidden = false;
+</script>

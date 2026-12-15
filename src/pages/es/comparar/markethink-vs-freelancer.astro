@@ -1,0 +1,249 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Footer from "../../../components/Footer.astro";
+
+const title = "Markethink vs. un especialista freelance en marketing: ¿cuál conviene?";
+const description = "Comparación directa entre Markethink y un freelancer de marketing: constancia, revisión, canales, velocidad, costo mensual y propiedad, más cuándo gana un freelancer.";
+const canonical = "https://markethink.ai/es/comparar/markethink-vs-freelancer/";
+const alternates = [
+  { lang: "en", href: "https://markethink.ai/compare/markethink-vs-freelancer/" },
+  { lang: "es", href: canonical },
+  { lang: "x-default", href: "https://markethink.ai/compare/markethink-vs-freelancer/" },
+];
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": `${canonical}#article`,
+      "headline": "Markethink frente a contratar a un freelancer de marketing",
+      "description": description,
+      "url": canonical,
+      "mainEntityOfPage": canonical,
+      "inLanguage": "es",
+      "datePublished": "2026-11-23",
+      "dateModified": "2026-12-14",
+      "image": "https://markethink.ai/images/hero-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+        "name": "Santiago Sosa",
+        "jobTitle": "Fundador",
+        "url": "https://markethink.ai/es/autores/santiago-sosa/"
+      },
+      "publisher": { "@id": "https://markethink.ai/#organization" },
+      "about": [
+        { "@id": "https://markethink.ai/#organization" },
+        { "@type": "Thing", "name": "Freelancer de marketing" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar un freelancer y Markethink al mismo tiempo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Una combinación común es un freelancer para diseño puntual o video, y Markethink para las publicaciones, correos y páginas semanales que siguen después."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Markethink es una persona o un software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ambos. Un empleado de marketing con IA asignado hace el trabajo diario y expertos en marketing de Markethink lo revisan antes de que salga. Nuestro fundador, Santiago Sosa, dirige marketing para empresas desde 2004."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Markethink trabaja en español?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Markethink trabaja en inglés y español para empresas en Estados Unidos, Canadá y América Latina."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si no me gusta una entrega?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Di que no y explica por qué en lenguaje cotidiano. El trabajo se corrige y ese aprendizaje se recuerda para la siguiente vez."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://markethink.ai/es/" },
+        { "@type": "ListItem", "position": 2, "name": "Markethink vs. freelancer", "item": canonical }
+      ]
+    }
+  ]
+};
+const contents = [
+  { label: "¿Cuál es la diferencia principal entre Markethink y un freelancer?", id: "diferencia-principal" },
+  { label: "¿Cuál es más constante semana tras semana?", id: "constancia" },
+  { label: "¿Quién revisa el trabajo antes de que salga?", id: "quien-revisa" },
+  { label: "¿Cuál cubre más canales?", id: "canales" },
+  { label: "¿Cuál es más rápido?", id: "velocidad" },
+  { label: "¿Cuál cuesta menos al mes?", id: "costo-mensual" },
+  { label: "¿Quién es dueño del trabajo y de las cuentas?", id: "propiedad" },
+  { label: "¿Cuándo es mejor opción un freelancer?", id: "cuando-freelancer" },
+  { label: "Preguntas frecuentes", id: "faq" },
+  { label: "Prueba el ritmo semanal", id: "siguiente-paso" }
+];
+const bodyHtml = `<p>Markethink es un equipo de marketing con IA para pequeñas empresas: un empleado de marketing con IA asignado realiza el trabajo cada semana y expertos en marketing lo revisan antes de que salga al público. Así se compara punto por punto frente a contratar a un freelancer.</p>
+<div class="table-scroll" role="region" aria-label="Tabla comparativa" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Freelancer de marketing</th>
+<th scope="col">Markethink</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ideal para</td>
+<td>Un proyecto claro con fecha de cierre</td>
+<td>Marketing semanal constante en varios canales</td>
+</tr>
+<tr>
+<td>Constancia</td>
+<td>Depende de la agenda de una persona</td>
+<td>Un plan semanal que sigue en marcha</td>
+</tr>
+<tr>
+<td>Revisión antes de salir</td>
+<td>Lo revisas tú</td>
+<td>Expertos en marketing revisan primero; tú apruebas publicaciones</td>
+</tr>
+<tr>
+<td>Canales cubiertos</td>
+<td>Por lo general una o dos especialidades</td>
+<td>Redes sociales, SEO y blog, correo saliente, boletines, informes y actualizaciones web</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Depende de su lista de pendientes</td>
+<td>Ajustes desde tu chat, muchas veces el mismo día (ejemplos abajo)</td>
+</tr>
+<tr>
+<td>Costo mensual</td>
+<td>Varía por persona y alcance; sin cifra pública fija</td>
+<td>Desde $1,000 USD/mes</td>
+</tr>
+<tr>
+<td>Propiedad del trabajo</td>
+<td>Debe pactarse por escrito</td>
+<td>Tus cuentas y tu sitio web permanecen a tu nombre</td>
+</tr>
+<tr>
+<td>Idiomas</td>
+<td>Depende de la persona</td>
+<td>Inglés y español</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="diferencia-principal">¿Cuál es la diferencia principal entre Markethink y un freelancer?</h2>
+<p>Un freelancer es una persona que vende su especialidad y su tiempo. Markethink es un equipo: un empleado de marketing con IA ejecuta el trabajo semanal y expertos en marketing lo revisan antes de que llegue a ti. Con un freelancer gestionas y revisas todo tú mismo; con Markethink la revisión experta viene incluida.</p>
+<p>Ambos modelos pueden funcionar bien. La pregunta es si necesitas un especialista para un proyecto concreto o un ritmo de marketing estable que no dependa de una sola persona.</p>
+<h2 id="constancia">¿Cuál es más constante semana tras semana?</h2>
+<p>Markethink está construido para la constancia: tu sistema trabaja sobre un plan semanal y no sale de vacaciones, no se satura con un cliente más grande ni cambia de empleo. Un buen freelancer también puede ser muy cumplido, pero el ritmo se frena cuando enferma, se llena de trabajo o decide moverse, obligándote a empezar de nuevo con alguien más.</p>
+<p>La constancia pesa más en las tareas que solo rinden cuando se sostienen: redes sociales, correos de seguimiento, boletines y páginas de SEO.</p>
+<h2 id="quien-revisa">¿Quién revisa el trabajo antes de que salga?</h2>
+<p>Con un freelancer, casi siempre el revisor eres tú. Con Markethink, expertos en marketing revisan cada pieza orientada a clientes contra nuestro estándar de calidad antes de enviártela, y las publicaciones esperan tu aprobación. Tienes dos filtros en lugar de uno y solo revisas trabajo listo.</p>
+<p>Cuando algo no convence, lo dices con tus palabras en tu chat. El sistema ajusta la pieza y guarda esa corrección para la siguiente vez. En cuentas multimarca, por ejemplo, el dueño revisa las publicaciones de dos marcas en una sola página compartida y nada sale sin su visto bueno.</p>
+<h2 id="canales">¿Cuál cubre más canales?</h2>
+<p>Markethink cubre varios canales con un solo punto de contacto: redes sociales, SEO y visibilidad en búsqueda con IA, artículos de blog, correos de contacto, boletines, presentaciones, informes y actualizaciones del sitio web. La mayoría de los freelancers se especializan en uno o dos canales, por lo que abarcar varios implica contratar y coordinar a varias personas.</p>
+<p>Si solo necesitas un canal ejecutado al máximo detalle, un freelancer especialista puede ser la mejor elección.</p>
+<h2 id="velocidad">¿Cuál es más rápido?</h2>
+<p>Markethink suele ser más ágil en trabajo recurrente y rondas de cambios porque el sistema trabaja directo en tu flujo y muchas ediciones salen el mismo día. Los freelancers avanzan según su fila de proyectos, por lo que el tiempo depende de su carga. Para una pieza creativa compleja, esperar a un especialista experto puede valer la pena.</p>
+<p>Dos ejemplos anonimizados de entregas reales:</p>
+<ul>
+<li><strong>Agencia web en Ontario, Canadá:</strong> necesitaba una propuesta de 15 diapositivas el mismo día. Su equipo asignado en Markethink la armó como presentación web en vivo y aplicó unas 15 rondas de cambios en una sola tarde para entregarla ese mismo día.</li>
+<li><strong>Constructora residencial en el sur de Florida:</strong> pidió reactivar reuniones un martes. Su flujo de prospección envió correos personalizados a contactos cálidos esa misma noche y las respuestas interesadas llegaron al dueño en cuestión de minutos.</li>
+</ul>
+<h2 id="costo-mensual">¿Cuál cuesta menos al mes?</h2>
+<p>Los planes de Markethink comienzan en $1,000 USD al mes para trabajo semanal continuo. Las tarifas de un freelancer varían demasiado por país, experiencia y alcance para dar una cifra única, así que compara cotizaciones para exactamente las mismas entregas en el mismo periodo y suma las horas que dedicas a dar contexto y revisar.</p>
+<p>Una forma sencilla de comparar: anota qué debe salir cada mes (por ejemplo, 12 publicaciones, 2 artículos, 1 boletín y correos semanales de seguimiento), pide cotización a un freelancer y compáralo con un plan de Markethink desde $1,000 USD al mes. En ambos casos la inversión en anuncios va aparte.</p>
+<h2 id="propiedad">¿Quién es dueño del trabajo y de las cuentas?</h2>
+<p>En cualquiera de los dos modelos debes conservar la propiedad de tus cuentas, tu sitio web y todo lo publicado. Markethink trabaja dentro de tus propias cuentas con el acceso que autorizas, así que tus publicaciones, páginas y listas siguen siendo tuyas. Con un freelancer, deja por escrito antes de empezar quién es dueño de los archivos, diseños y accesos.</p>
+<h2 id="cuando-freelancer">¿Cuándo es mejor opción un freelancer?</h2>
+<p>Un freelancer es mejor opción cuando tienes un proyecto con fin definido, como un sitio web nuevo, una identidad visual o un video; cuando necesitas una especialidad muy profunda como pauta avanzada o animación; o cuando ya tienes a alguien interno que dirige y revisa su trabajo.</p>
+<p>Preferimos decírtelo con franqueza antes que venderte algo que no encaja. Muchos dueños usan ambos: un freelancer para creatividad puntual y Markethink para el marketing semanal constante después. Para una vista más amplia, lee <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">alternativas a una agencia de marketing</a>.</p>
+<h2 id="faq">Preguntas frecuentes</h2>
+<details><summary>¿Puedo usar un freelancer y Markethink al mismo tiempo?</summary><p>Sí. Una combinación habitual es un freelancer para diseño puntual o video y Markethink para las publicaciones, correos y páginas semanales que siguen después.</p></details>
+<details><summary>¿Markethink es una persona o un software?</summary><p>Ambos. Un empleado de marketing con IA asignado hace el trabajo diario y expertos en marketing de Markethink lo revisan antes de salir. Nuestro fundador, Santiago Sosa, dirige marketing para empresas desde 2004.</p></details>
+<details><summary>¿Markethink trabaja en español?</summary><p>Sí. Markethink trabaja en inglés y español para empresas en Estados Unidos, Canadá y América Latina.</p></details>
+<details><summary>¿Qué pasa si no me gusta una entrega?</summary><p>Di que no y explica por qué con tus palabras. El trabajo se corrige y esa preferencia queda guardada para la siguiente vez.</p></details>
+<h2 id="siguiente-paso">Prueba el ritmo semanal</h2>
+<p>Mira qué haría Markethink por tu negocio en la primera semana y decide con claridad. <a href="/es/solicitar-demo/">Solicitar una demo</a></p>
+<hr />
+<p><strong>Sobre el autor:</strong> Santiago Sosa fundó Markethink en 2026 en Miami. Dirige operaciones de marketing digital desde 2004 y fue director de marketing en un bufete de abogados de 2010 a 2017. <a href="/es/autores/santiago-sosa/">Más sobre Santiago</a></p>`;
+---
+
+<Layout title={title} description={description} canonical={canonical} image="/images/hero-image.png" type="article" lang="es" alternates={alternates} includeSiteEntities={true}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <Navbar lang="es" alternatePath="/compare/markethink-vs-freelancer/" />
+  <main class="article-page">
+    <article>
+      <header class="article-hero">
+        <div class="container article-hero-copy">
+          <h1>Markethink frente a contratar a un freelancer de marketing</h1>
+          <p class="article-meta">Por Santiago Sosa, Fundador · Actualizado el 14 de diciembre de 2026</p>
+          <p class="article-excerpt">Un especialista freelance suele ser mejor opción para un proyecto bien acotado, como un logo, un sitio web o una campaña puntual. Markethink encaja cuando necesitas marketing ejecutado cada semana en varios canales: un sistema de marketing con IA hace el trabajo, expertos en marketing lo revisan y los planes empiezan en $1,000 USD al mes.</p>
+        </div>
+      </header>
+      <div class="container article-layout">
+        <aside class="article-sidebar" aria-label="En esta guía">
+          <nav class="sidebar-panel" aria-label="Contenido del artículo">
+            <p class="sidebar-label">En esta guía</p>
+            <ol>{contents.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}</ol>
+          </nav>
+        </aside>
+        <div class="article-content" set:html={bodyHtml} />
+      </div>
+    </article>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<style>
+  .article-page { background: #F5F5F1; color: #0F1213; }
+  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 2.7rem; background: #0F1213; color: #F5F5F1; }
+  .article-hero-copy { max-width: 58rem; }
+  .article-hero h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+  .article-meta { margin-top: 1.3rem; color: #B4B6B6; font-size: .85rem; }
+  .article-excerpt { max-width: 48rem; margin-top: 1.5rem; color: #F5F5F1; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
+  .article-layout { display: grid; grid-template-columns: minmax(13rem, 15rem) minmax(0, 44rem); gap: clamp(2.4rem, 5vw, 5rem); justify-content: center; padding-top: clamp(2.8rem, 5vw, 4.8rem); padding-bottom: 10rem; }
+  .article-sidebar { position: sticky; top: 6.5rem; }
+  .sidebar-panel { padding: 1.15rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .sidebar-label { margin-bottom: .9rem; font-size: .75rem; font-weight: 700; }
+  .sidebar-panel ol { display: grid; gap: .75rem; padding-left: 1rem; }
+  .sidebar-panel a { color: #0F1213; font-size: .8rem; line-height: 1.45; }
+  .article-content { max-width: 44rem; min-width: 0; }
+  .article-content :global(p), .article-content :global(li) { color: #0F1213; font-size: 1rem; line-height: 1.78; }
+  .article-content :global(p + p) { margin-top: 1.1rem; }
+  .article-content :global(h2) { margin: clamp(2.8rem, 5vw, 4.1rem) 0 1.15rem; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2.25rem, 4.3vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; scroll-margin-top: 6rem; }
+  .article-content :global(h2:first-child) { margin-top: 0; }
+  .article-content :global(a) { color: #0F1213; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .article-content :global(a:hover) { text-decoration-thickness: 2px; }
+  .article-content :global(ul), .article-content :global(ol) { display: grid; gap: .8rem; margin: 1.3rem 0; padding: 1.5rem 1.5rem 1.5rem 2.4rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .article-content :global(hr) { margin: 2rem 0; border: 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(.table-scroll) { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; }
+  .article-content :global(table) { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.6; }
+  .article-content :global(th), .article-content :global(td) { min-width: 9rem; padding: .9rem; border-bottom: 1px solid rgba(15,18,19,.14); vertical-align: top; text-align: left; }
+  .article-content :global(th) { background: #EDF4EA; font-weight: 700; }
+  .article-content :global(tr:last-child td) { border-bottom: 0; }
+  .article-content :global(details) { padding: 1.3rem 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(summary) { cursor: pointer; font-weight: 600; }
+  .article-content :global(details p) { margin-top: .8rem; }
+  .article-page :global(a:focus-visible), .article-content :global(summary:focus-visible), .article-content :global(.table-scroll:focus-visible) { outline: 2px solid #0F1213; outline-offset: 4px; }
+  @media (max-width: 991px) { .article-layout { grid-template-columns: minmax(0, 1fr); } .article-sidebar { position: static; order: 2; } .article-content { max-width: 46rem; } }
+  @media (max-width: 767px) { .article-hero { padding: 7.3rem 0 2.5rem; } .article-layout { gap: 2.4rem; padding-top: 2.6rem; } .article-hero h1 { font-size: clamp(2.5rem, 11vw, 3.45rem); } }
+</style>

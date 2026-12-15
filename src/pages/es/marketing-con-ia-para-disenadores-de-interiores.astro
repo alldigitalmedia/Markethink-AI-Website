@@ -1,0 +1,347 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const pageTitle = "Marketing para diseñadores de interiores, gestionado por expertos | Markethink";
+const pageDescription = "Marketing para estudios de diseño de interiores gestionado por expertos e impulsado por IA. Convierte tus proyectos en campañas, contenido, visibilidad en búsqueda, consultas y seguimiento.";
+const canonicalUrl = "https://markethink.ai/es/marketing-con-ia-para-disenadores-de-interiores/";
+const applyHref = "#apply";
+const alternates = [
+  { lang: "en", href: "https://markethink.ai/ai-marketing-for-interior-designers/" },
+  { lang: "es", href: canonicalUrl },
+  { lang: "x-default", href: "https://markethink.ai/ai-marketing-for-interior-designers/" },
+];
+
+const signals = ["Estudios de diseño de interiores", "Auditoría de marketing enfocada", "Evaluación selectiva de encaje"];
+
+const painPoints = [
+  ["Proyectos sobresalientes se quedan en carpetas", "Tu trabajo terminado debe convertirse en campañas, historias de portafolio, correos, publicaciones y seguimiento, en lugar de quedar archivado después de aprobar las fotos."],
+  ["El marketing vuelve a empezar cada semana", "Una persona pide textos para redes, otra pide anuncios y otra un boletín. El estudio pierde el hilo y la ejecución se detiene."],
+  ["Las consultas necesitan mejor seguimiento", "Un propietario, desarrollador o referido con buen perfil no debería quedarse en una hoja de cálculo sin contexto de campaña ni siguiente paso."],
+];
+
+const systemPieces = [
+  ["Memoria del estudio", "Tus servicios, ciudades, tipos de proyecto, tono, estética, aprobaciones y objeciones de clientes quedan ordenados para que cada pieza arranque con contexto."],
+  ["Planificación de campañas", "Convertimos una prioridad de crecimiento (proyectos residenciales completos, remodelaciones, asesorías o alianzas) en una ruta clara de campaña."],
+  ["Contenido y páginas de destino", "Fotografías de proyectos, decisiones de diseño, notas de proceso, preguntas frecuentes, correos, redes y páginas se construyen en conjunto para mantener coherencia."],
+  ["Ritmo de aprobaciones", "Las ediciones, preferencias visuales y ajustes de tono se registran para que cada ronda salga más fina en lugar de repetir los mismos comentarios."],
+  ["Seguimiento de consultas", "Notas de prospectos, borradores de respuesta, mensajes de seguimiento y proceso en CRM siguen conectados a la campaña que generó la conversación."],
+  ["Entregas semanales", "Cada semana tiene un bloque claro de trabajo para revisar, aprobar y publicar, no una lista dispersa de tareas sueltas."],
+];
+
+const auditIncludes = [
+  "Auditoría enfocada del sitio web actual de tu estudio, oferta, visuales de proyectos y ruta de consulta",
+  "Un enfoque de campaña para el servicio o tipo de proyecto que quieres atraer más",
+  "Plan inicial de contenido y página de destino construido a partir de tus proyectos reales",
+  "Recomendaciones específicas sobre las primeras piezas o cambios web prioritarios",
+  "Estructura sencilla de seguimiento para consultas, referidos y prospectos cálidos",
+  "Recomendación clara de siguiente paso si existe buen encaje",
+];
+
+const process = [
+  ["1", "Envía el contexto de tu estudio", "Compártenos tu sitio web, proyectos ideales, cuello de botella actual y qué quieres impulsar primero."],
+  ["2", "Elegimos un primer frente enfocado", "La auditoría es deliberadamente concreta: un estudio, una prioridad de crecimiento y una ruta de campaña."],
+  ["3", "Markethink organiza el sistema", "Estructuramos la campaña, preparamos trabajo revisable, registramos aprobaciones y definimos los siguientes pasos."],
+  ["4", "Tú decides si continuar", "Si la auditoría aporta claridad, trazamos el ritmo mensual adecuado. En cualquier caso te quedas con una recomendación útil."],
+];
+
+const faqs = [
+  { question: "¿Qué es el marketing con IA para diseñadores de interiores?", answer: "Significa combinar producción asistida por IA con el contexto exacto de tu estudio: servicios, fotografías de proyectos, voz de marca, reglas de aprobación, campañas, consultas y seguimiento. Markethink lo convierte en un sistema, no en herramientas desconectadas." },
+  { question: "¿Esto es solo para firmas grandes de diseño interior?", answer: "No. El mejor encaje es un estudio con proyectos reales, una oferta clara y el objetivo de comunicar con más constancia: desde un estudio boutique hasta una firma consolidada o de diseño y construcción." },
+  { question: "¿Qué incluye la auditoría enfocada?", answer: "Revisa la oferta del estudio, sitio web, visuales de proyectos, oportunidad de campaña y proceso de consultas. Identificamos el primer paso de mayor valor y recomendamos cómo avanzar. No incluye inversión en anuncios, rediseño total ni contenido ilimitado." },
+  { question: "¿Sirve para campañas de anuncios pagados?", answer: "Sí. La página y la primera campaña se preparan pensando tanto en tráfico pagado (mensaje coherente, oferta clara y solicitud directa) como en búsqueda orgánica." },
+  { question: "¿Markethink hará que nuestro estudio se vea genérico?", answer: "No. El objetivo central es aprender tu negocio y proteger el criterio visual, la voz, las aprobaciones y el perfil de cliente ideal del estudio." },
+  { question: "¿Qué ocurre después de solicitar la auditoría?", answer: "Revisamos tu estudio, oferta y principal cuello de botella. Si vemos buen encaje, te respondemos con el enfoque inicial recomendado y el siguiente paso." },
+];
+
+const structuredData = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para diseñadores de interiores", description: pageDescription, url: canonicalUrl, inLanguage: "es", publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "Service", name: "Marketing con IA para diseñadores de interiores", serviceType: "Sistema de marketing para estudios de diseño de interiores", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, description: "Markethink ayuda a los estudios de diseño de interiores a organizar campañas, crear piezas de marketing, gestionar aprobaciones y mejorar el seguimiento de consultas." },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" }, { "@type": "ListItem", position: 2, name: "Marketing con IA para diseñadores de interiores", item: canonicalUrl }] },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-interior-designers-hero.svg" canonical={canonicalUrl} lang="es" alternates={alternates} structuredData={structuredData}>
+  <Navbar lang="es" alternatePath="/ai-marketing-for-interior-designers/" />
+  <main class="interior-page">
+    <section class="interior-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="subtitle animate-fade-up">MARKETING CON IA PARA DISEÑADORES DE INTERIORES</p>
+          <h1 class="animate-fade-up">Marketing con IA para diseñadores de interiores, gestionado alrededor de tu estudio.</h1>
+          <p class="hero-description animate-fade-up">
+            Markethink convierte el trabajo de tus proyectos en campañas conectadas, contenido, mejoras web, aprobaciones, consultas y seguimiento. La IA respalda la producción; expertos en marketing dirigen el trabajo y protegen la estética y el punto de vista de tu estudio.
+          </p>
+          <div class="button-group animate-fade-up">
+            <a href={applyHref} class="button">Solicitar auditoría para tu estudio</a>
+            <a href="#system" class="button is-secondary">Ver qué incluye</a>
+          </div>
+          <div class="trust-row animate-fade-up" aria-label="Señales de la página">
+            {signals.map((signal) => <span>{signal}</span>)}
+          </div>
+        </div>
+        <div class="hero-visual animate-scale-in">
+          <img src="/images/ai-marketing-interior-designers-hero.svg" alt="Proyectos de diseño de interiores conectados a un sistema de marketing Markethink" width="1200" height="800" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green intent-section">
+      <div class="container two-column">
+        <div>
+          <p class="subtitle">EL PROBLEMA REAL</p>
+          <h2>Los estudios de diseño no necesitan más tareas aisladas de marketing.</h2>
+        </div>
+        <div class="rich-copy">
+          <p>
+            Un estudio sólido ya tiene el material: espacios terminados, decisiones de diseño, preguntas de clientes, notas de proceso, relaciones con proveedores, referidos y una mirada propia. El reto es que esos activos rara vez se convierten en un ritmo constante de marketing.
+          </p>
+          <p>
+            Ahí entra Markethink: convierte tus proyectos en campañas, páginas de destino claras, redes sociales, correos, seguimiento de consultas y memoria de aprobaciones para que el marketing avance sin perder el nivel de tu marca.
+          </p>
+        </div>
+      </div>
+      <div class="container pain-grid animate-stagger">
+        {painPoints.map(([title, copy]) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section dark" id="system">
+      <div class="container">
+        <div class="section-header text-center">
+          <p class="subtitle">QUÉ HACE MARKETHINK</p>
+          <h2>Un solo lugar para la campaña, la creatividad, las aprobaciones y el siguiente paso.</h2>
+          <p class="section-description dark-copy">
+            Menos activos dispersos, campañas más claras y un seguimiento conectado desde la primera consulta hasta la siguiente conversación comercial.
+          </p>
+        </div>
+        <div class="system-grid animate-stagger">
+          {systemPieces.map(([title, copy]) => (
+            <article class="system-card">
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section visual-section">
+      <div class="container visual-grid">
+        <div class="workflow-visual">
+          <img src="/images/ai-marketing-interior-designers-system.svg" alt="Flujo de Markethink que conecta archivos de proyectos, planificación de campañas, aprobaciones y seguimiento" width="1200" height="800" loading="lazy" />
+        </div>
+        <div class="workflow-copy">
+          <p class="subtitle">PENSADO PARA ANUNCIOS Y BÚSQUEDA</p>
+          <h2>La página responde al clic y le da al estudio una razón clara para aplicar.</h2>
+          <p>
+            El tráfico pagado exige una promesa concreta: una auditoría enfocada que identifique el primer paso de mayor valor. La búsqueda orgánica exige profundidad: qué implica el marketing con IA para estudios de diseño y por qué un sistema supera herramientas aisladas.
+          </p>
+          <ul>
+            <li>Coincidencia clara de mensaje para campañas dirigidas a estudios de diseño interior.</li>
+            <li>Secciones útiles para búsqueda orgánica sin lenguaje genérico.</li>
+            <li>Proceso de solicitud selectivo en lugar de formularios impersonales.</li>
+            <li>Alcance concreto para que la auditoría sea práctica desde el primer día.</li>
+          </ul>
+          <p class="context-link">Para el modelo operativo general, revisa <a href="/es/marketing-con-ia-para-pequenas-empresas/">cómo el marketing con IA se convierte en un sistema semanal conectado</a>. Para implementación paso a paso, lee nuestra <a href="/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/">guía práctica de marketing con IA</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green offer-section">
+      <div class="container offer-grid">
+        <div class="offer-card">
+          <p class="subtitle">AUDITORÍA DE MARKETING ENFOCADA</p>
+          <h2>Solicita una auditoría enfocada para tu estudio.</h2>
+          <p>
+            Revisamos tu estudio, oferta y cuello de botella principal. Si existe buen encaje, señalamos el primer paso de mayor impacto y recomendamos cómo avanzar.
+          </p>
+          <a href={applyHref} class="button">Solicitar la auditoría</a>
+        </div>
+        <div class="included-list">
+          {auditIncludes.map((item) => (
+            <article>
+              <span aria-hidden="true">✓</span>
+              <p>{item}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark process-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">CÓMO FUNCIONA</p>
+          <h2>Un punto de partida concreto, no un proyecto interminable.</h2>
+          <p class="section-description dark-copy">
+            Buscamos identificar la primera acción de mayor impacto alrededor de una prioridad real del estudio para que el siguiente paso sea evidente.
+          </p>
+        </div>
+        <div class="process-grid">
+          {process.map(([number, title, copy]) => (
+            <article>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green fit-section">
+      <div class="container fit-grid">
+        <div class="fit-card">
+          <p class="subtitle">MEJOR ENCAJE</p>
+          <h2>Para estudios con criterio estético, proyectos reales y ambición.</h2>
+          <ul>
+            <li>Tienes proyectos terminados, un estilo propio y servicios que quieres comunicar mejor.</li>
+            <li>Buscas campañas, contenido, claridad web y seguimiento sin perder el sello del estudio.</li>
+            <li>Estás abierto a un sistema mensual de marketing si la auditoría muestra una oportunidad clara.</li>
+          </ul>
+        </div>
+        <div class="fit-card muted">
+          <p class="subtitle">NO ES EL ENCAJE ADECUADO</p>
+          <h2>No es para volumen barato de publicaciones.</h2>
+          <ul>
+            <li>Solo quieres cientos de textos sueltos sin estrategia ni ritmo de aprobación.</li>
+            <li>Buscas promesas de prospectos o ingresos garantizados antes de revisar el negocio.</li>
+            <li>No estás listo para compartir el contexto suficiente para que el sistema aprenda tu marca.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container faq-grid">
+        <div>
+          <p class="subtitle">PREGUNTAS FRECUENTES</p>
+          <h2>Preguntas antes de solicitar la auditoría.</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-green application-section" id="apply">
+      <div class="container application-grid">
+        <div class="application-copy">
+          <p class="subtitle">SOLICITAR AUDITORÍA PARA TU ESTUDIO</p>
+          <h2>Cuéntanos qué tipo de proyectos de diseño interior quieres atraer más.</h2>
+          <p>
+            Revisamos cada estudio antes de comenzar. Si hay buen encaje, responderemos con el primer enfoque recomendado y el siguiente paso.
+          </p>
+        </div>
+        <form
+          name="markethink-interior-designers-application"
+          method="POST"
+          action="/es/gracias/"
+          netlify
+          data-netlify="true"
+          data-netlify-recaptcha="true"
+          netlify-honeypot="bot-field"
+          class="studio-form"
+        >
+          <input type="hidden" name="form-name" value="markethink-interior-designers-application" />
+          <input type="hidden" name="source" value="es-ai-marketing-for-interior-designers" />
+          <p class="hidden-field"><label>No llenar este campo <input name="bot-field" /></label></p>
+          <div class="field-grid">
+            <label><span>Nombre completo</span><input type="text" name="full_name" autocomplete="name" required /></label>
+            <label><span>Correo de trabajo</span><input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <div class="field-grid">
+            <label><span>Teléfono</span><input type="tel" name="phone" autocomplete="tel" required /></label>
+            <label><span>Estudio / sitio web</span><input type="text" name="studio_or_website" autocomplete="organization" required /></label>
+          </div>
+          <label><span>¿Qué tipo de proyectos de diseño quieres atraer más?</span><textarea name="ideal_projects" rows="3" required></textarea></label>
+          <label><span>¿Qué está detenido hoy en tu marketing?</span><textarea name="marketing_gap" rows="3" required></textarea></label>
+          <label>
+            <span>¿Dónde debería ayudarte Markethink primero?</span>
+            <select name="first_focus" required>
+              <option value="">Selecciona una opción</option>
+              <option>Contenido de proyectos y ritmo social</option>
+              <option>Claridad del sitio web o página de destino</option>
+              <option>Seguimiento de consultas y CRM</option>
+              <option>Base para campañas de anuncios pagados</option>
+              <option>Seguimiento por correo o referidos</option>
+            </select>
+          </label>
+          <div class="form-recaptcha" data-netlify-recaptcha="true" style="min-height:78px;margin-bottom:14px"></div>
+          <button type="submit" class="button form-button">Solicitar auditoría de marketing para mi estudio</button>
+          <p class="form-note">Los paquetes dependen del alcance. La auditoría se enfoca en una prioridad real del estudio y evaluación de encaje.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<style>
+  .interior-page { background: var(--bg-primary); color: var(--text-invert); }
+  .interior-hero { min-height: 100vh; display: flex; align-items: center; padding: 8.5rem 0 5rem; overflow: hidden; background: radial-gradient(circle at 12% 18%, rgba(105, 210, 84, 0.14), transparent 28rem), linear-gradient(135deg, #0f1213 0%, #171b1c 100%); }
+  .hero-grid, .two-column, .visual-grid, .offer-grid, .fit-grid, .faq-grid, .application-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 4.5rem); align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: 1.35rem; max-width: 49rem; }
+  .hero-copy h1, .section-header h2, .offer-card h2, .workflow-copy h2, .fit-card h2, .faq-grid h2, .application-copy h2, .intent-section h2 { font-size: clamp(2.6rem, 5.7vw, 5.65rem); line-height: 0.96; letter-spacing: -0.052em; }
+  .hero-description { max-width: 41rem; color: rgba(255,255,255,.74); font-size: 1.08rem; line-height: 1.78; }
+  .button-group, .trust-row { display: flex; flex-wrap: wrap; gap: .85rem; }
+  .trust-row span { border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: .55rem .85rem; color: rgba(255,255,255,.74); background: rgba(255,255,255,.045); font-size: .82rem; }
+  .hero-visual img, .workflow-visual img { width: 100%; height: auto; border-radius: 1.6rem; box-shadow: 0 34px 110px rgba(0,0,0,.38); }
+  .section-header { max-width: 880px; margin-bottom: 2.8rem; }
+  .text-center { text-align: center; margin-left: auto; margin-right: auto; }
+  .dark-copy { color: rgba(255,255,255,.66); }
+  .rich-copy, .workflow-copy, .offer-card p, .application-copy p { color: rgba(15,18,19,.7); line-height: 1.78; font-size: 1rem; }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+  .pain-grid article, .included-list article { border: 1px solid rgba(15,18,19,.1); border-radius: 1.25rem; background: #f5f5f1; padding: 1.35rem; }
+  .pain-grid h3, .system-card h3, .process-grid h3 { font-family: var(--font-body); font-size: 1.08rem; margin-bottom: .7rem; }
+  .pain-grid p { color: rgba(15,18,19,.68); line-height: 1.68; }
+  .system-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .system-card, .process-grid article { border: 1px solid rgba(255,255,255,.11); border-radius: 1.35rem; background: rgba(255,255,255,.045); padding: 1.45rem; }
+  .system-card p, .process-grid p, .fit-card.muted li { color: rgba(255,255,255,.66); line-height: 1.65; font-size: .94rem; }
+  .visual-section, .faq-section { background: #f5f5f1; color: var(--text-primary); }
+  .workflow-copy ul, .fit-card ul { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-top: 1.25rem; }
+  .workflow-copy li, .fit-card li { position: relative; padding-left: 1.35rem; color: rgba(15,18,19,.72); line-height: 1.66; }
+  .workflow-copy li::before, .fit-card li::before { content: ""; position: absolute; left: 0; top: .7em; width: .45rem; height: .45rem; border-radius: 999px; background: #69d254; }
+  .context-link { margin-top: 1rem; color: rgba(15,18,19,.66); line-height: 1.7; }
+  .context-link a { color: #2f7f2a; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .offer-card { border-radius: 1.65rem; background: #0f1213; color: #f5f5f1; padding: clamp(1.5rem, 4vw, 2.4rem); box-shadow: 0 26px 80px rgba(15,18,19,.18); }
+  .offer-card p { color: rgba(255,255,255,.72); margin: 1rem 0 1.3rem; }
+  .included-list { display: grid; gap: .85rem; }
+  .included-list article { display: flex; gap: .9rem; align-items: flex-start; }
+  .included-list span { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: 999px; background: #69d254; color: #0f1213; font-weight: 800; flex: 0 0 auto; }
+  .included-list p { color: rgba(15,18,19,.72); line-height: 1.62; }
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .process-grid span { display: inline-flex; align-items: center; justify-content: center; width: 2.15rem; height: 2.15rem; border-radius: 999px; background: #69d254; color: #0f1213; font-weight: 800; margin-bottom: 1rem; }
+  .fit-card { border: 1px solid rgba(15,18,19,.1); border-radius: 1.5rem; padding: clamp(1.4rem, 4vw, 2rem); background: #fff; min-height: 100%; }
+  .fit-card.muted { background: #171b1c; color: #f5f5f1; border-color: rgba(255,255,255,.1); }
+  .fit-card h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); }
+  .fit-card.muted li::before { background: rgba(255,255,255,.28); }
+  .faq-list { display: grid; gap: .85rem; }
+  details { border: 1px solid rgba(15,18,19,.1); border-radius: 1.1rem; background: #fff; padding: 1rem 1.15rem; }
+  summary { cursor: pointer; font-weight: 700; color: #0f1213; }
+  details p { color: rgba(15,18,19,.68); line-height: 1.7; margin-top: .8rem; }
+  .application-section { color: var(--text-primary); }
+  .studio-form { display: grid; gap: 1rem; background: #f5f5f1; border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); box-shadow: 0 26px 80px rgba(15,18,19,.12); }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .studio-form label { display: grid; gap: .45rem; color: rgba(15,18,19,.78); font-weight: 700; font-size: .9rem; }
+  .studio-form input, .studio-form textarea, .studio-form select { width: 100%; border: 1px solid rgba(15,18,19,.12); border-radius: .85rem; background: #fff; color: #0f1213; padding: .9rem 1rem; font: inherit; }
+  .studio-form textarea { resize: vertical; }
+  .form-button { width: 100%; border: 0; margin-top: .3rem; }
+  .form-note { color: rgba(15,18,19,.58); line-height: 1.55; font-size: .86rem; }
+  .hidden-field { display: none; }
+  @media (max-width: 980px) { .hero-grid, .two-column, .visual-grid, .offer-grid, .fit-grid, .faq-grid, .application-grid { grid-template-columns: 1fr; } .system-grid, .pain-grid, .process-grid { grid-template-columns: 1fr 1fr; } .interior-hero { padding-top: 7rem; } }
+  @media (max-width: 640px) { .system-grid, .pain-grid, .process-grid, .field-grid { grid-template-columns: 1fr; } .hero-copy h1, .section-header h2, .offer-card h2, .workflow-copy h2, .fit-card h2, .faq-grid h2, .application-copy h2, .intent-section h2 { font-size: clamp(2.3rem, 13vw, 3.6rem); } .interior-hero { min-height: auto; } }
+</style>
