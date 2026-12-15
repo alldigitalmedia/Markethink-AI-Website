@@ -141,11 +141,17 @@ function mirrorPathFor(canonicalUrl) {
 
 function compactIndex(pages, language) {
   const isSpanish = language === "es";
-  const docsPages = pages.filter((page) => new URL(page.canonicalUrl).pathname.startsWith("/docs/"));
-  const articlePages = pages.filter((page) => new URL(page.canonicalUrl).pathname.startsWith("/blog/") && new URL(page.canonicalUrl).pathname !== "/blog/");
+  const docsPrefix = isSpanish ? "/es/docs/" : "/docs/";
+  const blogPrefix = isSpanish ? "/es/blog/" : "/blog/";
+  const docsPages = pages.filter((page) => new URL(page.canonicalUrl).pathname.startsWith(docsPrefix));
+  const articlePages = pages.filter((page) => {
+    const pathname = new URL(page.canonicalUrl).pathname;
+    return pathname.startsWith(blogPrefix) && pathname !== blogPrefix;
+  });
   const corePages = pages.filter((page) => {
     const pathname = new URL(page.canonicalUrl).pathname;
-    return !pathname.startsWith("/blog/") && !pathname.startsWith("/docs/");
+    const isBlogArticle = pathname.startsWith(blogPrefix) && pathname !== blogPrefix;
+    return !isBlogArticle && !pathname.startsWith(docsPrefix);
   });
   const linkLine = (page) => `- [${page.title}](${page.markdownUrl})${page.description ? `: ${page.description}` : ""}`;
   const fullHref = isSpanish ? `${SITE_URL}/llms-full-es.txt` : `${SITE_URL}/llms-full.txt`;
