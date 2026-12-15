@@ -1,14 +1,32 @@
 ---
-const question = "Who installs motorized shades in Brickell condos?";
+interface Props { lang?: "en" | "es"; }
+const { lang = "en" } = Astro.props;
+const isEs = lang === "es";
+const question = isEs
+  ? "¿Quién instala persianas motorizadas en condominios de Brickell?"
+  : "Who installs motorized shades in Brickell condos?";
+const facts = isEs
+  ? ["Persianas motorizadas", "Instalación en condominios", "Medición a domicilio"]
+  : ["Motorized shades", "Condo installation", "On-site measuring"];
 ---
-<section id="example" class="audit-story" aria-labelledby="example-title">
+<section id="example" class="audit-story" aria-labelledby="example-title" data-before-label={isEs ? "Página original" : "Original page"} data-after-label={isEs ? "Edición sugerida" : "Suggested edit"} data-percent-suffix={isEs ? "% de la edición sugerida visible" : "% of the suggested edit visible"}>
   <div class="story-stage">
     <div class="story-content">
-      <p class="overline"><span></span> Inside an audit</p>
+      <p class="overline"><span></span> {isEs ? "Dentro de una auditoría" : "Inside an audit"}</p>
       <h2 id="example-title">
-        <span>Start with <em>the question.</em></span>
-        <span>Find the <em>missing details.</em></span>
-        <span>Let the page <em>answer.</em></span>
+        {isEs ? (
+          <>
+            <span>Empieza con <em>la pregunta.</em></span>
+            <span>Encuentra los <em>datos faltantes.</em></span>
+            <span>Deja que tu página <em>responda.</em></span>
+          </>
+        ) : (
+          <>
+            <span>Start with <em>the question.</em></span>
+            <span>Find the <em>missing details.</em></span>
+            <span>Let the page <em>answer.</em></span>
+          </>
+        )}
       </h2>
       <div class="workbench">
         <div class="buyer-prompt">
@@ -17,8 +35,8 @@ const question = "Who installs motorized shades in Brickell condos?";
         </div>
         <div class="documents">
           <div class="proof map-card">
-            <span class="label">Service area</span>
-            <svg viewBox="0 0 240 168" role="img" aria-label="Illustration of Brickell on the Miami waterfront">
+            <span class="label">{isEs ? "Zona de servicio" : "Service area"}</span>
+            <svg viewBox="0 0 240 168" role="img" aria-label={isEs ? "Ilustración de Brickell frente a la bahía en Miami" : "Illustration of Brickell on the Miami waterfront"}>
               <defs>
                 <pattern id="blocks" width="35" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
                   <rect width="35" height="22" fill="#fafbf6"/>
@@ -36,37 +54,47 @@ const question = "Who installs motorized shades in Brickell condos?";
             <strong>Brickell, Miami</strong>
           </div>
           <div class="proof facts">
-            <span class="label">Owner confirmed</span>
-            {["Motorized shades", "Condo installation", "On-site measuring"].map(fact =>
+            <span class="label">{isEs ? "Confirmado por el negocio" : "Owner confirmed"}</span>
+            {facts.map(fact =>
               <p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12l5 5 9-10"/></svg>{fact}</p>
             )}
           </div>
           <div class="sheet">
-            <div class="window-bar"><i aria-hidden="true"></i>Service page</div>
+            <div class="window-bar"><i aria-hidden="true"></i>{isEs ? "Página de servicio" : "Service page"}</div>
             <div class="split">
               <div class="version original">
-                <img src="/images/ai-search/brickell.webp" width="1160" height="773" alt="Shades in an illustrative Miami condo" />
-                <div><span class="label">Original copy</span><p>Custom window treatments for South Florida homes.</p></div>
+                <img src="/images/ai-search/brickell.webp" width="1160" height="773" alt={isEs ? "Persianas en un condominio ilustrativo de Miami" : "Shades in an illustrative Miami condo"} />
+                <div>
+                  <span class="label">{isEs ? "Texto original" : "Original copy"}</span>
+                  <p>{isEs ? "Cortinas y persianas a medida para hogares en el sur de Florida." : "Custom window treatments for South Florida homes."}</p>
+                </div>
               </div>
               <div class="version proposed">
                 <img src="/images/ai-search/brickell.webp" width="1160" height="773" alt="" />
-                <div><span class="label">Suggested edit</span><p>We measure and install <mark>motorized shades</mark> in <mark>Brickell condos.</mark> Request an on-site measurement.</p></div>
+                <div>
+                  <span class="label">{isEs ? "Edición sugerida" : "Suggested edit"}</span>
+                  {isEs ? (
+                    <p>Medimos e instalamos <mark>persianas motorizadas</mark> en <mark>condominios de Brickell.</mark> Solicita una medición a domicilio.</p>
+                  ) : (
+                    <p>We measure and install <mark>motorized shades</mark> in <mark>Brickell condos.</mark> Request an on-site measurement.</p>
+                  )}
+                </div>
               </div>
               <div class="divider" aria-hidden="true">
                 <svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-5 5 5 5M22 13l5 5-5 5"/></svg>
               </div>
-              <input type="range" aria-label="Compare original and suggested service page" min="0" max="100" value="100" hidden />
+              <input type="range" aria-label={isEs ? "Comparar la página de servicio original y la edición sugerida" : "Compare original and suggested service page"} min="0" max="100" value="100" hidden />
             </div>
           </div>
         </div>
         <div class="compare-controls" hidden>
-          <button type="button" aria-pressed="false">Before</button>
-          <button type="button" aria-pressed="true">After</button>
+          <button type="button" aria-pressed="false">{isEs ? "Antes" : "Before"}</button>
+          <button type="button" aria-pressed="true">{isEs ? "Después" : "After"}</button>
         </div>
       </div>
       <div class="caption">
-        <span>Sample audit · Fictional business</span>
-        <a href="#audit">Request an audit →</a>
+        <span>{isEs ? "Auditoría de ejemplo · Negocio ficticio" : "Sample audit · Fictional business"}</span>
+        <a href="#audit">{isEs ? "Solicitar auditoría →" : "Request an audit →"}</a>
       </div>
     </div>
   </div>
@@ -194,6 +222,9 @@ const question = "Who installs motorized shades in Brickell condos?";
   const controls = story.querySelector<HTMLElement>(".compare-controls")!;
   const choices = controls.querySelectorAll("button");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const beforeLabel = story.dataset.beforeLabel || "Original page";
+  const afterLabel = story.dataset.afterLabel || "Suggested edit";
+  const percentSuffix = story.dataset.percentSuffix || "% of the suggested edit visible";
   const set = (name: string, value: number) => story.style.setProperty("--" + name, value.toFixed(4));
   const ease = (value: number, start: number, end: number) => {
     const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
@@ -212,11 +243,10 @@ const question = "Who installs motorized shades in Brickell condos?";
     set("handle", percent > 0 && percent < 100 ? 1 : 0);
     set("inked", ease(amount, .48, .97));
     slider.value = String(percent);
-    slider.setAttribute("aria-valuetext", percent === 100 ? "Suggested edit" : percent === 0 ? "Original page" : percent + "% of the suggested edit visible");
+    slider.setAttribute("aria-valuetext", percent === 100 ? afterLabel : percent === 0 ? beforeLabel : percent + percentSuffix);
     choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(percent === i * 100)));
   }
 
-  // Each frame is a function of the current position, including on reverse scroll.
   function draw(progress: number, entry: number, split = ease(progress, .66, .92)) {
     const evidence = ease(progress, .19, .31);
     const edit = ease(progress, .56, .68);
@@ -244,7 +274,6 @@ const question = "Who installs motorized shades in Brickell condos?";
     manualAt = undefined;
     const target = Math.max(-.45, Math.min(1, -box.top / (box.height - height)));
     if (target === displayed) return;
-    // Smooth wheel increments without changing scroll speed or capturing the scroll gesture.
     const delta = target - (displayed ?? target);
     const elapsed = Math.min(32, now - previousTime);
     previousTime = now;
@@ -257,7 +286,6 @@ const question = "Who installs motorized shades in Brickell condos?";
   }
   function layout() {
     story.classList.toggle("pinned", motion.matches);
-    // A short screen or enlarged text should always get the complete, unpinned example.
     pinned = motion.matches && content.offsetHeight <= stage.offsetHeight;
     story.classList.toggle("pinned", pinned);
     manualAt = undefined;

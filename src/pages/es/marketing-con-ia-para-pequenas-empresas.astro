@@ -1,0 +1,120 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const pageTitle = "Marketing con IA para pequeñas empresas, gestionado por expertos | Markethink";
+const pageDescription = "Marketing con IA para pequeñas empresas, gestionado por expertos. Conecta planificación de campañas, contenido, actualizaciones web, aprobaciones, prospectos, CRM y aprendizaje semanal.";
+const canonicalUrl = "https://markethink.ai/es/marketing-con-ia-para-pequenas-empresas/";
+const walkthroughHref = "/es/solicitar-demo/";
+const dateModified = "2026-12-14";
+const alternates = [
+  { lang: "en", href: "https://markethink.ai/ai-marketing-for-small-business/" },
+  { lang: "es", href: canonicalUrl },
+  { lang: "x-default", href: "https://markethink.ai/ai-marketing-for-small-business/" },
+];
+
+const systemPieces = [
+  ["Contexto de marca y oferta", "Tu audiencia, servicios, voz, identidad visual y reglas de aprobación deben estar disponibles antes de iniciar cualquier campaña."],
+  ["Flujo de campañas", "Las ideas necesitan un camino claro hacia páginas de destino, redes sociales, blog, correos y seguimiento comercial."],
+  ["Memoria de aprobaciones", "Cada ajuste debe hacer más preciso el siguiente borrador en lugar de obligar a tu equipo a repetir las mismas indicaciones."],
+  ["Seguimiento de oportunidades", "El marketing debe conectarse con conversaciones reales, listas de prospectos, demostraciones y próximos pasos."],
+];
+
+const aiUseCases = [
+  ["Aclarar la oferta", "Convertir notas sueltas en un posicionamiento nítido, estructura de página de destino y mensaje de campaña."],
+  ["Planificar campañas", "Conectar una meta comercial con la página web, publicaciones sociales, artículos, correos y materiales de seguimiento que requiere."],
+  ["Crear primeros borradores", "Pasar de la página en blanco a textos revisables, visuales, correos, preguntas frecuentes e ideas de prospección con mayor agilidad."],
+  ["Mejorar el sitio web", "Detectar falta de prueba, llamados a la acción confusos, orden débil de secciones y mensajes desconectados del comprador."],
+  ["Apoyar el seguimiento comercial", "Preparar borradores de respuesta, notas de investigación de prospectos y mensajes de seguimiento conservando el contexto de la campaña."],
+  ["Recordar aprobaciones", "Conservar los comentarios de cada ronda de revisión para que la siguiente pieza arranque mucho más cerca de lo aprobado."],
+];
+
+const toolCategories = [
+  ["Herramientas de contenido", "Útiles para textos y reescrituras, pero rara vez conocen la oferta, el historial de aprobaciones ni la meta de la campaña."],
+  ["Herramientas de diseño", "Prácticas para producir creatividad rápido, pero la consistencia de marca sigue exigiendo referencias claras y revisión."],
+  ["Programadores de redes", "Sirven para mantener calendario de publicación, pero no deciden qué campaña mover ni si el mensaje es sólido."],
+  ["CRM y correo", "Fundamentales para el seguimiento, pero efectivos solo cuando la campaña, el origen del prospecto y el siguiente paso están claros."],
+];
+
+const implementationSteps = [
+  ["1. Audita el ritmo actual", "Revisa sitio web, ofertas, campañas activas, flujo de prospectos, brechas de contenido y cuellos de botella de aprobación."],
+  ["2. Elige una campaña prioritaria", "No empieces por todos los canales. Escoge una oferta, una audiencia y un siguiente paso medible."],
+  ["3. Construye el conjunto completo", "Prepara juntos la mejora de página, publicaciones sociales, respaldo de blog, correo y piezas de seguimiento."],
+  ["4. Revisa y guarda las decisiones", "Aprobaciones, cambios y objeciones se convierten en memoria para la siguiente ronda en lugar de perderse en chats."],
+  ["5. Repite cada semana", "Usa lo que salió, lo que se frenó y lo que preguntaron los clientes para afinar la siguiente campaña."],
+];
+
+const faqs = [
+  { question: "¿Qué es el marketing con IA para pequeñas empresas?", answer: "Significa usar capacidades modernas de IA para apoyar la planificación de campañas, borradores de contenido, textos web, investigación de prospectos y flujos de revisión. El enfoque más sólido no es acumular herramientas desconectadas, sino operar un sistema que da a la IA el contexto correcto del negocio." },
+  { question: "¿Puede la IA llevar todo el marketing de una pequeña empresa?", answer: "La IA puede apoyar muchas tareas, pero el negocio sigue necesitando criterio humano, dirección de oferta, aprobaciones y conocimiento real del cliente. Markethink mantiene a las personas al mando mientras vuelve más ordenada y constante la operación semanal." },
+  { question: "¿Markethink es un generador de contenido con IA?", answer: "No. Markethink es un sistema de marketing. Organiza campañas, crea materiales, gestiona aprobaciones, recuerda comentarios y mejora el trabajo cada semana. La creación de contenido es una parte del sistema, no el producto aislado." },
+  { question: "¿Para qué tipo de pequeña empresa encaja bien?", answer: "Encaja muy bien para empresas de servicios, agencias, marcas inmobiliarias, marcas de bienestar, compañías B2B y equipos en crecimiento que necesitan avanzar de forma constante en campañas, sitio web, contenido y prospectos." },
+  { question: "¿Cómo empezamos?", answer: "Comienza con una demo o auditoría del sistema de marketing. Revisamos tu sitio web, ofertas, audiencia, campañas y flujo de aprobación, y trazamos el primer frente que Markethink debería mejorar." },
+  { question: "¿Cuáles son los mejores casos de uso de la IA en marketing para pequeñas empresas?", answer: "Los más útiles son claridad de oferta, planificación de campañas, borradores de contenido, mejoras de páginas de destino, investigación de prospectos, seguimiento por correo y memoria de aprobaciones. La mejor configuración conecta estas tareas en lugar de aislarlas." },
+  { question: "¿Las pequeñas empresas siguen necesitando estrategia de marketing si usan IA?", answer: "Sí. La IA acelera la producción, pero la estrategia define audiencia, oferta, evidencia, canal, llamado a la acción y seguimiento. Sin esa dirección se produce más volumen pero no necesariamente más impulso." },
+  { question: "¿En qué se diferencia un sistema de marketing de las herramientas de IA?", answer: "Las herramientas resuelven tareas sueltas. Un sistema de marketing conecta contexto de negocio, plan de campaña, piezas, aprobaciones, seguimiento de prospectos y aprendizaje semanal para mejorar en lugar de reiniciar cada semana." },
+];
+
+const structuredData = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para pequeñas empresas", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "Service", name: "Marketing con IA para pequeñas empresas", serviceType: "Sistema de marketing con IA gestionado por expertos para campañas, contenido, sitio web, aprobaciones, prospectos y CRM", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, description: "Markethink ayuda a las pequeñas empresas a conectar estrategia de campaña, producción de marketing, revisión experta, aprobaciones, captación de prospectos, seguimiento en CRM y mejora continua." },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" }, { "@type": "ListItem", position: 2, name: "Marketing con IA para pequeñas empresas", item: canonicalUrl }] },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-small-business-hero.svg" canonical={canonicalUrl} lang="es" alternates={alternates} structuredData={structuredData}>
+  <Navbar lang="es" alternatePath="/ai-marketing-for-small-business/" />
+  <main class="seo-page">
+    <section class="seo-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="subtitle animate-fade-up">MARKETING CON IA PARA PEQUEÑAS EMPRESAS</p>
+          <h1 class="animate-fade-up">Marketing con IA para pequeñas empresas, gestionado como un solo sistema.</h1>
+          <p class="hero-description animate-fade-up">Markethink conecta planificación de campañas, contenido, actualizaciones web, aprobaciones, prospectos, seguimiento en CRM y aprendizaje semanal. La IA aporta velocidad y constancia; expertos en marketing dirigen la estrategia, revisan el trabajo y responden por la calidad.</p>
+          <div class="button-group animate-fade-up"><a href={walkthroughHref} class="button">Solicitar auditoría de marketing</a><a href="#how-it-works" class="button is-secondary">Ver el sistema</a></div>
+          <div class="trust-row animate-fade-up"><span>Aprende tu negocio</span><span>Organiza campañas</span><span>Mantiene aprobaciones ágiles</span></div>
+        </div>
+        <div class="hero-visual animate-scale-in"><img src="/images/ai-marketing-small-business-hero.svg" alt="Diagrama del sistema de marketing Markethink para campañas, aprobaciones, contenido y oportunidades comerciales" width="1200" height="900" /></div>
+      </div>
+    </section>
+
+    <section class="section light-green"><div class="container two-column"><div><p class="subtitle">LA NECESIDAD REAL</p><h2>Las pequeñas empresas necesitan marketing con IA que mueva toda la operación, no solo crear más contenido.</h2></div><div class="rich-copy"><p>El dueño de una pequeña empresa rara vez necesita otra aplicación de marketing. Necesita ofertas más claras, contenido más constante, mejor seguimiento, un sitio web al día con el negocio y menos campañas estancadas.</p><p>La IA ayuda con la velocidad, pero la velocidad sola no resuelve el problema central. Si la oferta, la voz, la audiencia, las piezas, las aprobaciones y los prospectos viven en lugares distintos, cada campaña nueva vuelve a empezar sin contexto.</p><p>Markethink convierte el marketing apoyado por IA en un sistema operativo semanal: aprende el negocio, organiza la campaña, crea las piezas, revisa el trabajo, capta prospectos, apoya el seguimiento, recuerda qué cambió y mejora cada semana.</p></div></div></section>
+
+    <section class="section dark" id="how-it-works"><div class="container"><div class="section-header text-center"><p class="subtitle">LO QUE REALMENTE NECESITA UNA PEQUEÑA EMPRESA</p><h2>Un sistema de marketing, no otra herramienta desconectada.</h2><p class="section-description dark-copy">La pregunta útil no es “¿Qué herramienta de IA probamos ahora?”, sino “¿Qué sistema ayuda a que nuestro marketing avance y mejore cada semana?”</p></div><div class="system-grid animate-stagger">{systemPieces.map(([title, copy]) => (<article class="system-card"><h3>{title}</h3><p>{copy}</p></article>))}</div></div></section>
+
+    <section class="section light-green"><div class="container"><div class="section-header"><p class="subtitle">CASOS DE USO PRÁCTICOS</p><h2>Cómo usar la IA en marketing sin generar más ruido.</h2><p class="section-description">Empieza por el trabajo que tu negocio ya necesita sacar adelante y conecta cada tarea a la misma estrategia, contexto de marca, proceso de aprobación y ruta de seguimiento.</p><p class="research-context">Para contexto con fuentes sobre adopción y uso real en marketing, revisa el <a href="/es/estadisticas-de-marketing-con-ia/">registro de estadísticas de marketing con IA 2027</a>. Los estudios describen distintas poblaciones y definiciones, no una garantía automática de resultados.</p></div><div class="use-case-grid">{aiUseCases.map(([title, copy]) => (<article><h3>{title}</h3><p>{copy}</p></article>))}</div></div></section>
+
+    <section class="section rhythm-section"><div class="container rhythm-grid"><div class="rhythm-visual"><img src="/images/ai-marketing-small-business-rhythm.svg" alt="Diagrama del ritmo semanal de Markethink que conecta auditoría, planificación, creación, aprobaciones y seguimiento" width="1100" height="620" loading="lazy" /></div><div class="rhythm-copy"><p class="subtitle">EL RITMO SEMANAL</p><h2>De ideas dispersas a campañas que avanzan.</h2><p>Markethink está construido para el trabajo que las pequeñas empresas necesitan mantener en movimiento: actualizaciones del sitio web, páginas de campaña, artículos, redes sociales, investigación de prospectos, rondas de revisión y mensajes de seguimiento.</p><ul><li>Aclara la oferta antes de producir más contenido.</li><li>Convierte una idea de campaña en piezas para web, blog, redes y seguimiento.</li><li>Mantén ordenadas las aprobaciones para no reiniciar desde cero.</li><li>Usa cada comentario para afinar los siguientes borradores y campañas.</li></ul></div></div></section>
+
+    <section class="section light-green"><div class="container"><div class="section-header"><p class="subtitle">ELIGE EL MODELO CORRECTO</p><h2>¿Herramientas de IA, agencia o un solo sistema gestionado?</h2><p class="section-description">La elección correcta depende de si necesitas ayuda para una tarea puntual, ejecución externa o una operación conectada que mejora con cada aprobación y resultado.</p></div><div class="comparison-list"><article><strong>Herramientas individuales de IA</strong><br />Útiles cuando alguien en tu equipo ya lidera estrategia, contexto de marca, producción, revisión, publicación y seguimiento.</article><article><strong>Agencia tradicional o de IA</strong><br />Útil cuando buscas ejecución externa, pero la calidad depende de qué tan bien se mantengan conectadas estrategia, aprobaciones, prospectos y aprendizaje.</article><article><strong>Sistema gestionado de Markethink</strong><br />Campañas, contenido, mejoras web, revisión experta, aprobaciones, prospectos, seguimiento en CRM y la siguiente decisión avanzan en un solo ritmo operativo.</article></div><div class="tool-category-grid">{toolCategories.map(([title, copy]) => (<article><h3>{title}</h3><p>{copy}</p></article>))}</div></div></section>
+
+    <section class="section dark"><div class="container fit-grid"><div class="fit-card"><p class="subtitle">BUEN ENCAJE</p><h2>Hecho para equipos que necesitan que el marketing salga.</h2><ul><li>Pequeñas empresas con una oferta real pero ejecución de marketing intermitente.</li><li>Empresas de servicios y equipos B2B que buscan conversaciones más calificadas.</li><li>Agencias que quieren un sistema confiable para entregar trabajo constante a clientes.</li></ul></div><div class="fit-card muted"><p class="subtitle">NO ES PARA TI SI</p><h2>No es para volumen barato de contenido.</h2><ul><li>Solo buscas un generador automático de subtítulos de autoservicio.</li><li>Quieres publicar sin revisión ni criterio humano.</li><li>Buscas promesas garantizadas de prospectos, ingresos o viralidad.</li></ul></div></div></section>
+
+    <section class="section proof-section"><div class="container proof-grid"><div><p class="subtitle">POR QUÉ CONFIAR EN ESTE ENFOQUE</p><h2>Construido desde la realidad semanal del marketing en pequeñas empresas.</h2></div><div class="proof-copy"><p>Markethink nació alrededor de lo que normalmente frena el ritmo: resúmenes poco claros, campañas que cambian a mitad de camino, piezas dispersas, aprobaciones lentas, seguimiento débil y dificultad para convertir buenas ideas en trabajo publicado.</p><p>No usamos casos fabricados, contadores falsos ni promesas infladas. La demostración empieza con tu negocio, tus brechas actuales y el primer flujo que generaría impulso real.</p><div class="supporting-link">
+            <p>Sigue profundizando con estas guías relacionadas:</p>
+            <ul>
+              <li><a href="/es/blog/que-es-una-agencia-de-marketing-con-ia/">Qué debe gestionar realmente una agencia de marketing con IA</a></li>
+              <li><a href="/es/blog/marketing-externo-vs-equipo-interno-pequenas-empresas/">Cómo decidir entre equipo interno o marketing externo</a></li>
+              <li><a href="/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/">Cómo usar la IA para marketing: guía práctica para pequeñas empresas</a></li>
+              <li><a href="/es/marketing-con-ia-para-bufetes/">Marketing con IA para bufetes de abogados: búsqueda, consultas y revisión experta</a></li>
+              <li><a href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">Cómo lograr que tu negocio aparezca en búsquedas con IA</a></li>
+              <li><a href="/es/estrategia-seo-y-busqueda-con-ia/">Sigue la estrategia pública de SEO y búsqueda con IA de Markethink</a></li>
+              <li><a href="/es/blog/ciclo-de-retroalimentacion-de-contenido-seo/">Cómo un ciclo de retroalimentación SEO mejora las páginas existentes</a></li>
+              <li><a href="/es/blog/por-que-la-constancia-en-marketing-supera-perseguir-cada-nueva-herramienta-de-ia/">Por qué la constancia en marketing supera perseguir cada nueva herramienta de IA</a></li>
+            </ul>
+          </div><p class="content-update"><strong>Actualizado el 14 de diciembre de 2026.</strong> Esta página explica el modelo gestionado de marketing con IA, casos de uso prácticos y la conexión entre campañas, aprobaciones, prospectos y seguimiento.</p></div></div></section>
+
+    <section class="section dark"><div class="container"><div class="section-header"><p class="subtitle">PLAN DE IMPLEMENTACIÓN</p><h2>Cómo empezar a usar marketing con IA sin convertirlo en otro proyecto pendiente.</h2><p class="section-description dark-copy">La meta no es instalar todas las herramientas. La meta es crear una ruta repetible desde el contexto de negocio hasta campañas aprobadas.</p></div><div class="implementation-list">{implementationSteps.map(([title, copy]) => (<article><h3>{title}</h3><p>{copy}</p></article>))}</div></div></section>
+
+    <section class="section light-green"><div class="container faq-grid"><div><p class="subtitle">PREGUNTAS FRECUENTES</p><h2>Preguntas que hacen las pequeñas empresas antes de usar IA en marketing.</h2></div><div class="faq-list">{faqs.map((faq) => (<details><summary>{faq.question}</summary><p>{faq.answer}</p></details>))}</div></div></section>
+
+    <section class="seo-final-cta"><div class="container final-panel"><p class="subtitle">EMPIEZA CON EL SISTEMA</p><h2>Detecta las brechas antes de sumar otra herramienta de marketing.</h2><p>Solicita una demostración enfocada. Revisaremos tu ritmo actual de marketing y definiremos dónde puede ayudarte primero Markethink: planificación de campañas, contenido, sitio web, aprobaciones, prospectos o seguimiento.</p><a href={walkthroughHref} class="button">Solicitar auditoría de marketing</a></div></section>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<style>
+  .seo-page{background:var(--bg-primary);color:var(--text-invert)}.seo-hero{padding:9rem 0 5rem;min-height:100vh;display:flex;align-items:center}.hero-grid,.two-column,.rhythm-grid,.fit-grid,.proof-grid,.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}.hero-copy{display:flex;flex-direction:column;gap:1.4rem}.hero-copy h1,h2{font-size:clamp(2.7rem,5.4vw,5.5rem);line-height:1;letter-spacing:-.035em}.hero-description,.rich-copy,.rhythm-copy,.proof-copy{font-size:1rem;line-height:1.8;color:rgba(255,255,255,.72)}.light-green .rich-copy,.rhythm-copy,.proof-copy{color:rgba(15,18,19,.72)}.button-group,.trust-row,.proof-links{display:flex;flex-wrap:wrap;gap:1rem}.trust-row span,.proof-links a{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.55rem .85rem;color:rgba(255,255,255,.72);font-size:.82rem;background:rgba(255,255,255,.045)}.hero-visual img,.rhythm-visual img{width:100%;height:auto;border-radius:var(--radius-medium);box-shadow:0 30px 100px rgba(0,0,0,.34)}.section-header{max-width:820px;margin-bottom:2.5rem}.research-context{margin-top:1rem;color:rgba(15,18,19,.72);font-size:.92rem;line-height:1.65}.research-context a{color:#245f1f;font-weight:700;text-decoration:underline;text-underline-offset:.18em}.use-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.tool-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}.use-case-grid article,.tool-category-grid article{border:1px solid rgba(15,18,19,.1);border-radius:20px;background:#f5f5f1;padding:1.25rem}.use-case-grid h3,.tool-category-grid h3{font-family:var(--font-body);font-size:1.05rem;margin-bottom:.55rem}.use-case-grid p,.tool-category-grid p{color:rgba(15,18,19,.7);font-size:.92rem;line-height:1.65}.implementation-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}.implementation-list article{border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.045);padding:1.25rem}.implementation-list h3{font-family:var(--font-body);font-size:1rem;margin-bottom:.55rem}.implementation-list p{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.6}.dark-copy{color:rgba(255,255,255,.65)}.system-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.system-card,.fit-card{border:1px solid rgba(255,255,255,.11);border-radius:var(--radius-medium);background:rgba(255,255,255,.045);padding:1.5rem}.system-card h3{font-family:var(--font-body);font-size:1.15rem;margin-bottom:.7rem}.system-card p,.fit-card li{color:rgba(255,255,255,.66);line-height:1.65;font-size:.93rem}.rhythm-section,.proof-section,.seo-final-cta{background:#f5f5f1;color:var(--text-primary)}.rhythm-copy ul,.fit-card ul{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem}.comparison-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.comparison-list article{border:1px solid rgba(15,18,19,.1);border-radius:20px;background:#f5f5f1;color:rgba(15,18,19,.72);padding:1.25rem;line-height:1.65}.content-update{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(15,18,19,.1);font-size:.9rem;color:rgba(15,18,19,.62)}.fit-card.muted{background:#171b1c}.proof-links a{background:#fff;color:rgba(15,18,19,.78);border-color:rgba(15,18,19,.1)}.faq-list{display:flex;flex-direction:column;gap:.85rem}details{border:1px solid rgba(15,18,19,.1);border-radius:18px;background:#f5f5f1;padding:1.1rem 1.25rem}summary{cursor:pointer;font-weight:700;color:var(--text-primary)}details p{margin-top:.7rem;color:rgba(15,18,19,.68);line-height:1.65}.seo-final-cta{padding:0 0 7rem}.final-panel{border-radius:32px;background:#0f1213;color:#f5f5f1;padding:clamp(2rem,6vw,4rem);text-align:center}.final-panel p{max-width:680px;margin:1rem auto 1.5rem;color:rgba(255,255,255,.68);line-height:1.8}@media(max-width:991px){.hero-grid,.two-column,.rhythm-grid,.fit-grid,.proof-grid,.faq-grid,.comparison-list{grid-template-columns:1fr}.system-grid,.use-case-grid,.tool-category-grid,.implementation-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:767px){.seo-hero{padding-top:7rem;min-height:auto}.system-grid,.use-case-grid,.tool-category-grid,.implementation-list{grid-template-columns:1fr}}
+</style>
