@@ -1,0 +1,579 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Footer from "../../../components/Footer.astro";
+import { WEBSITE_LAUNCH_META } from "../../../data/websiteLaunchChecklist.mjs";
+import { b2bEditorialImages } from "../../../data/b2bEditorialImages";
+
+const launchImage = b2bEditorialImages[7];
+const canonical = "https://markethink.ai/es/estrategias-de-marketing-con-ia/lista-de-verificacion-para-lanzar-un-sitio-web/";
+const pageTitle = "Lista completa de verificación para lanzar un sitio web | Markethink";
+const pageDescription = "Usa una lista práctica de verificación para lanzar un sitio web con métodos de prueba y criterios de aprobación en SEO técnico, conversión, accesibilidad, analítica, confianza y rendimiento.";
+
+const usageModes = [
+  { label: "Adjunta un archivo Markdown", detail: "Descarga el archivo completo en Markdown y adjúntalo a cualquier conversación con IA que acepte documentos." },
+  { label: "Copia y pega", detail: "Copia el brief en español en tu herramienta de IA o espacio de equipo junto con el contexto del proyecto." },
+  { label: "Importa el paquete", detail: "Usa el paquete ZIP donde tu herramienta admita importación de habilidades con plantillas y notas de origen." },
+];
+
+const launchPrinciples = [
+  "Trata el lanzamiento como una publicación verificada, no como una entrega de archivos ni una compilación exitosa.",
+  "Registra evidencia para cada punto. Usa No aplica solo con una razón breve y un responsable que la apruebe.",
+  "Prueba la URL real en producción tras publicar. Que funcione en vista previa no garantiza que el sitio público esté sano.",
+  "Los hechos del negocio, datos de contacto, textos legales y opciones de consentimiento siempre pertenecen a la empresa y sus revisores autorizados.",
+  "No asumas que una política de privacidad, términos, aviso de cookies o cabecera de seguridad genérica basta para toda jurisdicción.",
+  "Separa la preparación del lanzamiento de los resultados posteriores. Aprobar la lista no promete posiciones, tráfico ni ventas.",
+];
+
+const launchCategories = [
+  {
+    id: "page-level",
+    label: "Por página",
+    title: "Dale a cada página un propósito claro y metadatos completos.",
+    purpose: "Confirma que cada página indexable se explique con claridad ante visitantes, navegadores, buscadores y vistas previas sociales.",
+    items: [
+      { id: "meta-title-every-page", title: "Título meta en cada página", verify: "Rastrea cada página HTML pública, extrae su título y compáralo con el H1 visible y el propósito de la página.", pass: "Cada página tiene un título descriptivo, no vacío y distinto cuando su intención es distinta." },
+      { id: "meta-description-every-page", title: "Descripción meta en cada página", verify: "Extrae meta description de cada página pública y compárala con su contenido real.", pass: "Cada página indexable tiene una descripción precisa y útil sin textos repetidos genéricos." },
+      { id: "canonical-url", title: "URL canónica por página indexable", verify: "Inspecciona el encabezado y compara el enlace canónico absoluto con la URL pública preferida, el mapa del sitio y las redirecciones.", pass: "Cada página indexable declara una URL canónica absoluta hacia su dirección definitiva en producción." },
+      { id: "heading-hierarchy", title: "Jerarquía de encabezados", verify: "Revisa el esquema de encabezados de cada plantilla sin guiarte únicamente por el tamaño visual.", pass: "La página tiene un H1 claro y subtítulos ordenados de forma lógica sin usar encabezados solo por estética." },
+      { id: "open-graph-image", title: "Imagen Open Graph", verify: "Inspecciona og:image, abre su URL absoluta y comprueba la vista previa compartida.", pass: "La imagen es pública sobre HTTPS, carga correctamente, representa la página y tiene texto alternativo útil." },
+      { id: "complete-social-metadata", title: "Metadatos sociales completos", verify: "Extrae og:title, og:description, og:url, og:type y tarjeta social de cada tipo de página.", pass: "Todos los campos principales están presentes y coinciden con la URL y el contenido canónico." },
+      { id: "structured-data", title: "Datos estructurados cuando correspondan", verify: "Valida cada bloque de datos estructurados y contrasta sus datos con el contenido visible.", pass: "Solo se usan tipos relevantes y válidos, coinciden con lo visible y no se inventan reseñas ni ofertas." },
+      { id: "search-indexing-controls", title: "Controles de indexación", verify: "Compara meta robots, robots.txt, canónicas y mapa del sitio entre páginas públicas, privadas y de confirmación.", pass: "Las páginas indexables son rastreables y coherentes; las páginas privadas o de gracias usan noindex o protección adecuada." },
+    ],
+  },
+  {
+    id: "site-wide",
+    label: "Técnico global",
+    title: "Haz que todo el sitio se comporte de forma predecible antes de recibir tráfico.",
+    purpose: "Revisa archivos compartidos, redirecciones, seguridad base y rutas de error que afectan a múltiples páginas.",
+    items: [
+      { id: "custom-404", title: "Página 404 personalizada", verify: "Solicita una URL inexistente en producción y verifica el código de respuesta, el diseño y los enlaces de recuperación.", pass: "El servidor devuelve HTTP 404, conserva el diseño del sitio y ofrece rutas claras para continuar." },
+      { id: "favicon-set", title: "Conjunto de favicons", verify: "Inspecciona los íconos declarados y solicita cada archivo junto con /favicon.ico.", pass: "Los íconos responden sin error y se ven correctamente en pestañas de escritorio y móvil." },
+      { id: "robots-txt", title: "Archivo robots.txt", verify: "Abre /robots.txt en texto plano y comprueba las rutas permitidas y bloqueadas.", pass: "Devuelve HTTP 200, no bloquea recursos necesarios ni páginas indexables y señala el mapa del sitio." },
+      { id: "sitemap-xml", title: "Mapa del sitio sitemap.xml", verify: "Analiza /sitemap.xml y comprueba que cada URL listada responda correctamente.", pass: "Es XML válido, contiene únicamente URLs canónicas indexables y todas responden sin error." },
+      { id: "https-mixed-content", title: "HTTPS y contenido mixto", verify: "Carga páginas representativas por HTTPS, revisa el certificado y verifica que no haya alertas de seguridad.", pass: "El certificado es válido y todos los recursos activos y descargas cargan por HTTPS." },
+      { id: "redirect-normalization", title: "Redirecciones y normalización www/http", verify: "Prueba variantes con http, https, www, sin www, barra final y URLs antiguas.", pass: "Todas las variantes llegan a una única URL HTTPS preferida sin bucles ni duplicados." },
+      { id: "broken-links-fragments", title: "Enlaces internos y anclas", verify: "Rastrea enlaces internos únicos y verifica que cada ancla exista en la página de destino.", pass: "Todos los destinos internos devuelven respuesta exitosa y cada ancla lleva a un identificador válido." },
+      { id: "security-headers", title: "Cabeceras de seguridad", verify: "Revisa las cabeceras HTTP de producción en HTML y rutas sensibles junto con el responsable técnico.", pass: "Está presente la línea base aprobada (HSTS, protección MIME, política de referencia y framing)." },
+    ],
+  },
+  {
+    id: "conversion",
+    label: "Conversión",
+    title: "Prueba el siguiente paso, no solo el diseño alrededor.",
+    purpose: "Demuestra que un visitante entiende la oferta, puede actuar, recuperarse de errores y llegar al seguimiento correcto.",
+    items: [
+      { id: "cta-above-fold", title: "Llamada a la acción visible al abrir", verify: "Carga las páginas prioritarias en escritorio y móvil y revisa la primera pantalla sin desplazar.", pass: "El paso principal es visible, comprensible y utilizable de inmediato junto con la oferta." },
+      { id: "sticky-mobile-cta", title: "Botón fijo en móvil sin obstrucciones", verify: "Recorre toda la página en un teléfono real o emulado y prueba el botón fijo en distintos puntos.", pass: "Permanece accesible sin tapar contenido, campos de formulario ni áreas seguras del navegador." },
+      { id: "loading-states", title: "Estados de carga", verify: "Prueba formularios, búsquedas, reservas y acciones con conexión lenta.", pass: "La interfaz confirma la acción, evita envíos duplicados y permite reintentar si ocurre un error." },
+      { id: "form-error-states", title: "Estados de error en formularios", verify: "Prueba envíos vacíos, mal formateados o con fallo de servidor usando teclado.", pass: "Los mensajes son específicos, asociados al campo correspondiente y explican cómo corregir el dato." },
+      { id: "form-labels-validation-success", title: "Etiquetas, validación y confirmación", verify: "Revisa etiquetas visibles, validación en cliente y servidor y respuesta tras envío exitoso.", pass: "Cada campo tiene etiqueta accesible, la validación funciona en ambos lados y el éxito se anuncia claramente." },
+      { id: "thank-you-page", title: "Página de confirmación", verify: "Completa una prueba con datos autorizados y sigue el estado o redirección final.", pass: "La confirmación carga, explica qué ocurre después sin promesas exageradas y no compite como página de captación." },
+      { id: "lead-delivery-follow-up", title: "Entrega de prospectos y responsable de seguimiento", verify: "Sigue un envío de prueba desde el formulario hasta el correo o CRM y el responsable asignado.", pass: "El prospecto llega una sola vez con contexto de origen, tiene responsable claro y no deja datos de prueba expuestos." },
+    ],
+  },
+  {
+    id: "accessibility",
+    label: "Accesibilidad y móvil",
+    title: "Haz que el sitio funcione sin asumir un solo dispositivo o forma de navegar.",
+    purpose: "Verifica contenido y acciones esenciales con teclado, tacto, zoom y pantallas estrechas.",
+    items: [
+      { id: "alt-text-every-image", title: "Texto alternativo en cada imagen", verify: "Revisa cada etiqueta img junto con su contexto visible.", pass: "Las imágenes informativas tienen descripciones útiles y concisas; las decorativas usan alt vacío." },
+      { id: "mobile-breakpoints", title: "Puntos de quiebre móviles", verify: "Prueba anchos estrechos, teléfonos estándar, tabletas y escritorio incluyendo giro horizontal.", pass: "El contenido se reorganiza sin recortes, solapamientos ni controles inutilizables." },
+      { id: "keyboard-focus", title: "Navegación por teclado y enfoque visible", verify: "Recorre menús, formularios y desplegables usando solo Tab, Shift+Tab, Enter, Espacio y Escape.", pass: "Todos los elementos interactivos son alcanzables en orden lógico con foco claramente visible." },
+      { id: "color-contrast", title: "Contraste de color", verify: "Verifica textos, íconos, bordes y estados de foco, error y deshabilitado.", pass: "Se cumple el contraste accesible objetivo (al menos 4.5:1 para texto normal según WCAG AA)." },
+      { id: "overflow-tap-targets", title: "Sin desbordamiento horizontal y áreas táctiles", verify: "Comprueba a 320px que no haya desplazamiento lateral no deseado y mide los controles táctiles.", pass: "No existe scroll horizontal accidental y los botones tienen tamaño y separación cómodos al tacto." },
+      { id: "accessibility-semantics", title: "Semántica de accesibilidad", verify: "Revisa regiones principales, roles de enlaces y botones, tablas, idioma de página y mensajes de estado.", pass: "Se usan elementos nativos correctos, el idioma del documento está declarado y los cambios dinámicos se anuncian." },
+    ],
+  },
+  {
+    id: "performance",
+    label: "Rendimiento",
+    title: "Protege la velocidad y estabilidad visual antes de que cueste más corregirlas.",
+    purpose: "Define límites prácticos para imágenes, peso de página, capacidad de respuesta y saltos visuales.",
+    items: [
+      { id: "compressed-images", title: "Imágenes comprimidas", verify: "Revisa formatos, peso y dimensiones entregadas frente al tamaño real en pantalla.", pass: "Se usan formatos modernos y compresión adecuada sin servir originales sobredimensionados." },
+      { id: "image-dimensions-lazy-loading", title: "Dimensiones reservadas y carga diferida", verify: "Inspecciona ancho, alto, prioridad de portada y carga diferida al desplazar.", pass: "El espacio está reservado antes de cargar, la imagen principal carga rápido y ninguna imagen falla." },
+      { id: "core-web-vitals-budget", title: "Métricas vitales y presupuesto de rendimiento", verify: "Ejecuta pruebas repetibles en las plantillas principales y configura seguimiento de campo cuando haya tráfico.", pass: "El lanzamiento respeta el presupuesto del proyecto y apunta a buenos umbrales de LCP (2.5s), INP (200ms) y CLS (0.1)." },
+    ],
+  },
+  {
+    id: "analytics",
+    label: "Analítica",
+    title: "Demuestra la medición con eventos observados, no solo porque exista una etiqueta.",
+    purpose: "Asegura que la analítica responda las preguntas del lanzamiento respetando las políticas de datos.",
+    items: [
+      { id: "analytics-installed", title: "Analítica instalada y verificada", verify: "Comprueba la propiedad correcta en producción y observa una visita de prueba en tiempo real.", pass: "Se carga una sola vez, reporta a la propiedad definitiva y excluye entornos de prueba." },
+      { id: "analytics-event-consent", title: "Eventos principales y respeto al consentimiento", verify: "Prueba clics en botones principales, inicios y envíos de formulario, descargas y opciones de consentimiento.", pass: "Cada evento dispara una vez sin capturar datos sensibles y respeta el consentimiento aplicable." },
+    ],
+  },
+  {
+    id: "trust-legal",
+    label: "Confianza y legal",
+    title: "Publica información real del negocio y valida textos legales con quien corresponde.",
+    purpose: "Ofrece datos de contacto y políticas confiables sin convertir una lista técnica en asesoría legal.",
+    items: [
+      { id: "privacy-policy", title: "Página de política de privacidad", verify: "Confirma URL activa, acceso desde el pie y formularios, identidad del negocio y revisión aprobada.", pass: "Usa texto vigente aprobado por el negocio o asesoría legal y es accesible donde se requiere." },
+      { id: "terms-conditions", title: "Términos y condiciones", verify: "Confirma URL, identidad comercial y aplicabilidad según el tipo de servicio o transacción.", pass: "Usa texto aprobado cuando aplica, sin asumir que un texto genérico sirve para todo negocio." },
+      { id: "real-contact-address", title: "Datos reales de contacto", verify: "Contrasta dirección comercial o de servicio y canales de contacto con la fuente oficial de la empresa.", pass: "La información es real, vigente, coherente y no expone por error una dirección privada." },
+      { id: "cookie-consent", title: "Cookies y consentimiento cuando aplique", verify: "Verifica el comportamiento al aceptar, rechazar, ajustar preferencias y volver al sitio.", pass: "Coincide con la política aprobada y no activa etiquetas restringidas antes del consentimiento." },
+    ],
+  },
+  {
+    id: "launch-verification",
+    label: "Verificación de salida",
+    title: "Publica con un plan de reversión y un responsable claro para lo que sigue.",
+    purpose: "Confirma el sitio público final, conserva capacidad de reversión y asigna la primera ventana de monitoreo.",
+    items: [
+      { id: "backup-rollback", title: "Respaldo y reversión", verify: "Confirma un respaldo fechado o versión anterior estable y quién autoriza y ejecuta la reversión.", pass: "El equipo sabe identificar la última versión estable y restaurarla sin improvisar." },
+      { id: "device-browser-smoke", title: "Pruebas en dispositivos y navegadores reales", verify: "Prueba páginas prioritarias y un flujo completo de conversión en la matriz acordada, incluido un teléfono real.", pass: "Navegación, formularios, descargas, botones fijos y visuales funcionan sin fallos críticos." },
+      { id: "production-errors", title: "Salud de consola y red en producción", verify: "Abre sesiones nuevas en producción, navega las rutas principales y revisa consola y solicitudes de red.", pass: "No quedan errores de consola, recursos bloqueados, alertas mixtas ni códigos 4xx/5xx inesperados." },
+      { id: "post-launch-ownership", title: "Responsable del monitoreo posterior", verify: "Registra responsables, canales de alerta, horarios de revisión y umbrales de corrección.", pass: "Cada señal crítica tiene responsable, primera revisión programada y criterio de acción." },
+    ],
+  },
+];
+
+const launchSources = [
+  { publisher: "Google Search Central", title: "Cómo influir en los títulos de resultados de búsqueda", url: "https://developers.google.com/search/docs/appearance/title-link", use: "Títulos únicos y descriptivos por página." },
+  { publisher: "Google Search Central", title: "Controlar los fragmentos en resultados de búsqueda", url: "https://developers.google.com/search/docs/appearance/snippet", use: "Descripciones meta precisas y cómo se muestran." },
+  { publisher: "Google Search Central", title: "Cómo especificar una URL canónica", url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls", use: "Canónicas absolutas, redirecciones y consolidación de duplicados." },
+  { publisher: "Google Search Central", title: "Introducción a robots.txt", url: "https://developers.google.com/search/docs/crawling-indexing/robots/intro", use: "Control de rastreo y diferencia frente a noindex." },
+  { publisher: "Google Search Central", title: "Crear y enviar un mapa del sitio", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap", use: "Estructura XML válida y selección de URLs indexables." },
+  { publisher: "W3C Web Accessibility Initiative", title: "Revisiones rápidas de accesibilidad web", url: "https://www.w3.org/WAI/test-evaluate/preliminary/", use: "Títulos, texto alternativo, encabezados, teclado y contraste." },
+  { publisher: "W3C Web Accessibility Initiative", title: "Tutoriales de formularios accesibles", url: "https://www.w3.org/WAI/tutorials/forms/", use: "Etiquetas, validación y notificaciones claras de error y éxito." },
+  { publisher: "web.dev", title: "Web Vitals", url: "https://web.dev/articles/vitals", use: "Definiciones actuales de Core Web Vitals y umbrales recomendados." },
+  { publisher: "web.dev", title: "Fundamentos de diseño web responsivo", url: "https://web.dev/articles/responsive-web-design-basics", use: "Viewport, puntos de quiebre, desbordamiento y dimensiones de imagen." },
+  { publisher: "MDN Web Docs", title: "Contenido mixto", url: "https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content", use: "Entrega segura por HTTPS y prevención de recursos inseguros." },
+  { publisher: "MDN Web Docs", title: "Política de seguridad de contenido (CSP)", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP", use: "Políticas probadas de seguridad y restricciones de recursos." },
+  { publisher: "Open Graph protocol", title: "Metadatos básicos y estructurados", url: "https://ogp.me/", use: "og:title, og:type, og:image, og:url y texto alternativo." },
+  { publisher: "Schema.org", title: "Primeros pasos con Schema.org", url: "https://schema.org/docs/gs.html", use: "Tipos aplicables, coherencia con el contenido visible y validación." },
+];
+
+const checklistRows = launchCategories.flatMap((category) => category.items.map((item) => ({ ...item, category: category.label })));
+const checklistCount = checklistRows.length;
+
+const standaloneBriefEs = `LANZAMIENTO DE SITIO WEB NUEVO: BRIEF DE VERIFICACIÓN
+Versión: ${WEBSITE_LAUNCH_META.version}
+Revisado: ${WEBSITE_LAUNCH_META.reviewedDate}
+Fuente: ${canonical}
+
+ROL
+Actúa como verificador de lanzamiento web. Inspecciona la vista previa final y, solo cuando esté autorizado por separado, la versión en producción. Nunca publiques, gastes, modifiques cuentas ni envíes datos personales reales sin autorización explícita. Nunca marques un punto como aprobado solo porque exista en el código fuente.
+
+FORMATO DE SALIDA
+Devuelve una tabla con: Categoría | ID | Revisión | Responsable | Método de verificación | Criterio de aprobación | Estado | Evidencia | Bloqueo o siguiente acción.
+Usa únicamente: Aprobado, Falló, Bloqueado o No aplica. Explica cada resultado de No aplica y mantén separada la preparación de lanzamiento de los resultados posteriores.
+
+LISTA DE ${checklistCount} VERIFICACIONES
+${checklistRows.map((item, index) => `${index + 1}. [${item.category}] ${item.title} (${item.id})\n   Verificar: ${item.verify}\n   Aprobación: ${item.pass}`).join("\n")}`;
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Lista completa de verificación para lanzar un sitio web nuevo",
+  description: pageDescription,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  datePublished: WEBSITE_LAUNCH_META.reviewedDate,
+  dateModified: WEBSITE_LAUNCH_META.reviewedDate,
+  version: WEBSITE_LAUNCH_META.version,
+  inLanguage: "es",
+  author: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/es/" },
+  publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/es/" },
+  proficiencyLevel: "Intermediate",
+  about: ["Lanzamiento web", "Pruebas de conversión", "Accesibilidad web", "Analítica web", "SEO técnico", "Rendimiento web"],
+};
+const breadcrumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" },
+    { "@type": "ListItem", position: 2, name: "Estrategias", item: "https://markethink.ai/es/estrategias-de-marketing-con-ia/" },
+    { "@type": "ListItem", position: 3, name: "Lista de verificación para lanzar un sitio web", item: canonical },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  image={launchImage.sharing}
+  imageAlt="Lista completa de verificación para lanzar un sitio web nuevo de Markethink."
+  imageWidth={launchImage.sharingWidth}
+  imageHeight={launchImage.sharingHeight}
+  type="article"
+  lang="es"
+  alternates={[
+    { lang: "en", href: "https://markethink.ai/ai-marketing-strategies/new-website-launch-checklist/" },
+    { lang: "es", href: canonical },
+    { lang: "x-default", href: "https://markethink.ai/ai-marketing-strategies/new-website-launch-checklist/" },
+  ]}
+  structuredData={[pageJsonLd, breadcrumbsJsonLd]}
+>
+  <Navbar lang="es" alternatePath="/ai-marketing-strategies/new-website-launch-checklist/" />
+
+  <main>
+    <article>
+      <header class="launch-hero">
+        <div class="shell">
+          <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <a href="/es/">Inicio</a><span aria-hidden="true">/</span><a href="/es/estrategias-de-marketing-con-ia/">Estrategias</a><span aria-hidden="true">/</span><span>Lanzamiento web</span>
+          </nav>
+          <div class="hero-grid">
+            <div>
+              <p class="eyebrow">Control práctico de lanzamiento</p>
+              <h1>Lista completa de verificación para lanzar un sitio web</h1>
+              <p class="dek">Una lista clara y accionable con los detalles que suelen olvidarse entre un sitio terminado y un sitio público realmente confiable.</p>
+            </div>
+            <aside class="status-card" aria-label="Estado de la lista">
+              <span class="status-kicker">Estado de evidencia</span>
+              <strong>Lista revisada frente a guías primarias vigentes. Cada lanzamiento requiere verificación propia.</strong>
+              <dl>
+                <div><dt>Revisiones</dt><dd>{checklistCount}</dd></div>
+                <div><dt>Categorías</dt><dd>{launchCategories.length}</dd></div>
+                <div><dt>Versión</dt><dd>{WEBSITE_LAUNCH_META.version}</dd></div>
+                <div><dt>Revisado</dt><dd>{WEBSITE_LAUNCH_META.reviewedDate}</dd></div>
+              </dl>
+              <aside class="strategy-attribution" data-strategy-attribution aria-label="Atribución">
+                <p>Creada y mantenida por Markethink</p>
+                <p>Dirección editorial: <a href="/es/autores/santiago-sosa/">Santiago Sosa</a></p>
+              </aside>
+            </aside>
+          </div>
+          <div class="action-bar" aria-label="Acciones de la lista">
+            <a class="action action-read" href="#checklist">Abrir la lista</a>
+            <button class="action action-copy" type="button" data-copy-brief>Copiar brief en español</button>
+            <a class="action action-skill" href="/downloads/markethink-new-website-launch-checklist.zip" download>Descargar paquete (.zip)</a>
+            <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+          </div>
+          <p class="format-note">¿Prefieres un solo archivo portátil? <a href="/downloads/markethink-new-website-launch-checklist.md" download>Descarga la lista completa en Markdown (edición original en inglés).</a></p>
+        </div>
+      </header>
+
+      <section class="purpose-section" aria-labelledby="purpose-title">
+        <div class="shell purpose-grid">
+          <div>
+            <p class="eyebrow">Por qué existe</p>
+            <h2 id="purpose-title">Un lanzamiento puede verse listo y fallar en los detalles críticos.</h2>
+          </div>
+          <div class="purpose-copy">
+            <p class="lead">El detalle que falta suele ser el que rompe la confianza: un formulario que nunca llega, un botón móvil que tapa la pantalla, un bloqueo de indexación olvidado o analítica que no registra la conversión.</p>
+            <p>Esta lista convierte cada punto en algo comprobable. Cada verificación incluye cómo probarla y qué criterio define si aprobó, para que el equipo registre evidencia, corrija fallos y detecte bloqueos reales antes de llevar tráfico.</p>
+            <div class="principle-callout">
+              <span>Regla de salida</span>
+              <p>Una compilación sin errores es solo un punto de control. El lanzamiento está listo únicamente cuando se verifican en producción las URLs públicas, el contenido, las interacciones, las descargas, la medición y el plan de reversión.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sequence-section" aria-labelledby="sequence-title">
+        <div class="shell">
+          <header class="section-heading compact">
+            <p class="eyebrow">Secuencia de lanzamiento</p>
+            <h2 id="sequence-title">Ejecútala dos veces: antes de salir y en producción.</h2>
+          </header>
+          <ol class="sequence-grid">
+            <li><span>01</span><div><h3>Define el alcance</h3><p>Congela rutas, activos, responsables, dispositivos compatibles, flujo de conversión, políticas, presupuesto de rendimiento y criterio de reversión.</p></div></li>
+            <li><span>02</span><div><h3>Verifica la vista previa</h3><p>Ejecuta cada control aplicable en la versión candidata final. Corrige fallos y registra bloqueos reales en lugar de asumir que se resolverán después.</p></div></li>
+            <li><span>03</span><div><h3>Publica por la vía aprobada</h3><p>Confirma el respaldo fechado o última versión estable y publica únicamente mediante el flujo autorizado.</p></div></li>
+            <li><span>04</span><div><h3>Verifica en producción</h3><p>Abre sesiones limpias en las URLs definitivas. Repite pruebas prioritarias de escritorio, móvil, conversión, metadatos, enlaces, descargas, consola y red.</p></div></li>
+            <li><span>05</span><div><h3>Monitorea la primera ventana</h3><p>Activa el seguimiento inicial de disponibilidad, formularios, analítica, indexación, rendimiento y comentarios con responsables claros.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <nav class="category-nav" aria-label="Categorías de verificación">
+        <div class="shell category-links">
+          {launchCategories.map((category, index) => <a href={`#${category.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{category.label}</a>)}
+        </div>
+      </nav>
+
+      <div id="checklist" class="checklist-shell">
+        {launchCategories.map((category, categoryIndex) => (
+          <section class={`category-section ${categoryIndex % 2 === 1 ? "tinted" : ""}`} id={category.id} aria-labelledby={`${category.id}-title`}>
+            <div class="shell">
+              <header class="category-heading">
+                <div class="category-index"><span>{String(categoryIndex + 1).padStart(2, "0")}</span><strong>{category.label}</strong></div>
+                <div><h2 id={`${category.id}-title`}>{category.title}</h2><p>{category.purpose}</p></div>
+              </header>
+              <div class="check-grid">
+                {category.items.map((item, itemIndex) => (
+                  <article class="check-card" id={item.id}>
+                    <div class="check-topline"><span>{String(itemIndex + 1).padStart(2, "0")}</span><code>{item.id}</code></div>
+                    <h3>{item.title}</h3>
+                    <dl>
+                      <div><dt>Método de verificación</dt><dd>{item.verify}</dd></div>
+                      <div><dt>Criterio de aprobación</dt><dd>{item.pass}</dd></div>
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section class="principles-section" aria-labelledby="principles-title">
+        <div class="shell two-column">
+          <header>
+            <p class="eyebrow light">Límites operativos</p>
+            <h2 id="principles-title">Mantén útil la lista sin convertirla en una promesa.</h2>
+          </header>
+          <ol class="boundary-list">
+            {launchPrinciples.map((principle, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{principle}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="copy-section" id="copy-for-ai" aria-labelledby="copy-title">
+        <div class="shell copy-grid">
+          <header>
+            <p class="eyebrow">Usar con una IA o equipo</p>
+            <h2 id="copy-title">Copia un solo brief que conserve cada control y su estándar de evidencia.</h2>
+            <p>Úsalo con un asistente de IA, un responsable de lanzamiento o un equipo multidisciplinario. El brief exige responsables, estados, evidencia, bloqueos y verificación en producción.</p>
+          </header>
+          <div class="mode-cards">
+            {usageModes.map((mode) => <article><h3>{mode.label}</h3><p>{mode.detail}</p></article>)}
+          </div>
+          <details class="brief-details" data-brief-details>
+            <summary>Ver o copiar manualmente el brief de lanzamiento en español</summary>
+            <div class="brief-panel">
+              <label for="standalone-brief">Brief completo para lanzamiento de sitio web</label>
+              <textarea id="standalone-brief" readonly rows="20">{standaloneBriefEs}</textarea>
+              <div class="manual-actions">
+                <button type="button" data-select-brief>Seleccionar todo el texto</button>
+                <a href="/downloads/markethink-new-website-launch-checklist.md" download>Descargar Markdown</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources-title">
+        <div class="shell two-column">
+          <header>
+            <p class="eyebrow">Guías primarias</p>
+            <h2 id="sources-title">Consulta la fuente oficial que corresponde a cada control.</h2>
+            <p>Revisado {WEBSITE_LAUNCH_META.reviewedDate}. Los estándares, plataformas y marcos legales cambian, así que vuelve a revisar la fuente original cuando un detalle sea crítico.</p>
+          </header>
+          <ol class="source-list">
+            {launchSources.map((source) => (
+              <li>
+                <span>{source.publisher}</span>
+                <a href={source.url} rel="noopener noreferrer">{source.title}</a>
+                <p>{source.use}</p>
+                <code>{source.url}</code>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <footer class="article-footer">
+        <div class="shell footer-inner">
+          <p>Versión {WEBSITE_LAUNCH_META.version} · Revisado {WEBSITE_LAUNCH_META.reviewedDate} · Mantenido por Markethink</p>
+          <a href="/es/estrategias-de-marketing-con-ia/">Volver a la Biblioteca de estrategias de marketing con IA</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <div class="mobile-action" aria-label="Acción móvil de la lista">
+    <a href="#copy-for-ai">Copiar o descargar la lista</a>
+  </div>
+  <Footer lang="es" />
+</Layout>
+
+<script>
+  const copyButtons = document.querySelectorAll('[data-copy-brief]');
+  const status = document.querySelector('[data-copy-status]');
+  const brief = document.querySelector('#standalone-brief');
+  const details = document.querySelector('[data-brief-details]');
+  const selectButton = document.querySelector('[data-select-brief]');
+
+  function revealManualFallback(message) {
+    if (details instanceof HTMLDetailsElement) details.open = true;
+    if (status instanceof HTMLElement) status.textContent = message;
+    if (brief instanceof HTMLTextAreaElement) {
+      brief.focus();
+      brief.select();
+      brief.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    }
+  }
+
+  copyButtons.forEach((copyButton) => copyButton.addEventListener('click', async () => {
+    if (!(brief instanceof HTMLTextAreaElement)) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(brief.value);
+      if (status instanceof HTMLElement) status.textContent = 'Copiado. Pega el brief completo en tu IA o espacio de trabajo.';
+    } catch {
+      revealManualFallback('La copia automática no estuvo disponible. El brief completo está seleccionado abajo para copiarlo manualmente.');
+    }
+  }));
+
+  selectButton?.addEventListener('click', () => {
+    if (!(brief instanceof HTMLTextAreaElement)) return;
+    brief.focus();
+    brief.select();
+    if (status instanceof HTMLElement) status.textContent = 'El brief completo está seleccionado. Usa el comando de copiar de tu dispositivo.';
+  });
+</script>
+
+<style is:global>
+  .mt-site-header { background: #0f1213 !important; }
+</style>
+
+<style>
+  :global(body) { background: #f5f5f1; color: #0f1213; }
+  .shell { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+  .launch-hero { padding: 148px 0 70px; background: #edf4ea; border-bottom: 1px solid rgba(15,18,19,.18); }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 58px; color: #686b6c; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+  .breadcrumbs a { color: #0f1213; text-decoration: underline; text-underline-offset: 4px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(280px,.45fr); gap: clamp(44px,8vw,118px); align-items: end; }
+  .eyebrow { margin: 0 0 20px; color: #3b5c34; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+  .eyebrow.light { color: #8ee47c; }
+  h1,h2,h3 { margin: 0; font-family: "Instrument Serif",Georgia,serif; font-weight: 400; line-height: 1; letter-spacing: -.04em; }
+  h1 { max-width: 930px; font-size: clamp(3.5rem,7vw,6.4rem); }
+  h2 { font-size: clamp(2.8rem,5.4vw,5.3rem); }
+  h3 { font-size: 2rem; }
+  .dek { max-width: 790px; margin: 32px 0 0; color: #3f4748; font-size: clamp(1.14rem,2vw,1.45rem); line-height: 1.58; }
+  .status-card { padding: 28px; background: #f5f5f1; border-top: 4px solid #0f1213; }
+  .status-kicker { display: block; margin-bottom: 16px; color: #3b5c34; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
+  .status-card strong { display: block; font-family: "Instrument Serif",Georgia,serif; font-size: 1.55rem; font-weight: 400; line-height: 1.15; }
+  .status-card dl { margin: 24px 0 0; border-top: 1px solid #b4b6b6; }
+  .status-card dl div { display:flex; justify-content:space-between; gap:20px; padding:10px 0; border-bottom:1px solid #b4b6b6; }
+  .status-card dt,.status-card dd { margin:0; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
+  .status-card dd { font-weight:700; text-align:right; }
+  .strategy-attribution { margin-top: 18px; padding-top: 14px; border-top: 2px solid #315b28; color: #303536; font-size: .78rem; line-height: 1.5; }
+  .strategy-attribution p { margin: 0; }
+  .strategy-attribution p + p { margin-top: 5px; }
+  .strategy-attribution a { color: #2f7026; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .strategy-attribution a:focus-visible { outline: 3px solid #315b28; outline-offset: 4px; }
+  .action-bar { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 58px; }
+  .action { display:flex; min-height:56px; align-items:center; justify-content:center; padding:12px 18px; border:2px solid #0f1213; border-radius:0; font: inherit; font-weight:800; text-align:center; text-decoration:none; cursor:pointer; }
+  .action-read { background:#0f1213; color:#f5f5f1; }
+  .action-copy { background:#69d254; color:#0f1213; }
+  .action-skill { background:transparent; color:#0f1213; }
+  .action:hover { transform: translateY(-2px); }
+  .copy-status { grid-column:1/-1; min-height:20px; margin:2px 0 0; color:#274c20; font-size:.82rem; font-weight:700; }
+  .format-note { margin:10px 0 0; color:#505758; font-size:.85rem; }
+  .format-note a { color:#0f1213; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .purpose-section,.sequence-section,.copy-section,.sources-section { padding:112px 0; }
+  .purpose-grid,.copy-grid,.two-column { display:grid; grid-template-columns:minmax(250px,.66fr) minmax(0,1.34fr); gap:clamp(50px,9vw,140px); }
+  .purpose-copy .lead { margin:0; font-family:"Instrument Serif",Georgia,serif; font-size:clamp(2rem,3.5vw,3.25rem); line-height:1.08; }
+  .purpose-copy > p:not(.lead) { max-width:690px; margin:30px 0 0; color:#53595a; line-height:1.7; }
+  .principle-callout { display:grid; grid-template-columns:130px 1fr; gap:28px; margin-top:42px; padding:24px 0; border-top:2px solid #0f1213; border-bottom:1px solid #b4b6b6; }
+  .principle-callout span { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+  .principle-callout p { margin:0; line-height:1.6; }
+  .sequence-section,.copy-section { background:#edf4ea; }
+  .section-heading { max-width:920px; margin-bottom:68px; }
+  .section-heading.compact { max-width:820px; }
+  .sequence-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; margin:0; padding:0; list-style:none; background:#b4b6b6; border:1px solid #b4b6b6; }
+  .sequence-grid li { min-height:290px; padding:26px; background:#f5f5f1; }
+  .sequence-grid > li > span { display:block; margin-bottom:48px; color:#3b5c34; font-size:.72rem; font-weight:800; }
+  .sequence-grid h3 { font-size:1.75rem; }
+  .sequence-grid p { margin:15px 0 0; color:#505758; font-size:.91rem; line-height:1.58; }
+  .category-nav { position:sticky; top:76px; z-index:20; border-top:1px solid rgba(245,245,241,.16); border-bottom:1px solid rgba(245,245,241,.16); background:#0f1213; color:#f5f5f1; }
+  .category-links { display:flex; overflow-x:auto; scrollbar-width:thin; }
+  .category-links a { display:flex; flex:0 0 auto; gap:10px; align-items:center; min-height:58px; padding:0 20px; border-right:1px solid rgba(245,245,241,.16); color:#f5f5f1; font-size:.76rem; font-weight:700; text-decoration:none; }
+  .category-links span { color:#8ee47c; font-size:.65rem; }
+  .category-section { padding:108px 0; scroll-margin-top:142px; background:#f5f5f1; }
+  .category-section.tinted { background:#edf4ea; }
+  .category-heading { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(40px,8vw,120px); margin-bottom:64px; }
+  .category-index { padding-top:8px; border-top:3px solid #0f1213; }
+  .category-index span,.category-index strong { display:block; }
+  .category-index span { color:#3b5c34; font-size:.72rem; font-weight:800; }
+  .category-index strong { margin-top:12px; font-size:.74rem; text-transform:uppercase; letter-spacing:.12em; }
+  .category-heading > div:last-child > p { max-width:750px; margin:26px 0 0; color:#505758; line-height:1.7; }
+  .check-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .check-card { padding:30px; background:#fff; border:1px solid #c9cbc7; border-top:4px solid #0f1213; scroll-margin-top:150px; }
+  .category-section:not(.tinted) .check-card { background:#edf4ea; }
+  .check-topline { display:flex; justify-content:space-between; gap:18px; align-items:center; margin-bottom:36px; }
+  .check-topline span { color:#3b5c34; font-size:.72rem; font-weight:800; }
+  .check-topline code { overflow-wrap:anywhere; color:#686b6c; font-size:.67rem; }
+  .check-card h3 { max-width:520px; font-size:clamp(2rem,3vw,2.75rem); }
+  .check-card dl { margin:30px 0 0; }
+  .check-card dl div { padding:20px 0; border-top:1px solid #c9cbc7; }
+  .check-card dt { margin:0 0 10px; color:#3b5c34; font-size:.69rem; font-weight:800; text-transform:uppercase; letter-spacing:.11em; }
+  .check-card dd { margin:0; color:#454c4d; line-height:1.62; }
+  .principles-section { padding:108px 0; background:#0f1213; color:#f5f5f1; }
+  .principles-section h2 { color:#f5f5f1; }
+  .boundary-list { margin:0; padding:0; list-style:none; border-top:1px solid rgba(245,245,241,.26); }
+  .boundary-list li { display:grid; grid-template-columns:54px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid rgba(245,245,241,.2); }
+  .boundary-list span { color:#8ee47c; font-size:.72rem; font-weight:800; }
+  .boundary-list p { margin:0; color:#d8d9d6; line-height:1.62; }
+  .copy-grid > header > p:last-child { margin:26px 0 0; color:#4e5556; line-height:1.7; }
+  .mode-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .mode-cards article { padding:24px; background:#f5f5f1; border-top:3px solid #0f1213; }
+  .mode-cards h3 { font-size:1.75rem; }
+  .mode-cards p { margin:12px 0 0; color:#555b5c; font-size:.9rem; line-height:1.55; }
+  .brief-details { grid-column:1/-1; margin-top:34px; border-top:2px solid #0f1213; border-bottom:1px solid #b4b6b6; }
+  .brief-details summary { padding:22px 0; font-weight:800; cursor:pointer; }
+  .brief-panel { padding:0 0 30px; }
+  .brief-panel label { display:block; margin-bottom:10px; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+  .brief-panel textarea { box-sizing:border-box; width:100%; max-width:100%; padding:18px; resize:vertical; border:1px solid #686b6c; background:#f5f5f1; color:#0f1213; font:.84rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .manual-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
+  .manual-actions button,.manual-actions a { display:inline-flex; min-height:44px; align-items:center; padding:0 16px; border:2px solid #0f1213; background:#0f1213; color:#f5f5f1; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
+  .manual-actions a { background:transparent; color:#0f1213; }
+  .sources-section header > p:last-child { margin:24px 0 0; color:#515758; line-height:1.62; }
+  .source-list { margin:0; padding:0; list-style:none; }
+  .source-list li { padding:25px 0; border-top:1px solid #b4b6b6; }
+  .source-list li > span { display:block; margin-bottom:9px; color:#3b5c34; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+  .source-list a { color:#0f1213; font-family:"Instrument Serif",Georgia,serif; font-size:1.75rem; line-height:1.15; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
+  .source-list p { margin:12px 0; color:#53595a; line-height:1.58; }
+  .source-list code { display:block; overflow-wrap:anywhere; color:#686b6c; font-size:.7rem; }
+  .article-footer { padding:30px 0; background:#0f1213; color:#f5f5f1; }
+  .footer-inner { display:flex; justify-content:space-between; gap:26px; align-items:center; }
+  .footer-inner p { margin:0; color:#b4b6b6; font-size:.78rem; }
+  .footer-inner a { color:#8ee47c; font-weight:800; text-decoration:underline; }
+  .mobile-action { display:none; }
+  .action:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible { outline:3px solid #69d254; outline-offset:4px; }
+  @media (max-width: 1100px) {
+    .sequence-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .sequence-grid li:last-child { grid-column:1/-1; min-height:0; }
+  }
+  @media (max-width: 960px) {
+    .shell { width:min(100% - 40px,1240px); }
+    .hero-grid,.purpose-grid,.copy-grid,.two-column { grid-template-columns:1fr; }
+    .status-card { max-width:620px; }
+    .category-heading { grid-template-columns:160px minmax(0,1fr); }
+    .brief-details { grid-column:auto; }
+  }
+  @media (max-width: 680px) {
+    :global(body) { padding-bottom:64px; }
+    .shell { width:calc(100% - 28px); }
+    .launch-hero { padding:112px 0 58px; }
+    .breadcrumbs { margin-bottom:42px; }
+    h1 { font-size:clamp(3rem,14vw,4.5rem); overflow-wrap:anywhere; }
+    .action-bar { grid-template-columns:1fr; }
+    .copy-status { grid-column:auto; }
+    .purpose-section,.sequence-section,.copy-section,.sources-section,.category-section { padding:78px 0; }
+    .sequence-grid,.check-grid,.mode-cards { grid-template-columns:1fr; }
+    .sequence-grid li,.sequence-grid li:last-child { grid-column:auto; min-height:0; }
+    .sequence-grid > li > span { margin-bottom:26px; }
+    .category-nav { top:64px; }
+    .category-heading { grid-template-columns:1fr; gap:28px; margin-bottom:46px; }
+    .category-index { max-width:180px; }
+    .check-card { padding:26px 22px; }
+    .check-card h3 { font-size:2.2rem; overflow-wrap:anywhere; }
+    .principle-callout { grid-template-columns:1fr; gap:12px; }
+    .footer-inner { flex-direction:column; align-items:flex-start; }
+    .mobile-action { position:fixed; left:0; right:0; bottom:0; z-index:80; display:block; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:#0f1213; }
+    .mobile-action a { display:flex; min-height:48px; align-items:center; justify-content:center; background:#69d254; color:#0f1213; font-size:.82rem; font-weight:800; text-decoration:none; }
+  }
+  @media (max-width: 360px) {
+    .shell { width:calc(100% - 24px); }
+    h1 { font-size:2.9rem; }
+    h2 { font-size:2.5rem; }
+    .status-card,.check-card { padding-left:20px; padding-right:20px; }
+    .category-links a { padding:0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .action:hover { transform:none; }
+    html:focus-within { scroll-behavior:auto; }
+  }
+</style>

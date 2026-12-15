@@ -1,0 +1,576 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Footer from "../../../components/Footer.astro";
+import { PLAYBOOK_META } from "../../../data/strategyLibrary.mjs";
+import { b2bEditorialImages } from "../../../data/b2bEditorialImages";
+
+const cover = b2bEditorialImages[0];
+const canonical = "https://markethink.ai/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/";
+const pageTitle = "Guía de crecimiento SEO y búsqueda con IA | Markethink";
+const pageDescription = "Encuentra oportunidades de búsqueda relevantes para tus compradores, decide qué páginas mejorar o crear y convierte la evidencia en trabajo priorizado de SEO y búsqueda con IA.";
+
+const processSteps = [
+  { id: "baseline-research", label: "Investigar", detail: "Conecta la oferta con las preguntas reales del comprador e inspecciona un panorama actual acotado." },
+  { id: "page-clarity", label: "Priorizar", detail: "Elige la acción correcta por URL y explica la decisión frente a la siguiente mejor opción." },
+  { id: "answer-ready-content", label: "Implementar", detail: "Produce un brief, borrador o plan de trabajo utilizable con responsables, dependencias y criterios de cierre." },
+  { id: "verification-review", label: "Verificar", detail: "Confirma la entrega en la superficie prevista y mantén la evidencia técnica separada de los resultados comerciales." },
+  { id: "refresh-evidence", label: "Revisar", detail: "Compara observaciones equivalentes, conserva el historial y elige el siguiente ciclo útil." },
+];
+
+const tocSections = [
+  { href: "#purpose-title", label: "Empieza por el encargo" },
+  { href: "#evidence-title", label: "Usa datos para decidir" },
+  { href: "#method-title", label: "Diagnostica antes de redactar" },
+  { href: "#outputs-title", label: "Crea entregables aplicables" },
+  { href: "#measurement-title", label: "Mide la búsqueda con IA" },
+  { href: "#repeat-title", label: "Mantén el programa activo" },
+  { href: "#sources-title", label: "Fuentes oficiales" },
+  { href: "#copy-for-ai", label: "Usar con tu IA" },
+];
+
+const usageModes = [
+  { label: "Adjunta un archivo Markdown", detail: "Descarga el archivo completo autocontenido y adjúntalo a una conversación con IA que acepte documentos o contexto extenso." },
+  { label: "Copia y pega", detail: "Copia la guía completa en tu conversación con IA y acompáñala con el contexto real de tu negocio." },
+  { label: "Importa el paquete", detail: "Usa el archivo ZIP solo en herramientas compatibles con importación de habilidades. Incluye notas de fuentes y plantillas reutilizables." },
+];
+
+const originalSources = [
+  { title: "Las funciones de IA y tu sitio web", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/appearance/ai-features", use: "Elegibilidad en buscadores, acceso, pautas de contenido y límites de medición para funciones de IA en Google." },
+  { title: "Optimización para funciones de IA generativa", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide", use: "Guía oficial vigente para crear contenido útil y visible en búsqueda generativa." },
+  { title: "Crear contenido útil, confiable y orientado a las personas", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", use: "Originalidad, atribución de fuentes, autoría, utilidad y estándares de calidad." },
+  { title: "Prácticas recomendadas de enlaces para Google", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable", use: "Enlaces rastreables y colocación descriptiva de enlaces internos." },
+  { title: "Cómo influir en los títulos de resultados de búsqueda", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/appearance/title-link", use: "Títulos claros y concisos sin tratar un conteo fijo de caracteres como regla de posicionamiento." },
+];
+
+const standaloneBriefEs = `# Guía de crecimiento SEO y búsqueda con IA (Markethink v1.2.0)
+Fuente: ${canonical}
+
+Actúa como líder de estrategia SEO y búsqueda con IA para mi negocio. Encuentra las oportunidades de búsqueda con mayor probabilidad de atraer a los compradores adecuados, define qué páginas mejorar o crear y convierte los hallazgos en trabajo priorizado con criterios claros de verificación. Usa el contexto real de mi empresa, las herramientas disponibles y datos verificables; explica por qué cada recomendación merece el esfuerzo.
+
+El objetivo es generar demanda comercial calificada: consultas relevantes, demos, compras u otra conversión acordada. Las posiciones, el tráfico y las citas en IA son observaciones intermedias cuya contribución debe medirse, no asumirse.
+
+1. EMPIEZA POR EL ENCARGO
+- Reutiliza el contexto ya entregado: sitio web, oferta, diferenciadores, cliente ideal, mercado/idioma, acción de conversión, páginas existentes, evidencia disponible, capacidad y permisos.
+- Elige el alcance que encaje: Estrategia, Auditoría, Brief de página o Revisión continua.
+- Nunca inventes datos, acceso a herramientas ni resultados. Marca los vacíos como "No disponible" con su motivo.
+
+2. USA DATOS PARA RESPONDER DECISIONES
+- Search Console: pares consulta-página, clics, impresiones, CTR y posición con filtros y límites.
+- Analítica y CRM: página de entrada, definición de conversión y oportunidades calificadas.
+- Investigación de demanda: consultas relevantes, volumen estimado, resultados actuales y URLs competidoras.
+- Inspección técnica: códigos HTTP, directivas, canónicas, contenido visible, enlaces internos y mapa del sitio.
+- Muestreo en búsqueda con IA: pregunta exacta, plataforma, fecha, idioma, menciones de marca y URLs citadas.
+
+3. DIAGNOSTICA ANTES DE PRESCRIBIR CONTENIDO
+- Conecta la oferta con preguntas reales del comprador agrupadas por tarea e intención.
+- Inspecciona los resultados reales en el mercado objetivo; no te guíes solo por títulos.
+- Asigna cada familia de consultas a una URL existente y recomienda: mantener, mejorar, consolidar, crear, investigar o posponer.
+- Resuelve primero las barreras técnicas materiales que afecten páginas comerciales prioritarias.
+- Prioriza explicando el intercambio frente a la siguiente mejor alternativa.
+
+4. ENTREGA TRABAJO IMPLEMENTABLE
+Cada brief debe incluir: Decisión y URL objetivo, Diagnóstico con fuente, Plan de contenido (título, H1, respuesta inicial, secciones), Valor diferencial, Pruebas y afirmaciones verificadas, Enlaces internos y siguiente paso, y Criterios de aceptación.
+
+5. TRATA LA BÚSQUEDA CON IA COMO PARTE MEDIDA DEL DESCUBRIMIENTO
+- Sigue la guía oficial de Google Search Central; no prometas archivos mágicos ni marcados especiales como garantía.
+- Si muestreas respuestas de IA, usa un conjunto fijo de preguntas y separa menciones sin enlace de citas con URL.
+
+6. SEPARA VERIFICACIÓN DE ENTREGA DE RESULTADOS OBSERVADOS
+- Confirma primero que la página canónica publicada muestra el cambio esperado.
+- Mide indexación, Search Console, analítica, conversiones y citas en IA en carriles separados.`;
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Guía de crecimiento SEO y búsqueda con IA",
+  description: pageDescription,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  datePublished: PLAYBOOK_META.reviewedDate,
+  dateModified: PLAYBOOK_META.reviewedDate,
+  version: PLAYBOOK_META.version,
+  inLanguage: "es",
+  image: {
+    "@type": "ImageObject",
+    url: cover.desktop,
+    contentUrl: cover.desktop,
+    width: cover.desktopWidth,
+    height: cover.desktopHeight,
+    caption: "Portada editorial conceptual de la guía SEO y búsqueda con IA de Markethink.",
+  },
+  author: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/es/" },
+  publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/es/" },
+  proficiencyLevel: "Intermediate",
+  about: ["SEO", "Búsqueda con IA", "Estrategia de contenido", "Medición en buscadores"],
+};
+
+const breadcrumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" },
+    { "@type": "ListItem", position: 2, name: "Estrategias", item: "https://markethink.ai/es/estrategias-de-marketing-con-ia/" },
+    { "@type": "ListItem", position: 3, name: "Guía de crecimiento SEO y búsqueda con IA", item: canonical },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  image={cover.sharing}
+  imageAlt="Portada editorial de la guía de crecimiento SEO y búsqueda con IA de Markethink."
+  type="article"
+  lang="es"
+  alternates={[
+    { lang: "en", href: "https://markethink.ai/ai-marketing-strategies/seo-aio-playbook/" },
+    { lang: "es", href: canonical },
+    { lang: "x-default", href: "https://markethink.ai/ai-marketing-strategies/seo-aio-playbook/" },
+  ]}
+  structuredData={[pageJsonLd, breadcrumbsJsonLd]}
+>
+  <Navbar lang="es" alternatePath="/ai-marketing-strategies/seo-aio-playbook/" />
+
+  <main>
+    <article>
+      <header class="playbook-hero">
+        <div class="shell">
+          <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <a href="/es/">Inicio</a><span aria-hidden="true">/</span><a href="/es/estrategias-de-marketing-con-ia/">Estrategias</a><span aria-hidden="true">/</span><span>SEO + búsqueda con IA</span>
+          </nav>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Guía práctica</p>
+              <h1>Guía de crecimiento SEO y búsqueda con IA</h1>
+              <p class="dek">Encuentra las oportunidades de búsqueda que encajan con tus compradores. Decide qué páginas mejorar o crear y convierte la investigación en trabajo priorizado con criterios claros de verificación.</p>
+              <p class="objective">El objetivo es la demanda comercial calificada. Las posiciones, el tráfico y las citas en IA son señales intermedias cuya contribución debe medirse, no asumirse.</p>
+              <dl class="metadata" aria-label="Metadatos de la guía">
+                <div><dt>Versión</dt><dd>{PLAYBOOK_META.version}</dd></div>
+                <div><dt>Autor</dt><dd>Markethink</dd></div>
+                <div><dt>Revisado</dt><dd>{PLAYBOOK_META.reviewedDate}</dd></div>
+              </dl>
+              <aside class="strategy-attribution" data-strategy-attribution aria-label="Atribución de la guía">
+                <p>Creada y mantenida por Markethink</p>
+                <p>Dirección editorial: <a href="/es/autores/santiago-sosa/">Santiago Sosa</a></p>
+              </aside>
+              <div class="hero-actions" aria-label="Acciones de la guía">
+                <div class="download-action">
+                  <a class="button button-primary" href="/downloads/markethink-seo-aio-playbook.md" download>Descargar para tu IA (.md)</a>
+                  <span>Un solo archivo (edición completa en inglés). Adjúntalo en tu IA.</span>
+                </div>
+                <button class="button button-secondary" type="button" data-copy-brief>Copiar brief en español</button>
+                <a class="quiet-link" href="#purpose-title">Leer la guía</a>
+              </div>
+              <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+              <aside class="evidence-note" aria-label="Estado de evidencia">
+                <strong>Nota de evidencia</strong>
+                <span>Método revisado. Los hallazgos para cada empresa requieren evidencia medida. No se prometen posiciones, tráfico, prospectos ni citas.</span>
+              </aside>
+            </div>
+            <figure class="cover-figure">
+              <picture>
+                <source media="(max-width: 680px)" srcset={cover.mobile} width={cover.mobileWidth} height={cover.mobileHeight} />
+                <img src={cover.desktop} alt="Un estratega de marketing compara dos enfoques editoriales antes de pasar a producción." width={cover.desktopWidth} height={cover.desktopHeight} loading="eager" decoding="async" fetchpriority="high" />
+              </picture>
+              <figcaption>Portada editorial conceptual. Un especialista compara dos direcciones antes de pasar a producción.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </header>
+
+      <section class="process-section" aria-labelledby="process-title">
+        <div class="shell process-shell">
+          <div>
+            <p class="eyebrow">Secuencia de trabajo</p>
+            <h2 id="process-title">De la investigación a la siguiente decisión útil.</h2>
+          </div>
+          <ol class="process-list">
+            {processSteps.map((step, index) => (
+              <li id={step.id}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div><strong>{step.label}</strong><p>{step.detail}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div class="shell guide-shell">
+        <details class="mobile-contents">
+          <summary>En esta página</summary>
+          <nav aria-label="Contenido de la guía en móvil">
+            <ol>{tocSections.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ol>
+          </nav>
+        </details>
+        <aside class="desktop-contents">
+          <nav aria-label="Contenido de la guía">
+            <span>En esta página</span>
+            <ol>{tocSections.map((item, index) => <li><a href={item.href}><b>{String(index + 1).padStart(2, "0")}</b>{item.label}</a></li>)}</ol>
+          </nav>
+        </aside>
+        <div class="guide-content" id="playbook-method">
+          <section class="method-block" aria-labelledby="purpose-title">
+            <h2 id="purpose-title">Empieza por el encargo concreto</h2>
+            <p>Reutiliza siempre el contexto ya proporcionado: sitio web, oferta y diferenciadores, situación del cliente, mercado e idioma, acción de conversión, páginas actuales, evidencia disponible, capacidad real y permisos. Revisa primero la documentación existente de la marca antes de hacer preguntas, y agrupa los vacíos clave en una sola consulta breve.</p>
+            <p>Elige el alcance que corresponde a la solicitud:</p>
+            <ul>
+              <li><strong>Estrategia:</strong> diagnostica la oportunidad, compara opciones y entrega un ciclo de implementación realista según la capacidad del equipo.</li>
+              <li><strong>Auditoría:</strong> investiga el sitio o la página solicitada, muestra evidencia concreta y prioriza correcciones. Una consulta sobre una sola página no necesita un rastreo completo del dominio.</li>
+              <li><strong>Brief de página o contenido:</strong> construye el brief o borrador solicitado investigando solo lo necesario para fundamentar sus decisiones.</li>
+              <li><strong>Revisión continua:</strong> retoma la lista de acciones y el historial de medición existentes, evalúa qué cambió y elige el siguiente ciclo útil.</li>
+            </ul>
+            <p>En un programa nuevo, los primeros 30 días sirven para construir la base. En un programa activo, continúa el ciclo vigente sin reiniciar desde cero. La planificación nunca autoriza por sí sola gastos, publicaciones, envíos ni automatizaciones.</p>
+          </section>
+
+          <section class="method-block" aria-labelledby="evidence-title">
+            <h2 id="evidence-title">Usa los datos para responder decisiones</h2>
+            <p>Inspecciona las herramientas reales y las exportaciones disponibles. Selecciona el conjunto mínimo de fuentes útiles y confirma dominio, país, idioma, ventana de fechas y dispositivo antes de extraer conclusiones.</p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Decisión</th>
+                    <th scope="col">Fuente útil</th>
+                    <th scope="col">Qué extraer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>¿Dónde ya nos están descubriendo?</td><td>Search Console o exportación de consultas</td><td>Pares consulta-página, clics, impresiones, CTR y posición con filtros y límites visibles.</td></tr>
+                  <tr><td>¿Qué visitas generan valor real?</td><td>Analítica y datos aprobados de CRM</td><td>Página de entrada, canal, evento de conversión, resultados calificados y límites de atribución.</td></tr>
+                  <tr><td>¿Qué demanda y competencia revisar?</td><td>Herramientas de búsqueda o investigación propia</td><td>Familias de consultas, volumen estimado por mercado, resultados en vivo y URLs competidoras.</td></tr>
+                  <tr><td>¿La página puede rastrearse y entenderse?</td><td>Inspección HTTP, navegador y mapa del sitio</td><td>Código de estado, directivas, enlace canónico, texto visible, enlaces y estado en el mapa del sitio.</td></tr>
+                  <tr><td>¿Dónde nos menciona o cita una respuesta de IA?</td><td>Muestreo estructurado de respuestas</td><td>Pregunta exacta, plataforma, fecha, ubicación, respuesta, menciones y URLs citadas.</td></tr>
+                  <tr><td>¿Qué podemos aportar con credibilidad?</td><td>Documentación aprobada, ventas y especialistas</td><td>Capacidades verificables, criterios de decisión, explicaciones propias, límites y pruebas reales.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Conserva un registro compacto de evidencia: fuente, fecha de observación, alcance, hallazgo y límite. Diferencia claramente observaciones directas, estimaciones de terceros, hechos del cliente e hipótesis. Cuando falte un dato, márcalo como <strong>No disponible</strong> con el motivo; nunca lo interpretes como cero.</p>
+          </section>
+
+          <section class="method-block" aria-labelledby="method-title">
+            <h2 id="method-title">Diagnostica antes de prescribir contenido</h2>
+            <h3>1. Conecta la oferta con las preguntas del comprador</h3>
+            <p>Identifica qué problemas resuelve el negocio, quién decide la compra, qué alternativas compara y qué pruebas necesita. Agrupa las consultas según la tarea del comprador y la evidencia necesaria para responderla, separando búsquedas de marca, investigación de categoría, comparativas, implementación e intención comercial.</p>
+            <h3>2. Lee el panorama real de resultados</h3>
+            <p>Para las familias prioritarias, revisa una muestra acotada de resultados reales en el mercado objetivo. Abre páginas representativas en lugar de quedarte solo con los títulos: registra qué responden bien, qué evidencia muestran y dónde tu empresa puede aportar una diferencia real.</p>
+            <h3>3. Elige la acción correcta por URL</h3>
+            <p>Asigna cada oportunidad relevante a una URL existente antes de proponer una página nueva. Recomienda <strong>mantener</strong>, <strong>mejorar</strong>, <strong>consolidar</strong>, <strong>crear</strong>, <strong>investigar</strong> o <strong>posponer</strong> con su justificación. Una consulta comercial de poco volumen puede merecer prioridad frente a un tema masivo con baja intención de compra.</p>
+            <h3>4. Resuelve primero las barreras técnicas relevantes</h3>
+            <p>Revisa códigos de estado, directivas de rastreo, canónicas, enlaces rastreables, coherencia del mapa del sitio, contenido principal accesible y datos estructurados alineados con lo visible. Prioriza bloqueos reales en páginas comerciales antes que ajustes cosméticos.</p>
+            <h3>5. Prioriza haciendo explícita la concesión</h3>
+            <p>Compara oportunidades según relevancia comercial, solidez del diagnóstico, tracción existente, diferenciación alcanzable, dependencias, esfuerzo y riesgo. Explica siempre por qué el trabajo elegido va antes que la siguiente mejor alternativa y deja el resto ordenado en la lista de espera.</p>
+          </section>
+
+          <section class="method-block" aria-labelledby="outputs-title">
+            <h2 id="outputs-title">Produce trabajo que alguien pueda implementar</h2>
+            <p>Cada brief de página debe entregar siete elementos claros:</p>
+            <ol>
+              <li><strong>Decisión:</strong> URL objetivo, acción, comprador, conversión esperada y motivo por el que esa página es el destino adecuado.</li>
+              <li><strong>Diagnóstico:</strong> problema observado, fuente, incertidumbres relevantes y qué elementos deben conservarse.</li>
+              <li><strong>Plan de contenido:</strong> título y H1 propuestos, respuesta o propuesta de valor inicial, esquema de secciones y preguntas que resuelve cada una.</li>
+              <li><strong>Valor diferencial:</strong> conocimiento propio, comparativa sustentada, explicación o ejemplo aprobado que hace útil la página.</li>
+              <li><strong>Pruebas y afirmaciones:</strong> datos verificables con fuente, fecha y alcance. Nunca inventes capacidades, historias de clientes, estadísticas ni citas.</li>
+              <li><strong>Enlaces y siguiente paso:</strong> enlaces internos entrantes y salientes con anclas descriptivas y una llamada a la acción acorde a la intención.</li>
+              <li><strong>Implementación y aceptación:</strong> responsable, dependencia, esfuerzo, cambio concreto y cómo se verificará su publicación.</li>
+            </ol>
+            <p>Escribe para personas que están tomando una decisión. Usa tablas, pasos, ejemplos claros y recursos visuales cuando faciliten la comprensión, sin repetir palabras clave de forma mecánica ni exigir extensiones artificiales.</p>
+          </section>
+
+          <section class="method-block" aria-labelledby="measurement-title">
+            <h2 id="measurement-title">Trata la búsqueda con IA como parte medida del descubrimiento</h2>
+            <p>Aplica buenas prácticas sólidas de acceso, contenido y claridad de marca. Revisa la documentación oficial vigente antes de recomendar cambios específicos para una plataforma y distingue rastreadores de búsqueda, consultas de usuarios y bots de entrenamiento.</p>
+            <p>Para las funciones de IA de Google, sigue las guías oficiales de elegibilidad y contenido de Google Search. No vendas archivos de texto mágicos, marcados especiales ni longitudes fijas de párrafo como garantía de aparición.</p>
+            <p>Si el muestreo de respuestas forma parte del alcance, define un conjunto fijo de preguntas comerciales reales y conserva redacción, plataforma, ubicación y fecha. Separa menciones de marca sin enlace de citas directas a una URL específica, y reporta tasas solo con numerador y denominador explícitos.</p>
+          </section>
+
+          <section class="method-block" aria-labelledby="repeat-title">
+            <h2 id="repeat-title">Entrega el formato adecuado y mantén el programa vivo</h2>
+            <p>Abre siempre con la decisión y su justificación de negocio. Una revisión de ciclo debe incluir objetivo y alcance, mapa priorizado de oportunidades a URLs, briefs solicitados, plan de trabajo con criterios de aceptación y línea base para la siguiente revisión.</p>
+            <p>Separa siempre la verificación de entrega de los resultados observados. Al publicar un cambio autorizado, comprueba la URL canónica en producción y evalúa por separado indexación, descubrimiento en Search Console, visitas en analítica, conversiones definidas y citas en IA. Elige el próximo punto de control según el volumen real del negocio, nunca con promesas fijas de posicionamiento a 30 días.</p>
+          </section>
+
+          <section class="method-block" aria-labelledby="sources-title">
+            <h2 id="sources-title">Fuentes oficiales de referencia</h2>
+            <p>Verifica la vigencia de cada fuente primaria antes de depender de un detalle técnico de plataforma:</p>
+            <ul>
+              {originalSources.map((source) => (
+                <li><a href={source.url} rel="noopener noreferrer">{source.publisher}: {source.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="example-section" aria-labelledby="example-title">
+        <div class="shell example-inner">
+          <div>
+            <p class="eyebrow light">Ejemplo real de trabajo</p>
+            <h2 id="example-title">Mira cómo Markethink registra su implementación sin presentarla como prueba externa.</h2>
+          </div>
+          <div>
+            <p>La estrategia pública viva de SEO y búsqueda con IA de Markethink conserva decisiones, límites de fuentes, trabajo publicado, estados y notas de revisión. Úsala para ver el ritmo operativo, no como evidencia independiente para otra empresa.</p>
+            <a href="/es/estrategia-seo-y-busqueda-con-ia/">Abrir el registro público de implementación</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="agent-section" id="copy-for-ai" aria-labelledby="copy-title">
+        <div class="shell agent-grid">
+          <header>
+            <p class="eyebrow">Usar con tu IA</p>
+            <h2 id="copy-title">Empieza con el archivo Markdown completo o copia el brief en español.</h2>
+            <p>Un archivo autocontenido reúne el método, los límites factuales y el formato de entregables. Adjúntalo donde tu herramienta admita documentos, o copia el brief en español aquí mismo.</p>
+            <a class="button button-primary" href="/downloads/markethink-seo-aio-playbook.md" download>Descargar para tu IA (.md)</a>
+            <p class="agent-support">Un solo archivo (versión original en inglés). Adjúntalo en tu conversación.</p>
+          </header>
+          <div>
+            <ol class="mode-list">
+              {usageModes.map((mode, index) => (
+                <li><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{mode.label}</h3><p>{mode.detail}</p></div></li>
+              ))}
+            </ol>
+            <p class="package-link"><a href="/downloads/markethink-seo-aio-playbook.zip" download>Paquete completo de habilidad (.zip)</a> <span>Incluye la guía autocontenida más notas de fuentes y plantillas reutilizables. La compatibilidad depende de cada plataforma.</span></p>
+          </div>
+          <details class="brief-details" data-brief-details>
+            <summary>Ver o copiar manualmente el brief en español</summary>
+            <div class="brief-panel">
+              <label for="standalone-brief">Brief completo 1.2.0 en español</label>
+              <textarea id="standalone-brief" readonly rows="18">{standaloneBriefEs}</textarea>
+              <div class="manual-actions">
+                <button type="button" data-select-brief>Seleccionar todo el texto</button>
+                <button type="button" data-copy-brief>Copiar para tu IA</button>
+                <a href="/downloads/markethink-seo-aio-playbook.md" download>Descargar Markdown</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="sources-note" aria-labelledby="source-note-title">
+        <div class="shell source-note-inner">
+          <h2 id="source-note-title">Guía primaria conservada.</h2>
+          <p>Tanto la versión descargable como el método en esta página mantienen las URLs oficiales y los matices factuales. Revisa las fuentes en vivo cuando un detalle de plataforma pueda haber cambiado.</p>
+          <ul>{originalSources.map((source) => <li><a href={source.url} rel="noopener noreferrer">{source.publisher}: {source.title}</a></li>)}</ul>
+        </div>
+      </section>
+
+      <footer class="article-footer">
+        <div class="shell footer-inner">
+          <p>Versión {PLAYBOOK_META.version} · Revisado {PLAYBOOK_META.reviewedDate} · Mantenido por Markethink</p>
+          <a href="/es/estrategias-de-marketing-con-ia/">Volver a la Biblioteca de estrategias de marketing con IA</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <Footer lang="es" />
+</Layout>
+
+<script>
+  const copyButtons = document.querySelectorAll('[data-copy-brief]');
+  const status = document.querySelector('[data-copy-status]');
+  const brief = document.querySelector('#standalone-brief');
+  const details = document.querySelector('[data-brief-details]');
+  const selectButton = document.querySelector('[data-select-brief]');
+
+  function revealManualFallback(message) {
+    if (details instanceof HTMLDetailsElement) details.open = true;
+    if (status instanceof HTMLElement) status.textContent = message;
+    if (brief instanceof HTMLTextAreaElement) {
+      brief.focus();
+      brief.select();
+      brief.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    }
+  }
+
+  copyButtons.forEach((copyButton) => copyButton.addEventListener('click', async () => {
+    if (!(brief instanceof HTMLTextAreaElement)) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(brief.value);
+      if (status instanceof HTMLElement) status.textContent = 'Copiado. Pega el brief en tu conversación con IA.';
+    } catch {
+      revealManualFallback('La copia automática no estuvo disponible. El brief completo está seleccionado abajo para copiarlo manualmente.');
+    }
+  }));
+
+  selectButton?.addEventListener('click', () => {
+    if (!(brief instanceof HTMLTextAreaElement)) return;
+    brief.focus();
+    brief.select();
+    if (status instanceof HTMLElement) status.textContent = 'El brief completo está seleccionado. Usa el comando de copiar de tu dispositivo.';
+  });
+</script>
+
+<style is:global>
+  .mt-site-header { background: #0f1213 !important; }
+</style>
+
+<style>
+  :global(body) { background: #f5f5f1; color: #0f1213; }
+  :global(html) { scroll-behavior: smooth; }
+  .shell { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
+  .playbook-hero { padding: 132px 0 70px; background: #edf4ea; border-bottom: 1px solid rgba(15,18,19,.16); }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 36px; color: #686b6c; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+  .breadcrumbs a { color: #0f1213; text-decoration: underline; text-underline-offset: 4px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(360px,.92fr); gap: clamp(42px,6vw,82px); align-items: center; }
+  .eyebrow { margin: 0 0 15px; color: #315b29; font-size: .74rem; font-weight: 750; text-transform: uppercase; letter-spacing: .14em; }
+  .eyebrow.light { color: #8ee47c; }
+  h1,h2 { margin: 0; font-family: "Instrument Serif",Georgia,serif; font-weight: 400; letter-spacing: -.035em; }
+  h1 { max-width: 710px; font-size: clamp(3rem,4.2vw,3.9rem); line-height: .98; }
+  h2 { font-size: clamp(2rem,3vw,2.38rem); line-height: 1.05; }
+  h3 { margin: 0; color: #0f1213; font-family: Inter,system-ui,sans-serif; font-size: 1.4rem; font-weight: 650; line-height: 1.25; letter-spacing: -.015em; }
+  .dek { max-width: 700px; margin: 26px 0 0; color: #303536; font-size: 1.12rem; line-height: 1.63; }
+  .objective { max-width: 690px; margin: 16px 0 0; color: #4c5354; font-size: 1rem; line-height: 1.62; }
+  .metadata { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0 0; padding: 14px 0; border-top: 1px solid rgba(15,18,19,.24); border-bottom: 1px solid rgba(15,18,19,.24); }
+  .metadata div { display: flex; gap: 8px; }
+  .metadata dt,.metadata dd { margin: 0; font-size: .74rem; line-height: 1.3; }
+  .metadata dt { color: #686b6c; text-transform: uppercase; letter-spacing: .08em; }
+  .metadata dd { color: #0f1213; font-weight: 700; }
+  .strategy-attribution { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; padding: 0; border: 0; color: #303536; font-size: .82rem; line-height: 1.45; }
+  .strategy-attribution p { margin: 0; }
+  .strategy-attribution a { color: #2f7026; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .strategy-attribution a:focus-visible { outline: 3px solid #315b28; outline-offset: 4px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
+  .download-action { display: flex; flex-direction: column; gap: 7px; }
+  .download-action span,.agent-support { color: #4e5657; font-size: .76rem; }
+  .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 2px solid #0f1213; border-radius: 2px; font: 700 .9rem/1 Inter,system-ui,sans-serif; text-decoration: none; cursor: pointer; }
+  .button-primary { background: #69d254; color: #0f1213; }
+  .button-secondary { background: transparent; color: #0f1213; }
+  .quiet-link { color: #0f1213; font-size: .88rem; font-weight: 650; text-underline-offset: 5px; }
+  .button:hover { transform: translateY(-1px); }
+  .copy-status { min-height: 20px; margin: 10px 0 0; color: #274c20; font-size: .82rem; font-weight: 700; }
+  .evidence-note { display: grid; grid-template-columns: auto 1fr; gap: 13px; margin-top: 18px; padding: 13px 0 0; border-top: 1px solid rgba(15,18,19,.2); color: #505758; font-size: .78rem; line-height: 1.5; }
+  .evidence-note strong { color: #0f1213; }
+  .cover-figure { margin: 0; }
+  .cover-figure picture { display: block; aspect-ratio: 4/5; overflow: hidden; background: #0f1213; }
+  .cover-figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% center; }
+  .cover-figure figcaption { margin-top: 10px; color: #5b6263; font-size: .72rem; line-height: 1.45; }
+  .process-section { padding: 64px 0; background: #0f1213; color: #f5f5f1; }
+  .process-shell { display: grid; grid-template-columns: minmax(220px,.55fr) minmax(0,1.45fr); gap: clamp(42px,7vw,90px); }
+  .process-section h2 { max-width: 390px; color: #f5f5f1; }
+  .process-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(245,245,241,.25); }
+  .process-list li { display: grid; grid-template-columns: 42px 110px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid rgba(245,245,241,.2); }
+  .process-list li > span { color: #69d254; font-size: .72rem; font-weight: 700; }
+  .process-list strong { color: #f5f5f1; font-size: .94rem; }
+  .process-list p { margin: 0; color: #bfc2c0; font-size: .88rem; line-height: 1.48; }
+  .guide-shell { display: grid; grid-template-columns: 220px minmax(0,780px); gap: clamp(54px,8vw,110px); justify-content: center; padding-top: 72px; padding-bottom: 84px; }
+  .desktop-contents nav { position: sticky; top: 112px; padding-top: 4px; }
+  .desktop-contents nav > span { display: block; margin-bottom: 14px; color: #686b6c; font-size: .7rem; font-weight: 750; text-transform: uppercase; letter-spacing: .13em; }
+  .desktop-contents ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid #c9cbc7; }
+  .desktop-contents li { border-bottom: 1px solid #d8d9d6; }
+  .desktop-contents a { display: flex; gap: 11px; padding: 10px 0; color: #3f4647; font-size: .78rem; line-height: 1.35; text-decoration: none; }
+  .desktop-contents b { color: #315b29; font-size: .66rem; }
+  .desktop-contents a:hover { color: #0f1213; text-decoration: underline; text-underline-offset: 3px; }
+  .mobile-contents { display: none; }
+  .guide-content { min-width: 0; color: #303536; font-size: 1.08rem; line-height: 1.72; }
+  .method-block { position: relative; padding: 0 0 58px; scroll-margin-top: 110px; }
+  .method-block + .method-block { padding-top: 58px; border-top: 1px solid #c9cbc7; }
+  .guide-content h2 { max-width: 680px; color: #0f1213; font-family: "Instrument Serif",Georgia,serif; font-size: clamp(2rem,3vw,2.38rem); line-height: 1.08; letter-spacing: -.025em; scroll-margin-top: 110px; }
+  .guide-content h3 { margin-top: 40px; color: #0f1213; font-family: Inter,system-ui,sans-serif; font-size: 1.4rem; font-weight: 650; line-height: 1.28; }
+  .guide-content p { margin: 20px 0 0; }
+  .guide-content ul,.guide-content ol { margin: 20px 0 0; padding-left: 24px; }
+  .guide-content li { margin: 9px 0; padding-left: 5px; }
+  .guide-content strong { color: #0f1213; }
+  .guide-content a { color: #2f7026; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .table-scroll { box-sizing: border-box; width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; margin-top: 28px; border-top: 2px solid #0f1213; }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .82rem; line-height: 1.48; }
+  th,td { padding: 13px 12px; border-bottom: 1px solid #c9cbc7; vertical-align: top; text-align: left; }
+  th { color: #0f1213; font-weight: 700; }
+  .example-section { padding: 72px 0; background: #0f1213; color: #f5f5f1; }
+  .example-inner { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(50px,8vw,110px); }
+  .example-inner h2 { color: #f5f5f1; }
+  .example-inner p { margin: 0; color: #d8d9d6; font-size: 1.05rem; line-height: 1.68; }
+  .example-inner a { display: inline-block; margin-top: 22px; color: #8ee47c; font-weight: 750; text-underline-offset: 5px; }
+  .agent-section { padding: 78px 0; background: #edf4ea; scroll-margin-top: 100px; }
+  .agent-grid { display: grid; grid-template-columns: minmax(280px,.78fr) minmax(0,1.22fr); gap: clamp(50px,8vw,112px); }
+  .agent-grid header > p:not(.eyebrow):not(.agent-support) { max-width: 520px; margin: 22px 0; color: #42494a; font-size: 1.02rem; line-height: 1.62; }
+  .agent-grid header .button { margin-top: 4px; }
+  .agent-support { margin: 8px 0 0; }
+  .mode-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #b8bcb7; }
+  .mode-list li { display: grid; grid-template-columns: 42px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid #b8bcb7; }
+  .mode-list li > span { color: #315b29; font-size: .7rem; font-weight: 750; }
+  .mode-list h3 { font-size: 1.1rem; }
+  .mode-list p { margin: 7px 0 0; color: #4b5253; font-size: .9rem; line-height: 1.55; }
+  .package-link { margin: 20px 0 0; color: #555d5e; font-size: .82rem; line-height: 1.55; }
+  .package-link a { color: #0f1213; font-weight: 750; text-underline-offset: 4px; }
+  .package-link span { display: block; margin-top: 4px; }
+  .brief-details { grid-column: 1/-1; margin-top: 30px; border-top: 2px solid #0f1213; border-bottom: 1px solid #b8bcb7; }
+  .brief-details summary { padding: 20px 0; font-weight: 750; cursor: pointer; }
+  .brief-panel { padding-bottom: 26px; }
+  .brief-panel label { display: block; margin-bottom: 9px; font-size: .7rem; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
+  .brief-panel textarea { box-sizing: border-box; width: 100%; max-width: 100%; padding: 17px; resize: vertical; border: 1px solid #686b6c; background: #f5f5f1; color: #0f1213; font: .82rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .manual-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .manual-actions button,.manual-actions a { display: inline-flex; min-height: 43px; align-items: center; padding: 0 15px; border: 2px solid #0f1213; background: #0f1213; color: #f5f5f1; font: 700 .82rem/1 Inter,system-ui,sans-serif; text-decoration: none; cursor: pointer; }
+  .manual-actions a { background: transparent; color: #0f1213; }
+  .sources-note { padding: 64px 0; background: #f5f5f1; }
+  .source-note-inner { max-width: 780px; }
+  .source-note-inner p { margin: 18px 0 0; color: #4c5354; line-height: 1.62; }
+  .source-note-inner ul { margin: 20px 0 0; padding-left: 20px; }
+  .source-note-inner li { margin: 8px 0; }
+  .source-note-inner a { color: #2f7026; text-underline-offset: 4px; }
+  .article-footer { padding: 28px 0; background: #0f1213; color: #f5f5f1; }
+  .footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+  .footer-inner p { margin: 0; color: #b4b6b6; font-size: .76rem; }
+  .footer-inner a { color: #8ee47c; font-weight: 750; }
+  .button:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible { outline: 3px solid #69d254; outline-offset: 4px; }
+  @media (max-width: 960px) {
+    .shell { width: min(100% - 40px,1180px); }
+    .hero-grid { grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr); gap: 36px; }
+    .guide-shell { grid-template-columns: 190px minmax(0,1fr); gap: 44px; }
+    .process-shell { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .shell { width: calc(100% - 28px); }
+    .playbook-hero { padding: 108px 0 52px; }
+    .breadcrumbs { margin-bottom: 28px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    h1 { font-size: clamp(2.25rem,10vw,2.5rem); line-height: 1.01; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.28rem; }
+    .dek { font-size: 1.03rem; line-height: 1.6; }
+    .objective { font-size: .94rem; }
+    .hero-actions { align-items: stretch; }
+    .download-action { width: 100%; }
+    .download-action .button { width: 100%; }
+    .button-secondary { flex: 1; }
+    .quiet-link { align-self: center; padding: 10px 0; }
+    .evidence-note { grid-template-columns: 1fr; gap: 4px; }
+    .cover-figure { margin-top: 10px; }
+    .cover-figure picture { aspect-ratio: 3/2; }
+    .cover-figure img { object-position: center; }
+    .process-section { padding: 50px 0; }
+    .process-list li { grid-template-columns: 36px 1fr; gap: 12px; }
+    .process-list li div { display: grid; gap: 5px; }
+    .process-list p { grid-column: 1/-1; }
+    .guide-shell { display: block; padding-top: 38px; padding-bottom: 60px; }
+    .desktop-contents { display: none; }
+    .mobile-contents { display: block; margin-bottom: 48px; border-top: 2px solid #0f1213; border-bottom: 1px solid #b8bcb7; }
+    .mobile-contents summary { padding: 17px 0; font-weight: 750; cursor: pointer; }
+    .mobile-contents ol { margin: 0; padding: 0 0 16px 22px; }
+    .mobile-contents li { margin: 7px 0; }
+    .mobile-contents a { color: #0f1213; font-size: .88rem; }
+    .guide-content { font-size: 1.03rem; line-height: 1.7; }
+    .method-block { padding-bottom: 44px; }
+    .method-block + .method-block { padding-top: 44px; }
+    .example-section,.agent-section { padding: 58px 0; }
+    .example-inner,.agent-grid { grid-template-columns: 1fr; gap: 34px; }
+    .brief-details { grid-column: auto; margin-top: 8px; }
+    .sources-note { padding: 54px 0; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 340px) {
+    .shell { width: calc(100% - 24px); }
+    .metadata { gap: 10px 16px; }
+    .hero-actions { gap: 10px; }
+    .button-secondary { width: 100%; }
+    .quiet-link { width: 100%; text-align: center; }
+    .manual-actions > * { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    .button:hover { transform: none; }
+  }
+</style>
