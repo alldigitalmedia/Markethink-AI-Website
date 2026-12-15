@@ -1,0 +1,871 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import ledger from "../../data/aiMarketingStatistics.json";
+import { getB2BEditorialImage } from "../../data/b2bEditorialImages";
+
+const pageTitle = "Estadísticas de marketing con IA 2027: 80 datos con fuente primaria | Markethink";
+const pageDescription =
+  "Explora 80 estadísticas de marketing con IA para 2027 con fuente primaria sobre adopción, presupuestos, agentes de IA, ROI y confianza, con muestras y límites.";
+const canonical = "https://markethink.ai/es/estadisticas-de-marketing-con-ia/";
+const heroImage = getB2BEditorialImage("/ai-marketing-statistics/");
+const socialImage = heroImage.sharing;
+const socialImageAlt = "Imagen editorial conceptual de Markethink sobre estadísticas de marketing con IA 2027.";
+
+const sections = [
+  { id: "adoption", label: "01", shortLabel: "Adopción", title: "La adopción es amplia. El despliegue real no es lo mismo.", intro: "Estas cifras miden unidades distintas: empresas, empleados, equipos de marketing, pruebas piloto y despliegue a escala. Revisa el alcance antes de comparar porcentajes.", keys: ["adoption"] },
+  { id: "small-business", label: "02", shortLabel: "PyMEs", title: "El uso en pequeñas empresas depende de qué mide la encuesta.", intro: "Una encuesta sobre cualquier uso empresarial de IA puede arrojar una cifra muy distinta de otra enfocada en marketing con IA. Ambas pueden ser válidas dentro de su propia definición.", keys: ["small-business"] },
+  { id: "marketing-use-cases", label: "03", shortLabel: "Casos de uso", title: "El marketing es uno de los principales usos empresariales.", intro: "La evidencia más sólida muestra uso activo en ventas y marketing, aunque la automatización de tareas y la madurez entre B2B y B2C siguen variando ampliamente.", keys: ["marketing-use-cases"] },
+  { id: "content-and-campaigns", label: "04", shortLabel: "Contenido", title: "El contenido es la puerta de entrada. La operación es más amplia.", intro: "Las herramientas de redacción e imagen lideran el uso actual, mientras video, SEO, redes sociales y publicidad muestran hacia dónde se expande la IA en los canales.", keys: ["content-and-campaigns"] },
+  { id: "crm-leads-follow-up", label: "05", shortLabel: "Prospectos", title: "La evidencia sobre prospectos y seguimiento exige atribución cuidadosa.", intro: "Los encuestados reportan mejoras en generación de prospectos junto con brechas extendidas de integración entre sistemas que frenan el paso del análisis a la acción.", keys: ["crm-leads-follow-up"] },
+  { id: "human-review", label: "06", shortLabel: "Revisión humana", title: "La revisión humana sigue siendo parte del modelo operativo.", intro: "Los encuestados señalan de forma constante el aumento de capacidades humanas, la transparencia y la intervención de personas. Es evidencia sobre controles preferidos, no una regla universal para cada tarea.", keys: ["human-review"] },
+  { id: "budgets-and-investment", label: "07", shortLabel: "Presupuestos 2027", title: "La inversión de 2027 gira hacia la IA, sobre todo por reasignación.", intro: "Datos de encuestas en Estados Unidos de fines de 2026 muestran que casi tres de cada cuatro profesionales de marketing planean invertir más en herramientas y automatización con IA en 2027, aunque menos de la mitad espera que crezca el presupuesto total del equipo.", keys: ["budgets-and-investment"] },
+  { id: "trust-governance-limits", label: "08", shortLabel: "Confianza y ROI", title: "La confianza, el gobierno y la medición siguen sin resolverse.", intro: "Consumidores y anunciantes no ven de la misma manera el marketing generado con IA. Precisión, privacidad de datos, brechas de capacitación y medición de ROI siguen siendo límites materiales rumbo a 2027.", keys: ["trust-and-governance", "barriers-and-limits"] },
+  { id: "measured-outcomes", label: "09", shortLabel: "Resultados", title: "La mayoría de los resultados son autorreportados, no causales.", intro: "El ahorro de tiempo y la productividad se reportan con frecuencia, mientras que los resultados comerciales comprobados siguen siendo mucho menos comunes. Las encuestas no aíslan la IA de la estrategia, el equipo o el mercado.", keys: ["measured-outcomes"] },
+];
+
+const stats = ledger.statistics;
+const sources = Object.entries(ledger.sources);
+const featuredIds = ["AM068", "AM061", "AM076", "AM049"];
+const featured = featuredIds.map((id) => stats.find((item) => item.id === id)).filter(Boolean);
+const featuredClaimsEs: Record<string, string> = {
+  AM068: "Profesionales de marketing encuestados que usan IA todos los días en su trabajo en 2026, frente al 37% en 2024, con un 90% que la usa al menos una vez por semana.",
+  AM061: "Profesionales de marketing en Estados Unidos que prevén aumentar el gasto en herramientas de IA y automatización de flujos en 2027, frente a un 3% que prevé reducirlo.",
+  AM076: "Líderes de marketing encuestados que sienten presión moderada o alta para adoptar IA en 12 meses (80%), frente a quienes la tienen totalmente integrada en sus flujos (6%).",
+  AM049: "Ejecutivos publicitarios que creían que los consumidores jóvenes tenían una percepción positiva de los anuncios con IA (82%), frente al porcentaje de consumidores jóvenes que realmente reportó sentimiento positivo (45%).",
+};
+const sectionStats = (keys: string[]) => stats.filter((item) => keys.includes(item.section));
+const sourceYear = (value: string) => value.match(/\d{4}/)?.[0] ?? value;
+const sourceName = (url: string) => {
+  const record = sources.find(([, source]) => source.source_url === url);
+  return record ? record[1].publisher : new URL(url).hostname.replace("www.", "");
+};
+const percentParts = (value: string) => value.match(/^([0-9.]+)(%)$/);
+const featuredValue = (item: (typeof stats)[number]) => {
+  if (item.id === "AM049") return "Brecha de 37 pts";
+  if (item.id === "AM076") return "6% integrado";
+  return item.value;
+};
+
+const compositeValuesEs: Record<string, { label: string; value: string }[]> = {
+  AM049: [
+    { label: "Creencia de ejecutivos", value: "82%" },
+    { label: "Respuesta de jóvenes", value: "45%" },
+  ],
+  AM050: [
+    { label: "Gen Z negativo", value: "39%" },
+    { label: "Millennial negativo", value: "20%" },
+  ],
+  AM057: [
+    { label: "Uso extensivo", value: "42.5%" },
+    { label: "Uso ocasional", value: "38%" },
+  ],
+  AM058: [
+    { label: "Uso extensivo", value: "34.1%" },
+    { label: "Uso ocasional", value: "36.5%" },
+  ],
+  AM062: [
+    { label: "Producción de contenido", value: "58%" },
+    { label: "Datos y analítica", value: "55%" },
+  ],
+  AM064: [
+    { label: "Mediana actual", value: "20%" },
+    { label: "Finales de 2027", value: "35%" },
+  ],
+  AM067: [
+    { label: "Consumidores", value: "45%" },
+    { label: "Marketing", value: "18%" },
+  ],
+  AM070: [
+    { label: "Flujo habitual", value: "11%" },
+    { label: "Planea adoptar", value: "44%" },
+  ],
+  AM071: [
+    { label: "Contenido escrito", value: "95%" },
+    { label: "Imágenes", value: "67%" },
+    { label: "Video", value: "37%" },
+  ],
+  AM072: [
+    { label: "Reporta ahorro de tiempo", value: "86%" },
+    { label: "Resultados medibles", value: "30%" },
+  ],
+  AM073: [
+    { label: "Preocupación por precisión", value: "78%" },
+    { label: "Privacidad de datos", value: "77%" },
+  ],
+  AM075: [
+    { label: "Uso diario B2B", value: "80%" },
+    { label: "Uso diario B2C", value: "68%" },
+  ],
+  AM076: [
+    { label: "Presión por adoptar", value: "80%" },
+    { label: "Totalmente integrada", value: "6%" },
+  ],
+  AM077: [
+    { label: "Demostrar ROI", value: "40%" },
+    { label: "Barrera de ROI", value: "44%" },
+  ],
+  AM078: [
+    { label: "Equipos PyME", value: "60%" },
+    { label: "Equipos corporativos", value: "61%" },
+  ],
+  AM080: [
+    { label: "Uso en contenido PyME", value: "52%" },
+    { label: "Uso corporativo", value: "50%" },
+  ],
+};
+
+const snapshotItems = [
+  {
+    stat: "73%",
+    text: "de los profesionales de marketing encuestados ya usa IA todos los días (frente al 37% en 2024), y 78% espera aumentar su uso en los próximos 12 meses.",
+    source: "Social Media Examiner, 2026",
+    anchor: "#am068",
+  },
+  {
+    stat: "74%",
+    text: "de los profesionales de marketing en Estados Unidos planea aumentar el gasto en herramientas de IA y automatización en 2027, esperando que la mediana de tareas automatizadas suba de 20% a 35%.",
+    source: "Adobe for Business, nov. 2026",
+    anchor: "#am061",
+  },
+  {
+    stat: "6%",
+    text: "de los líderes de marketing encuestados tiene la IA completamente integrada en sus flujos pese a que 80% enfrenta presión para adoptarla, mientras 60% de los equipos PyME choca con brechas de integración.",
+    source: "Supermetrics, jul. 2026",
+    anchor: "#am076",
+  },
+  {
+    stat: "86% vs. 30%",
+    text: "de los profesionales de marketing coincide en que la IA ahorra tiempo (86%), pero solo 30% reporta resultados comerciales significativos y medibles.",
+    source: "Social Media Examiner, 2026",
+    anchor: "#am072",
+  },
+  {
+    stat: "66%",
+    text: "de los consumidores en Estados Unidos señala la precisión y credibilidad como lo que hace que el contenido merezca su atención en 2027, mientras 45% afirma que las promesas incumplidas rompen la confianza en la marca.",
+    source: "Adobe for Business, nov. 2026",
+    anchor: "#am066",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Cuántos profesionales y empresas usan IA en marketing rumbo a 2027?",
+    answer:
+      "Depende de a quién se encueste. Entre profesionales de marketing, 73% reportó usar IA a diario en 2026 (Social Media Examiner, n=681) y 86.4% de los equipos de marketing reportó usar IA al menos en algunas áreas (HubSpot, n>1,500). En el conjunto de todas las empresas sin distinguir área, las cifras oficiales son mucho menores: 18% de las empresas en Estados Unidos (Oficina del Censo de EE. UU., 2026) y 17.4% de las pequeñas empresas en países de la OCDE con datos disponibles (OCDE, 2026).",
+  },
+  {
+    question: "¿Cuánto están aumentando los equipos de marketing su gasto en IA para 2027?",
+    answer:
+      "En la encuesta de Adobe de noviembre de 2026 en Estados Unidos (n=502 profesionales de marketing), 74% prevé aumentar el gasto en herramientas de IA y automatización de flujos en 2027 (frente a 3% que espera reducirlo), por delante de creación de contenido (58%) y datos y analítica (55%). Como solo 46% espera que crezca el presupuesto total de marketing, la mayoría financia la IA reasignando gasto existente.",
+  },
+  {
+    question: "¿Cuántos equipos tienen la IA totalmente integrada o con ROI demostrado?",
+    answer:
+      "El uso diario de herramientas va muy por delante de la madurez operativa. En la encuesta de liderazgo de Supermetrics de 2026 (n=435), 80% sentía presión por adoptar IA en 12 meses, pero solo 6% de equipos PyME y corporativos la tenía completamente integrada en sus flujos y 40% señaló demostrar ROI multicanal como su principal reto. En Social Media Examiner 2026 (n=681), 86% coincidió en que la IA ahorra tiempo, pero solo 30% reportó resultados medibles significativos.",
+  },
+  {
+    question: "¿Qué tan extendido está el uso de agentes autónomos de IA en marketing para 2027?",
+    answer:
+      "El despliegue en producción sigue en una etapa temprana. Social Media Examiner (2026) encontró que 11% de los profesionales usa agentes autónomos de IA en flujos habituales, 24% está experimentando y 44% planea adoptarlos. Adobe (noviembre de 2026) halló que 22% de los profesionales en Estados Unidos identifica la IA agéntica y los flujos autónomos como su mayor área esperada de crecimiento en 2027.",
+  },
+  {
+    question: "¿Cómo perciben los consumidores los anuncios y contenidos generados con IA?",
+    answer:
+      "El escepticismo sigue alto cuando cae la calidad o falta transparencia. Adobe (noviembre de 2026, n=1,011 consumidores en EE. UU.) encontró que 66% juzga el contenido por su precisión y credibilidad y 45% pierde confianza cuando el producto no coincide con lo prometido en marketing (frente a 18% de los profesionales que priorizó esa preocupación). IAB (2026) documentó una brecha de 37 puntos: 82% de los ejecutivos publicitarios creía que los jóvenes veían de forma positiva los anuncios con IA, frente a 45% de consumidores Gen Z y Millennial encuestados.",
+  },
+];
+
+const articleSchema = {
+  "@type": "Article",
+  headline: "Estadísticas de marketing con IA 2027: 80 datos con fuente primaria",
+  description: pageDescription,
+  url: canonical,
+  image: {
+    "@type": "ImageObject",
+    url: socialImage,
+    contentUrl: socialImage,
+    width: 1200,
+    height: 630,
+    caption: socialImageAlt,
+  },
+  dateCreated: "2026-09-12",
+  dateModified: "2026-12-14",
+  inLanguage: "es",
+  author: { "@type": "Organization", "@id": "https://markethink.ai/#organization", name: "Markethink" },
+  about: ["Inteligencia artificial en marketing", "Estadísticas de marketing con IA 2027", "Operaciones de marketing", "Adopción de IA"],
+  citation: sources.map(([, source]) => source.source_url),
+};
+
+const datasetSchema = {
+  "@type": "Dataset",
+  name: "Registro de fuentes de estadísticas de marketing con IA (Edición 2027)",
+  description:
+    "Conjunto de datos legible por máquina con 80 estadísticas de marketing con IA de 12 estudios primarios gubernamentales, sectoriales y de proveedores, conservando alcance, muestra, tipo de evidencia y límites.",
+  url: canonical,
+  dateModified: "2026-12-14",
+  inLanguage: "es",
+  creator: { "@type": "Organization", "@id": "https://markethink.ai/#organization", name: "Markethink" },
+  distribution: [
+    {
+      "@type": "DataDownload",
+      encodingFormat: "text/csv",
+      contentUrl: "https://markethink.ai/downloads/ai-marketing-statistics-source-ledger.csv",
+    },
+    {
+      "@type": "DataDownload",
+      encodingFormat: "application/json",
+      contentUrl: "https://markethink.ai/downloads/ai-marketing-statistics-source-ledger.json",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" },
+    { "@type": "ListItem", position: 2, name: "Estadísticas de marketing con IA 2027", item: canonical },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  image={socialImage}
+  imageAlt={socialImageAlt}
+  imageWidth={1200}
+  imageHeight={630}
+  type="article"
+  lang="es"
+  alternates={[
+    { lang: "en", href: "https://markethink.ai/ai-marketing-statistics/" },
+    { lang: "es", href: canonical },
+    { lang: "x-default", href: "https://markethink.ai/ai-marketing-statistics/" },
+  ]}
+  structuredData={[articleSchema, datasetSchema, faqSchema, breadcrumbSchema]}
+>
+  <Navbar lang="es" alternatePath="/ai-marketing-statistics/" ctaLabel="Solicitar una demo" />
+  <main id="top">
+    <article>
+      <header class="resource-hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/es/">Inicio</a><span aria-hidden="true">/</span><span>Investigación</span></nav>
+            <p class="eyebrow">REGISTRO DE INVESTIGACIÓN MARKETHINK · EDICIÓN 2027</p>
+            <h1>Estadísticas de marketing con IA 2027</h1>
+            <p class="dek">Un registro de fuentes primarias con <strong>{ledger.statistic_count} estadísticas de marketing con IA</strong> de <strong>{ledger.source_count} estudios originales</strong>. Sin recopilaciones secundarias. Cada cifra conserva su editor original, fecha de estudio, tamaño de muestra, definición y limitación para poder verificarla.</p>
+            <div class="hero-meta" aria-label="Detalles del recurso">
+              <span>Revisado a fondo el 14 de diciembre de 2026</span>
+              <span>Curado y analizado por Markethink</span>
+            </div>
+            <div class="download-row">
+              <a class="button" href="/downloads/ai-marketing-statistics-source-ledger.csv" download>Descargar las {ledger.statistic_count} filas (CSV) <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="#snapshot-2027">Resumen ejecutivo 2027</a>
+              <a class="text-link" href="#data-charts">Ir a las gráficas</a>
+            </div>
+          </div>
+          <figure class="hero-visual">
+            <picture>
+              <source media="(max-width: 680px)" srcset={heroImage.mobile} type="image/webp" width="960" height="640" />
+              <img src={heroImage.desktop} width="1440" height="960" fetchpriority="high" decoding="async" alt={socialImageAlt} />
+            </picture>
+            <figcaption>Imagen editorial conceptual.</figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <section class="snapshot-section" id="snapshot-2027" aria-labelledby="snapshot-title">
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">RESUMEN EJECUTIVO 2027</p>
+            <h2 id="snapshot-title">Cinco cifras verificadas que definen el marketing con IA en 2027.</h2>
+            <p>Cada hallazgo enlaza directamente con su fila completa en el registro, tamaño de muestra y límite del estudio.</p>
+          </div>
+          <ul class="snapshot-list">
+            {snapshotItems.map((item) => (
+              <li>
+                <span class="snapshot-stat">{item.stat}</span>
+                <p>{item.text} <a href={item.anchor}>{item.source}</a></p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="chart-suite" id="data-charts" aria-labelledby="charts-title">
+        <div class="container">
+          <div class="section-heading chart-heading">
+            <p class="eyebrow">CUATRO VISTAS DESDE LA FUENTE</p>
+            <h2 id="charts-title">Poblaciones distintas. Preguntas distintas. Sin falsas comparaciones.</h2>
+            <p>Estas gráficas respetan el denominador de cada estudio. Las tablas complementarias repiten cada valor.</p>
+          </div>
+
+          <figure class="chart-card" aria-labelledby="chart-oecd-title">
+            <div class="chart-intro">
+              <div><p class="chart-index">GRÁFICA 01</p><h3 id="chart-oecd-title">Las grandes empresas reportaron uso de IA casi al triple que las pequeñas.</h3></div>
+              <a href="/charts/oecd-firm-ai-use-2025.svg" download>Descargar SVG ↓</a>
+            </div>
+            <div class="bar-chart" role="img" aria-label="En 2025, 17.4 por ciento de las pequeñas empresas y 52.0 por ciento de las grandes empresas en países cubiertos de la OCDE reportaron usar IA.">
+              <div class="bar-row"><span class="bar-label">Pequeñas empresas</span><span class="bar-track"><span style="width:17.4%"></span></span><strong>17.4%</strong></div>
+              <div class="bar-row dark"><span class="bar-label">Grandes empresas</span><span class="bar-track"><span style="width:52%"></span></span><strong>52.0%</strong></div>
+            </div>
+            <table><caption>Uso empresarial de IA por tamaño en la OCDE, 2025</caption><thead><tr><th>Población</th><th>Porcentaje que reporta uso de IA</th></tr></thead><tbody><tr><th>Pequeñas empresas</th><td>17.4%</td></tr><tr><th>Grandes empresas</th><td>52.0%</td></tr></tbody></table>
+            <figcaption><strong>Fuente:</strong> <a href={ledger.sources.S2.source_url}>OCDE</a> · Año de datos: 2025 · Publicado el 28 de enero de 2026 · Población: encuestas nacionales TIC de empresas en países de la OCDE con datos disponibles; la muestra varía por país. <strong>Límite:</strong> la cobertura y los umbrales de tamaño pueden variar según la fuente nacional. Dato descriptivo, no causal.</figcaption>
+          </figure>
+
+          <figure class="chart-card" aria-labelledby="chart-cmi-title">
+            <div class="chart-intro">
+              <div><p class="chart-index">GRÁFICA 02</p><h3 id="chart-cmi-title">La redacción lidera el uso de herramientas de IA entre equipos B2B que ya usan IA.</h3></div>
+              <a href="/charts/cmi-b2b-ai-tool-use-2025.svg" download>Descargar SVG ↓</a>
+            </div>
+            <div class="bar-chart multi" role="img" aria-label="Entre profesionales de marketing B2B cuyas organizaciones usan IA, 89 por ciento usó herramientas de texto, 53 por ciento creatividad, 41 por ciento SEO, 38 por ciento redes sociales y 36 por ciento correo electrónico. Se permitieron respuestas múltiples.">
+              {[{label:"Textos y copy",value:"89%",width:"89%"},{label:"Creatividad",value:"53%",width:"53%"},{label:"SEO",value:"41%",width:"41%"},{label:"Redes sociales",value:"38%",width:"38%"},{label:"Correo electrónico",value:"36%",width:"36%"}].map((row) => <div class="bar-row"><span class="bar-label">{row.label}</span><span class="bar-track"><span style={`width:${row.width}`}></span></span><strong>{row.value}</strong></div>)}
+            </div>
+            <table><caption>Herramientas de IA utilizadas por profesionales B2B elegibles</caption><thead><tr><th>Categoría de herramienta</th><th>Porcentaje que selecciona la categoría</th></tr></thead><tbody><tr><th>Textos y copy</th><td>89%</td></tr><tr><th>Piezas creativas</th><td>53%</td></tr><tr><th>SEO</th><td>41%</td></tr><tr><th>Redes sociales</th><td>38%</td></tr><tr><th>Correo electrónico</th><td>36%</td></tr></tbody></table>
+            <figcaption><strong>Fuente:</strong> <a href={ledger.sources.S5.source_url}>Content Marketing Institute y MarketingProfs</a> · Publicado el 8 de octubre de 2025 · Campo: 24 de junio al 14 de agosto de 2025 · Población elegible: profesionales B2B cuyas organizaciones usan aplicaciones con IA; el informe cubre 1,015 profesionales B2B, sobre todo en Norteamérica. <strong>Límite:</strong> investigación autorreportada con patrocinio. Se permitieron respuestas múltiples, por lo que no deben sumarse.</figcaption>
+          </figure>
+
+          <figure class="chart-card inverse" aria-labelledby="chart-iab-title">
+            <div class="chart-intro">
+              <div><p class="chart-index">GRÁFICA 03</p><h3 id="chart-iab-title">Los anunciantes sobreestimaron en 37 puntos la percepción positiva de los jóvenes.</h3></div>
+              <a href="/charts/iab-ai-ad-perception-gap-2026.svg" download>Descargar SVG ↓</a>
+            </div>
+            <div class="bar-chart" role="img" aria-label="El 82 por ciento de los ejecutivos publicitarios creía que los consumidores Gen Z y Millennial tenían sentimiento positivo hacia los anuncios con IA, frente al 45 por ciento de consumidores jóvenes que reportó sentimiento positivo. La brecha es de 37 puntos porcentuales.">
+              <div class="bar-row"><span class="bar-label">Creencia de ejecutivos</span><span class="bar-track"><span style="width:82%"></span></span><strong>82%</strong></div>
+              <div class="bar-row light"><span class="bar-label">Respuesta de jóvenes</span><span class="bar-track"><span style="width:45%"></span></span><strong>45%</strong></div>
+              <p class="gap-callout"><span>37</span> puntos porcentuales de brecha</p>
+            </div>
+            <table><caption>Percepción de anunciantes frente a sentimiento de consumidores jóvenes (IAB)</caption><thead><tr><th>Grupo encuestado</th><th>Medida de sentimiento positivo</th></tr></thead><tbody><tr><th>Creencia de ejecutivos sobre consumidores</th><td>82%</td></tr><tr><th>Consumidores Gen Z y Millennial encuestados</th><td>45%</td></tr></tbody></table>
+            <figcaption><strong>Fuente:</strong> <a href={ledger.sources.S7.source_url}>IAB y Sonata Insights</a> · Campo: octubre de 2025 a enero de 2026 · Estados Unidos · Poblaciones: 104 ejecutivos publicitarios de empresas con al menos $1 millón anual en medios y 505 consumidores Gen Z y Millennial expuestos a anuncios. <strong>Límite:</strong> grupos muestreados por separado respondieron preguntas desde perspectivas distintas. La brecha es descriptiva, no causal.</figcaption>
+          </figure>
+
+          <figure class="chart-card" aria-labelledby="chart-adobe-2027-title">
+            <div class="chart-intro">
+              <div><p class="chart-index">GRÁFICA 04 · NUEVA PARA 2027</p><h3 id="chart-adobe-2027-title">Las herramientas de IA y la automatización lideran el aumento de inversión prevista para 2027.</h3></div>
+              <a href="#am061">Ver filas AM061 a AM063 ↓</a>
+            </div>
+            <div class="bar-chart multi" role="img" aria-label="Entre 502 profesionales de marketing en Estados Unidos encuestados para 2027, 74 por ciento planea aumentar la inversión en herramientas de IA y automatización, 58 por ciento en creación de contenido, 55 por ciento en datos y analítica, y 49 por ciento en redes sociales e influencers.">
+              {[
+                { label: "IA y automatización", value: "74%", width: "74%" },
+                { label: "Producción de contenido", value: "58%", width: "58%" },
+                { label: "Datos y analítica", value: "55%", width: "55%" },
+                { label: "Redes e influencers", value: "49%", width: "49%" },
+              ].map((row) => (
+                <div class="bar-row">
+                  <span class="bar-label">{row.label}</span>
+                  <span class="bar-track"><span style={`width:${row.width}`}></span></span>
+                  <strong>{row.value}</strong>
+                </div>
+              ))}
+            </div>
+            <table>
+              <caption>Porcentaje de profesionales de marketing en EE. UU. que prevé mayor gasto en 2027 por categoría</caption>
+              <thead><tr><th>Categoría de inversión</th><th>Porcentaje que prevé aumento en 2027</th></tr></thead>
+              <tbody>
+                <tr><th>Herramientas de IA y automatización de flujos</th><td>74%</td></tr>
+                <tr><th>Creación y producción de contenido</th><td>58%</td></tr>
+                <tr><th>Datos y analítica</th><td>55%</td></tr>
+                <tr><th>Redes sociales y marketing con creadores</th><td>49%</td></tr>
+              </tbody>
+            </table>
+            <figcaption><strong>Fuente:</strong> <a href={ledger.sources.S10.source_url}>Adobe for Business</a> · Publicado el 16 de noviembre de 2026 · Estados Unidos · Población: 502 profesionales de marketing en EE. UU. <strong>Límite:</strong> planes de inversión autorreportados publicados por un proveedor de software de marketing, no gasto ejecutado en 2027. Solo 46% de la misma muestra esperaba que creciera el presupuesto total del equipo.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="key-findings" aria-labelledby="key-findings-title">
+        <div class="container">
+          <div class="section-heading compact"><p class="eyebrow">CUATRO CIFRAS PARA EMPEZAR</p><h2 id="key-findings-title">La historia de 2027 es uso diario frente a ejecución integrada.</h2></div>
+          <div class="finding-grid">
+            {featured.map((item) => {
+              const display = featuredValue(item);
+              const parts = percentParts(display);
+              return <blockquote class="finding" cite={item.source_url}>
+                <strong>{parts ? <span class="measure"><span>{parts[1]}</span><span class="unit">{parts[2]}</span></span> : display}</strong>
+                <p>{featuredClaimsEs[item.id] ?? item.claim}</p>
+                <footer><a href={item.source_url} rel="nofollow">{sourceName(item.source_url)}, {sourceYear(item.publication_date)}</a><a href={`#${item.id.toLowerCase()}`}>{item.id}</a></footer>
+              </blockquote>;
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis" aria-labelledby="analysis-title">
+        <div class="container analysis-grid">
+          <div><p class="eyebrow">ANÁLISIS DE MARKETHINK</p><h2 id="analysis-title">Qué respalda la evidencia de 2027.</h2></div>
+          <div class="analysis-list">
+            <article><span>01</span><div><h3>La adopción no es una sola cifra.</h3><p>Las encuestas gubernamentales a empresas (18% en EE. UU.) y las encuestas a profesionales (73% usando IA a diario) miden unidades distintas. Mantén siempre el denominador unido al porcentaje.</p></div></article>
+            <article><span>02</span><div><h3>El uso diario superó a los sistemas integrados.</h3><p>El 80% de los líderes de marketing siente presión para adoptar IA en 12 meses, pero solo 6% la ha integrado por completo en sus flujos y 60% de las PyMEs enfrenta brechas de integración.</p></div></article>
+            <article><span>03</span><div><h3>Los presupuestos de IA en 2027 vienen sobre todo de reasignaciones.</h3><p>Aunque 74% de los profesionales en EE. UU. espera invertir más en herramientas de IA y automatización en 2027, solo 46% espera que crezca el presupuesto total del área, lo que aumenta la exigencia de ROI medible.</p></div></article>
+            <article><span>04</span><div><h3>La precisión y la supervisión humana deciden la confianza.</h3><p>El 66% de los consumidores en EE. UU. evalúa el contenido por precisión y credibilidad, y 45% pierde confianza cuando el producto no coincide con lo prometido. Escalar volumen sin control editorial resulta contraproducente.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <div class="resource-body container">
+        <aside class="contents" aria-label="Ir al tema">
+          <p>IR AL TEMA</p>
+          <ol>
+            {sections.map((section) => <li><a href={`#${section.id}`}><span>{section.label}</span>{section.shortLabel}</a></li>)}
+            <li><a href="#faq"><span>10</span>Preguntas 2027</a></li>
+            <li><a href="#methodology"><span>11</span>Metodología</a></li>
+            <li><a href="#sources"><span>12</span>Fuentes</a></li>
+          </ol>
+        </aside>
+
+        <div class="stat-sections">
+          <div class="ledger-controls" role="search" aria-label="Filtrar estadísticas de marketing con IA">
+            <div class="control-top">
+              <label for="stat-search">Buscar entre las {ledger.statistic_count} estadísticas verificadas</label>
+              <span id="stat-count" aria-live="polite">Mostrando {ledger.statistic_count} de {ledger.statistic_count} estadísticas</span>
+            </div>
+            <div class="control-inputs">
+              <input id="stat-search" type="search" placeholder="Filtrar por término (ej.: 2027, agents, ROI, budget, video, trust, B2B)..." autocomplete="off" />
+              <div class="filter-pills" role="group" aria-label="Filtros rápidos por tema">
+                <button type="button" class="filter-pill is-active" data-filter="all">Todas ({ledger.statistic_count})</button>
+                <button type="button" class="filter-pill" data-filter="2027">Edición 2027 (20)</button>
+                <button type="button" class="filter-pill" data-filter="budgets-and-investment">Presupuestos</button>
+                <button type="button" class="filter-pill" data-filter="adoption">Adopción y agentes</button>
+                <button type="button" class="filter-pill" data-filter="trust-governance-limits">Confianza y límites</button>
+                <button type="button" class="filter-pill" data-filter="measured-outcomes">ROI y resultados</button>
+              </div>
+            </div>
+            <p class="ledger-language-note">Nota de verificación: cada fila conserva el texto técnico y el enlace directo del estudio fuente original (publicado en inglés) para preservar la trazabilidad exacta al citar, junto con los encabezados, gráficas, análisis y preguntas frecuentes en español.</p>
+          </div>
+
+          {sections.map((section) => {
+            const entries = sectionStats(section.keys);
+            return <section class="stat-section" id={section.id} data-section-group={section.id} aria-labelledby={`${section.id}-title`}>
+              <div class="section-heading"><p class="section-number">{section.label} / {String(sections.length).padStart(2, "0")}</p><h2 id={`${section.id}-title`}>{section.title}</h2><p>{section.intro}</p></div>
+              <div class="stat-list">
+                {entries.map((item) => {
+                  const simple = percentParts(item.value);
+                  const groups = compositeValuesEs[item.id];
+                  const isNew2027 = Number(item.id.replace("AM", "")) >= 61;
+                  const citationText = `${item.value}: ${item.claim} (Fuente: ${item.publisher}, ${item.publication_date}, ${item.source_url})`;
+                  const searchBlob = `${item.id} ${item.value} ${item.claim} ${item.publisher} ${item.publication_date} ${item.evidence_type} ${item.geography} ${item.context_note}`.toLowerCase();
+                  return <article class="stat-row" id={item.id.toLowerCase()} data-stat-row data-section-id={section.id} data-new-2027={isNew2027 ? "true" : "false"} data-search={searchBlob}>
+                    <div class:list={["stat-value", groups && "is-composite"]}>
+                      {groups ? groups.map((group) => {
+                        const groupParts = percentParts(group.value)!;
+                        return <div class="value-group"><span class="value-group-label">{group.label}</span><span class="measure"><span>{groupParts[1]}</span><span class="unit">{groupParts[2]}</span></span></div>;
+                      }) : simple ? <span class="measure"><span>{simple[1]}</span><span class="unit">{simple[2]}</span></span> : <span class="value-phrase">{item.value}</span>}
+                    </div>
+                    <div class="stat-detail">
+                      <p class="stat-claim">{item.claim}</p>
+                      <div class="stat-meta" aria-label="Fuente, año y población">
+                        <a href={item.source_url} rel="nofollow">{item.publisher}</a><span>{item.publication_date}</span><span>{item.sample_size}</span>
+                      </div>
+                      <details><summary>Contexto y límites del estudio</summary><dl><div><dt>Evidencia</dt><dd>{item.evidence_type}</dd></div><div><dt>Estudio</dt><dd>{item.geography}; {item.research_period}</dd></div><div><dt>Límite</dt><dd>{item.context_note}</dd></div></dl></details>
+                      <div class="stat-actions">
+                        <a class="stat-id" href={`#${item.id.toLowerCase()}`} aria-label={`Enlace permanente a la estadística ${item.id}`}>{item.id}</a>
+                        {isNew2027 && <span class="new-badge">Agregada dic. 2026</span>}
+                        <button type="button" class="copy-cite" data-cite={citationText}>Copiar cita</button>
+                      </div>
+                    </div>
+                  </article>;
+                })}
+              </div>
+            </section>;
+          })}
+
+          <section class="method-section" id="faq" aria-labelledby="faq-title">
+            <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+            <h2 id="faq-title">Preguntas frecuentes sobre estadísticas de marketing con IA 2027.</h2>
+            <div class="faq-list">
+              {faqs.map((item) => (
+                <details class="faq-item" open>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section class="method-section" id="methodology" aria-labelledby="methodology-title">
+            <p class="eyebrow">CÓMO SE CONSTRUYÓ ESTE RECURSO</p><h2 id="methodology-title">Metodología y limitaciones</h2>
+            <div class="method-details">
+              <details open><summary>Estándares de inclusión y verificación</summary><div class="method-grid"><div><h3>Criterio de inclusión</h3><p>Solo incluimos cifras publicadas en un conjunto de datos gubernamental original, un informe oficial de investigación, una encuesta primaria o la página directa del editor. No usamos recopilaciones secundarias como evidencia.</p></div><div><h3>Criterio de verificación</h3><p>Cada URL original se verificó directamente en la auditoría inicial del 12 de septiembre de 2026 o en la ampliación del 14 de diciembre de 2026 para la edición 2027. Cada cifra conserva un ID permanente, editor, periodo de estudio, geografía, muestra, tipo de evidencia y limitación.</p></div></div></details>
+              <details><summary>Alcance, rol de curaduría y límites conocidos</summary><div class="method-grid"><div><h3>Lo que esta página no afirma</h3><p>Las mejoras autorreportadas no demuestran causalidad. Los planes declarados para 2027 no equivalen a gasto o adopción ejecutados. Las opiniones y preferencias no son resultados comerciales medidos, y preguntas distintas nunca se promedian entre sí.</p></div><div><h3>Rol de curaduría</h3><p>Markethink actúa como curador y analista, no como la fuente original de los estudios de terceros. Nuestro análisis está claramente etiquetado y separado de los hallazgos originales.</p></div></div><ul class="known-limits"><li>Las definiciones de IA, IA generativa e IA agéntica varían según el estudio.</li><li>Varias fuentes son publicadas o patrocinadas por proveedores y se basan en respuestas autorreportadas.</li><li>Las encuestas globales no representan automáticamente a cada país ni a cada pequeña empresa.</li><li>Algunos subgrupos usan muestras mucho más pequeñas que la encuesta principal.</li><li>Esta página es una revisión de evidencia fechada, no un contador en tiempo real del mercado.</li></ul></details>
+            </div>
+            <div class="download-panel"><div><p class="eyebrow">LEGIBLE POR MÁQUINA</p><h3>Audita tú mismo el conjunto de datos 2027.</h3><p>Las descargas contienen las {ledger.statistic_count} filas de {ledger.source_count} fuentes primarias con todo su contexto de investigación.</p></div><div class="download-actions"><a class="button dark" href="/downloads/ai-marketing-statistics-source-ledger.csv" download>Descargar CSV</a><a class="text-link dark-link" href="/downloads/ai-marketing-statistics-source-ledger.json" download>Descargar JSON</a></div></div>
+          </section>
+
+          <section class="method-section" id="sources" aria-labelledby="sources-title">
+            <p class="eyebrow">ÍNDICE DE FUENTES PRIMARIAS</p><h2 id="sources-title">Doce estudios originales, con sus límites visibles.</h2>
+            <ol class="source-list">{sources.map(([id, source]) => <li id={`source-${id.toLowerCase()}`}><div class="source-number">{id}</div><div><h3><a href={source.source_url}>{source.title}</a></h3><p>{source.publisher} · {source.publication_date} · {source.geography}</p><details><summary>Periodo de estudio, muestra y limitación</summary><dl><div><dt>Periodo</dt><dd>{source.research_period}</dd></div><div><dt>Muestra</dt><dd>{source.sample_size}</dd></div><div><dt>Tipo de fuente</dt><dd>{source.source_type}</dd></div><div><dt>Límite</dt><dd>{source.limitation}</dd></div></dl></details></div></li>)}</ol>
+          </section>
+
+          <section class="method-section" id="glossary" aria-labelledby="glossary-title"><p class="eyebrow">DEFINICIONES</p><h2 id="glossary-title">Glosario</h2><dl class="glossary"><div><dt>Adopción de IA</dt><dd>Un encuestado reporta usar una tecnología de IA. Puede abarcar desde una tarea aislada hasta el uso en toda la organización.</dd></div><div><dt>Experimentación o piloto</dt><dd>Pruebas limitadas que todavía no llegan a flujos estándar ni a un despliegue generalizado.</dd></div><div><dt>Despliegue a escala</dt><dd>Uso extendido en toda una función o empresa. Siempre aplica la definición exacta de cada estudio.</dd></div><div><dt>IA generativa</dt><dd>Sistemas que crean texto, imágenes, audio, video u otros contenidos a partir de instrucciones o datos.</dd></div><div><dt>IA agéntica</dt><dd>Flujos de IA capaces de ejecutar tareas de varios pasos entre herramientas, como programación, segmentación o reportes, bajo reglas definidas de supervisión.</dd></div><div><dt>Uso y resultados autorreportados</dt><dd>Uso o mejoras descritas por quien responde una encuesta, sin prueba experimental de que la IA haya causado el resultado.</dd></div></dl></section>
+
+          <section class="method-section update-section" id="updates" aria-labelledby="updates-title">
+            <p class="eyebrow">REGISTRO DE ACTUALIZACIONES</p>
+            <h2 id="updates-title">Qué cambió en esta edición.</h2>
+            <div class="update-entry">
+              <time datetime="2026-12-14">14 de diciembre de 2026</time>
+              <p>Se amplió el registro para la edición 2027 de 60 a {ledger.statistic_count} estadísticas verificadas y de 9 a {ledger.source_count} fuentes primarias, incorporando estudios verificados de fines de 2026 sobre presupuestos 2027, automatización de tareas, uso diario, agentes autónomos, medición de ROI y confianza del consumidor de Adobe for Business (S10), Social Media Examiner (S11) y Supermetrics (S12). Se conservaron todos los enlaces permanentes originales (AM001 a AM060), y se añadieron el resumen ejecutivo 2027, una cuarta gráfica, búsqueda interactiva, copiado de cita en un clic y preguntas frecuentes 2027.</p>
+            </div>
+            <div class="update-entry">
+              <time datetime="2026-09-12">12 de septiembre de 2026</time>
+              <p>Edición inicial de investigación preparada con 60 estadísticas verificadas de 9 fuentes originales. El registro documenta la evidencia disponible en esa fecha y cambia solo cuando se verifica nueva investigación primaria.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="related-reading" aria-labelledby="related-title">
+        <div class="container related-grid">
+          <div><p class="eyebrow">SEGUIR INVESTIGANDO</p><h2 id="related-title">Pon las cifras en contexto operativo.</h2></div>
+          <div class="related-links">
+            <a href="/es/estrategia-seo-y-busqueda-con-ia/"><span>Hoja de ruta pública</span><strong>Sigue la estrategia SEO y AIO de Markethink</strong><p>Revisa la estrategia viva de implementación, estados con evidencia, criterios de verificación, aprendizajes y plan de medición.</p></a>
+            <a href="/es/marketing-con-ia-para-pequenas-empresas/"><span>Guía</span><strong>Marketing con IA para pequeñas empresas</strong><p>Dónde ayuda la IA, dónde se quedan cortas las herramientas sueltas y qué aporta un sistema gestionado.</p></a>
+            <a href="/es/blog/que-es-una-agencia-de-marketing-con-ia/"><span>Guía para compradores</span><strong>Interpreta el modelo de proveedor gestionado</strong><p>Úsala para revisar roles, responsabilidades y rendición de cuentas. No sustituye las estadísticas originales ni sus límites.</p></a>
+            <a href="/es/blog/como-aparecer-en-busquedas-con-ia/"><span>Guía de implementación</span><strong>Aplica la evidencia a un plan de búsqueda con IA</strong><p>Úsala para los pasos de implementación, manteniendo las estadísticas y sus fuentes originales como capa de evidencia.</p></a>
+            <a href="/es/"><span>Modelo operativo</span><strong>Cómo debería funcionar el marketing con IA gestionado</strong><p>Descubre cómo Markethink combina ejecución con IA con estrategia experta, revisión y responsabilidad real.</p></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiet-cta" aria-labelledby="cta-title">
+        <div class="container cta-grid">
+          <div><p class="eyebrow">APLICA LA INVESTIGACIÓN</p><h2 id="cta-title">Traduce la evidencia de 2027 a tu operación de marketing.</h2><p>Solicita una demostración enfocada en los flujos, controles y brechas de medición que importan para tu negocio.</p></div>
+          <div class="cta-action"><a class="button" href="/es/solicitar-demo/">Solicitar una demo</a><p>Cuéntanos en qué estás trabajando y responderemos con horarios disponibles.</p></div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<script is:inline>
+  (() => {
+    const searchInput = document.getElementById("stat-search");
+    const countEl = document.getElementById("stat-count");
+    const pills = Array.from(document.querySelectorAll(".filter-pill"));
+    const rows = Array.from(document.querySelectorAll("[data-stat-row]"));
+    const sections = Array.from(document.querySelectorAll("[data-section-group]"));
+    let activeFilter = "all";
+
+    const applyFilter = () => {
+      const q = (searchInput && "value" in searchInput ? searchInput.value : "").trim().toLowerCase();
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const sec = row.getAttribute("data-section-id") || "";
+        const isNew = row.getAttribute("data-new-2027") === "true";
+        const blob = row.getAttribute("data-search") || "";
+        const filterMatch =
+          activeFilter === "all" ||
+          (activeFilter === "2027" ? isNew : sec === activeFilter);
+        const queryMatch = !q || blob.includes(q);
+        const show = filterMatch && queryMatch;
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      sections.forEach((section) => {
+        const hasVisible = section.querySelector("[data-stat-row]:not([hidden])") !== null;
+        section.hidden = !hasVisible;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${visible} de ${rows.length} estadísticas`;
+      }
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeFilter = pill.getAttribute("data-filter") || "all";
+        pills.forEach((p) => p.classList.toggle("is-active", p === pill));
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyFilter);
+    }
+
+    document.addEventListener("click", async (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLButtonElement) || !target.classList.contains("copy-cite")) return;
+      const text = target.getAttribute("data-cite") || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = target.textContent;
+        target.textContent = "Copiada";
+        window.setTimeout(() => {
+          target.textContent = prev || "Copiar cita";
+        }, 1600);
+      } catch {
+        target.textContent = "Copia no disponible";
+      }
+    });
+  })();
+</script>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) { background: #f4f2ec; }
+  main { color: #0f1213; }
+  .resource-hero { background: #0f1213; color: #fff; padding: 7.6rem 0 2.8rem; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .breadcrumbs { display: flex; gap: .55rem; align-items: center; margin-bottom: 1.6rem; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.52); }
+  .breadcrumbs a { color: inherit; }
+  .eyebrow, .section-number, .contents > p, .chart-index { font-size: .68rem; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .eyebrow { color: #69d254; margin-bottom: .75rem; }
+  h1 { font-size: clamp(3.1rem, 5.6vw, 5.9rem); line-height: .94; letter-spacing: -.025em; max-width: 11ch; text-wrap: balance; }
+  .dek { margin-top: 1.45rem; max-width: 43rem; font-size: clamp(1rem, 1.35vw, 1.22rem); line-height: 1.58; color: rgba(255,255,255,.72); }
+  .dek strong { color: #fff; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: 1.15rem; font-size: .74rem; color: rgba(255,255,255,.53); }
+  .download-row { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.2rem; margin-top: 1.45rem; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 45px; padding: .72rem 1rem; border: 1px solid #69d254; border-radius: 999px; background: #69d254; color: #0f1213; font-size: .78rem; font-weight: 700; text-decoration: none; }
+  .button:hover { background: #7cdf67; border-color: #7cdf67; }
+  .text-link { color: #fff; font-size: .78rem; text-decoration: underline; text-underline-offset: .25em; }
+  .hero-visual { position: relative; margin: 0; }
+  .hero-visual picture, .hero-visual > img { display: block; overflow: hidden; border-radius: 1.15rem; aspect-ratio: 3 / 2; background: #1b1f20; }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-visual figcaption { padding-top: .55rem; font-size: .66rem; color: rgba(255,255,255,.52); }
+
+  .snapshot-section { background: #fff; padding: 3.4rem 0; border-bottom: 1px solid #d9d6ce; }
+  .snapshot-list { list-style: none; border-top: 1px solid #bfc0b8; }
+  .snapshot-list li { display: grid; grid-template-columns: minmax(110px, 10rem) 1fr; gap: 1rem 1.5rem; align-items: baseline; padding: .95rem 0; border-bottom: 1px solid #dedcd5; }
+  .snapshot-stat { font-family: var(--font-display); font-size: clamp(1.55rem, 2.4vw, 2.2rem); line-height: 1; color: #2e7125; letter-spacing: -.02em; }
+  .snapshot-list p { font-size: .88rem; line-height: 1.55; color: #242826; }
+  .snapshot-list a { color: #254f20; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+
+  .section-heading h2, .method-section > h2, .analysis h2, .related-reading h2, .quiet-cta h2 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1; letter-spacing: -.015em; text-wrap: balance; }
+  .chart-suite { padding: 4.5rem 0 5rem; background: #edf4ea; }
+  .chart-heading { max-width: 55rem; margin-bottom: 2.1rem; }
+  .chart-heading > p:last-child, .section-heading > p:last-child { max-width: 49rem; margin-top: .8rem; color: #5d615c; font-size: .9rem; line-height: 1.6; }
+  .chart-card { background: #fff; border: 1px solid #ced3cb; border-radius: 1.25rem; padding: clamp(1.1rem, 3vw, 2rem); margin-top: 1.25rem; box-shadow: 0 12px 36px rgba(15,18,19,.055); }
+  .chart-card.inverse { background: #0f1213; color: #f4f2ec; border-color: #0f1213; }
+  .chart-intro { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; padding-bottom: 1.15rem; border-bottom: 1px solid #d9ddd6; }
+  .inverse .chart-intro { border-color: rgba(255,255,255,.18); }
+  .chart-index { color: #397e31; margin-bottom: .45rem; }
+  .chart-intro h3 { font-size: clamp(1.55rem, 2.8vw, 2.55rem); line-height: 1.05; max-width: 28ch; }
+  .chart-intro > a { flex: 0 0 auto; color: #295e25; font-size: .72rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .inverse .chart-intro > a, .inverse .chart-index { color: #69d254; }
+  .bar-chart { display: grid; gap: .9rem; padding: 1.5rem 0; }
+  .bar-row { display: grid; grid-template-columns: minmax(8rem, 11.5rem) minmax(10rem, 1fr) 4.4rem; gap: .9rem; align-items: center; }
+  .bar-label { font-size: .78rem; font-weight: 600; }
+  .bar-track { height: 1.65rem; border-radius: 999px; background: #e7e9e4; overflow: hidden; }
+  .bar-track > span { display: block; height: 100%; min-width: 4px; border-radius: inherit; background: #69d254; }
+  .bar-row.dark .bar-track > span { background: #0f1213; }
+  .inverse .bar-track { background: rgba(255,255,255,.16); }
+  .inverse .bar-row.light .bar-track > span { background: #f4f2ec; }
+  .bar-row strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gap-callout { margin-top: .4rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.68); font-size: .82rem; }
+  .gap-callout span { margin-right: .25rem; color: #69d254; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+  .chart-card table { width: 100%; border-collapse: collapse; margin: .2rem 0 1.1rem; font-size: .76rem; }
+  .chart-card caption { text-align: left; padding-bottom: .45rem; font-weight: 700; }
+  .chart-card th, .chart-card td { padding: .45rem .55rem; text-align: left; border-top: 1px solid #dedfd9; }
+  .chart-card td { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  .inverse th, .inverse td { border-color: rgba(255,255,255,.16); }
+  .chart-card > figcaption { color: #5f635e; font-size: .7rem; line-height: 1.6; }
+  .chart-card > figcaption a { color: #254f20; text-decoration: underline; text-underline-offset: .2em; }
+  .inverse > figcaption { color: rgba(255,255,255,.65); }
+  .inverse > figcaption a { color: #8ae376; }
+
+  .key-findings { background: #fff; padding: 4rem 0; border-bottom: 1px solid #d9d6ce; }
+  .section-heading.compact { max-width: 48rem; margin-bottom: 1.8rem; }
+  .finding-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #bfc0b8; border-bottom: 1px solid #bfc0b8; }
+  .finding { display: flex; flex-direction: column; gap: .8rem; min-height: 245px; padding: 1.1rem; border-right: 1px solid #d9d6ce; }
+  .finding:last-child { border-right: 0; }
+  .finding strong { font-family: var(--font-display); font-size: clamp(2.1rem, 3.3vw, 3.4rem); line-height: .95; font-weight: 400; color: #326f2a; letter-spacing: -.03em; }
+  .measure { display: inline-flex; align-items: baseline; white-space: nowrap; }
+  .measure .unit { font-family: var(--font-body); font-size: .42em; line-height: 1; font-weight: 700; letter-spacing: 0; margin-left: .08em; transform: translateY(-.08em); }
+  .finding > p { font-size: .82rem; line-height: 1.5; }
+  .finding footer { display: flex; gap: .7rem; justify-content: space-between; align-items: end; margin-top: auto; padding-top: .8rem; border-top: 1px solid #e5e2db; font-size: .62rem; line-height: 1.4; color: #6f706b; }
+  .finding footer a { color: #3f423f; text-decoration: underline; text-underline-offset: .2em; }
+
+  .analysis { background: #d8f6d2; padding: 4.5rem 0; }
+  .analysis-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(2rem, 7vw, 7rem); }
+  .analysis-list { border-top: 1px solid rgba(15,18,19,.35); }
+  .analysis-list article { display: grid; grid-template-columns: 2.6rem 1fr; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid rgba(15,18,19,.22); }
+  .analysis-list article > span { font-size: .67rem; color: #386e30; font-weight: 700; }
+  .analysis-list h3 { font-family: var(--font-body); font-size: .94rem; letter-spacing: 0; line-height: 1.35; margin-bottom: .25rem; }
+  .analysis-list p { font-size: .8rem; line-height: 1.55; color: rgba(15,18,19,.68); }
+
+  .resource-body { display: grid; grid-template-columns: minmax(155px,.22fr) minmax(0,1fr); gap: clamp(1.5rem, 5vw, 5rem); padding-top: 4rem; padding-bottom: 4.5rem; }
+  .contents { position: sticky; top: 5.7rem; align-self: start; max-height: calc(100vh - 7rem); overflow: auto; padding-right: .5rem; }
+  .contents > p { margin-bottom: .75rem; color: #5a5c58; }
+  .contents ol { list-style: none; }
+  .contents li { border-top: 1px solid #d1cfc8; }
+  .contents li:last-child { border-bottom: 1px solid #d1cfc8; }
+  .contents a { display: flex; gap: .55rem; padding: .55rem 0; color: #50534f; font-size: .7rem; line-height: 1.25; text-decoration: none; }
+  .contents a span { color: #397e31; font-variant-numeric: tabular-nums; }
+  .contents a:hover { color: #0f1213; }
+
+  .ledger-controls { background: #fff; border: 1px solid #cbc9c2; border-radius: .9rem; padding: 1.1rem 1.2rem; margin-bottom: 2.4rem; }
+  .control-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .7rem; font-size: .72rem; }
+  .control-top label { font-weight: 700; color: #0f1213; }
+  #stat-count { color: #4c524d; font-variant-numeric: tabular-nums; }
+  .control-inputs { display: grid; gap: .75rem; }
+  #stat-search { width: 100%; min-height: 42px; padding: .55rem .85rem; border: 1px solid #b8bbb3; border-radius: .55rem; background: #f9f8f5; color: #0f1213; font-size: .82rem; font-family: inherit; }
+  #stat-search:focus-visible { outline: 3px solid #69d254; outline-offset: 2px; border-color: #2e7125; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .filter-pill { padding: .42rem .75rem; border: 1px solid #c4c7bf; border-radius: 999px; background: #f4f2ec; color: #2b302d; font-size: .7rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .filter-pill:hover { border-color: #2e7125; color: #0f1213; }
+  .filter-pill.is-active { background: #0f1213; border-color: #0f1213; color: #fff; }
+  .ledger-language-note { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid #e4e2db; color: #5b5f5a; font-size: .7rem; line-height: 1.5; }
+
+  .stat-section { scroll-margin-top: 6rem; padding-bottom: 3.7rem; }
+  .section-heading { margin-bottom: 1.25rem; max-width: 56rem; }
+  .section-number { color: #4c8c41; margin-bottom: .55rem; }
+  .stat-list { border-top: 1px solid #aeadab; }
+  .stat-row { display: grid; grid-template-columns: minmax(150px, .24fr) minmax(0,1fr); gap: clamp(1rem, 3vw, 2.5rem); padding: 1.15rem 0 1.25rem; border-bottom: 1px solid #cbc9c2; scroll-margin-top: 6rem; }
+  .stat-value { min-width: 0; font-family: var(--font-display); font-size: clamp(2.55rem, 4.2vw, 4.2rem); line-height: .9; color: #2e7125; letter-spacing: -.03em; }
+  .stat-value.is-composite { display: grid; grid-template-columns: 1fr; gap: .65rem; font-size: clamp(1.65rem, 2.3vw, 2.35rem); }
+  .value-group { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; align-items: baseline; }
+  .value-group-label { display: block; min-height: 0; margin-bottom: 0; font-family: var(--font-body); font-size: .62rem; line-height: 1.2; font-weight: 700; letter-spacing: .02em; color: #666a65; }
+  .value-phrase { display: inline-block; font-size: .7em; line-height: 1; white-space: nowrap; }
+  .stat-claim { font-size: clamp(.98rem,1.3vw,1.12rem); line-height: 1.45; font-weight: 520; max-width: 48rem; }
+  .stat-meta { display: grid; grid-template-columns: minmax(130px,.75fr) 5.5rem minmax(180px,1.25fr); gap: .45rem .9rem; align-items: start; margin-top: .75rem; padding-top: .65rem; border-top: 1px solid #dedcd5; font-size: .67rem; line-height: 1.45; color: #666964; }
+  .stat-meta a { color: #254f20; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .stat-detail details, .source-list details, .method-details details { margin-top: .55rem; }
+  summary { cursor: pointer; color: #4f534e; font-size: .68rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .stat-detail dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1rem; margin-top: .65rem; padding: .75rem; background: #ebe9e3; }
+  .stat-detail dl > div, .source-list dl > div { display: grid; grid-template-columns: 4.8rem 1fr; gap: .65rem; }
+  .stat-detail dl > div:last-child { grid-column: 1 / -1; }
+  dt { font-size: .61rem; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: #73766f; font-weight: 700; }
+  dd { font-size: .7rem; line-height: 1.48; color: #555953; }
+  .stat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: .6rem; }
+  .stat-id { display: inline-block; color: #696b67; font-size: .62rem; text-decoration: none; }
+  .stat-id:hover { text-decoration: underline; }
+  .new-badge { display: inline-block; padding: .14rem .45rem; border-radius: 999px; background: #d8f6d2; color: #1e4b19; font-size: .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .copy-cite { padding: .2rem .55rem; border: 1px solid #c5c7bf; border-radius: 999px; background: #fff; color: #2f3330; font-size: .62rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .copy-cite:hover { border-color: #2e7125; color: #0f1213; }
+
+  .faq-list { display: grid; gap: .75rem; }
+  .faq-item { border: 1px solid #cbc9c2; background: #fff; padding: 1rem 1.1rem; border-radius: .6rem; }
+  .faq-item summary { font-size: .88rem; color: #0f1213; text-decoration: none; }
+  .faq-item p { margin-top: .65rem; font-size: .8rem; line-height: 1.6; color: #4e524e; }
+
+  .method-section { scroll-margin-top: 6rem; padding: 3.5rem 0; border-top: 1px solid #aaa9a4; }
+  .method-section > h2 { margin-bottom: 1.5rem; max-width: 50rem; }
+  .method-details { display: grid; gap: .75rem; }
+  .method-details details { border: 1px solid #cbc9c2; background: #fff; padding: 1rem; }
+  .method-details summary { font-size: .78rem; text-decoration: none; }
+  .method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; padding-top: 1rem; }
+  .method-grid h3, .download-panel h3, .source-list h3 { font-family: var(--font-body); font-size: .92rem; line-height: 1.35; letter-spacing: 0; margin-bottom: .35rem; }
+  .method-grid p, .known-limits li, .download-panel p { color: #5e615c; font-size: .78rem; line-height: 1.6; }
+  .known-limits { display: grid; gap: .3rem; margin: .8rem 0 0 1.1rem; }
+  .download-panel { display: flex; justify-content: space-between; gap: 1.5rem; align-items: end; margin-top: 1.25rem; padding: 1.4rem; border-radius: .8rem; background: #0f1213; color: #fff; }
+  .download-panel .eyebrow { margin-bottom: .4rem; }
+  .download-panel p { color: rgba(255,255,255,.64); }
+  .download-actions { display: flex; align-items: center; gap: .85rem; flex-shrink: 0; }
+  .dark-link { color: #fff; }
+  .source-list { list-style: none; border-top: 1px solid #aaa9a4; }
+  .source-list > li { display: grid; grid-template-columns: 3.3rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #cbc9c2; scroll-margin-top: 6rem; }
+  .source-number { color: #397e31; font-size: .68rem; font-weight: 700; }
+  .source-list h3 a { color: #0f1213; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .source-list h3 + p { color: #6b6d68; font-size: .68rem; margin-bottom: .35rem; }
+  .source-list dl { display: grid; gap: .35rem; margin-top: .65rem; padding: .75rem; background: #ebe9e3; }
+  .source-list dl > div { grid-template-columns: 6.5rem 1fr; }
+  .glossary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.5rem; border-top: 1px solid #aaa9a4; }
+  .glossary > div { padding: .9rem 0; border-bottom: 1px solid #cbc9c2; }
+  .glossary dt { color: #0f1213; font-size: .72rem; margin-bottom: .25rem; }
+  .glossary dd { font-size: .76rem; }
+  .update-section { padding-bottom: 0; }
+  .update-entry { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid #aaa9a4; border-bottom: 1px solid #cbc9c2; }
+  .update-entry + .update-entry { border-top: 0; }
+  .update-entry time { font-size: .7rem; font-weight: 700; }
+  .update-entry p { font-size: .76rem; line-height: 1.55; color: #5e615c; }
+
+  .related-reading { background: #fff; border-top: 1px solid #d5d2ca; padding: 4rem 0; }
+  .related-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2rem,7vw,7rem); }
+  .related-links { border-top: 1px solid #aaa9a4; }
+  .related-links > a { display: block; padding: 1rem 0; border-bottom: 1px solid #d5d2ca; color: #0f1213; text-decoration: none; }
+  .related-links span { display: block; font-size: .61rem; text-transform: uppercase; letter-spacing: .1em; color: #397e31; font-weight: 700; margin-bottom: .25rem; }
+  .related-links strong { display: block; font-size: .95rem; }
+  .related-links p { margin-top: .25rem; color: #666964; font-size: .74rem; line-height: 1.5; }
+  .quiet-cta { background: #0f1213; color: #fff; padding: 4rem 0; }
+  .cta-grid { display: grid; grid-template-columns: 1.2fr .55fr; gap: 2.5rem; align-items: end; }
+  .quiet-cta h2 { max-width: 45rem; }
+  .quiet-cta h2 + p { max-width: 40rem; margin-top: .7rem; color: rgba(255,255,255,.63); line-height: 1.6; font-size: .88rem; }
+  .cta-action { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
+  .cta-action p { color: rgba(255,255,255,.5); font-size: .67rem; line-height: 1.45; }
+  a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #69d254; outline-offset: 4px; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .analysis-grid, .related-grid { grid-template-columns: 1fr; }
+    .resource-hero { padding-top: 7rem; }
+    .hero-copy { max-width: 46rem; }
+    .hero-visual { max-width: 52rem; }
+    .finding-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .finding:nth-child(2) { border-right: 0; }
+    .finding:nth-child(-n+2) { border-bottom: 1px solid #d9d6ce; }
+    .resource-body { grid-template-columns: 1fr; padding-top: 0; }
+    .contents { position: sticky; top: 4.4rem; z-index: 12; max-height: none; margin: 0 calc(50% - 50vw) 2.5rem; padding: .75rem max(1rem, calc((100vw - 1120px)/2)); background: rgba(244,242,236,.97); border-bottom: 1px solid #cbc9c2; }
+    .contents > p { margin: 0 0 .45rem; padding-left: .15rem; }
+    .contents ol { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: .25rem; }
+    .contents li, .contents li:last-child { flex: 0 0 auto; border: 0; }
+    .contents a { padding: .5rem .65rem; border: 1px solid #c9c8c1; border-radius: 999px; background: #fff; white-space: nowrap; }
+    .stat-section, .stat-row, .method-section { scroll-margin-top: 11rem; }
+    .cta-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .resource-hero { padding: 6.6rem 0 2.2rem; }
+    .hero-grid { gap: 1.6rem; }
+    .breadcrumbs { margin-bottom: 1.15rem; }
+    h1 { font-size: clamp(2.8rem, 14vw, 4.2rem); max-width: 10ch; }
+    .download-row { align-items: stretch; flex-direction: column; }
+    .download-row .button { width: 100%; }
+    .hero-visual picture, .hero-visual > img { border-radius: .8rem; }
+    .snapshot-section, .chart-suite, .key-findings, .analysis, .related-reading, .quiet-cta { padding: 3.2rem 0; }
+    .snapshot-list li { grid-template-columns: 1fr; gap: .3rem; }
+    .chart-card { border-radius: .9rem; }
+    .chart-intro { flex-direction: column; gap: .65rem; }
+    .bar-row { grid-template-columns: minmax(0,1fr) auto; gap: .4rem .75rem; }
+    .bar-track { grid-column: 1 / -1; grid-row: 2; height: 1.35rem; }
+    .bar-row strong { grid-column: 2; grid-row: 1; font-size: 1rem; }
+    .bar-label { grid-column: 1; grid-row: 1; }
+    .chart-card table { font-size: .69rem; }
+    .chart-card th, .chart-card td { padding: .4rem .25rem; }
+    .finding-grid { grid-template-columns: 1fr; }
+    .finding { min-height: 190px; border-right: 0; border-bottom: 1px solid #d9d6ce; }
+    .finding:last-child { border-bottom: 0; }
+    .resource-body { padding-bottom: 3rem; }
+    .contents { position: relative; top: auto; }
+    .control-top { flex-direction: column; gap: .25rem; }
+    .stat-section, .stat-row, .method-section { scroll-margin-top: 1rem; }
+    .stat-section { padding-bottom: 3rem; }
+    .stat-row { grid-template-columns: minmax(108px,.34fr) minmax(0,1fr); gap: .85rem; }
+    .stat-value { font-size: clamp(2.1rem, 12vw, 3.1rem); }
+    .stat-value.is-composite { grid-template-columns: 1fr; font-size: 2rem; gap: .75rem; }
+    .value-group-label { min-height: 0; margin-bottom: .18rem; }
+    .stat-meta { grid-template-columns: 1fr; gap: .2rem; }
+    .stat-meta span:last-child { margin-top: .2rem; }
+    .stat-detail dl, .method-grid, .glossary { grid-template-columns: 1fr; }
+    .stat-detail dl > div, .stat-detail dl > div:last-child { grid-column: auto; grid-template-columns: 1fr; gap: .15rem; }
+    .download-panel { align-items: stretch; flex-direction: column; }
+    .download-actions { flex-direction: column; align-items: stretch; }
+    .download-actions .button { width: 100%; }
+    .source-list > li { grid-template-columns: 2rem 1fr; }
+    .source-list dl > div { grid-template-columns: 1fr; gap: .15rem; }
+    .update-entry { grid-template-columns: 1fr; gap: .45rem; }
+  }
+
+  @media (max-width: 360px) {
+    .stat-row { grid-template-columns: 1fr; }
+    .stat-value.is-composite { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+</style>
