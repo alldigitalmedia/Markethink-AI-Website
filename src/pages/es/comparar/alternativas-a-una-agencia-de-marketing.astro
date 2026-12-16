@@ -3,281 +3,484 @@ import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../../components/Navbar.astro";
 import Footer from "../../../components/Footer.astro";
 
-const title = "Alternativas a una agencia de marketing para pequeñas empresas";
-const description = "Compara un freelancer, una contratación interna, herramientas de IA por tu cuenta y un equipo de marketing con IA frente a una agencia: costos con fuentes, ventajas, riesgos y para quién encaja cada opción.";
+const title = "Alternativas accesibles a una agencia de marketing (2027) | Markethink";
+const description =
+  "Compara 6 alternativas accesibles a contratar una agencia de marketing o publicidad: costos reales de BLS y Clutch, equipos fraccionales, freelancers, personal interno e IA.";
 const canonical = "https://markethink.ai/es/comparar/alternativas-a-una-agencia-de-marketing/";
 const alternates = [
   { lang: "en", href: "https://markethink.ai/compare/alternatives-to-a-marketing-agency/" },
   { lang: "es", href: canonical },
   { lang: "x-default", href: "https://markethink.ai/compare/alternatives-to-a-marketing-agency/" },
 ];
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": `${canonical}#article`,
-      "headline": "Alternativas a una agencia de marketing para una pequeña empresa",
-      "description": description,
-      "url": canonical,
-      "mainEntityOfPage": canonical,
-      "inLanguage": "es",
-      "datePublished": "2026-11-23",
-      "dateModified": "2026-12-14",
-      "image": "https://markethink.ai/images/hero-image.png",
-      "author": {
-        "@type": "Person",
-        "@id": "https://markethink.ai/authors/santiago-sosa/#person",
-        "name": "Santiago Sosa",
-        "jobTitle": "Fundador",
-        "url": "https://markethink.ai/es/autores/santiago-sosa/"
-      },
-      "publisher": {
-        "@id": "https://markethink.ai/#organization"
-      },
-      "about": [
-        { "@type": "Thing", "name": "Alternativas a una agencia de marketing" },
-        { "@type": "Thing", "name": "Marketing para pequeñas empresas" }
-      ],
-      "citation": [
-        "https://clutch.co/agencies/digital-marketing/pricing",
-        "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm",
-        "https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm",
-        "https://www.bls.gov/news.release/ecec.nr0.htm"
-      ]
+
+const faqs = [
+  {
+    q: "¿Cuál es la alternativa más accesible a contratar una agencia completa de marketing o publicidad?",
+    a: "Para ejecución semanal multicanal (redes sociales, actualizaciones web, campañas de correo, páginas SEO y gestión de anuncios), un equipo de marketing con IA revisado por expertos suele ser la opción gestionada más accesible: desde $1,000 USD al mes en Markethink frente a $5,000 a $50,000 USD al mes en una agencia tradicional (Clutch). Para un proyecto puntual como un logo o una página de aterrizaje, un freelancer especialista suele costar menos de entrada. Si el dueño cuenta con más de 10 horas libres a la semana, hacerlo con herramientas de IA tiene el menor desembolso directo.",
+  },
+  {
+    q: "¿Cómo se compara el costo de un servicio de marketing con IA frente a contratar a un marketer de crecimiento interno?",
+    a: "Los datos de la Oficina de Estadísticas Laborales de EE. UU. (BLS) de mayo de 2025 sitúan el salario anual mediano en $78,760 USD ($6,563/mes) para analistas de investigación de mercados (incluidos especialistas de marketing) y en $166,790 USD ($13,899/mes) para gerentes de marketing. Al aplicar la proporción de prestaciones privadas de junio de 2026 de la BLS (30.0% de la compensación total), el costo direccional para el empleador ronda $9,376/mes para un especialista o $19,856/mes para un gerente, antes de reclutamiento y software. Los planes de Markethink comienzan desde $1,000 USD/mes, con inversión publicitaria facturada directo en tus propias cuentas.",
+  },
+  {
+    q: "¿Un equipo de marketing con IA cuesta menos que una agencia tradicional?",
+    a: "Por lo general sí, para el trabajo semanal constante. Clutch reporta cuotas mensuales de agencias digitales de $5,000 a $50,000 USD al mes con pauta aparte, mientras que los planes de Markethink comienzan desde $1,000 USD al mes. Compara siempre los mismos entregables semanales, el proceso de revisión y el total a tres meses antes de decidir.",
+  },
+  {
+    q: "¿En qué se diferencia un equipo de marketing con IA de un equipo de marketing fraccional o un CMO fraccional?",
+    a: "Un CMO fraccional o un equipo fraccional se centra sobre todo en dirección sénior, posicionamiento y estrategia a tiempo parcial, y suele requerir contratistas o personal interno para la producción diaria. Un equipo de marketing con IA como Markethink se enfoca en entregar cada semana los activos reales (publicaciones, páginas, correos, ajustes de anuncios e informes) con expertos en marketing revisando cada pieza antes de tu aprobación.",
+  },
+  {
+    q: "¿Puede una pequeña empresa combinar dos alternativas a una agencia?",
+    a: "Sí. Una de las combinaciones más prácticas para externalizar el marketing de una pequeña empresa es usar un equipo de marketing con IA para entregas semanales constantes de SEO, redes, correo y reportes, y sumar un freelancer o estudio de alcance fijo para fotografía de marca, producción de video o un rediseño puntual del sitio.",
+  },
+  {
+    q: "¿Quién conserva la propiedad de nuestras cuentas publicitarias, sitio web y activos con Markethink?",
+    a: "Tú. Tus cuentas de Google Ads, Meta, redes sociales, sitio web, lista de correos y analítica permanecen siempre a nombre de tu empresa, y la inversión en anuncios se paga directo a las plataformas sin recargos de agencia ni contratos forzosos.",
+  },
+  {
+    q: "¿El marketing redactado con IA sonará genérico?",
+    a: "Suele sonar genérico cuando se publica directo desde un prompt sin revisión. En Markethink, tu empleado de marketing con IA aprende las reglas de tu marca, expertos humanos revisan cada entregable antes de llegar a tu tarjeta de aprobación y cada corrección que haces queda guardada para las siguientes rondas.",
+  },
+];
+
+const structuredData = [
+  {
+    "@type": "Article",
+    "@id": `${canonical}#article`,
+    headline: "Alternativas accesibles a una agencia de marketing para pequeñas empresas",
+    description,
+    url: canonical,
+    inLanguage: "es",
+    datePublished: "2026-11-23",
+    dateModified: "2026-12-15",
+    image: "https://markethink.ai/images/hero-image.png",
+    author: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      jobTitle: "Fundador",
+      url: "https://markethink.ai/es/autores/santiago-sosa/",
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${canonical}#faq`,
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Un equipo de marketing con IA cuesta menos que una agencia?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Por lo general sí, para el trabajo semanal constante. Clutch reporta tarifas de agencias de $5,000 a $50,000 dólares al mes; los planes de Markethink comienzan en $1,000 dólares al mes. Compara siempre el mismo trabajo en el mismo periodo antes de decidir."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo combinar opciones?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Una combinación habitual es un equipo de marketing con IA para publicaciones, correos y páginas semanales, junto con un freelancer para un proyecto puntual de diseño o video."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿El marketing asistido por IA sonará genérico?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Puede ocurrir cuando nadie lo revisa. En Markethink, expertos en marketing revisan cada pieza antes de que llegue a ti, y tus correcciones se recuerdan para la siguiente ronda."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://markethink.ai/es/" },
-        { "@type": "ListItem", "position": 2, "name": "Alternativas a una agencia de marketing", "item": canonical }
-      ]
-    }
-  ]
-};
+    about: [
+      { "@type": "Thing", name: "Alternativas accesibles a una agencia de marketing" },
+      { "@type": "Thing", name: "Marketing externalizado para pequeñas empresas" },
+      { "@type": "Thing", name: "Equipo de marketing fraccional" },
+      { "@type": "Thing", name: "Equipo de marketing con IA" },
+    ],
+    citation: [
+      "https://clutch.co/agencies/digital-marketing/pricing",
+      "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm",
+      "https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm",
+      "https://www.bls.gov/news.release/ecec.nr0.htm",
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" },
+      { "@type": "ListItem", position: 2, name: "Alternativas accesibles a una agencia de marketing", item: canonical },
+    ],
+  },
+];
+
 const contents = [
-  { label: "¿Cuáles son las alternativas a contratar una agencia de marketing?", id: "alternativas-agencia" },
-  { label: "¿Cuándo es un freelancer la opción correcta?", id: "cuando-freelancer" },
-  { label: "¿Cuándo conviene contratar a alguien interno?", id: "cuando-interno" },
-  { label: "¿Puede una pequeña empresa hacer su propio marketing con IA?", id: "hazlo-tu-mismo-ia" },
-  { label: "¿Qué es un equipo de marketing con IA y en qué se diferencia?", id: "equipo-marketing-ia" },
-  { label: "¿Cuánto cuesta cada opción?", id: "cuanto-cuesta" },
-  { label: "¿Cómo elegir la opción adecuada?", id: "como-elegir" },
-  { label: "¿Cuándo sigue siendo mejor una agencia tradicional?", id: "cuando-agencia-tradicional" },
+  { label: "6 alternativas accesibles comparadas", id: "alternativas-agencia" },
+  { label: "Servicio con IA vs. contratación interna", id: "comparacion-costos-ia-vs-interno" },
+  { label: "Freelancers y estudios de alcance fijo", id: "cuando-freelancer" },
+  { label: "Equipos fraccionales y CMO fraccional", id: "cuando-fraccional" },
+  { label: "Contratación de marketing interna", id: "cuando-interno" },
+  { label: "Hacerlo tú con herramientas de IA", id: "hazlo-tu-mismo-ia" },
+  { label: "Equipos de marketing con IA (Markethink)", id: "equipo-marketing-ia" },
+  { label: "Resumen completo de costos con fuentes", id: "cuanto-cuesta" },
+  { label: "Cómo elegir la opción adecuada", id: "como-elegir" },
+  { label: "Cuándo sigue ganando una agencia tradicional", id: "cuando-agencia-tradicional" },
   { label: "Preguntas frecuentes", id: "faq" },
   { label: "Fuentes y límites", id: "fuentes-y-limites" },
-  { label: "Mira lo que haría Markethink por tu negocio", id: "siguiente-paso" }
 ];
-const bodyHtml = `<p>Ninguna opción es la adecuada para todas las empresas. Debajo tienes una comparación honesta, con costos solo donde existe una fuente pública verificable.</p>
-<h2 id="alternativas-agencia">¿Cuáles son las alternativas a contratar una agencia de marketing?</h2>
-<p>Hay cuatro alternativas reales: contratar a un freelancer para un trabajo específico, contratar a un empleado interno de marketing, hacerlo por tu cuenta con herramientas de IA o trabajar con un equipo de marketing con IA donde la IA ejecuta el trabajo diario y expertos en marketing lo revisan. Muchas pequeñas empresas combinan dos de estas opciones.</p>
-<div class="table-scroll table-scroll--overview" role="region" aria-label="Tabla comparativa" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">Opción</th>
-<th scope="col">Quién hace el trabajo</th>
-<th scope="col">Quién lo revisa</th>
-<th scope="col">Ideal para</th>
-<th scope="col">Principal riesgo</th>
-<th scope="col">Costo típico</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Agencia tradicional</td>
-<td>Personal de la agencia</td>
-<td>Equipo de cuentas de la agencia</td>
-<td>Presupuestos altos, campañas de marca y pauta a gran escala</td>
-<td>Costo; las cuentas pequeñas pueden recibir menos atención</td>
-<td>$5,000 a $50,000 USD al mes, pauta aparte (Clutch)</td>
-</tr>
-<tr>
-<td>Freelancer</td>
-<td>Un especialista</td>
-<td>Tú</td>
-<td>Un proyecto claro: sitio web, logo o campaña puntual</td>
-<td>Pausas cuando está ocupado o se va; tú gestionas todo</td>
-<td>Varía por persona y proyecto; sin cifra pública confiable</td>
-</tr>
-<tr>
-<td>Contratación interna</td>
-<td>Tu empleado</td>
-<td>Tú o un gerente</td>
-<td>Trabajo constante de tiempo completo cerca de ventas y producto</td>
-<td>Costo, tiempo de contratación y una sola persona no domina todo</td>
-<td>Salario más prestaciones (cifras de la BLS abajo)</td>
-</tr>
-<tr>
-<td>Hacerlo tú con herramientas de IA</td>
-<td>Tú</td>
-<td>Tú</td>
-<td>Dueños con tiempo, buena redacción y paciencia</td>
-<td>El marketing se detiene cuando se llena la agenda</td>
-<td>Las suscripciones varían; el costo real es tu tiempo</td>
-</tr>
-<tr>
-<td>Equipo de marketing con IA (Markethink)</td>
-<td>Un empleado de marketing con IA asignado</td>
-<td>Expertos en marketing, luego tú</td>
-<td>Trabajo semanal en varios canales sin contratar personal</td>
-<td>No está diseñado para grandes campañas de marca ni producción de video</td>
-<td>Desde $1,000 USD/mes</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="cuando-freelancer">¿Cuándo es un freelancer la opción correcta?</h2>
-<p>Un freelancer es la opción adecuada cuando tienes un trabajo bien definido con principio y fin, como un sitio web nuevo, un logotipo, un video o una campaña puntual, y cuentas con tiempo para dar indicaciones y revisar el resultado. Los freelancers pueden ser especialistas excelentes; el límite es que una sola persona marca todo el ritmo.</p>
-<ul>
-<li><strong>Ventajas:</strong> eliges exactamente la especialidad; pagas por proyecto y no una cuota fija; trato directo con quien ejecuta.</li>
-<li><strong>Desventajas:</strong> el trabajo se pausa si está saturado, de vacaciones o cambia de rumbo; tú haces la revisión; cubrir redes, correo y SEO suele requerir varios freelancers.</li>
-<li><strong>Para quién encaja:</strong> dueños con un proyecto puntual, o empresas que ya tienen a alguien interno para coordinar apoyo externo. Un director de marketing fraccional aporta estrategia parcial, pero normalmente no la producción diaria.</li>
-</ul>
-<p>Compara en detalle a un freelancer frente a Markethink: <a href="/es/comparar/markethink-vs-freelancer/">Markethink vs. un especialista freelance</a>.</p>
-<h2 id="cuando-interno">¿Cuándo conviene contratar a alguien interno?</h2>
-<p>Contratar a una persona interna tiene sentido cuando tienes suficiente trabajo constante de tiempo completo y quieres decisiones de marketing pegadas a ventas y a la dirección. Es la opción más costosa para una pequeña empresa y rara vez una sola persona domina diseño, SEO, anuncios y correo al mismo nivel.</p>
-<p>La Oficina de Estadísticas Laborales de Estados Unidos (BLS) sitúa el salario anual mediano en $78,760 USD para analistas de investigación de mercados (el grupo que incluye especialistas de marketing) y en $166,790 USD para gerentes de marketing, ambos de mayo de 2025. Además del salario, las prestaciones representaron el 30.0% de la compensación total de empleadores privados en junio de 2026. Reclutamiento, capacitación, software y tiempo de dirección suman aún más.</p>
-<ul>
-<li><strong>Ventajas:</strong> dedicación de tiempo completo; conoce el negocio a fondo; puede coordinar apoyo externo.</li>
-<li><strong>Desventajas:</strong> costo y tiempo de búsqueda; dependencia de las habilidades de una persona; la rotación reinicia el proceso.</li>
-<li><strong>Para quién encaja:</strong> empresas con carga completa y presupuesto para salario y prestaciones. Profundizamos en esta decisión en <a href="/es/blog/marketing-externo-vs-equipo-interno-pequenas-empresas/">marketing externo vs. equipo interno</a>.</li>
-</ul>
-<h2 id="hazlo-tu-mismo-ia">¿Puede una pequeña empresa hacer su propio marketing con IA?</h2>
-<p>Sí, si el dueño tiene tiempo cada semana. Las herramientas de texto y diseño con IA aceleran los borradores, pero no deciden qué publicar, ni verifican si el dato es correcto, ni publican, ni dan seguimiento a las respuestas. Las herramientas son económicas; tu tiempo y constancia son el verdadero costo.</p>
-<ul>
-<li><strong>Ventajas:</strong> menor desembolso mensual; control total; sirve para aprender qué funciona.</li>
-<li><strong>Desventajas:</strong> el trabajo se frena en cuanto llega una semana ocupada; no hay un segundo par de ojos; es fácil sonar genérico.</li>
-<li><strong>Para quién encaja:</strong> negocios en etapa muy temprana y dueños que disfrutan encargarse del marketing. Nuestra <a href="/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/">guía para usar IA en el marketing de pequeñas empresas</a> explica por dónde empezar.</li>
-</ul>
-<h2 id="equipo-marketing-ia">¿Qué es un equipo de marketing con IA y en qué se diferencia de una agencia?</h2>
-<p>Un equipo de marketing con IA es un servicio donde la IA realiza el trabajo diario de marketing y expertos humanos lo revisan antes de salir. En Markethink, un empleado de marketing con IA asignado redacta y prepara tus publicaciones, páginas, correos e informes cada semana, y expertos en marketing revisan cada pieza. En una agencia tradicional, todo el trabajo depende manualmente del personal.</p>
-<p>Markethink es un equipo de marketing con IA para pequeñas empresas: un sistema asignado ejecuta cada semana y expertos en marketing revisan el trabajo antes de que salga al público.</p>
-<ul>
-<li><strong>Ventajas:</strong> entregas semanales constantes en varios canales; revisión experta incluida; apruebas desde el canal que ya usas; trabajo en inglés y español; planes desde $1,000 USD/mes.</li>
-<li><strong>Desventajas:</strong> no es la opción adecuada para grandes campañas de marca, producción de televisión o video ni relaciones públicas; sigues dando dirección y aprobando publicaciones.</li>
-<li><strong>Para quién encaja:</strong> dueños que saben que el marketing importa pero no tienen el tiempo ni el equipo interno para sostenerlo.</li>
-</ul>
-<p>Cómo se ve en la práctica: en una constructora residencial del sur de Florida, el flujo de prospección envió 201 correos personalizados a prospectos nuevos y contactos previos en unas tres semanas, llevando las respuestas interesadas al dueño en minutos. Para una agencia web en Canadá, el equipo preparó una propuesta interactiva de 15 diapositivas y aplicó cerca de 15 rondas de cambios en una sola tarde.</p>
-<h2 id="cuanto-cuesta">¿Cuánto cuesta cada opción?</h2>
-<p>Los costos solo son comparables si cubren el mismo trabajo durante el mismo periodo. Cifras públicas: agencias entre $5,000 y $50,000 USD al mes (Clutch), salarios internos de $78,760 a $166,790 USD al año antes de prestaciones (BLS) y Markethink desde $1,000 USD al mes. Los costos de freelancers y herramientas propias varían demasiado para dar una sola cifra justa.</p>
-<div class="table-scroll" role="region" aria-label="Tabla de costos" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">Opción</th>
-<th scope="col">Cifra de costo</th>
-<th scope="col">Fuente</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Agencia de marketing digital</td>
-<td>$5,000 a $50,000 USD al mes; pauta presupuestada aparte</td>
-<td>Clutch, Digital Marketing Agency Pricing Guide 2026 (actualizada 21 sep 2026)</td>
-</tr>
-<tr>
-<td>Contratación interna</td>
-<td>$78,760 USD (analistas de mercado) a $166,790 USD (gerentes de marketing) salario anual mediano, mayo 2025; prestaciones 30.0% de la compensación privada, junio 2026</td>
-<td>BLS Occupational Outlook Handbook; BLS Employer Costs for Employee Compensation</td>
-</tr>
-<tr>
-<td>Freelancer</td>
-<td>No indicada: las tarifas varían según persona, especialidad y alcance</td>
-<td>Pide dos o tres cotizaciones para el mismo trabajo</td>
-</tr>
-<tr>
-<td>Hacerlo tú con IA</td>
-<td>No indicada: los precios de suscripciones cambian con frecuencia</td>
-<td>Calcula tus horas reales según el valor de tu tiempo</td>
-</tr>
-<tr>
-<td>Markethink</td>
-<td>Desde $1,000 USD/mes</td>
-<td>Markethink</td>
-</tr>
-</tbody>
-</table></div>
-<p>En todas las opciones, suma la inversión publicitaria aparte y cuenta el tiempo que dedicas a dar contexto y revisar.</p>
-<h2 id="como-elegir">¿Cómo elegir la opción adecuada?</h2>
-<p>Empieza por la brecha real, no por el tipo de proveedor. Si tienes un solo proyecto, contrata un freelancer. Si tienes carga de tiempo completo y presupuesto, contrata personal interno. Si tienes tiempo y te gusta hacerlo, hazlo tú mismo. Si necesitas marketing semanal constante sin contratar personal, usa un equipo de marketing con IA. Si necesitas grandes campañas de marca, elige una agencia.</p>
-<p>Antes de firmar con cualquiera, responde estas seis preguntas:</p>
-<ol>
-<li>¿Qué debe salir exactamente cada semana y en qué canales?</li>
-<li>¿Quién revisa el trabajo antes de que lo vean tus clientes?</li>
-<li>¿Qué ocurre cuando esa persona se enferma, se satura o se va?</li>
-<li>¿Quién es dueño de las cuentas, los archivos y los accesos del sitio web?</li>
-<li>¿Cuánto costará exactamente el mismo trabajo durante tres meses, sumando tu tiempo y la inversión en anuncios?</li>
-<li>¿Cómo verás los avances y resultados cada semana?</li>
-</ol>
-<h2 id="cuando-agencia-tradicional">¿Cuándo sigue siendo mejor una agencia tradicional?</h2>
-<p>Una agencia tradicional sigue siendo mejor opción cuando necesitas gestionar presupuestos publicitarios muy altos a gran escala, un rediseño completo de marca, producción de video o televisión, relaciones públicas o talleres presenciales con especialistas sénior durante varias semanas.</p>
-<p>Markethink está diseñado para el trabajo semanal constante entre esos grandes hitos: publicaciones, páginas, correos, boletines e informes. Algunas empresas usan una agencia para un lanzamiento y Markethink para sostener el ritmo semana tras semana.</p>
-<h2 id="faq">Preguntas frecuentes</h2>
-<details><summary>¿Un equipo de marketing con IA cuesta menos que una agencia?</summary><p>Por lo general sí, para el trabajo semanal constante. Clutch reporta tarifas de agencias de $5,000 a $50,000 USD al mes; los planes de Markethink comienzan en $1,000 USD al mes. Compara siempre el mismo trabajo durante el mismo periodo antes de decidir.</p></details>
-<details><summary>¿Puedo combinar opciones?</summary><p>Sí. Una combinación habitual es un equipo de marketing con IA para publicaciones, correos y páginas semanales, junto con un freelancer para diseño puntual o producción de video.</p></details>
-<details><summary>¿El marketing asistido por IA sonará genérico?</summary><p>Puede ocurrir cuando nadie lo revisa. En Markethink, expertos en marketing revisan cada pieza antes de que llegue a ti, y tus correcciones se recuerdan para la siguiente ronda.</p></details>
-<h2 id="fuentes-y-limites">Fuentes y límites</h2>
-<ul>
-<li><a href="https://clutch.co/agencies/digital-marketing/pricing">Clutch, Digital Marketing Agency Pricing Guide 2026, por Hannah Hicklen, actualizada el 21 de septiembre de 2026</a></li>
-<li><a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm">U.S. Bureau of Labor Statistics, Occupational Outlook Handbook, Market Research Analysts (salarios de mayo 2025)</a></li>
-<li><a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm">U.S. Bureau of Labor Statistics, Occupational Outlook Handbook, Advertising, Promotions, and Marketing Managers (salarios de mayo 2025)</a></li>
-<li><a href="https://www.bls.gov/news.release/ecec.nr0.htm">U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation, junio 2026</a></li>
-</ul>
-<p>Las medianas nacionales y los rangos de agencias no son cotizaciones para tu empresa. El marco comparativo es análisis propio de Markethink. Los ejemplos descritos provienen de entregas reales anonimizadas; no prometemos los mismos resultados para cada negocio.</p>
-<h2 id="siguiente-paso">Mira lo que haría Markethink por tu negocio</h2>
-<p>Cuéntanos dónde se está frenando tu marketing y te diremos con honestidad qué opción encaja mejor, incluso si no somos nosotros. <a href="/es/solicitar-demo/">Solicitar una demo</a></p>
-<hr />
-<p><strong>Sobre el autor:</strong> Santiago Sosa fundó Markethink en 2026 en Miami. Dirige operaciones de marketing digital desde 2004 y fue director de marketing en un bufete de abogados de 2010 a 2017. <a href="/es/autores/santiago-sosa/">Más sobre Santiago</a></p>`;
 ---
 
-<Layout title={title} description={description} canonical={canonical} image="/images/hero-image.png" type="article" lang="es" alternates={alternates} includeSiteEntities={true}>
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={alternates}
+  image="/images/hero-image.png"
+  type="article"
+  lang="es"
+  includeSiteEntities={true}
+  structuredData={structuredData}
+>
   <Navbar lang="es" alternatePath="/compare/alternatives-to-a-marketing-agency/" />
   <main class="article-page">
     <article>
       <header class="article-hero">
         <div class="container article-hero-copy">
-          <h1>Alternativas a una agencia de marketing para una pequeña empresa</h1>
-          <p class="article-meta">Por Santiago Sosa, Fundador · Actualizado el 14 de diciembre de 2026</p>
-          <p class="article-excerpt">Las principales alternativas a una agencia de marketing son un freelancer, una contratación interna, hacerlo tú mismo con herramientas de IA y un equipo de marketing con IA como Markethink. Un freelancer encaja para un proyecto claro, una contratación para trabajo constante de tiempo completo, hacerlo tú mismo si tienes tiempo disponible y un equipo con IA si quieres trabajo revisado cada semana.</p>
+          <h1>Alternativas accesibles a una agencia de marketing para pequeñas empresas</h1>
+          <p class="article-meta">Por Santiago Sosa, Fundador · Actualizado el 15 de diciembre de 2026</p>
+          <p class="article-excerpt">
+            Las agencias tradicionales de marketing digital cobran entre $5,000 y $50,000 USD al mes antes de inversión en anuncios (Clutch). Para pequeñas empresas que necesitan crecer con constancia sin una cuota de agencia completa, existen seis alternativas reales: un equipo de marketing con IA, un freelancer especialista, un equipo fraccional, un estudio de alcance fijo, una contratación interna o hacerlo por cuenta propia con herramientas de IA.
+          </p>
+          <div class="article-hero-actions">
+            <a class="button" href="/es/solicitar-demo/">Solicitar una demo</a>
+            <a class="button is-secondary" href="#comparacion-costos-ia-vs-interno">Comparar costos reales</a>
+          </div>
         </div>
       </header>
+
       <div class="container article-layout">
         <aside class="article-sidebar" aria-label="En esta guía">
           <nav class="sidebar-panel" aria-label="Contenido del artículo">
             <p class="sidebar-label">En esta guía</p>
-            <ol>{contents.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}</ol>
+            <ol>
+              {contents.map((item) => (
+                <li><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ol>
           </nav>
         </aside>
-        <div class="article-content" set:html={bodyHtml} />
+
+        <div class="article-content">
+          <p>
+            Ninguna opción encaja igual en todas las etapas de una pequeña empresa. Abajo tienes una comparación directa de las seis alternativas prácticas a contratar una agencia completa de marketing o publicidad, con referencias públicas verificadas donde existen y las concesiones concretas de cada modelo.
+          </p>
+
+          <h2 id="alternativas-agencia">
+            ¿Cuáles son las mejores alternativas accesibles a contratar una agencia completa de publicidad o marketing?
+          </h2>
+          <p>
+            Cuando un dueño de negocio busca una alternativa accesible a una agencia, suele querer dos cosas: entregas semanales constantes en búsqueda, redes sociales, correo y anuncios, y un presupuesto mensual predecible sin ceder la propiedad de sus cuentas. Cada alternativa resuelve una necesidad distinta.
+          </p>
+
+          <div class="table-scroll table-scroll--overview" role="region" aria-label="Tabla comparativa de alternativas a una agencia de marketing" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Opción</th>
+                  <th scope="col">Quién hace el trabajo</th>
+                  <th scope="col">Quién lo revisa</th>
+                  <th scope="col">Ideal para</th>
+                  <th scope="col">Principal riesgo</th>
+                  <th scope="col">Costo típico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Agencia tradicional de marketing o publicidad</td>
+                  <td>Personal de cuentas y canales de la agencia</td>
+                  <td>Ejecutivo de cuenta de la agencia</td>
+                  <td>Presupuestos altos de pauta, rediseños totales, RR. PP. y campañas multimercado</td>
+                  <td>Cuotas altas; las cuentas pequeñas suelen recibir personal junior</td>
+                  <td>$5,000 a $50,000 USD/mes, pauta aparte (Clutch)</td>
+                </tr>
+                <tr>
+                  <td>Equipo de marketing con IA (Markethink)</td>
+                  <td>Empleado de marketing con IA asignado</td>
+                  <td>Expertos humanos en marketing, luego tú</td>
+                  <td>Ejecución semanal constante en varios canales sin sumar nómina</td>
+                  <td>No está diseñado para comerciales de TV, grandes rodajes ni RR. PP. corporativas</td>
+                  <td>Desde $1,000 USD/mes, pauta pagada directo en tus cuentas</td>
+                </tr>
+                <tr>
+                  <td>Freelancer / especialista</td>
+                  <td>Un contratista independiente</td>
+                  <td>Tú</td>
+                  <td>Un proyecto acotado: sitio web, logotipo o auditoría puntual de anuncios</td>
+                  <td>El ritmo se frena cuando se satura; tú gestionas briefs y calidad</td>
+                  <td>Varía según especialidad y alcance; pide 2 a 3 cotizaciones</td>
+                </tr>
+                <tr>
+                  <td>Equipo de marketing fraccional o CMO fraccional</td>
+                  <td>Estratega sénior a tiempo parcial (más contratistas si hacen falta)</td>
+                  <td>Líder fraccional y tú</td>
+                  <td>Definir posicionamiento, hoja de ruta y dirigir personal existente</td>
+                  <td>La estrategia avanza más rápido que la ejecución si no financias producción aparte</td>
+                  <td>Varía por horas y experiencia; la ejecución suele cobrarse aparte</td>
+                </tr>
+                <tr>
+                  <td>Estudio de proyectos de alcance fijo</td>
+                  <td>Equipo boutique pequeño</td>
+                  <td>Director creativo del estudio</td>
+                  <td>Lanzamientos puntuales: identidad visual, serie de video o sitio nuevo</td>
+                  <td>El proyecto termina en la entrega; no sostiene ritmo semanal posterior</td>
+                  <td>Tarifa cerrada por entregable</td>
+                </tr>
+                <tr>
+                  <td>Contratación de marketing interna</td>
+                  <td>Tu empleado en nómina</td>
+                  <td>Tú o un gerente</td>
+                  <td>Carga diaria de tiempo completo pegada a ventas y operación</td>
+                  <td>Nómina fija alta, demora al contratar y una persona no domina todo</td>
+                  <td>$78,760 a $166,790 USD/año en salarios antes de 30% de prestaciones (BLS)</td>
+                </tr>
+                <tr>
+                  <td>Hacerlo tú con herramientas de IA</td>
+                  <td>Tú</td>
+                  <td>Tú</td>
+                  <td>Fundadores en etapa temprana con horas libres cada semana</td>
+                  <td>El marketing se detiene en cuanto se llena la operación</td>
+                  <td>Suscripciones de software más tus horas semanales</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="comparacion-costos-ia-vs-interno">
+            Servicio de marketing impulsado por IA vs. contratar un marketer de crecimiento interno: comparación de costos
+          </h2>
+          <p>
+            Muchos dueños comparan directamente un servicio de marketing impulsado por IA frente a contratar a una persona de tiempo completo. Mirar solo el salario base subestima lo que realmente cuesta un empleado cada mes.
+          </p>
+          <p>
+            Según los datos de mayo de 2025 de la Oficina de Estadísticas Laborales de EE. UU. (BLS), el salario anual mediano es de <strong>$78,760 USD</strong> ($6,563/mes) para analistas de investigación de mercados (la categoría que incluye especialistas de marketing) y <strong>$166,790 USD</strong> ($13,899/mes) para gerentes de marketing. En junio de 2026, el informe de costos de compensación de la BLS reportó que las prestaciones representan el <strong>30.0%</strong> de la compensación privada total (el 70.0% restante corresponde a salarios).
+          </p>
+
+          <div class="table-scroll" role="region" aria-label="Comparación mensual de costos entre servicio con IA, contratación interna y agencia" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Desembolso mensual base</th>
+                  <th scope="col">Total mensual direccional</th>
+                  <th scope="col">Qué sigue siendo aparte</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Equipo de marketing con IA (Markethink)</td>
+                  <td>Desde $1,000 USD/mes</td>
+                  <td>Desde $1,000 USD/mes</td>
+                  <td>Pauta directa en tus propias cuentas; tiempo breve de aprobación</td>
+                </tr>
+                <tr>
+                  <td>Especialista de marketing interno (mediana BLS)</td>
+                  <td>$6,563 USD/mes salario ($78,760/año)</td>
+                  <td>~$9,376 USD/mes (con 30.0% de prestaciones BLS)</td>
+                  <td>Reclutamiento, inducción, herramientas, capacitación y pauta</td>
+                </tr>
+                <tr>
+                  <td>Gerente de marketing interno (mediana BLS)</td>
+                  <td>$13,899 USD/mes salario ($166,790/año)</td>
+                  <td>~$19,856 USD/mes (con 30.0% de prestaciones BLS)</td>
+                  <td>Reclutamiento, contratistas especialistas, software y pauta</td>
+                </tr>
+                <tr>
+                  <td>Agencia tradicional completa (Clutch)</td>
+                  <td>$5,000 a $50,000 USD/mes cuota</td>
+                  <td>$5,000 a $50,000 USD/mes cuota</td>
+                  <td>Inversión en medios, producción fuera de alcance</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Los totales mensuales direccionales internos dividen el salario mediano BLS de mayo de 2025 entre 0.70 usando la proporción privada de prestaciones de junio de 2026 (30.0%). La nómina real varía por ciudad, experiencia y plan de beneficios, y no incluye reclutamiento, cobertura de vacaciones ni licencias de software.
+          </p>
+
+          <h2 id="cuando-freelancer">
+            ¿Cuándo es un freelancer o estudio de alcance fijo la opción correcta?
+          </h2>
+          <p>
+            Un freelancer o un estudio de proyectos con alcance cerrado es la alternativa ideal cuando tienes un proyecto concreto con principio y fin, como un nuevo sitio web, una renovación de identidad, una sesión de fotos o una configuración inicial de anuncios, y dispones de tiempo para dar contexto y revisar las entregas.
+          </p>
+          <ul>
+            <li><strong>Ventajas:</strong> contratas exactamente la especialidad que necesitas, pagas por entregable y hablas directo con quien ejecuta.</li>
+            <li><strong>Desventajas:</strong> el avance se frena al cerrar el proyecto o si el especialista se satura; tú sigues siendo el gestor y revisor; cubrir SEO, correo, redes y anuncios suele exigir coordinar tres o cuatro personas distintas.</li>
+            <li><strong>Para quién encaja:</strong> dueños con un lanzamiento puntual, o empresas que ya cuentan con alguien interno para coordinar especialistas externos.</li>
+          </ul>
+          <p>
+            Revisa la comparativa directa: <a href="/es/comparar/markethink-vs-freelancer/">Markethink vs. un especialista freelance</a>.
+          </p>
+
+          <h2 id="cuando-fraccional">
+            ¿Cuándo conviene un equipo de marketing fraccional o un CMO fraccional?
+          </h2>
+          <p>
+            Un CMO fraccional o equipo de marketing fraccional aporta liderazgo sénior a tiempo parcial sin asumir un salario ejecutivo completo superior a $166,790 USD al año. Funciona bien cuando tu principal cuello de botella es la dirección estratégica, el posicionamiento o liderar a personal junior y contratistas que ya trabajan contigo.
+          </p>
+          <ul>
+            <li><strong>Ventajas:</strong> toma de decisiones sénior por una fracción de la nómina ejecutiva; excelente para estrategia de precios, lanzamientos y diagnóstico del embudo.</li>
+            <li><strong>Desventajas:</strong> la mayoría de los líderes fraccionales se concentran en estrategia y supervisión, no en producción diaria. Si nadie redacta páginas, envía correos y publica cada semana, la estrategia queda en documentos salvo que pagues ejecución aparte.</li>
+            <li><strong>Para quién encaja:</strong> empresas en expansión que ya tienen un coordinador interno o red de freelancers y necesitan dirección ejecutiva parcial.</li>
+          </ul>
+
+          <h2 id="cuando-interno">
+            ¿Cuándo conviene contratar a alguien interno?
+          </h2>
+          <p>
+            Contratar a un empleado tiene sentido cuando generas 40 horas semanales constantes de marketing y necesitas a alguien sentado junto a ventas, producto u operación diaria. Aporta el mayor contexto interno, con el compromiso financiero fijo más alto.
+          </p>
+          <ul>
+            <li><strong>Ventajas:</strong> dedicación de tiempo completo; conocimiento profundo de clientes y ofertas; coordina eventos, ventas y proveedores.</li>
+            <li><strong>Desventajas:</strong> costo fijo más alto al sumar prestaciones y búsqueda; una sola persona rara vez domina redacción, SEO técnico, diseño, pauta y analítica; la rotación reinicia el ritmo.</li>
+            <li><strong>Para quién encaja:</strong> empresas consolidadas con carga continua de tiempo completo y capacidad para contratar y dirigir equipo. Profundizamos en <a href="/es/blog/marketing-externo-vs-equipo-interno-pequenas-empresas/">marketing externo vs. equipo interno para pequeñas empresas</a>.</li>
+          </ul>
+
+          <h2 id="hazlo-tu-mismo-ia">
+            ¿Puede una pequeña empresa hacer su propio marketing con herramientas de IA?
+          </h2>
+          <p>
+            Sí, si el dueño protege varias horas todas las semanas. Las herramientas de redacción y diseño con IA aceleran el primer borrador y mantienen el gasto en suscripciones bajo. Lo que no hacen por sí solas es priorizar qué genera ventas, validar datos contra tu negocio real, publicar en tus canales ni sostener el ritmo durante un mes ocupado.
+          </p>
+          <ul>
+            <li><strong>Ventajas:</strong> menor desembolso mensual; control total; útil para afinar tu propia voz al inicio.</li>
+            <li><strong>Desventajas:</strong> el trabajo desaparece cuando crece la carga operativa; no hay segundo par de ojos experto; es fácil publicar textos genéricos iguales a los de la competencia.</li>
+            <li><strong>Para quién encaja:</strong> emprendedores individuales y negocios en etapa temprana que invierten tiempo propio. Empieza con nuestra <a href="/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/">guía práctica para usar IA en el marketing de pequeñas empresas</a>.</li>
+          </ul>
+
+          <h2 id="equipo-marketing-ia">
+            ¿Qué es un equipo de marketing con IA y cómo funciona como alternativa accesible a una agencia?
+          </h2>
+          <p>
+            Un equipo de marketing con IA combina ejecución dedicada impulsada por IA con revisión de expertos humanos para que las pequeñas empresas reciban entregables semanales en varios canales por una fracción de una cuota tradicional. En Markethink, un empleado de marketing con IA asignado aprende tu negocio, prepara páginas SEO, artículos, redes sociales, correos y mejoras de anuncios, y expertos en marketing revisan cada pieza antes de enviártela.
+          </p>
+          <p>
+            En lugar de perder horas en juntas de seguimiento o coordinar varios contratistas, revisas el trabajo terminado en <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">tarjetas de aprobación</a> claras desde el chat que ya usas. Nada se publica, envía ni invierte sin tu visto bueno, y conservas total <a href="/es/docs/propiedad-y-privacidad/">propiedad de cuentas y privacidad</a> sobre tu sitio, redes y <a href="/es/integraciones/google-ads/">Google Ads</a>.
+          </p>
+          <ul>
+            <li><strong>Ventajas:</strong> entregas semanales constantes en SEO, redes, correo y anuncios; revisión experta humana incluida; operación en español e inglés; planes desde $1,000 USD/mes sin recargos sobre tu inversión publicitaria.</li>
+            <li><strong>Desventajas:</strong> no está diseñado para comerciales de TV, grandes producciones audiovisuales ni relaciones públicas tradicionales; sigues marcando prioridades y aprobando piezas públicas.</li>
+            <li><strong>Para quién encaja:</strong> dueños que buscan una alternativa accesible a una agencia de marketing para pequeñas empresas que publique cada semana sin sumar nómina. Conoce cómo funciona el <a href="/es/marketing-con-ia-para-pequenas-empresas/">marketing con IA para pequeñas empresas</a>.</li>
+          </ul>
+          <p>
+            Cómo se ve en operación semanal real: el empleado de prospección de un cliente de pequeña empresa investigó y envió 201 correos personalizados a prospectos nuevos y contactos previos en unas tres semanas, llevando las respuestas interesadas directo al chat del dueño en minutos. El empleado de marketing de otro cliente preparó una propuesta comercial de 15 diapositivas y aplicó cerca de 15 rondas de cambios en una sola tarde. Explora más ejemplos en <a href="/es/trabajo-real/">trabajo real publicado</a>.
+          </p>
+
+          <h2 id="cuanto-cuesta">¿Cuánto cuesta cada opción?</h2>
+          <p>
+            Compara siempre las opciones sobre los mismos entregables semanales durante el mismo periodo de tres meses. Estas son las referencias públicas verificadas junto con lo que depende de cotización:
+          </p>
+
+          <div class="table-scroll" role="region" aria-label="Resumen de costos con fuentes" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Opción</th>
+                  <th scope="col">Referencia de costo verificada</th>
+                  <th scope="col">Fuente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Agencia de marketing o publicidad digital</td>
+                  <td>$5,000 a $50,000 USD al mes; pauta presupuestada aparte</td>
+                  <td>Clutch, Digital Marketing Agency Pricing Guide 2026 (actualizada 21 sep 2026)</td>
+                </tr>
+                <tr>
+                  <td>Contratación interna de marketing</td>
+                  <td>$78,760 USD (analistas de mercado) a $166,790 USD (gerentes de marketing) salario anual mediano, mayo 2025; prestaciones 30.0% de la compensación privada, junio 2026</td>
+                  <td>U.S. BLS Occupational Outlook Handbook; BLS Employer Costs for Employee Compensation</td>
+                </tr>
+                <tr>
+                  <td>Markethink (equipo de marketing con IA)</td>
+                  <td>Desde $1,000 USD/mes; inversión publicitaria facturada directo en cuentas del cliente</td>
+                  <td>Markethink</td>
+                </tr>
+                <tr>
+                  <td>Freelancer o estudio de alcance fijo</td>
+                  <td>Sin tarifa estándar: varía según especialidad, experiencia y entregables</td>
+                  <td>Solicita 2 a 3 cotizaciones desglosadas para el mismo alcance</td>
+                </tr>
+                <tr>
+                  <td>CMO fraccional / equipo fraccional</td>
+                  <td>Sin tarifa estándar: varía por horas sénior y si incluye producción</td>
+                  <td>Confirma por escrito si la ejecución está incluida o se cobra aparte</td>
+                </tr>
+                <tr>
+                  <td>Hacerlo tú con herramientas de IA</td>
+                  <td>Bajo gasto en software; el costo real son tus horas cada semana</td>
+                  <td>Multiplica tus horas semanales por el valor de tu tiempo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            En cualquier opción, presupuesta la inversión en medios aparte y suma el tiempo que dedicas a dar contexto, revisar y coordinar.
+          </p>
+
+          <h2 id="como-elegir">
+            Cómo elegir una opción de marketing externalizado para tu pequeña empresa
+          </h2>
+          <p>
+            Empieza por el cuello de botella real, no por la etiqueta del proveedor. Si tienes un proyecto único, elige un freelancer o estudio cerrado. Si ya tienes equipo y necesitas dirección ejecutiva, evalúa un CMO fraccional. Si tienes carga diaria completa y presupuesto de nómina, contrata interno. Si necesitas ejecución semanal constante en varios canales sin una cuota de $5,000+ ni un salario completo, elige un equipo de marketing con IA.
+          </p>
+          <p>Antes de firmar con cualquier proveedor, haz seis preguntas concretas:</p>
+          <ol>
+            <li>¿Qué entregables exactos saldrán cada semana y en qué canales?</li>
+            <li>¿Quién revisa cada publicación, correo, página y anuncio antes de que lo vean tus clientes?</li>
+            <li>¿Conservamos el 100% de la propiedad del sitio web, cuentas publicitarias, analítica y archivos si decidimos terminar?</li>
+            <li>¿Existen contratos de permanencia forzosa o comisiones porcentuales sobre nuestra pauta?</li>
+            <li>¿Qué pasa con el ritmo semanal si una persona clave se enferma, se satura o sale del equipo?</li>
+            <li>¿Cuál es el costo real total a tres meses, sumando nuestras horas de coordinación y la pauta?</li>
+          </ol>
+
+          <h2 id="cuando-agencia-tradicional">
+            ¿Cuándo sigue siendo mejor una agencia tradicional?
+          </h2>
+          <p>
+            Una agencia tradicional sigue justificando su cuota cuando administras presupuestos publicitarios muy altos en varios mercados, necesitas un rediseño integral de marca, requieres producción de video comercial o televisión, o buscas campañas de relaciones públicas y talleres presenciales con equipos creativos sénior durante varias semanas.
+          </p>
+          <p>
+            Markethink está construido para el motor semanal de crecimiento antes y después de esos hitos: páginas optimizadas para buscadores, artículos, redes sociales, campañas de correo, mejora de anuncios e informes claros cada semana. Muchas empresas contratan un estudio para un lanzamiento y sostienen la operación continua con Markethink.
+          </p>
+
+          <h2 id="faq">Preguntas frecuentes</h2>
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+
+          <h2 id="fuentes-y-limites">Fuentes y límites</h2>
+          <ul>
+            <li>
+              <a href="https://clutch.co/agencies/digital-marketing/pricing">
+                Clutch, Digital Marketing Agency Pricing Guide 2026, actualizada el 21 de septiembre de 2026
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm">
+                U.S. Bureau of Labor Statistics, Occupational Outlook Handbook, Market Research Analysts (salarios de mayo 2025)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm">
+                U.S. Bureau of Labor Statistics, Occupational Outlook Handbook, Advertising, Promotions, and Marketing Managers (salarios de mayo 2025)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/news.release/ecec.nr0.htm">
+                U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation, junio 2026
+              </a>
+            </li>
+          </ul>
+          <p>
+            Las medianas salariales nacionales y los rangos de agencias son referencias públicas, no cotizaciones personalizadas para tu empresa. Los totales mensuales direccionales internos aplican el 30.0% de prestaciones privadas de la BLS a los salarios medianos de mayo de 2025 y excluyen reclutamiento, software y pauta. Los ejemplos operativos provienen de entregas reales de Markethink; los resultados varían por empresa y mercado. Para profundizar en cómo estructurar tu mezcla de canales, lee nuestra guía sobre <a href="/es/blog/alternativas-a-una-agencia-de-marketing/">alternativas a una agencia de marketing</a>.
+          </p>
+
+          <h2 id="siguiente-paso">Mira lo que haría Markethink por tu negocio</h2>
+          <p>
+            Cuéntanos dónde se está frenando tu marketing y te diremos con honestidad qué opción encaja mejor con tu presupuesto y metas, incluso si no somos nosotros. <a href="/es/solicitar-demo/">Solicitar una demo</a>.
+          </p>
+          <hr />
+          <p>
+            <strong>Sobre el autor:</strong> Santiago Sosa fundó Markethink en 2026 en Miami. Dirige operaciones de marketing digital desde 2004 y fue director de marketing en un bufete de abogados de 2010 a 2017. <a href="/es/autores/santiago-sosa/">Más sobre Santiago</a>.
+          </p>
+        </div>
       </div>
     </article>
   </main>
@@ -286,13 +489,14 @@ const bodyHtml = `<p>Ninguna opción es la adecuada para todas las empresas. Deb
 
 <style>
   .article-page { background: #F5F5F1; color: #0F1213; }
-  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 2.7rem; background: #0F1213; color: #F5F5F1; }
+  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 3rem; background: #0F1213; color: #F5F5F1; }
   .article-hero-copy { max-width: 58rem; }
   .article-hero h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
   .article-meta { margin-top: 1.3rem; color: #B4B6B6; font-size: .85rem; }
   .article-excerpt { max-width: 48rem; margin-top: 1.5rem; color: #F5F5F1; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
+  .article-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
   .article-layout { display: grid; grid-template-columns: minmax(13rem, 15rem) minmax(0, 44rem); gap: clamp(2.4rem, 5vw, 5rem); justify-content: center; padding-top: clamp(2.8rem, 5vw, 4.8rem); padding-bottom: 10rem; }
-  .article-sidebar { position: sticky; top: 6.5rem; }
+  .article-sidebar { position: sticky; top: 6.5rem; align-self: start; }
   .sidebar-panel { padding: 1.15rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
   .sidebar-label { margin-bottom: .9rem; font-size: .75rem; font-weight: 700; }
   .sidebar-panel ol { display: grid; gap: .75rem; padding-left: 1rem; }
