@@ -1,0 +1,1206 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const pageTitle = "Nuestra estrategia continua de SEO y búsqueda con IA | Markethink";
+const pageDescription = "Sigue la estrategia viva de SEO y búsqueda con IA de Markethink a medida que sumamos prioridades acotadas, implementación, evidencia, aprendizajes y ciclos de revisión.";
+const canonical = "https://markethink.ai/es/estrategia-seo-y-busqueda-con-ia/";
+const releaseDate = "2026-09-12";
+const lastSubstantiveUpdate = "2026-09-13";
+const latestUpdateId = "homepage-404-accessibility-verification-2026-09-13";
+const sharingImageUrl = "https://dashboard.markethink.ai/generated/landing/markethink/markethink/seo-aio-strategy-sharing-card-1200x630-20260912.png";
+const sharingImageWidth = 1200;
+const sharingImageHeight = 630;
+const sharingImageAlt = "Tarjeta de presentación de la estrategia viva de SEO y AIO de Markethink con fases iniciales y revisión continua.";
+
+const STATUS_DEFINITIONS = [
+  { code: "Planned", label: "Planificado", definition: "El trabajo aún no comenzó y no se declara ninguna publicación." },
+  { code: "In progress", label: "En progreso", definition: "El trabajo comenzó o está en revisión. No está publicado salvo que un enlace de evidencia pública indique lo contrario." },
+  { code: "Live", label: "Publicado", definition: "Visible en una URL pública. Publicar por sí solo no demuestra que el criterio de aceptación o el resultado comercial se hayan cumplido." },
+  { code: "Verified", label: "Verificado", definition: "El criterio de aceptación declarado se aprobó en la fecha verificada. Esto no significa que se haya demostrado subida SEO ni citas en IA." },
+  { code: "Blocked", label: "Bloqueado", definition: "Una dependencia específica impide avanzar. Debe resolverse antes de continuar." },
+];
+
+const ONGOING_PROCESS = [
+  "Revisar la evidencia disponible y mantener visibles los datos faltantes.",
+  "Elegir las siguientes prioridades dentro de la capacidad real.",
+  "Implementar únicamente el trabajo acotado y autorizado.",
+  "Verificar la entrega en producción y evaluar resultados por separado.",
+  "Registrar el cambio, la evidencia y los aprendizajes en el historial fechado.",
+  "Arrastrar lo pendiente al siguiente ciclo y repetir desde la nueva línea base.",
+];
+
+const PHASES = [
+  { id: "days-1-5", label: "Días 1 a 5", shortLabel: "Evidencia" },
+  { id: "days-6-12", label: "Días 6 a 12", shortLabel: "Claridad comercial" },
+  { id: "days-10-18", label: "Días 10 a 18", shortLabel: "Prueba propia" },
+  { id: "days-19-24", label: "Días 19 a 24", shortLabel: "Implementación" },
+  { id: "days-25-30", label: "Días 25 a 30", shortLabel: "Verificación" },
+  { id: "days-60-90", label: "Días 60/90", shortLabel: "Revisión de negocio" },
+  { id: "pre-existing", label: "Avance previo", shortLabel: "Ya publicado" },
+  { id: "concurrent", label: "Correcciones paralelas", shortLabel: "En revisión" },
+];
+
+const rawRoadmapEntries = [
+  {
+    id: "buyer-query-serp-evidence",
+    phaseId: "days-1-5",
+    window: "Días 1 a 5",
+    title: "Confirmar las preguntas del comprador y los resultados que generan",
+    why: "La hoja de ruta debe partir del lenguaje real del comprador y de los formatos actuales de resultados, no de una lista inventada de palabras clave.",
+    how: [
+      "Redactar una muestra fija de preguntas comerciales y educativas que un comprador haría antes de elegir marketing gestionado.",
+      "Registrar formato de resultado, intención, fuentes citadas y páginas que ya compiten por cada pregunta.",
+      "Guardar ubicación, idioma, dispositivo y fecha de captura junto con la muestra para poder repetirla.",
+    ],
+    doneCriteria: [
+      "Cada pregunta muestreada tiene fuente, fecha, alcance, tipo de resultado e intención documentados.",
+      "La muestra separa intención comercial, comparativa y educativa antes de proponer cambios en páginas.",
+    ],
+    targetPage: "Hoja de investigación y presencia actual en buscadores de Markethink.ai",
+    status: "In progress",
+    progressNote: "La investigación de preguntas ya comenzó. Aún falta verificar cobertura completa, alcances fechados, revisión de intención y una muestra fija repetible.",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "query-to-url-map",
+    phaseId: "days-1-5",
+    window: "Días 1 a 5",
+    title: "Asignar cada necesidad del comprador a una URL existente antes de crear algo nuevo",
+    why: "Un mapa claro de propiedad evita duplicar intenciones y protege las páginas que ya cumplen un rol definido.",
+    how: [
+      "Inventariar páginas indexables de Markethink desde el mapa del sitio y clasificarlas por audiencia, intención y objetivo de conversión.",
+      "Asignar una página principal a cada familia de consultas validada y marcar por separado las brechas reales.",
+      "Tratar la similitud como señal de revisión y usar intención y solapamiento observado antes de dividir o combinar páginas.",
+    ],
+    doneCriteria: [
+      "Cada familia de consultas validada tiene una URL principal, un rol y un siguiente paso definido.",
+      "Ninguna página propuesta duplica el rol del inicio, las páginas comerciales, las comparativas o la guía del comprador.",
+    ],
+    targetPage: "Inicio, páginas comerciales, guías, investigación y artículos del blog en el mapa del sitio",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "baseline-record",
+    phaseId: "days-1-5",
+    window: "Días 1 a 5",
+    title: "Registrar líneas base de rastreo, indexación, descubrimiento y conversión",
+    why: "Sin una línea base fechada, los cambios posteriores no pueden distinguirse de simples recuerdos sobre lo que se modificó.",
+    how: [
+      "Registrar señales de rastreo e indexación para las URLs objetivo desde fuentes propias accesibles.",
+      "Separar descubrimiento orgánico, citas y precisión observadas en búsqueda con IA, y consultas calificadas en carriles independientes.",
+      "Mostrar Aún sin medir cuando una fuente no esté disponible en lugar de escribir cero.",
+    ],
+    doneCriteria: [
+      "Cada observación base incluye fuente, fecha, alcance y denominador.",
+      "Las métricas no disponibles muestran Aún sin medir y no se declaran datos de herramientas sin acceso.",
+    ],
+    targetPage: "Registro de línea base para Markethink.ai y URLs objetivo aprobadas",
+    status: "In progress",
+    progressNote: "La captura de línea base ya inició. Falta verificar cobertura completa de fuentes, alcances fechados, denominadores y revisión de datos no disponibles.",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "homepage-managed-service-clarity",
+    phaseId: "days-6-12",
+    window: "Días 6 a 12",
+    title: "Mejorar la explicación del servicio gestionado en la página de inicio",
+    why: "Quien visita debe entender que Markethink combina un sistema de marketing con IA con expertos responsables, sin confundirlo con software de autoservicio.",
+    how: [
+      "Comparar la primera pantalla y la explicación del servicio frente a las preguntas validadas de compradores.",
+      "Aclarar quién dirige la estrategia, qué corre cada día, qué aprueba el cliente y cómo el trabajo se conecta con prospectos y seguimiento.",
+      "Conservar el inicio como el propietario comercial principal para la intención de agencia de marketing con IA.",
+    ],
+    doneCriteria: [
+      "La primera pantalla declara la oferta, el comprador ideal, la responsabilidad experta y el siguiente paso sin afirmaciones genéricas sobre IA.",
+      "El inicio mantiene un rol comercial claro y el destino para solicitar una demo sigue funcionando con precisión.",
+    ],
+    targetPage: "https://markethink.ai/es/",
+    targetUrl: "https://markethink.ai/es/",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "commercial-hub-comparisons",
+    phaseId: "days-6-12",
+    window: "Días 6 a 12",
+    title: "Fortalecer la página comercial de PyMEs y las comparativas",
+    why: "Las dudas comerciales y comparativas requieren criterio de decisión distinto al del inicio y al del contenido educativo del blog.",
+    how: [
+      "Revisar el centro comercial y las comparativas frente al mapa de consultas a URLs.",
+      "Agregar criterios de decisión, guías de encaje, concesiones reales y un paso mesurado hacia la demo donde se detecten huecos.",
+      "Mantener un lenguaje comparativo factual sin inventar funciones, precios ni resultados de terceros.",
+    ],
+    doneCriteria: [
+      "La página comercial responde las preguntas asignadas sin competir contra el término principal del inicio.",
+      "Las comparativas muestran criterios de selección y concesiones con enlaces contextuales activos.",
+    ],
+    targetPage: "https://markethink.ai/es/marketing-con-ia-para-pequenas-empresas/",
+    targetUrl: "https://markethink.ai/es/marketing-con-ia-para-pequenas-empresas/",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "agency-buyer-guide",
+    phaseId: "days-6-12",
+    window: "Días 6 a 12",
+    title: "Mejorar la guía de compra sobre agencias de marketing con IA",
+    why: "Las empresas que evalúan un proveedor de marketing con IA necesitan apoyo práctico de decisión separado de una eventual línea de socios o marca blanca.",
+    how: [
+      "Incluir una matriz de evaluación para comparar alcance, responsabilidad, evidencia y encaje.",
+      "Separar el trabajo acelerado por IA del criterio experto, la aprobación del cliente y la responsabilidad de seguimiento.",
+      "Incluir un ejemplo documentado y enlazar la guía de vuelta al inicio como destino comercial principal.",
+    ],
+    doneCriteria: [
+      "La guía incluye matriz de evaluación, separación clara de roles, un ejemplo documentado y un enlace funcional al inicio.",
+      "La guía sirve a empresas que evalúan un proveedor sin convertirse en una guía de marca blanca.",
+    ],
+    targetPage: "https://markethink.ai/es/blog/que-es-una-agencia-de-marketing-con-ia/",
+    targetUrl: "https://markethink.ai/es/blog/que-es-una-agencia-de-marketing-con-ia/",
+    optionalTrack: {
+      label: "Línea opcional independiente para socios",
+      detail: "Evaluar una guía aparte para agencias aliadas solo si la evidencia de búsqueda demuestra una audiencia distinta, sin reemplazar ni difuminar la guía para empresas.",
+    },
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "first-party-work-story",
+    phaseId: "days-10-18",
+    window: "Días 10 a 18",
+    title: "Preparar una historia documentada de trabajo propio",
+    why: "Un relato específico y documentado del trabajo es más útil que una afirmación genérica sobre capacidades.",
+    how: [
+      "Elegir un flujo con autorización documentada de uso público y evidencia verificable sin exponer datos privados.",
+      "Documentar problema inicial, alcance aprobado, trabajo producido, decisiones de revisión y resultado observable sin inferir causalidad.",
+      "Separar hechos verificados del análisis de Markethink y confirmar autorización pública para cada dato y recurso.",
+    ],
+    doneCriteria: [
+      "Cada dato, nombre, imagen y resultado cuenta con autorización documentada y fuente rastreable.",
+      "La historia distingue entregas realizadas de resultados medidos sin inventar métricas ni testimonios.",
+    ],
+    targetPage: "Una historia aprobada de trabajo propio y su página comercial relacionada",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "page-change-implementation",
+    phaseId: "days-19-24",
+    window: "Días 19 a 24",
+    title: "Implementar y revisar los cambios aprobados en páginas",
+    why: "La investigación solo crea valor cuando se convierte en un cambio claro y revisable en la URL que responde la necesidad del comprador.",
+    how: [
+      "Traducir únicamente los hallazgos aprobados a mejoras de texto, estructura, metadatos y usabilidad.",
+      "Usar vista previa y comparar la versión candidata con la página publicada antes de lanzar.",
+      "Ejecutar pruebas enfocadas, compilación completa, revisión móvil, accesibilidad y validación de enlaces antes de publicar.",
+    ],
+    doneCriteria: [
+      "Cada página modificada tiene una razón documentada vinculada al mapa de consultas y URLs.",
+      "La vista previa aprobada supera revisiones de contenido, diseño responsivo, esquema, enlaces, consola, red y desbordamiento.",
+    ],
+    targetPage: "Inicio y páginas comerciales o guías existentes aprobadas",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "proof-and-internal-links",
+    phaseId: "days-19-24",
+    window: "Días 19 a 24",
+    title: "Agregar evidencia útil y enlaces internos contextuales",
+    why: "Una página necesita respaldo de evidencia relevante y conexiones reales desde páginas cercanas, no solo una entrada en el mapa del sitio o el pie de página.",
+    how: [
+      "Ubicar la evidencia aprobada junto a la afirmación que respalda y explicar sus límites en lenguaje claro.",
+      "Añadir enlaces contextuales rastreables desde el inicio, investigación y guías relevantes usando textos de ancla descriptivos y variados.",
+      "Comprobar cada destino único y confirmar que carga el contenido esperado.",
+    ],
+    doneCriteria: [
+      "Cada afirmación relevante tiene una fuente pública aprobada o se elimina.",
+      "Las páginas estratégicas cuentan con enlaces internos entrantes y salientes funcionales.",
+    ],
+    targetPage: "Páginas objetivo aprobadas, guías del blog y registro de estadísticas de marketing con IA",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "external-authority-research",
+    phaseId: "days-19-24",
+    window: "Días 19 a 24",
+    title: "Investigar oportunidades relevantes de autoridad externa",
+    why: "La corroboración útil de terceros fortalece la visibilidad cuando la publicación, la evidencia y la audiencia encajan de verdad.",
+    how: [
+      "Preseleccionar publicaciones, asociaciones, espacios de comentario experto, perfiles y comunidades ligadas a las preguntas del comprador.",
+      "Preparar la evidencia que cada publicación necesitaría y registrar su encaje de audiencia, estándar editorial y vía de colaboración.",
+      "Revisar evidencia y encaje antes de iniciar cualquier contacto para que cada propuesta aporte valor real.",
+    ],
+    doneCriteria: [
+      "La lista corta incluye publicaciones relevantes con razón documentada, URL, evidencia necesaria y encaje.",
+      "Cada propuesta cuenta con paquete de evidencia y revisión previa antes de considerar un envío.",
+    ],
+    targetPage: "Registro interno de oportunidades externas, no una campaña masiva",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "production-indexing-signals",
+    phaseId: "days-25-30",
+    window: "Días 25 a 30",
+    title: "Verificar señales de producción e indexación",
+    why: "Un cambio no está terminado hasta que la URL canónica esté en vivo, rastreable, enlazada internamente y técnicamente consistente.",
+    how: [
+      "Abrir cada URL canónica limpia en una sesión nueva y confirmar que el texto publicado está visible.",
+      "Revisar respuesta principal, enlace canónico, directivas de rastreo, mapa del sitio, datos estructurados, enlaces y diseño responsivo.",
+      "Registrar la indexación por separado de la publicación porque el descubrimiento puede tardar días.",
+    ],
+    doneCriteria: [
+      "Cada página publicada supera sus criterios de verificación en la URL canónica.",
+      "Publicación, elegibilidad de rastreo e indexación observada se reportan como estados distintos.",
+    ],
+    targetPage: "URLs canónicas modificadas durante el ciclo de 30 días",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "repeat-query-sample",
+    phaseId: "days-25-30",
+    window: "Días 25 a 30",
+    title: "Repetir la muestra fija de preguntas basadas en búsqueda",
+    why: "Una muestra estable permite evaluar cambios direccionales sin fingir que una sola consulta es un reporte universal de posiciones.",
+    how: [
+      "Ejecutar las mismas preguntas aprobadas con el mismo idioma, ubicación, dispositivo y método de la línea base.",
+      "Registrar menciones, páginas citadas, diversidad de fuentes, precisión de la respuesta y cambios materiales.",
+      "Mantener visibles las citas ausentes y descripciones imprecisas en lugar de seleccionar solo respuestas favorables.",
+    ],
+    doneCriteria: [
+      "La muestra de seguimiento usa las mismas preguntas y alcance, o documenta cualquier ajuste inevitable.",
+      "Cada observación incluye fuente, fecha, alcance y denominador y se etiqueta como direccional.",
+    ],
+    targetPage: "Registro fijo de observaciones de preguntas de compradores",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "inquiry-quality-next-cycle",
+    phaseId: "days-25-30",
+    window: "Días 25 a 30",
+    title: "Revisar calidad de consultas y elegir el siguiente ciclo",
+    why: "La visibilidad importa solo cuando genera conversaciones comerciales relevantes, y un volumen bajo no justifica conclusiones forzadas.",
+    how: [
+      "Revisar consultas calificadas por página de entrada, necesidad declarada, nota de origen, etapa y siguiente paso.",
+      "Separar volumen de consultas de su calificación y de los resultados de venta posteriores.",
+      "Elegir el próximo ciclo según la brecha verificada más fuerte en descubrimiento, precisión, claridad, prueba o seguimiento.",
+    ],
+    doneCriteria: [
+      "La revisión registra fuente, rango de fechas, audiencia y denominador para cada observación.",
+      "El siguiente ciclo nombra una prioridad, una URL objetivo, un criterio de aceptación y un límite de control.",
+    ],
+    targetPage: "Revisión de consultas calificadas y registro de decisión del siguiente ciclo",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "day-60-business-review",
+    phaseId: "days-60-90",
+    window: "Revisión día 60",
+    title: "Revisar la primera ventana de resultados comerciales",
+    why: "El descubrimiento orgánico, las citas y la calidad de consultas necesitan una ventana más larga que una verificación de lanzamiento.",
+    how: [
+      "Comparar la evidencia del día 60 con la línea base original y las fechas exactas de publicación.",
+      "Revisar descubrimiento orgánico, búsqueda con IA y consultas calificadas por separado antes de buscar relaciones.",
+      "Registrar factores externos como campañas, lanzamientos, estacionalidad o cambios de oferta.",
+    ],
+    doneCriteria: [
+      "La revisión del día 60 usa fuentes fechadas, alcances y denominadores sin inferir causalidad por coincidencia.",
+      "El registro indica continuar, ajustar o detener cada hipótesis activa.",
+    ],
+    targetPage: "Revisión de evidencia del día 60",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "day-90-business-review",
+    phaseId: "days-60-90",
+    window: "Revisión día 90",
+    title: "Revisar la segunda ventana de resultados comerciales",
+    why: "Una segunda revisión fija comprueba si una señal direccional persiste, desaparece o requiere otra explicación.",
+    how: [
+      "Repetir la captura de evidencia del día 60 con el mismo alcance siempre que sea posible.",
+      "Comparar descubrimiento por página, precisión de respuestas, fuentes citadas, consultas calificadas y etapas comerciales.",
+      "Publicar solo conclusiones respaldadas por la evidencia disponible y conservar Aún sin medir donde existan vacíos.",
+    ],
+    doneCriteria: [
+      "La revisión del día 90 documenta insumos comparables y cada cambio de alcance.",
+      "La siguiente decisión nombra la evidencia utilizada y la incertidumbre restante.",
+    ],
+    targetPage: "Revisión del día 90 y hoja de ruta del próximo trimestre",
+    status: "Planned",
+    verifiedDate: null,
+    evidenceUrl: null,
+    evidenceLabel: null,
+  },
+  {
+    id: "preexisting-statistics",
+    phaseId: "pre-existing",
+    window: "Publicado el 12 de septiembre de 2026",
+    title: "Publicar la página y el registro fuente de estadísticas de marketing con IA",
+    why: "Un recurso duradero de investigación ofrece evidencia atribuible con definiciones y límites en lugar de cifras sueltas sin origen.",
+    how: [
+      "Mantener un registro público con IDs estables, URLs originales, alcance, notas de muestra, tipo de evidencia y límites.",
+      "Generar la página de investigación y las descargas CSV y JSON desde el registro verificado.",
+      "Mantener el análisis de Markethink separado de los hallazgos de terceros y fechar cada revisión sustantiva.",
+    ],
+    doneCriteria: [
+      "La página pública identifica las estadísticas desde sus fuentes originales y conserva su contexto.",
+      "Los archivos descargables CSV y JSON están enlazados y disponibles públicamente.",
+    ],
+    targetPage: "https://markethink.ai/es/estadisticas-de-marketing-con-ia/",
+    targetUrl: "https://markethink.ai/es/estadisticas-de-marketing-con-ia/",
+    status: "Verified",
+    verifiedDate: "2026-09-12",
+    evidenceUrl: "https://markethink.ai/es/estadisticas-de-marketing-con-ia/",
+    evidenceLabel: "Abrir el registro público de investigación",
+  },
+  {
+    id: "preexisting-blog",
+    phaseId: "pre-existing",
+    window: "Evidencia pública revisada el 12 de septiembre de 2026",
+    title: "Publicar guías sobre búsqueda y operación de marketing respaldadas por fuentes",
+    why: "Las guías educativas aportan contexto sobre visibilidad, evidencia, aprobaciones y disciplina operativa sin convertir cada duda en una página comercial.",
+    how: [
+      "Asignar una intención informativa clara a cada guía y enlazarla con el destino comercial o de investigación más cercano.",
+      "Respaldar las afirmaciones metodológicas con fuentes primarias actuales y declarar los límites de medición.",
+      "Actualizar las fechas visibles solo cuando el contenido cambie de forma sustantiva.",
+    ],
+    doneCriteria: [
+      "El índice del blog y la guía de búsqueda con IA son accesibles públicamente con contenido completo.",
+      "La guía explica que la visibilidad en búsqueda con IA no está garantizada y enlaza al contexto relevante de Markethink.",
+    ],
+    targetPage: "https://markethink.ai/es/blog/como-aparecer-en-busquedas-con-ia/",
+    targetUrl: "https://markethink.ai/es/blog/como-aparecer-en-busquedas-con-ia/",
+    status: "Verified",
+    verifiedDate: "2026-09-12",
+    evidenceUrl: "https://markethink.ai/es/blog/como-aparecer-en-busquedas-con-ia/",
+    evidenceLabel: "Abrir la guía pública de búsqueda con IA",
+  },
+  {
+    id: "b2b-editorial-imagery",
+    phaseId: "concurrent",
+    window: "Publicado y verificado el 13 de septiembre de 2026",
+    title: "Publicar y verificar el sistema editorial visual B2B V2",
+    why: "La biblioteca de estadísticas y artículos necesita una línea visual B2B coherente en páginas, tarjetas y vistas compartidas sin presentar escenas conceptuales como pruebas de clientes.",
+    how: [
+      "Aplicar las selecciones aprobadas V2 y sus versiones responsivas en la portada de estadísticas, artículos y tarjetas del blog.",
+      "Conservar el encuadre móvil completo y mantener fuera las variantes descartadas.",
+      "Ofrecer versiones dedicadas de 1200x630 para vista previa social con texto alternativo editorial claro.",
+      "Verificar rutas públicas, carga de imágenes, orden de tarjetas, metadatos y paleta oficial.",
+    ],
+    doneCriteria: [
+      "Las imágenes responsivas aprobadas P01 a P10 están en vivo en estadísticas, artículos y tarjetas.",
+      "Las rutas usan versiones 1200x630 consistentes en metadatos sociales con texto alternativo útil.",
+      "La verificación en producción confirma carga correcta, diseño contenido en móvil y paleta oficial intacta.",
+    ],
+    targetPage: "Página de estadísticas, índice del blog y rutas de artículos",
+    targetUrl: "https://markethink.ai/es/blog/",
+    status: "Verified",
+    progressNote: "El sistema visual editorial V2 está publicado y verificado de forma independiente en producción.",
+    verifiedDate: "2026-09-13",
+    evidenceUrl: "https://markethink.ai/es/blog/",
+    evidenceLabel: "Ver la biblioteca editorial publicada",
+  },
+  {
+    id: "website-palette-correction",
+    phaseId: "concurrent",
+    window: "Frente de revisión completado",
+    title: "Revisar la corrección aislada de la paleta del sitio",
+    why: "Las páginas de blog e investigación deben usar la paleta oficial de carbón, blanco cálido, verde suave, verde vivo y gris sin mezclar rediseños innecesarios.",
+    how: [
+      "Mantener la corrección acotada al índice del blog, un artículo representativo y una gráfica de estadísticas.",
+      "Revisar cada superficie en escritorio y móvil y confirmar contraste accesible.",
+      "Cerrar la limpieza final solo tras una verificación independiente en producción.",
+    ],
+    doneCriteria: [
+      "La versión publicada conserva el tratamiento verde, las vistas móviles de 320px y todos los valores y descargas protegidas.",
+      "La limpieza final fue verificada de forma independiente sin alterar cifras ni enlaces.",
+    ],
+    targetPage: "Índice del blog, artículo representativo y gráfica de estadísticas",
+    status: "Verified",
+    progressNote: "La corrección de paleta oficial y el cierre final quedaron verificados en producción.",
+    verifiedDate: "2026-09-12",
+    evidenceUrl: "https://markethink.ai/es/blog/",
+    evidenceLabel: "Ver el blog con la base visual verificada",
+  },
+];
+
+const statusLabelMap = Object.fromEntries(STATUS_DEFINITIONS.map((item) => [item.code, item.label]));
+
+const roadmapEntries = rawRoadmapEntries.map((entry) => {
+  const verifiedIndexes = entry.status === "Verified" ? entry.doneCriteria.map((_, index) => index) : [];
+  return {
+    ...entry,
+    statusLabel: statusLabelMap[entry.status] ?? entry.status,
+    targetUrl: entry.targetUrl ?? null,
+    progressNote: entry.progressNote ?? null,
+    optionalTrack: entry.optionalTrack ?? null,
+    doneCriteria: entry.doneCriteria.map((text, index) => ({
+      text,
+      state: verifiedIndexes.includes(index) ? "verified" : "remaining",
+    })),
+  };
+});
+
+const statusCounts = Object.fromEntries(
+  STATUS_DEFINITIONS.map(({ code }) => [
+    code,
+    roadmapEntries.filter((entry) => entry.status === code).length,
+  ]),
+);
+
+const groupedPhases = PHASES.map((phase) => ({
+  ...phase,
+  entries: roadmapEntries.filter((entry) => entry.phaseId === phase.id),
+}));
+
+const measurementNotes = [
+  {
+    id: "organic-discovery",
+    label: "Descubrimiento orgánico",
+    currentValue: "Aún sin medir",
+    measure: "Estado de rastreo e indexación, impresiones en búsqueda, clics, páginas de destino y visitas orgánicas calificadas para el conjunto aprobado de URLs.",
+    limit: "Publicar y permitir rastreo no demuestra impresiones, clics, posiciones ni impacto comercial.",
+    futureObservationRequirements: ["fuente", "fecha", "alcance", "denominador"],
+  },
+  {
+    id: "ai-search",
+    label: "Citas y precisión en búsqueda con IA",
+    currentValue: "Aún sin medir",
+    measure: "Menciones, páginas citadas, diversidad de fuentes y precisión factual en una muestra fija de preguntas de compradores.",
+    limit: "Una respuesta muestreada es direccional. No equivale a una posición universal ni garantiza citas futuras.",
+    futureObservationRequirements: ["fuente", "fecha", "alcance", "denominador"],
+  },
+  {
+    id: "qualified-inquiries",
+    label: "Consultas calificadas",
+    currentValue: "Aún sin medir",
+    measure: "Consultas vinculadas a las páginas revisadas, incluyendo nota de origen, necesidad declarada, calificación, etapa y siguiente paso.",
+    limit: "Número de consultas, calidad, reuniones, oportunidades y ventas son etapas distintas y no deben mezclarse en una sola métrica.",
+    futureObservationRequirements: ["fuente", "fecha", "alcance", "denominador"],
+  },
+];
+
+const changeLog = [
+  {
+    id: "homepage-404-accessibility-verification-2026-09-13",
+    date: "2026-09-13",
+    title: "Correcciones de accesibilidad en inicio y página 404 publicadas y verificadas",
+    detail: "Se publicaron y verificaron los ajustes de botones principales en inglés y español, su navegación a las rutas correctas de demostración y el enfoque visible por teclado en la página 404. También se cerró la revisión semántica de imágenes en ambos idiomas.",
+  },
+  {
+    id: "seo-aio-playbook-1-2-0-verification-2026-09-13",
+    date: "2026-09-13",
+    title: "Guía de crecimiento SEO y búsqueda con IA 1.2.0 publicada y verificada",
+    detail: "Se publicó la guía editorial revisada con descarga en Markdown, copia independiente y paquete completo, verificando escritorio, móvil, enlaces, descargas, accesibilidad y mapa del sitio. Los vacíos de acceso a analítica siguen marcados como No disponible, nunca como cero.",
+  },
+  {
+    id: "ongoing-strategy-follow-up-2026-09-13",
+    date: "2026-09-13",
+    title: "Método de estrategia continua y ciclos repetibles añadido",
+    detail: "Se replanteó esta página como la estrategia viva de implementación SEO y AIO de Markethink, manteniendo los primeros 30 días como base inicial y conservando las 19 acciones, sus IDs, evidencias y conteos.",
+  },
+  {
+    id: "strategy-library-playbook-launch-2026-09-13",
+    date: "2026-09-13",
+    title: "Lanzamiento de la biblioteca de estrategias de marketing con IA y su primera guía",
+    detail: "Se publicó la biblioteca de estrategias con la guía de SEO y búsqueda con IA, su brief reutilizable y su paquete portátil, sumando enlaces de navegación y mapa del sitio sin alterar las 19 acciones ni sus estados.",
+  },
+  {
+    id: "contextual-internal-links-2026-09-13",
+    date: "2026-09-13",
+    title: "Diez enlaces internos contextuales añadidos",
+    detail: "Se añadieron diez enlaces internos rastreables entre esta hoja de ruta, las guías de implementación, la guía sobre agencias de marketing con IA, las estadísticas y la página para pequeñas empresas.",
+  },
+  {
+    id: "b2b-editorial-image-system-closure-2026-09-13",
+    date: "2026-09-13",
+    title: "Sistema editorial de imágenes B2B V2 publicado y verificado",
+    detail: "Se desplegó el sistema visual P01 a P10 en estadísticas, tarjetas del blog y portadas de artículos, junto con sus versiones 1200x630 para vista previa social y verificación completa en producción.",
+  },
+  {
+    id: "palette-canonical-base-closure-2026-09-12",
+    date: "2026-09-12",
+    title: "Base visual oficial del blog verificada y cerrada",
+    detail: "La revisión independiente en producción confirmó el fondo oficial del blog y el tratamiento verde sin modificar los valores ni enlaces protegidos de investigación.",
+  },
+  {
+    id: "palette-publication-verification-2026-09-12",
+    date: "2026-09-12",
+    title: "Corrección de paleta publicada y comprobada",
+    detail: "Se verificaron las vistas de escritorio y móvil a 320px, los colores oficiales en gráficas y la integridad de las descargas CSV y JSON.",
+  },
+  {
+    id: "initial-public-roadmap",
+    date: "2026-09-12",
+    title: "Hoja de ruta pública inicial publicada",
+    detail: "Se publicó el plan inicial de 30 días, se registró la evidencia previa de estadísticas y blog y se mantuvieron transparentes los frentes aún en curso.",
+  },
+];
+
+const displayDate = (value: string) => new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${value}T00:00:00Z`));
+
+const statusClass = (status: string) => status.toLowerCase().replace(/\s+/g, "-");
+
+const articleSchema = {
+  "@type": "Article",
+  headline: "Nuestra estrategia de SEO y AIO, construida en público",
+  description: pageDescription,
+  url: canonical,
+  datePublished: releaseDate,
+  dateModified: lastSubstantiveUpdate,
+  image: {
+    "@type": "ImageObject",
+    url: sharingImageUrl,
+    contentUrl: sharingImageUrl,
+    width: sharingImageWidth,
+    height: sharingImageHeight,
+    caption: sharingImageAlt,
+  },
+  inLanguage: "es",
+  isAccessibleForFree: true,
+  author: { "@type": "Organization", "@id": "https://markethink.ai/#organization", name: "Markethink" },
+  about: ["Optimización para motores de búsqueda", "Búsqueda asistida por IA", "Operaciones de marketing"],
+  citation: [
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/appearance/ai-features",
+    "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+  ],
+};
+const webPageSchema = {
+  "@type": "WebPage",
+  dateModified: lastSubstantiveUpdate,
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: sharingImageUrl,
+    contentUrl: sharingImageUrl,
+    width: sharingImageWidth,
+    height: sharingImageHeight,
+    caption: sharingImageAlt,
+  },
+};
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" },
+    { "@type": "ListItem", position: 2, name: "Estrategia SEO y AIO", item: canonical },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  image={sharingImageUrl}
+  imageAlt={sharingImageAlt}
+  imageWidth={sharingImageWidth}
+  imageHeight={sharingImageHeight}
+  type="article"
+  lang="es"
+  alternates={[
+    { lang: "en", href: "https://markethink.ai/seo-aio-strategy/" },
+    { lang: "es", href: canonical },
+    { lang: "x-default", href: "https://markethink.ai/seo-aio-strategy/" },
+  ]}
+  structuredData={[webPageSchema, articleSchema, breadcrumbSchema]}
+>
+  <header class="site-header"><Navbar lang="es" alternatePath="/seo-aio-strategy/" /></header>
+  <main id="top" class="strategy-page">
+    <article>
+      <header class="strategy-hero">
+        <div class="container hero-shell">
+          <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <a href="/es/">Inicio</a><span aria-hidden="true">/</span><span>Estrategia SEO y AIO</span>
+          </nav>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">DOCUMENTO PÚBLICO VIVO DE TRABAJO · EDICIÓN 01</p>
+              <h1>Nuestra estrategia SEO y AIO, construida en público</h1>
+              <p class="supporting-line">Una hoja de ruta viva de implementación para Markethink.ai.</p>
+            </div>
+            <div class="hero-brief">
+              <p>
+                Esta es la estrategia continua de SEO y búsqueda con IA de Markethink. Seguiremos sumando prioridades acotadas, trabajo implementado, evidencia y aprendizajes a medida que avance el proyecto.
+              </p>
+              <p>
+                Los primeros 30 días establecen una base inicial; no son la duración total de la estrategia ni una fecha límite de cierre. La optimización para búsqueda con IA se construye sobre el SEO convencional y no es una receta garantizada de posicionamiento.
+              </p>
+            </div>
+          </div>
+          <div class="update-meta">
+            <span>Última actualización sustantiva: <time datetime={lastSubstantiveUpdate}>{displayDate(lastSubstantiveUpdate)}</time></span>
+            <a href={`#${latestUpdateId}`}>Última actualización</a>
+          </div>
+          <p class="window-note">Los rangos como Días 1 a 5 y Días 6 a 12 son ventanas objetivo de la fase inicial, no fechas de ejecución pasadas ni un punto final para la estrategia continua.</p>
+          <div class="timeline-opening" aria-label="Ventanas objetivo de la hoja de ruta">
+            {PHASES.slice(0, 6).map((phase, index) => (
+              <a href={`#${phase.id}`}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{phase.label}</strong>
+                <small>{phase.shortLabel}</small>
+              </a>
+            ))}
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="/downloads/seo-aio-strategy-checklist.md" download>Descargar lista reutilizable (.md) <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#roadmap">Leer la hoja de ruta</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="principles-section" aria-labelledby="principles-title">
+        <div class="container principles-grid">
+          <div>
+            <p class="eyebrow dark-eyebrow">LA REGLA OPERATIVA</p>
+            <h2 id="principles-title">Evidencia antes que expansión.</h2>
+          </div>
+          <div class="principles-copy">
+            <p class="lead">Publicar más páginas es fácil. Demostrar qué pregunta del comprador, qué URL, qué vacío de evidencia y qué acción comercial debe cubrir cada página es el verdadero trabajo.</p>
+            <div class="principle-list">
+              <article><span>01</span><div><h3>Mejorar primero lo que ya existe.</h3><p>Asigna las necesidades del comprador a las URLs actuales antes de proponer otra página.</p></div></article>
+              <article><span>02</span><div><h3>Mantener la prueba junto a cada afirmación.</h3><p>Usa evidencia aprobada, declara sus límites y deja sin llenar lo que todavía no se mide.</p></div></article>
+              <article><span>03</span><div><h3>Medir tres resultados distintos.</h3><p>Descubrimiento orgánico, presencia observada en búsqueda con IA y consultas calificadas son señales separadas.</p></div></article>
+            </div>
+            <p class="contextual-link-note">Para ver el método repetible para mejorar páginas existentes, consulta nuestro <a href="/es/blog/ciclo-de-mejora-de-contenido-seo/">ciclo de mejora de contenido SEO</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ongoing-section" id="ongoing-process" aria-labelledby="ongoing-title">
+        <div class="container ongoing-grid">
+          <div>
+            <p class="eyebrow dark-eyebrow">REVISIÓN E IMPLEMENTACIÓN CONTINUA</p>
+            <h2 id="ongoing-title">Revisar, implementar, verificar, aprender y repetir.</h2>
+            <p class="ongoing-intro">La hoja de ruta sigue siendo útil cuando cada revisión de evidencia define el siguiente ciclo acorde a la capacidad real. El trabajo pendiente permanece visible y las nuevas oportunidades entran solo cuando se acotan.</p>
+          </div>
+          <ol class="ongoing-steps">
+            {ONGOING_PROCESS.map((step, index) => (
+              <li><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="status-section" id="status-definitions" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div><p class="eyebrow">LENGUAJE DE ESTADOS</p><h2 id="status-title">Publicado no es lo mismo que comprobado.</h2></div>
+            <p>Los conteos salen directamente de las entradas estructuradas de esta hoja de ruta. No avanzan con el calendario ni se convierten en porcentajes artificiales de avance. Las nuevas acciones entran solo cuando están acotadas.</p>
+          </div>
+          <div class="status-grid">
+            {STATUS_DEFINITIONS.map((status) => (
+              <article class:list={["status-card", `status-${statusClass(status.code)}`]} data-status-count={status.code}>
+                <div><span class="status-name">{status.label}</span><strong>{statusCounts[status.code]}</strong></div>
+                <p>{status.definition}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div><p class="eyebrow dark-eyebrow">LA HOJA DE RUTA ACTIVA</p><h2 id="roadmap-title">Cada acción acotada tiene una meta verificable.</h2></div>
+            <p>{roadmapEntries.length} acciones estructuradas hoy. Sin avance automático por fecha. Las nuevas acciones aparecen solo cuando se definen y las fechas solo aparecen cuando existe evidencia pública o verificación.</p>
+          </div>
+
+          <nav class="phase-filters" aria-label="Filtrar hoja de ruta por fase">
+            <button type="button" data-phase-filter="all" aria-pressed="true">Todas ({roadmapEntries.length})</button>
+            {PHASES.map((phase) => <button type="button" data-phase-filter={phase.id} aria-pressed="false">{phase.label}</button>)}
+          </nav>
+          <p class="filter-result" aria-live="polite">Mostrando las {roadmapEntries.length} acciones.</p>
+          <noscript><p class="noscript-note">Todas las acciones son visibles. El filtro por fase es una mejora opcional del navegador.</p></noscript>
+
+          <div class="phase-list">
+            {groupedPhases.map((phase, phaseIndex) => (
+              <section class="phase" id={phase.id} data-phase-group={phase.id} aria-labelledby={`${phase.id}-title`} tabindex="-1">
+                <header class="phase-header">
+                  <div class="phase-number">{String(phaseIndex + 1).padStart(2, "0")}</div>
+                  <div><p>{phase.label}</p><h3 id={`${phase.id}-title`}>{phase.shortLabel}</h3></div>
+                  <span>{phase.entries.length} {phase.entries.length === 1 ? "acción" : "acciones"}</span>
+                </header>
+                <div class="entry-list">
+                  {phase.entries.map((entry) => (
+                    <article class="entry-card" id={entry.id} data-roadmap-entry={entry.id} tabindex="-1">
+                      <header class="entry-header">
+                        <div>
+                          <p class="entry-window">{entry.window}</p>
+                          <h4>{entry.title}</h4>
+                        </div>
+                        <div class="entry-actions">
+                          <span class:list={["status-pill", `status-${statusClass(entry.status)}`]}>{entry.statusLabel}</span>
+                          <button type="button" class="copy-link" data-copy-permalink={entry.id} aria-label={`Copiar enlace a ${entry.title}`}>
+                            <span aria-hidden="true">#</span><span data-copy-label>Copiar enlace</span>
+                          </button>
+                        </div>
+                      </header>
+                      <div class="entry-body">
+                        <div class="why-block">
+                          <p class="field-label">Por qué</p>
+                          <p>{entry.why}</p>
+                          {entry.progressNote && <p class="progress-note"><strong>Avance actual:</strong> {entry.progressNote}</p>}
+                          {entry.optionalTrack && <div class="optional-track"><strong>{entry.optionalTrack.label}</strong><p>{entry.optionalTrack.detail}</p></div>}
+                          <dl>
+                            <div><dt>Página objetivo</dt><dd>{entry.targetUrl ? <a href={entry.targetUrl}>{entry.targetPage}</a> : entry.targetPage}</dd></div>
+                            <div><dt>Fecha verificada</dt><dd>{entry.verifiedDate ? displayDate(entry.verifiedDate) : "Aún no verificada"}</dd></div>
+                            <div>
+                              <dt>Evidencia pública</dt>
+                              <dd>{entry.evidenceUrl ? <a href={entry.evidenceUrl}>{entry.evidenceLabel}</a> : "Sin enlace de evidencia pública todavía"}</dd>
+                            </div>
+                          </dl>
+                        </div>
+                        <div class="how-block">
+                          <p class="field-label">Cómo se ejecuta</p>
+                          <ol>{entry.how.map((step) => <li>{step}</li>)}</ol>
+                        </div>
+                        <div class="done-block">
+                          <p class="field-label">Criterios de cierre</p>
+                          <ul>{entry.doneCriteria.map((criterion) => <li data-criterion-state={criterion.state}><span class="criterion-icon" aria-hidden="true">{criterion.state === "verified" ? "✓" : "•"}</span><span>{criterion.text}</span></li>)}</ul>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="measurement-section" id="measurement" aria-labelledby="measurement-title">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div><p class="eyebrow dark-eyebrow">NOTAS DE MEDICIÓN</p><h2 id="measurement-title">Tres carriles, tres líneas base honestas.</h2></div>
+            <p>Las observaciones futuras deben incluir fuente, fecha, alcance y denominador. Una métrica faltante es Aún sin medir, nunca cero. La línea base actual orienta la siguiente decisión sin limitar las mejoras futuras.</p>
+          </div>
+          <div class="measurement-grid">
+            {measurementNotes.map((note, index) => (
+              <article data-measurement-lane={note.id}>
+                <div class="measurement-index">0{index + 1}</div>
+                <p class="measurement-label">{note.label}</p>
+                <strong>{note.currentValue}</strong>
+                <h3>Qué vamos a observar</h3>
+                <p>{note.measure}</p>
+                <h3>Límite importante</h3>
+                <p>{note.limit}</p>
+                <div class="required-fields">Obligatorio en cada observación: {note.futureObservationRequirements.join(" · ")}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="methodology-section" id="methodology" aria-labelledby="methodology-title">
+        <div class="container method-grid">
+          <div class="method-heading">
+            <p class="eyebrow dark-eyebrow">MÉTODO, NO MAGIA</p>
+            <h2 id="methodology-title">Qué cambia con la búsqueda con IA y qué no.</h2>
+          </div>
+          <div class="method-copy">
+            <p class="lead">El SEO convencional, el contenido útil y original, los datos precisos, las páginas rastreables, los enlaces internos y una estructura clara siguen siendo el centro.</p>
+            <p>La guía oficial vigente de Google señala que sus funciones de búsqueda con IA generativa utilizan los mismos sistemas centrales de calidad y clasificación. Recomienda contenido valioso, no genérico, y una base técnica clara, y aclara que no existe ningún archivo de texto especial ni marcado mágico que garantice aparecer.</p>
+            <p>Los datos estructurados ayudan a los buscadores a interpretar tipos de página elegibles cuando coinciden con el contenido visible, pero no garantizan resultados enriquecidos, posiciones, menciones ni citas.</p>
+            <p>Para adaptar este método a otra empresa y convertir sus datos reales en un ciclo inicial y una lista priorizada, usa nuestra <a href="/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/">guía continua de estrategia SEO y búsqueda con IA</a>. Esta hoja de ruta es la implementación pública de Markethink; la guía es un método reutilizable, no prueba independiente.</p>
+            <div class="source-list">
+              <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">
+                <span>Google Search Central · Actualizado el 10 de julio de 2026</span>
+                <strong>Optimización de tu sitio web para funciones de IA generativa en la Búsqueda de Google</strong>
+              </a>
+              <a href="https://developers.google.com/search/docs/appearance/ai-features">
+                <span>Google Search Central · Guía para propietarios</span>
+                <strong>Las funciones de IA y tu sitio web</strong>
+              </a>
+              <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">
+                <span>Google Search Central · Guía de contenido</span>
+                <strong>Uso de contenido generado con IA en tu sitio web</strong>
+              </a>
+            </div>
+            <div class="method-note">
+              <h3>Límite del experimento</h3>
+              <p>Documentamos qué cambia Markethink, cuándo cambia, qué criterio de verificación se cumplió y qué observamos después. No afirmamos que cada táctica previa haya sido probada de forma independiente ni prometemos posiciones, citas, tráfico, prospectos o ventas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reading-section" aria-labelledby="reading-title">
+        <div class="container reading-grid">
+          <div><p class="eyebrow">NOTAS RELACIONADAS</p><h2 id="reading-title">Lee la evidencia detrás del plan operativo.</h2></div>
+          <div class="reading-links">
+            <a href="/es/blog/como-aparecer-en-busquedas-con-ia/">
+              <span>Guía práctica</span>
+              <strong>Cómo lograr que tu empresa aparezca en búsquedas con IA</strong>
+              <p>Revisa la base respaldada por fuentes, los controles de preparación, el modelo de evidencia y los límites de medición.</p>
+            </a>
+            <a href="/es/estadisticas-de-marketing-con-ia/">
+              <span>Registro de investigación</span>
+              <strong>Estadísticas de marketing con IA, con la fuente detrás de cada cifra</strong>
+              <p>Explora las estadísticas públicas, los alcances de cada estudio, los enlaces originales y los archivos descargables.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="change-log-section" id="change-log" aria-labelledby="change-log-title">
+        <div class="container change-grid">
+          <div><p class="eyebrow dark-eyebrow">HISTORIAL ACUMULATIVO</p><h2 id="change-log-title">Qué cambió.</h2></div>
+          <ol class="change-list">
+            {changeLog.map((change) => (
+              <li id={change.id}>
+                <time datetime={change.date}>{displayDate(change.date)}</time>
+                <div><h3>{change.title}</h3><p>{change.detail}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="closing-section" aria-labelledby="closing-title">
+        <div class="container closing-grid">
+          <div>
+            <p class="eyebrow dark-eyebrow">USA EL MÉTODO</p>
+            <h2 id="closing-title">Cuéntanos la brecha de búsqueda y oportunidades que necesitas resolver.</h2>
+            <p>Mapearemos la pregunta del comprador, la página responsable, la evidencia, la medición y la siguiente decisión antes de recomendar más contenido.</p>
+          </div>
+          <div class="closing-action">
+            <a class="button" href="/es/optimizacion-busqueda-con-ia/">Explorar Optimización para búsqueda con IA</a>
+            <p>Para una conversación más amplia sobre tu marketing, <a href="/es/solicitar-demo/">solicita una demo</a>.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<script>
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-phase-filter]"));
+  const phaseGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-phase-group]"));
+  const result = document.querySelector<HTMLElement>(".filter-result");
+
+  function setActiveFilter(selected: string, scrollPhase = false) {
+    let visibleActions = 0;
+    filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.phaseFilter === selected)));
+    phaseGroups.forEach((group) => {
+      const visible = selected === "all" || group.dataset.phaseGroup === selected;
+      group.hidden = !visible;
+      if (visible) visibleActions += group.querySelectorAll("[data-roadmap-entry]").length;
+    });
+    if (result) result.textContent = selected === "all"
+      ? `Mostrando las ${visibleActions} acciones.`
+      : `Mostrando ${visibleActions} ${visibleActions === 1 ? "acción" : "acciones"}.`;
+    if (scrollPhase && selected !== "all") document.getElementById(selected)?.scrollIntoView({ block: "start" });
+  }
+
+  function resolveHashTarget(hash = window.location.hash, focusTarget = true) {
+    if (!hash || hash === "#") return;
+    let id = "";
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    const targetPhase = target.matches("[data-phase-group]")
+      ? target
+      : target.closest<HTMLElement>("[data-phase-group]");
+    if (targetPhase?.hidden) setActiveFilter("all");
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ block: "start" });
+      if (focusTarget) target.focus({ preventScroll: true });
+    });
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => setActiveFilter(button.dataset.phaseFilter ?? "all", true));
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", () => window.setTimeout(() => resolveHashTarget(window.location.hash), 0));
+  });
+
+  async function writePermalink(value: string) {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+    const fallback = document.createElement("textarea");
+    fallback.value = value;
+    fallback.setAttribute("readonly", "");
+    fallback.style.position = "fixed";
+    fallback.style.opacity = "0";
+    document.body.append(fallback);
+    fallback.select();
+    document.execCommand("copy");
+    fallback.remove();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-permalink]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.copyPermalink;
+      if (!id) return;
+      const label = button.querySelector<HTMLElement>("[data-copy-label]");
+      try {
+        await writePermalink(`${window.location.origin}${window.location.pathname}#${id}`);
+        if (label) label.textContent = "Copiado";
+        button.setAttribute("aria-label", "Enlace copiado");
+      } catch {
+        if (label) label.textContent = "No disponible";
+        button.setAttribute("aria-label", "No se pudo copiar el enlace");
+      }
+      window.setTimeout(() => {
+        if (label) label.textContent = "Copiar enlace";
+        button.setAttribute("aria-label", `Copiar enlace a ${button.closest("[data-roadmap-entry]")?.querySelector("h4")?.textContent ?? "acción"}`);
+      }, 2200);
+    });
+  });
+
+  window.addEventListener("hashchange", () => resolveHashTarget());
+  window.addEventListener("popstate", () => resolveHashTarget());
+  resolveHashTarget(window.location.hash, false);
+</script>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) { background: #0f1213; }
+  .strategy-page { --ink: #0f1213; --paper: #f5f5f1; --wash: #edf4ea; --green: #69d254; --gray: #686b6c; --gray-light: #b4b6b6; color: var(--ink); overflow: clip; }
+  .strategy-hero { padding: 8.4rem 0 3.2rem; background: var(--ink); color: var(--paper); }
+  .hero-shell { position: relative; }
+  .breadcrumbs { display: flex; gap: .55rem; align-items: center; margin-bottom: clamp(2.2rem, 5vw, 4rem); color: var(--gray-light); font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; }
+  .breadcrumbs a { color: inherit; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(18rem, .55fr); gap: clamp(2rem, 7vw, 7rem); align-items: end; }
+  .eyebrow { color: var(--green); font: 700 .69rem/1.25 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .dark-eyebrow { color: var(--ink); }
+  h1 { max-width: 13ch; margin-top: 1rem; font: 400 clamp(3.6rem, 7vw, 7.2rem)/.88 "Instrument Serif", Georgia, serif; letter-spacing: -.045em; text-wrap: balance; }
+  .supporting-line { margin-top: 1.2rem; color: var(--green); font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 600; letter-spacing: -.025em; }
+  .hero-brief { display: grid; gap: 1.3rem; padding-bottom: .5rem; }
+  .hero-brief p { color: rgba(245,245,241,.7); font-size: clamp(.94rem, 1.2vw, 1.08rem); line-height: 1.65; }
+  .hero-brief p + p { padding-top: 1.3rem; border-top: 1px solid rgba(245,245,241,.18); color: var(--paper); }
+  .update-meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid rgba(245,245,241,.18); color: var(--gray-light); font-size: .73rem; }
+  .update-meta time { color: var(--paper); font-weight: 650; }
+  .update-meta a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .window-note { max-width: 48rem; margin-top: 1rem; color: var(--gray-light); font-size: .74rem; line-height: 1.55; }
+  .timeline-opening { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(3rem, 7vw, 6rem); border-block: 1px solid rgba(245,245,241,.2); }
+  .timeline-opening a { position: relative; display: flex; min-height: 8.7rem; flex-direction: column; padding: 1rem .9rem; border-right: 1px solid rgba(245,245,241,.16); }
+  .timeline-opening a:last-child { border-right: 0; }
+  .timeline-opening span { color: var(--green); font-size: .65rem; font-variant-numeric: tabular-nums; }
+  .timeline-opening strong { margin-top: auto; font-size: .82rem; font-weight: 650; }
+  .timeline-opening small { margin-top: .25rem; color: var(--gray-light); font-size: .67rem; line-height: 1.3; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; margin-top: 1.7rem; }
+  .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .65rem; padding: .76rem 1.08rem; border: 1px solid var(--green); border-radius: 999px; background: var(--green); color: var(--ink); font-size: .78rem; font-weight: 750; }
+  .button:hover { background: #7cdd68; border-color: #7cdd68; }
+  .text-link { color: var(--paper); font-size: .77rem; text-decoration: underline; text-underline-offset: .28em; }
+  .principles-section { padding: clamp(4rem, 8vw, 7rem) 0; background: var(--wash); }
+  .ongoing-section { padding: clamp(4rem, 8vw, 7rem) 0; background: var(--paper); }
+  .principles-grid, .ongoing-grid, .method-grid, .reading-grid, .change-grid, .closing-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2rem, 8vw, 8rem); }
+  .ongoing-intro { max-width: 34rem; margin-top: 1.4rem; color: var(--gray); font-size: .9rem; line-height: 1.65; }
+  .ongoing-steps { margin:0; padding:0; list-style:none; border-top:2px solid var(--ink); }
+  .ongoing-steps li { display:grid; grid-template-columns:3rem 1fr; gap:1rem; padding:1.15rem 0; border-bottom:1px solid rgba(15,18,19,.2); }
+  .ongoing-steps span { color:#356c2d; font-size:.68rem; font-weight:700; }
+  .ongoing-steps p { margin:0; line-height:1.6; }
+  h2 { max-width: 15ch; margin-top: .75rem; font: 400 clamp(2.8rem, 5.5vw, 5.3rem)/.94 "Instrument Serif", Georgia, serif; letter-spacing: -.035em; text-wrap: balance; }
+  .lead { color: var(--ink); font-size: clamp(1.12rem, 1.8vw, 1.45rem); line-height: 1.5; }
+  .principle-list { margin-top: 2rem; border-top: 1px solid rgba(15,18,19,.28); }
+  .principle-list article { display: grid; grid-template-columns: 2.8rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(15,18,19,.18); }
+  .principle-list article > span { color: #356c2d; font-size: .68rem; font-weight: 700; }
+  .principle-list h3 { font: 600 1rem/1.35 Inter, system-ui, sans-serif; }
+  .principle-list p { margin-top: .25rem; color: var(--gray); font-size: .83rem; line-height: 1.55; }
+  .contextual-link-note { margin-top: 1.3rem; color: var(--gray); font-size: .86rem; line-height: 1.6; }
+  .contextual-link-note a { color: #2f7026; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .status-section { padding: clamp(4rem, 7vw, 6rem) 0; background: var(--ink); color: var(--paper); }
+  .section-heading { margin-bottom: 2rem; }
+  .split-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, .45fr); gap: 2rem 5rem; align-items: end; }
+  .split-heading h2 { max-width: 16ch; }
+  .split-heading > p { color: var(--gray-light); font-size: .86rem; line-height: 1.6; }
+  .roadmap-section .split-heading > p, .measurement-section .split-heading > p { color: var(--gray); }
+  .status-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid rgba(245,245,241,.22); }
+  .status-card { min-height: 13rem; padding: 1.1rem; border-right: 1px solid rgba(245,245,241,.18); }
+  .status-card:last-child { border-right: 0; }
+  .status-card > div { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  .status-card strong { color: var(--green); font: 400 3.4rem/1 "Instrument Serif", Georgia, serif; }
+  .status-name { padding: .4rem .55rem; border: 1px solid rgba(245,245,241,.28); border-radius: 999px; color: var(--paper); font-size: .65rem; font-weight: 700; }
+  .status-card p { margin-top: 2.2rem; color: var(--gray-light); font-size: .72rem; line-height: 1.55; }
+  .roadmap-section { padding: clamp(4.5rem, 8vw, 7rem) 0; background: var(--paper); }
+  .phase-filters { display: flex; gap: .5rem; overflow-x: auto; margin: 2.5rem 0 .75rem; padding-bottom: .45rem; scrollbar-width: thin; }
+  .phase-filters button { flex: 0 0 auto; min-height: 42px; padding: .62rem .85rem; border: 1px solid rgba(15,18,19,.2); border-radius: 999px; background: transparent; color: var(--ink); font: 650 .72rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .phase-filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .filter-result, .noscript-note { color: var(--gray); font-size: .72rem; }
+  .phase-list { margin-top: 3rem; }
+  .phase { scroll-margin-top: 5.8rem; padding: 2.2rem 0 4.8rem; border-top: 2px solid var(--ink); }
+  .phase[hidden] { display: none; }
+  .phase-header { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; align-items: start; margin-bottom: 1.5rem; }
+  .phase-number { color: #356c2d; font: 400 3.5rem/1 "Instrument Serif", Georgia, serif; }
+  .phase-header p { color: var(--gray); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .phase-header h3 { margin-top: .2rem; font: 400 clamp(2rem, 3.7vw, 3.3rem)/1 "Instrument Serif", Georgia, serif; }
+  .phase-header > span { color: var(--gray); font-size: .7rem; }
+  .entry-list { display: grid; gap: 1rem; }
+  .entry-card { border: 1px solid rgba(15,18,19,.2); border-radius: 1rem; background: #fff; overflow: hidden; }
+  .entry-header { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; padding: 1.15rem 1.2rem; border-bottom: 1px solid rgba(15,18,19,.14); }
+  .entry-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; justify-content: flex-end; }
+  .copy-link { display: inline-flex; min-height: 32px; align-items: center; gap: .35rem; padding: .35rem .58rem; border: 1px solid rgba(15,18,19,.24); border-radius: 999px; background: transparent; color: var(--ink); font: 650 .64rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .copy-link:hover { border-color: var(--ink); background: var(--wash); }
+  .entry-window { color: #356c2d; font-size: .66rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+  .entry-header h4 { max-width: 44rem; margin-top: .4rem; font: 600 clamp(1.15rem, 2vw, 1.55rem)/1.22 Inter, system-ui, sans-serif; letter-spacing: -.025em; }
+  .status-pill { display: inline-flex; align-items: center; min-height: 28px; padding: .36rem .58rem; border-radius: 999px; background: #e2e3df; color: var(--ink); font-size: .64rem; font-weight: 750; white-space: nowrap; }
+  .status-pill.status-in-progress, .status-pill.status-live { background: var(--ink); color: var(--paper); }
+  .status-pill.status-verified { background: var(--green); color: var(--ink); }
+  .status-pill.status-blocked { border: 1px solid var(--ink); background: transparent; }
+  .entry-body { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.12fr) minmax(0, 1.06fr); }
+  .entry-body > div { min-width: 0; padding: 1.2rem; border-right: 1px solid rgba(15,18,19,.12); }
+  .entry-body > div:last-child { border-right: 0; }
+  .field-label { margin-bottom: .75rem; color: var(--gray); font-size: .64rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+  .why-block > p:nth-child(2) { font-size: .8rem; line-height: 1.6; }
+  .progress-note, .optional-track { margin-top: 1rem; padding: .8rem; border-left: 3px solid var(--green); background: var(--wash); color: #404546; font-size: .72rem; line-height: 1.55; }
+  .optional-track strong { display: block; color: var(--ink); }
+  .optional-track p { margin-top: .25rem; }
+  .why-block dl { margin-top: 1.2rem; }
+  .why-block dl > div { padding: .65rem 0; border-top: 1px solid rgba(15,18,19,.11); }
+  .why-block dt { color: var(--gray); font-size: .59rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .why-block dd { margin-top: .18rem; color: #414647; font-size: .68rem; line-height: 1.48; overflow-wrap: anywhere; }
+  .why-block a { color: #214f1d; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .how-block ol, .done-block ul { display: grid; gap: .72rem; padding-left: 1.1rem; }
+  .how-block li, .done-block li { padding-left: .2rem; color: #404546; font-size: .76rem; line-height: 1.55; }
+  .how-block li::marker { color: #356c2d; font-weight: 700; }
+  .done-block ul { list-style: none; padding-left: 0; }
+  .done-block li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: .45rem; padding-left: 0; }
+  .criterion-icon { color: #59605e; font-weight: 750; line-height: 1.45; }
+  .done-block li[data-criterion-state="verified"] .criterion-icon { color: #356c2d; }
+  .measurement-section { padding: clamp(4.5rem, 8vw, 7rem) 0; background: var(--wash); }
+  .measurement-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(15,18,19,.2); background: var(--paper); }
+  .measurement-grid article { min-height: 26rem; padding: 1.2rem; border-right: 1px solid rgba(15,18,19,.16); }
+  .measurement-grid article:last-child { border-right: 0; }
+  .measurement-index { color: #356c2d; font-size: .67rem; font-weight: 700; }
+  .measurement-label { margin-top: 2.5rem; color: var(--gray); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .measurement-grid strong { display: block; margin: .45rem 0 2rem; font: 400 clamp(2rem, 3.3vw, 3.2rem)/.95 "Instrument Serif", Georgia, serif; }
+  .measurement-grid h3 { margin-top: 1rem; font: 650 .75rem/1.3 Inter, system-ui, sans-serif; }
+  .measurement-grid h3 + p { margin-top: .35rem; color: var(--gray); font-size: .75rem; line-height: 1.55; }
+  .required-fields { margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid rgba(15,18,19,.16); color: #404546; font-size: .65rem; line-height: 1.5; }
+  .methodology-section { padding: clamp(4.5rem, 8vw, 7rem) 0; background: var(--paper); }
+  .method-copy > p + p { margin-top: 1rem; color: var(--gray); font-size: .9rem; line-height: 1.68; }
+  .source-list { margin-top: 2rem; border-top: 1px solid rgba(15,18,19,.28); }
+  .source-list a { display: block; padding: 1rem 2rem 1rem 0; border-bottom: 1px solid rgba(15,18,19,.17); color: var(--ink); background: linear-gradient(var(--green), var(--green)) right 1rem center / .7rem .7rem no-repeat; }
+  .source-list span { display: block; color: #356c2d; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+  .source-list strong { display: block; margin-top: .3rem; font-size: .84rem; line-height: 1.4; }
+  .method-note { margin-top: 2rem; padding: 1.2rem; border: 1px solid rgba(15,18,19,.2); background: var(--wash); }
+  .method-note h3 { font: 650 .85rem/1.3 Inter, system-ui, sans-serif; }
+  .method-note p { margin-top: .45rem; color: var(--gray); font-size: .78rem; line-height: 1.6; }
+  .reading-section { padding: clamp(4rem, 7vw, 6rem) 0; background: var(--ink); color: var(--paper); }
+  .reading-links { border-top: 1px solid rgba(245,245,241,.24); }
+  .reading-links a { display: block; padding: 1.15rem 0; border-bottom: 1px solid rgba(245,245,241,.18); }
+  .reading-links span { color: var(--green); font-size: .63rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .reading-links strong { display: block; margin-top: .3rem; font-size: 1rem; }
+  .reading-links p { margin-top: .35rem; color: var(--gray-light); font-size: .78rem; line-height: 1.55; }
+  .change-log-section { padding: clamp(4rem, 7vw, 6rem) 0; background: var(--paper); }
+  .change-list { list-style: none; border-top: 1px solid rgba(15,18,19,.3); }
+  .change-list li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid rgba(15,18,19,.18); }
+  .change-list time { font-size: .72rem; font-weight: 700; }
+  .change-list h3 { font: 650 .95rem/1.35 Inter, system-ui, sans-serif; }
+  .change-list p { margin-top: .3rem; color: var(--gray); font-size: .78rem; line-height: 1.58; }
+  .closing-section { padding: clamp(4.5rem, 8vw, 7rem) 0; background: var(--wash); }
+  .closing-grid { align-items: end; }
+  .closing-grid h2 { max-width: 17ch; }
+  .closing-grid h2 + p { max-width: 45rem; margin-top: 1rem; color: var(--gray); font-size: .9rem; line-height: 1.65; }
+  .closing-action { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+  .closing-action p { max-width: 20rem; color: var(--gray); font-size: .66rem; line-height: 1.5; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .split-heading, .principles-grid, .ongoing-grid, .method-grid, .reading-grid, .change-grid, .closing-grid { grid-template-columns: 1fr; }
+    .hero-brief { max-width: 46rem; }
+    .timeline-opening { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .timeline-opening a:nth-child(3) { border-right: 0; }
+    .timeline-opening a:nth-child(-n+3) { border-bottom: 1px solid rgba(245,245,241,.16); }
+    .status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .status-card { border-bottom: 1px solid rgba(245,245,241,.18); }
+    .status-card:nth-child(3) { border-right: 0; }
+    .status-card:nth-child(n+4) { border-bottom: 0; }
+    .entry-body { grid-template-columns: 1fr 1fr; }
+    .entry-body > div:nth-child(2) { border-right: 0; }
+    .entry-body > div:last-child { grid-column: 1 / -1; border-top: 1px solid rgba(15,18,19,.12); }
+    .measurement-grid { grid-template-columns: 1fr; }
+    .measurement-grid article { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(15,18,19,.16); }
+    .measurement-grid article:last-child { border-bottom: 0; }
+  }
+
+  @media (max-width: 680px) {
+    .strategy-hero { padding: 6.8rem 0 2.5rem; }
+    .breadcrumbs { margin-bottom: 2rem; }
+    h1 { max-width: 9.5ch; font-size: clamp(3rem, 14vw, 4.6rem); }
+    .supporting-line { font-size: 1.08rem; }
+    .hero-actions { align-items: stretch; flex-direction: column; }
+    .hero-actions .button { width: 100%; }
+    .timeline-opening { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .timeline-opening a { min-height: 7.4rem; }
+    .timeline-opening a:nth-child(3) { border-right: 1px solid rgba(245,245,241,.16); }
+    .timeline-opening a:nth-child(-n+4) { border-bottom: 1px solid rgba(245,245,241,.16); }
+    .timeline-opening a:nth-child(2n) { border-right: 0; }
+    .principles-section, .status-section, .roadmap-section, .measurement-section, .methodology-section, .reading-section, .change-log-section, .closing-section { padding-block: 3.6rem; }
+    h2 { font-size: clamp(2.65rem, 13vw, 4rem); }
+    .status-grid { grid-template-columns: 1fr; }
+    .status-card { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(245,245,241,.18) !important; }
+    .status-card:last-child { border-bottom: 0 !important; }
+    .status-card p { margin-top: 1.2rem; }
+    .phase { scroll-margin-top: 1rem; padding-bottom: 3.6rem; }
+    .phase-header { grid-template-columns: 3.2rem 1fr; }
+    .phase-header > span { grid-column: 2; }
+    .phase-number { font-size: 2.8rem; }
+    .entry-header { grid-template-columns: 1fr; }
+    .entry-actions { justify-content: flex-start; }
+    .status-pill { justify-self: start; }
+    .entry-body { grid-template-columns: 1fr; }
+    .entry-body > div, .entry-body > div:nth-child(2) { border-right: 0; border-bottom: 1px solid rgba(15,18,19,.12); }
+    .entry-body > div:last-child { grid-column: auto; border-top: 0; border-bottom: 0; }
+    .measurement-grid strong { font-size: 2.5rem; }
+    .change-list li { grid-template-columns: 1fr; gap: .45rem; }
+  }
+
+  @media (max-width: 350px) {
+    .strategy-hero { padding-top: 6.2rem; }
+    h1 { font-size: 2.85rem; }
+    .timeline-opening { grid-template-columns: 1fr; }
+    .timeline-opening a, .timeline-opening a:nth-child(3), .timeline-opening a:nth-child(2n) { min-height: 6.4rem; border-right: 0; border-bottom: 1px solid rgba(245,245,241,.16); }
+    .timeline-opening a:last-child { border-bottom: 0; }
+    .entry-card { border-radius: .75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+</style>
