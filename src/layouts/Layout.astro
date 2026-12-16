@@ -1,4 +1,6 @@
 ---
+import { getStaticAlternates } from "../data/bilingualRoutes";
+
 interface AlternateLink { lang: string; href: string; }
 interface Props {
   title?: string;
@@ -47,6 +49,9 @@ const imageUrl = new URL(image, siteUrl).toString();
 const organizationRef = { "@id": organizationId };
 const websiteRef = { "@id": websiteId };
 const webPageRef = { "@id": webPageId };
+const resolvedAlternates = alternates.length > 0
+  ? alternates
+  : (!noindex ? getStaticAlternates(new URL(canonicalUrl).pathname, siteUrl) : []);
 
 function markdownPathFor(pathname: string) {
   const cleanPath = pathname.replace(/^\/+|\/+$/g, "");
@@ -128,7 +133,7 @@ const schemaGraph = {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
-    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
+    {resolvedAlternates.map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
     <title>{title}</title>
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
