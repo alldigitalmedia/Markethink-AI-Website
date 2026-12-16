@@ -8,7 +8,7 @@ import AiMarketingPracticalGuideEs from "../../../components/blog/AiMarketingPra
 import AiSearchInteractiveGuideEs from "../../../components/blog/AiSearchInteractiveGuideEs.astro";
 import SeoContentFeedbackLoopGuideEs from "../../../components/blog/SeoContentFeedbackLoopGuideEs.astro";
 import { getBlogAuthorSchema, santiagoSosaAuthorEs } from "../../../data/blogAuthors";
-import { spanishInsightPosts, type SpanishBlogPost } from "../../../data/blogPostsEs";
+import { allSpanishInsightPosts as spanishInsightPosts, type SpanishBlogPost } from "../../../data/blogPostsEsAll";
 
 export function getStaticPaths() {
   return spanishInsightPosts.map((post) => ({
@@ -240,7 +240,7 @@ const breadcrumbSchema = {
             <p>
               {usesTeamLedCta
                 ? "Markethink es un sistema de marketing con IA gestionado por expertos. Conocemos tu negocio, ejecutamos el trabajo diario de marketing, conectamos las campañas con los prospectos y el seguimiento, y mejoramos con cada aprobación, corrección y resultado."
-                : "Markethink es un sistema de marketing con IA gestionado por expertos. Aprende tu negocio, ejecuta el marketing día a día, conecta las campañas con los prospectos y el seguimiento, y mejoramos con cada aprobación, corrección y resultado."}
+                : "Markethink es un sistema de marketing con IA gestionado por expertos. Aprende tu negocio, ejecuta el marketing día a día, conecta las campañas con los prospectos y el seguimiento, y mejora con cada aprobación, corrección y resultado."}
             </p>
             <a href="/es/solicitar-demo/" class="button">Solicitar una demo</a>
           </section>}

@@ -14,7 +14,7 @@ import {
 } from "../../data/blogAuthors";
 import { insightPosts, type BlogPost } from "../../data/blogPosts";
 import { getMarkdownBlogPosts } from "../../data/blogMarkdown";
-import { spanishInsightPosts } from "../../data/blogPostsEs";
+import { allSpanishInsightPosts as spanishInsightPosts } from "../../data/blogPostsEsAll";
 
 export async function getStaticPaths() {
   const markdownPosts = await getMarkdownBlogPosts();

@@ -1,5 +1,5 @@
 import { insightPosts } from "../data/blogPosts";
-import { spanishInsightPosts } from "../data/blogPostsEs";
+import { allSpanishInsightPosts as spanishInsightPosts } from "../data/blogPostsEsAll";
 import { getMarkdownBlogPosts } from "../data/blogMarkdown";
 
 export const prerender = true;

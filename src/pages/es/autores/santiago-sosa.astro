@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../../components/Navbar.astro";
 import Footer from "../../../components/Footer.astro";
-import { spanishInsightPosts } from "../../../data/blogPostsEs";
+import { allSpanishInsightPosts as spanishInsightPosts } from "../../../data/blogPostsEsAll";
 import { SANTIAGO_LINKEDIN_URL, SANTIAGO_PROFILE_ID, SANTIAGO_PROFILE_URL, SANTIAGO_PROFILE_URL_ES, santiagoSosaAuthorEs } from "../../../data/blogAuthors";
 const authoredPosts = spanishInsightPosts;
 const topics = [...new Set(authoredPosts.map((post) => post.category))].sort();
