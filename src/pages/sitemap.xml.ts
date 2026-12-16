@@ -7,6 +7,7 @@ export const prerender = true;
 const siteUrl = "https://markethink.ai";
 const releaseDate = "2026-08-25";
 const spanishCoreReleaseDate = "2026-09-15";
+const spanishParityReleaseDate = "2026-12-14";
 
 type AlternateSet = {
   en: string;
@@ -26,42 +27,98 @@ const staticPages: SitemapPage[] = [
     path: "/marketing-ideas/ai-seo-content-engine/",
     priority: "0.7",
     changefreq: "monthly",
+    alternates: { en: "/marketing-ideas/ai-seo-content-engine/", es: "/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/" },
+  },
+  {
+    path: "/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/",
+    priority: "0.7",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/marketing-ideas/ai-seo-content-engine/", es: "/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/" },
   },
   {
     path: "/integrations/google-ads/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-11-17",
+    alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
+  },
+  {
+    path: "/es/integraciones/google-ads/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
     path: "/compare/alternatives-to-a-marketing-agency/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-12-10",
+    alternates: { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
+  },
+  {
+    path: "/es/comparar/alternativas-a-una-agencia-de-marketing/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
   },
   {
     path: "/compare/markethink-vs-freelancer/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-12-10",
+    alternates: { en: "/compare/markethink-vs-freelancer/", es: "/es/comparar/markethink-vs-freelancer/" },
+  },
+  {
+    path: "/es/comparar/markethink-vs-freelancer/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/compare/markethink-vs-freelancer/", es: "/es/comparar/markethink-vs-freelancer/" },
   },
   {
     path: "/docs/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-12-10",
+    alternates: { en: "/docs/", es: "/es/docs/" },
+  },
+  {
+    path: "/es/docs/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/docs/", es: "/es/docs/" },
   },
   {
     path: "/docs/review-cards-and-approvals/",
     priority: "0.7",
     changefreq: "monthly",
     lastmod: "2026-12-10",
+    alternates: { en: "/docs/review-cards-and-approvals/", es: "/es/docs/tarjetas-de-revision-y-aprobaciones/" },
+  },
+  {
+    path: "/es/docs/tarjetas-de-revision-y-aprobaciones/",
+    priority: "0.7",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/docs/review-cards-and-approvals/", es: "/es/docs/tarjetas-de-revision-y-aprobaciones/" },
   },
   {
     path: "/docs/ownership-and-privacy/",
     priority: "0.7",
     changefreq: "monthly",
     lastmod: "2026-12-10",
+    alternates: { en: "/docs/ownership-and-privacy/", es: "/es/docs/propiedad-y-privacidad/" },
+  },
+  {
+    path: "/es/docs/propiedad-y-privacidad/",
+    priority: "0.7",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/docs/ownership-and-privacy/", es: "/es/docs/propiedad-y-privacidad/" },
   },
   {
     path: "/",
@@ -87,6 +144,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/blog/",
     priority: "0.8",
     changefreq: "weekly",
+    lastmod: spanishParityReleaseDate,
     alternates: { en: "/blog/", es: "/es/blog/" },
   },
   {
@@ -142,7 +200,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/para-quien-es/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-09-15",
+    lastmod: spanishParityReleaseDate,
     alternates: { en: "/who-we-help/", es: "/es/para-quien-es/" },
   },
   {
@@ -169,57 +227,137 @@ const staticPages: SitemapPage[] = [
     path: "/ai-marketing-for-small-business/",
     priority: "0.9",
     changefreq: "monthly",
+    alternates: { en: "/ai-marketing-for-small-business/", es: "/es/marketing-con-ia-para-pequenas-empresas/" },
+  },
+  {
+    path: "/es/marketing-con-ia-para-pequenas-empresas/",
+    priority: "0.9",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-for-small-business/", es: "/es/marketing-con-ia-para-pequenas-empresas/" },
   },
   {
     path: "/ai-marketing-statistics/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-09-12",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-statistics/", es: "/es/estadisticas-de-marketing-con-ia/" },
+  },
+  {
+    path: "/es/estadisticas-de-marketing-con-ia/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-statistics/", es: "/es/estadisticas-de-marketing-con-ia/" },
   },
   {
     path: "/ai-search-optimization/",
     priority: "0.9",
     changefreq: "monthly",
+    alternates: { en: "/ai-search-optimization/", es: "/es/optimizacion-busqueda-con-ia/" },
+  },
+  {
+    path: "/es/optimizacion-busqueda-con-ia/",
+    priority: "0.9",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-search-optimization/", es: "/es/optimizacion-busqueda-con-ia/" },
   },
   {
     path: "/seo-aio-strategy/",
     priority: "0.8",
     changefreq: "weekly",
     lastmod: "2026-09-13",
+    alternates: { en: "/seo-aio-strategy/", es: "/es/estrategia-seo-y-busqueda-con-ia/" },
+  },
+  {
+    path: "/es/estrategia-seo-y-busqueda-con-ia/",
+    priority: "0.8",
+    changefreq: "weekly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/seo-aio-strategy/", es: "/es/estrategia-seo-y-busqueda-con-ia/" },
   },
   {
     path: "/marketing-ideas/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-11-12",
+    alternates: { en: "/marketing-ideas/", es: "/es/ideas-de-marketing/" },
+  },
+  {
+    path: "/es/ideas-de-marketing/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/marketing-ideas/", es: "/es/ideas-de-marketing/" },
   },
   {
     path: "/ai-marketing-strategies/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-09-13",
+    alternates: { en: "/ai-marketing-strategies/", es: "/es/estrategias-de-marketing-con-ia/" },
+  },
+  {
+    path: "/es/estrategias-de-marketing-con-ia/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-strategies/", es: "/es/estrategias-de-marketing-con-ia/" },
   },
   {
     path: "/ai-marketing-strategies/seo-aio-playbook/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-09-13",
+    alternates: { en: "/ai-marketing-strategies/seo-aio-playbook/", es: "/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/" },
+  },
+  {
+    path: "/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-strategies/seo-aio-playbook/", es: "/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/" },
   },
   {
     path: "/ai-marketing-strategies/new-website-launch-checklist/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-09-13",
+    alternates: { en: "/ai-marketing-strategies/new-website-launch-checklist/", es: "/es/estrategias-de-marketing-con-ia/lista-de-verificacion-para-lanzar-un-sitio-web/" },
+  },
+  {
+    path: "/es/estrategias-de-marketing-con-ia/lista-de-verificacion-para-lanzar-un-sitio-web/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-strategies/new-website-launch-checklist/", es: "/es/estrategias-de-marketing-con-ia/lista-de-verificacion-para-lanzar-un-sitio-web/" },
   },
   {
     path: "/ai-marketing-for-law-firms/",
     priority: "0.9",
     changefreq: "monthly",
+    alternates: { en: "/ai-marketing-for-law-firms/", es: "/es/marketing-con-ia-para-bufetes/" },
+  },
+  {
+    path: "/es/marketing-con-ia-para-bufetes/",
+    priority: "0.9",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-for-law-firms/", es: "/es/marketing-con-ia-para-bufetes/" },
   },
   {
     path: "/ai-marketing-for-interior-designers/",
     priority: "0.9",
     changefreq: "monthly",
+    alternates: { en: "/ai-marketing-for-interior-designers/", es: "/es/marketing-con-ia-para-disenadores-de-interiores/" },
+  },
+  {
+    path: "/es/marketing-con-ia-para-disenadores-de-interiores/",
+    priority: "0.9",
+    changefreq: "monthly",
+    lastmod: spanishParityReleaseDate,
+    alternates: { en: "/ai-marketing-for-interior-designers/", es: "/es/marketing-con-ia-para-disenadores-de-interiores/" },
   },
   {
     path: "/privacy/",
@@ -266,14 +404,17 @@ const escapeXml = (value: string) =>
 
 const absolute = (path: string) => new URL(path, siteUrl).toString();
 
-// Markdown posts (src/content/blog) sit next to the curated articles; no Spanish twin yet.
 const markdownArticlePages = async (): Promise<SitemapPage[]> =>
-  (await getMarkdownBlogPosts()).map((post) => ({
-    path: `/blog/${post.slug}/`,
-    priority: "0.7",
-    changefreq: "monthly",
-    lastmod: post.updatedDate,
-  }));
+  (await getMarkdownBlogPosts()).map((post) => {
+    const spanishPost = spanishInsightPosts.find((item) => item.sourceSlug === post.slug);
+    return {
+      path: `/blog/${post.slug}/`,
+      priority: "0.7",
+      changefreq: "monthly",
+      lastmod: post.updatedDate,
+      ...(spanishPost ? { alternates: { en: `/blog/${post.slug}/`, es: `/es/blog/${spanishPost.slug}/` } } : {}),
+    };
+  });
 
 export async function GET() {
   const urls = [...staticPages, ...articlePages, ...(await markdownArticlePages()), ...spanishArticlePages]

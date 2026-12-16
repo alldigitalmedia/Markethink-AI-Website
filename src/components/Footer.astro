@@ -7,8 +7,13 @@ const exploreLinks = isSpanish ? [
   { label: "Inicio", href: "/es/" },
   { label: "Para quién es", href: "/es/para-quien-es/" },
   { label: "Funciones", href: "/es/funciones/" },
+  { label: "Búsqueda con IA", href: "/es/optimizacion-busqueda-con-ia/" },
   { label: "Cómo funciona", href: "/es/#how-it-works" },
   { label: "Trabajo real", href: "/es/trabajo-real/" },
+  { label: "Estrategias", href: "/es/estrategias-de-marketing-con-ia/" },
+  { label: "Ideas de marketing", href: "/es/ideas-de-marketing/" },
+  { label: "Estadísticas de IA", href: "/es/estadisticas-de-marketing-con-ia/" },
+  { label: "Documentación", href: "/es/docs/" },
   { label: "Por qué Markethink", href: "/es/#why-markethink" },
   { label: "Ideas", href: "/es/blog/" },
 ] : [
@@ -62,7 +67,11 @@ const companyLinks = isSpanish ? [
       <div>
         <strong>{isSpanish ? "Explora" : "Explore"}</strong>
         {exploreLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-        {!isSpanish && <>
+        {isSpanish ? <>
+          <strong>Comparar</strong>
+          <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">Alternativas a una agencia</a>
+          <a href="/es/comparar/markethink-vs-freelancer/">Markethink vs. freelancer</a>
+        </> : <>
           <strong>Compare</strong>
           <a href="/compare/alternatives-to-a-marketing-agency/">Alternatives to an agency</a>
           <a href="/compare/markethink-vs-freelancer/">Markethink vs a freelancer</a>
