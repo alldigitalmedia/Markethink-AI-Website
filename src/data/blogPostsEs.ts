@@ -16,7 +16,466 @@ const editorialImage = (route: string) => {
   };
 };
 
+const staticBlogImage = (path: string, alt: string) => ({
+  image: path,
+  imageMobile: path,
+  imageThumbnail: path,
+  imageSharing: path,
+  imageAlt: alt,
+});
+
 export const spanishInsightPosts: SpanishBlogPost[] = [
+  {
+    sourceSlug: "marketing-agency-alternatives",
+    slug: "alternativas-a-una-agencia-de-marketing",
+    title: "Alternativas a una agencia de marketing digital: 7 opciones comparadas",
+    seoTitle: "Alternativas a una agencia de marketing digital: 7 opciones | Markethink",
+    description:
+      "Compara siete alternativas a una agencia de marketing digital por costo, velocidad y dónde se frena cada modelo, además de una lista de transición de 30 días para cambiar sin perder cuentas.",
+    excerpt:
+      "Compara siete alternativas a una agencia de marketing digital según lo que realmente publican cada semana, dónde se frena cada opción y cómo salir de un contrato mensual sin perder el control de tus cuentas.",
+    label: "GUÍA PARA COMPRADORES",
+    ...staticBlogImage(
+      "/images/blog-marketing-agency-alternatives.png",
+      "Ilustración editorial en carbón, marfil y verde luminoso que contrasta piezas dispersas con un sistema unificado de marketing."
+    ),
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-15",
+    readingTime: "10 min de lectura",
+    category: "Ideas",
+    keywords: [
+      "alternativas a una agencia de marketing",
+      "agencia de marketing digital",
+      "agencia de marketing con IA",
+      "agencia de marketing digital con IA",
+      "marketing interno vs agencia",
+      "CMO fraccional",
+    ],
+    author: { name: "Markethink", title: "Publicado por el equipo de Markethink", schemaType: "Organization", url: "https://markethink.ai/es/" },
+    intro: [
+      "Esperar tres semanas por un ajuste en una página de destino mientras pagas un contrato mensual de agencia es el punto donde la mayoría de las empresas en crecimiento empiezan a buscar alternativas a una agencia de marketing digital. Las siete alternativas prácticas hoy son una agencia de marketing con IA gestionada por expertos, software de marketing con IA de autoservicio, mesas gestionadas de anuncios y redes, especialistas independientes, un director de marketing fraccional, un generalista interno de tiempo completo y una suscripción creativa o estudio de proyectos con alcance fijo.",
+      "El detalle es que el monto de la factura mensual rara vez predice qué modelo hará crecer el pipeline comercial. Lo que decide el resultado es quién se hace responsable cada semana de cuatro tareas conectadas: contexto de marca, entregas constantes entre canales, aprobaciones claras del dueño y seguimiento en CRM cuando llegan los prospectos.",
+    ],
+    seoHubLink: {
+      copy: "Si buscas una comparación directa entre modelos operativos, revisa nuestra página de",
+      anchor: "alternativas a una agencia de marketing",
+      href: "/es/comparar/alternativas-a-una-agencia-de-marketing/",
+    },
+    recommendedGuide: {
+      copy: "Para conocer en detalle cómo funciona el modelo gestionado con IA, lee",
+      anchor: "¿Qué es una agencia de marketing con IA? Lo que realmente gestiona",
+      href: "/es/blog/que-es-una-agencia-de-marketing-con-ia/",
+    },
+    relatedSlugs: [],
+    sections: [
+      {
+        heading: "Por qué los contratos mensuales de agencias tradicionales fallan en empresas en crecimiento",
+        body: [
+          "Los contratos mensuales tradicionales suelen perder fuerza después del segundo mes porque un modelo construido alrededor de presentaciones mensuales no encaja con la ejecución semanal. Los estrategas sénior lideran la venta inicial y luego entregan el trabajo diario a coordinadores que manejan demasiadas cuentas a la vez.",
+          "Cuatro puntos de fricción llevan a los dueños de negocio a buscar un cambio:",
+        ],
+        bullets: [
+          "Horas sénior racionadas después del arranque: la cuota mensual se divide entre varios puestos parciales (cuentas, estrategia, pauta, diseño y redacción), dejando poco criterio sénior en las decisiones semanales.",
+          "Canales aislados donde tú te conviertes en mensajero: anuncios pagados, SEO, redes sociales, sitio web y correo operan en equipos o contratos distintos. Cada vez que cambia tu oferta, tienes que repetir el mismo brief a tres personas diferentes.",
+          "Reportes de actividad desconectados del pipeline: las presentaciones muestran impresiones, clics y publicaciones mientras la fricción en la página de destino, los formularios y el seguimiento en CRM quedan sin revisar.",
+          "Trampas de custodia de cuentas y revisiones lentas: las agencias que mantienen cuentas publicitarias, píxeles o accesos web a su propio nombre convierten cualquier cambio de proveedor en una reconstrucción. Tu dominio, repositorio web, analítica, cuentas publicitarias y CRM deben permanecer siempre a nombre de tu empresa.",
+        ],
+      },
+      {
+        heading: "Cómo se comparan las siete alternativas a una agencia de marketing digital",
+        body: [
+          "Ningún modelo operativo sirve para todas las etapas del negocio, porque cada opción cede algo en dirección estratégica, ejecución multicanal o tiempo del dueño. Comparar las siete alternativas según lo que realmente sale publicado cada semana y dónde suele frenarse cada modelo deja claras las compensaciones antes de firmar.",
+        ],
+        bullets: [
+          "1. Agencia de marketing con IA gestionada por expertos: sistema dedicado de marketing con IA respaldado por especialistas humanos que dirigen la estrategia, revisan borradores y publican cada semana. Precio según alcance definido tras una demo y auditoría. Ideal para empresas que quieren web, SEO y posicionamiento en IA, contenido, redes, anuncios, prospectos y seguimiento en CRM avanzando juntos sin coordinar proveedores. No es para quien busca un logo puntual o una herramienta para operar en solitario.",
+          "2. Software de marketing con IA de autoservicio (DIY): tú o alguien de tu equipo redactan prompts y publican piezas, con planes públicos habituales entre USD 99 y USD 1.999 al mes. Ideal para fundadores en etapa temprana con horas disponibles y presupuesto ajustado. Se frena en cuanto sube la carga comercial o operativa, porque nadie sostiene el control de calidad ni el seguimiento.",
+          "3. Mesa gestionada de anuncios y redes con un especialista: un especialista asignado maneja anuncios, redes y piezas cortas desde una plataforma, con rangos habituales de USD 1.500 a USD 2.500 al mes antes de pauta. Útil para equipos enfocados solo en creatividad publicitaria y redes, pero se queda corto cuando las mejoras web, el SEO técnico y el seguimiento en CRM requieren otros proveedores.",
+          "4. Especialistas independientes (freelancers): contratistas enfocados en un solo canal como búsqueda pagada, redacción o desarrollo web, con tarifas por hora o por proyecto. Funciona bien si tienes a alguien interno que redacta briefs precisos e integra canales. Suele frenarse porque el dueño termina dedicando medio día a buscar, dirigir y coordinar personas que no ven el trabajo de las demás.",
+          "5. Director de marketing fraccional (CMO fraccional): ejecutivo sénior a tiempo parcial para posicionamiento, prioridades y supervisión de proveedores, más presupuesto aparte para ejecución. Ideal para empresas que ya tienen manos operativas pero carecen de dirección sénior. Se frena cuando produce planes trimestrales sólidos pero nadie construye páginas, contenido ni campañas semanales.",
+          "6. Generalista interno de tiempo completo: un empleado dedicado 40 horas a la semana con salario fijo, impuestos, prestaciones, reclutamiento, software y respaldo externo ocasional. Encaja cuando hay carga diaria estable y canales probados. Suele frenarse porque una sola persona rara vez domina SEO técnico, pauta, diseño, código web y operación de CRM al mismo nivel.",
+          "7. Suscripción creativa o estudio de alcance fijo: diseñadores en cola de solicitudes (comúnmente desde USD 2.200 al mes) o un estudio para un hito puntual. Funciona para equipos que ya manejan estrategia y captación internamente, pero se frena cuando las carpetas se llenan de gráficos y nadie se ocupa de distribución, búsqueda ni seguimiento de prospectos.",
+        ],
+      },
+      {
+        heading: "Qué distingue a una agencia de marketing con IA gestionada por expertos",
+        body: [
+          "Una agencia de marketing con IA gestionada por expertos combina memoria persistente de marca y producción asistida por IA con especialistas humanos que dirigen el rumbo, revisan cada entregable y conectan las campañas con el pipeline comercial. Se diferencia del software de autoservicio porque un equipo experto corre el ciclo semanal por ti, y de una mesa de un solo canal porque conecta sitio web, SEO y posicionamiento en IA, contenido, redes, creatividad, prospectos, CRM y seguimiento en un mismo sistema.",
+          "En Markethink, ese modelo operativo se sostiene en cuatro compromisos concretos:",
+          "Este modelo no es la opción adecuada para todos los compradores. Si solo necesitas una pieza de diseño puntual, una licencia de software para operar por tu cuenta o una producción audiovisual en sitio, un estudio o proveedor especializado encaja mejor.",
+        ],
+        bullets: [
+          "Aprende tu negocio: posicionamiento, tono de voz, clientes ideales, ejemplos aprobados y desempeño de campañas permanecen en una memoria compartida para que el trabajo mejore cada mes en lugar de reiniciarse con cada cambio de coordinador.",
+          "Publica con constancia: sitio web, contenido para buscadores, redes, creatividad, campañas y prospección avanzan con un ritmo semanal de propuestas, aprobaciones del dueño, entregas publicadas y actualización de memoria.",
+          "Gestionado por expertos: profesionales con experiencia fijan prioridades, verifican afirmaciones y cuidan el estándar de marca antes de enviarte nada para revisión.",
+          "Conecta el marketing con el pipeline: cada campaña enlaza con captura de prospectos, registro en CRM y seguimiento para evaluar el marketing por oportunidades reales y no por alcance superficial.",
+        ],
+      },
+      {
+        heading: "Equipo interno vs. agencia vs. freelancers: cómo medir el costo real",
+        body: [
+          "Comparar cuotas mensuales frente a tarifas de freelancers o un salario interno omite el costo más pesado en el calendario de un negocio en crecimiento: el impuesto de coordinación. Cuando el contexto de marca, la producción semanal, las aprobaciones y el seguimiento viven en personas separadas, el dueño absorbe la carga de unir las piezas.",
+          "En los análisis de la industria sobre alternativas a agencias, depender de una red de freelancers suele empujar hasta la mitad del tiempo de marketing del dueño a buscar contratistas confiables y coordinar traspasos. En la práctica, el especialista en pauta lanza un nuevo titular el lunes, el desarrollador web está ocupado dos semanas y nadie verifica si el formulario actualizado envía los datos al CRM. El presupuesto se consume mientras los prospectos esperan una respuesta que nunca llega.",
+          "Antes de elegir cualquier modelo, evalúa tus finalistas con cinco criterios operativos (de 1 a 5 puntos cada uno, 25 puntos en total):",
+          "Los freelancers de un solo canal y las suscripciones creativas suelen puntuar alto en velocidad aislada (criterio 3) y bajo en sincronización, horas del dueño y control del pipeline (criterios 2, 4 y 5). Los directores fraccionales puntúan alto en estrategia y bajo en velocidad semanal si no tienen equipo de ejecución. Los generalistas internos puntúan alto en contexto diario y pierden puntos cuando se estiran entre SEO técnico, pauta, web y diseño.",
+        ],
+        bullets: [
+          "1. Retención de memoria de marca (1 a 5): los mensajes aprobados, el posicionamiento y el historial de desempeño se acumulan en un solo lugar o debes volver a explicar tu negocio cada trimestre.",
+          "2. Sincronización entre canales (1 a 5): cuando cambia tu oferta principal, se actualizan juntos el sitio web, el contenido de búsqueda, los anuncios, las redes y el correo en la misma semana.",
+          "3. Velocidad de publicación semanal (1 a 5): cuántos días pasan entre aprobar una idea de campaña y ver las piezas activas en el mercado.",
+          "4. Horas del dueño por semana (1 a 5): dedicas 30 minutos a revisar borradores terminados o seis horas a escribir briefs y perseguir entregables.",
+          "5. Responsabilidad sobre pipeline y CRM (1 a 5): el modelo termina al publicar piezas o verifica captura de prospectos, asignación en CRM y seguimiento comercial.",
+        ],
+      },
+      {
+        heading: "Cómo elegir la alternativa correcta en cinco minutos",
+        body: [
+          "Alinea tu principal cuello de botella con el modelo diseñado para resolverlo, en lugar de elegir la cuota mensual más baja por defecto:",
+        ],
+        bullets: [
+          "Ya tienes equipo de ejecución pero faltan dirección y prioridades: contrata un CMO fraccional.",
+          "Tienes un responsable interno de marketing y necesitas una especialidad puntual: contrata un freelancer especializado para ese canal.",
+          "Necesitas un hito puntual como un rediseño de marca o reconstrucción principal del sitio: contrata un estudio de alcance fijo con un plan claro de traspaso posterior.",
+          "Tienes demanda constante de 40 horas semanales y presupuesto para nómina más respaldo técnico: contrata un generalista interno de tiempo completo.",
+          "Tu equipo interno ya lleva estrategia y captación y solo necesita más volumen gráfico: añade una suscripción creativa.",
+          "Estás en etapa inicial con horas disponibles del fundador y presupuesto muy ajustado: comienza con software de marketing con IA de autoservicio.",
+          "Quieres estrategia, sitio web, SEO y búsqueda con IA, contenido, anuncios y seguimiento en CRM avanzando cada semana sin convertirte en gerente de proyecto: elige una agencia de marketing con IA gestionada por expertos.",
+        ],
+      },
+      {
+        heading: "Cómo dejar una agencia de marketing sin riesgos: lista de transición de 30 días",
+        body: [
+          "Salir de una agencia tradicional resulta ordenado cuando aseguras la custodia de todas tus cuentas antes de dar el aviso formal. Sigue esta secuencia de cuatro semanas para que tu sitio web, el historial publicitario y el flujo de prospectos no se interrumpan:",
+          "Antes de firmar otro contrato mensual o armar un rompecabezas de contratistas, evalúa tu marketing actual con los cinco criterios anteriores y completa la Semana 1 de esta lista. Si quieres ver cómo un sistema gestionado por expertos llevaría tu sitio web, búsqueda, contenido, anuncios, prospectos y seguimiento en CRM con un ritmo semanal, explora nuestras funciones o solicita una demo para revisar tu operación actual en vivo.",
+        ],
+        links: [
+          { paragraphIndex: 1, anchor: "nuestras funciones", href: "/es/funciones/" },
+        ],
+        bullets: [
+          "Semana 1 (Verifica la custodia de cada cuenta y activo): confirma que tu empresa tiene propiedad de facturación y acceso administrador principal en dominio, DNS, alojamiento web, repositorio, Google Analytics, Search Console, Google Ads, Meta, LinkedIn y CRM. Exporta listas de contactos, documentación de formularios, guías de marca y archivos originales.",
+          "Semana 2 (Audita plazos de aviso y rutas activas de conversión): revisa el preaviso del contrato (normalmente 30 a 60 días) y enumera cada campaña activa, píxel, calendario de reservas y secuencia automatizada de correo para que nada se rompa en silencio.",
+          "Semana 3 (Prepara el relevo antes de apagar campañas activas): carga tu posicionamiento, ofertas, perfil de cliente ideal y campañas con mejor rendimiento en tu nuevo equipo o sistema antes de que termine el contrato anterior. Solapa las campañas activas al menos dos semanas y envía pruebas por cada formulario web para confirmar la llegada al CRM.",
+          "Semana 4 (Establece un ritmo semanal único de aprobaciones): reemplaza las presentaciones mensuales y los chats dispersos por un punto de control semanal de prioridades, aprobaciones claras, trabajo publicado y revisión de prospectos. Confirma las mediciones de conversión y retira los accesos de la agencia anterior el último día del contrato.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Cuándo es momento de dejar una agencia de marketing tradicional?",
+        answer:
+          "Cuatro señales confiables indican un desajuste estructural: los estrategas sénior desaparecieron después del arranque, los reportes mensuales resaltan impresiones y clics mientras las oportunidades calificadas no crecen, las actualizaciones rutinarias del sitio o de campañas tardan semanas, o dedicas más tiempo a gestionar a la agencia que a revisar trabajo terminado.",
+      },
+      {
+        question: "¿El software de IA puede reemplazar por sí solo a una agencia de marketing?",
+        answer:
+          "Las herramientas de IA de autoservicio aceleran borradores iniciales y programación, pero el software solo no reemplaza el criterio de posicionamiento, la verificación de datos, el SEO técnico, la gestión del presupuesto publicitario ni el seguimiento en CRM. La IA ofrece sus mejores resultados comerciales dentro de una operación gestionada donde expertos dirigen la estrategia y revisan cada pieza.",
+      },
+      {
+        question: "¿Cómo incorpora Markethink a una empresa que sale de un contrato con una agencia?",
+        answer:
+          "Cada relación comienza con una demo enfocada en tu marketing real, seguida de una auditoría rápida de ofertas, ritmo de contenido, rutas de conversión web y brechas prioritarias. A partir de ahí definimos una propuesta según alcance, cargamos tu voz de marca y referencias en el arranque y pasamos a un ritmo semanal de propuestas, aprobaciones del dueño, trabajo publicado y mejora continua.",
+      },
+    ],
+  },
+  {
+    sourceSlug: "why-small-business-marketing-stalls-in-week-three",
+    slug: "por-que-el-marketing-de-pequenas-empresas-se-detiene-en-la-tercera-semana",
+    title: "Por qué el marketing de pequeñas empresas se detiene en la tercera semana",
+    seoTitle: "Plan de marketing para pequeñas empresas y pymes: ritmo semanal | Markethink",
+    description:
+      "Mantén activo tu plan de marketing para pequeñas empresas y pymes con una revisión de lunes para responsables, aprobaciones, publicación y seguimiento en CRM.",
+    excerpt:
+      "Usa una sola revisión los lunes para llevar cada campaña del borrador a la aprobación del dueño, la publicación y el seguimiento de prospectos.",
+    label: "OPERACIÓN SEMANAL",
+    ...staticBlogImage(
+      "/images/blog-why-small-business-marketing-stalls-in-week-three.png",
+      "Un borrador y una nota de aprobación llevan a una lista de verificación conectada con un calendario de publicación y una ficha de prospecto."
+    ),
+    publishedDate: "2026-12-04",
+    updatedDate: "2026-12-15",
+    readingTime: "6 min de lectura",
+    category: "Ideas",
+    keywords: [
+      "marketing para pymes",
+      "marketing para pequeñas empresas",
+      "plan de marketing para pequeñas empresas",
+      "constancia en marketing",
+      "seguimiento de prospectos en CRM",
+    ],
+    author: { name: "Markethink", title: "Publicado por el equipo de Markethink", schemaType: "Organization", url: "https://markethink.ai/es/" },
+    intro: [
+      "El marketing de una pequeña empresa o pyme suele detenerse en la tercera semana cuando no están claros los traspasos entre borrador, aprobación, publicación y seguimiento de prospectos. Una revisión breve los lunes mantiene el trabajo en movimiento: asigna un responsable a cada paso, registra la aprobación sobre la versión exacta y prueba adónde llegan las consultas.",
+      "La tercera semana es el punto típico de quiebre. Para entonces pasó el entusiasmo del arranque y la atención a clientes vuelve a dominar la agenda. Una prueba práctica para tu plan de marketing es comprobar si alguien que no asistió a la reunión inicial puede abrir el brief de campaña y ver qué está aprobado, qué sale publicado después y quién responde las consultas.",
+    ],
+    seoHubLink: {
+      copy: "Para estructurar una operación semanal completa, consulta nuestra guía de",
+      anchor: "marketing con IA para pequeñas empresas y pymes",
+      href: "/es/marketing-con-ia-para-pequenas-empresas/",
+    },
+    recommendedGuide: {
+      copy: "Si además estás evaluando quién debería sostener este ritmo cada semana, lee",
+      anchor: "Alternativas a una agencia de marketing digital",
+      href: "/es/blog/alternativas-a-una-agencia-de-marketing/",
+    },
+    relatedSlugs: [],
+    sections: [
+      {
+        heading: "¿Dónde se atasca una buena campaña?",
+        body: [
+          "Imagina una pequeña empresa de servicios de TI que promueve una evaluación gratuita de red. En la primera semana, el fundador aprueba la oferta y el equipo prepara una página de destino y dos publicaciones para LinkedIn. En la segunda semana, el fundador deja comentarios sobre la página en un documento compartido y aprueba la primera publicación por chat. Luego el redactor ajusta la página para aclarar quién califica para la evaluación.",
+          "El jueves de la tercera semana, la persona encargada de programar la publicación encuentra una URL de vista previa y un comentario que dice 'se ve bien'. No puede saber si el fundador vio el cambio en los requisitos de calificación, así que detiene la publicación. Mientras tanto, una consulta de prueba llega al correo general y no crea ningún registro en el CRM, por lo que nadie en ventas tiene asignado responder.",
+          "El fundador puede destrabar la página revisada en una sola revisión. Luego quien lanza la campaña verifica el enlace en vivo, envía una consulta de prueba y confirma quién llamará al prospecto cuando llegue la primera solicitud real. Cada ajuste es pequeño una vez que alguien lo asume como responsable.",
+        ],
+      },
+      {
+        heading: "¿Cómo llevar las decisiones de esta semana a la siguiente campaña?",
+        body: [
+          "Guarda el motivo de cada cambio junto con la aprobación. En el ejemplo de la evaluación de red, la redacción de los requisitos pertenece al siguiente brief de campaña y a las notas de seguimiento del equipo comercial. En la siguiente revisión, compara qué consultas cumplieron el criterio y cuáles avanzaron a una llamada. Eso da al equipo evidencia concreta para escribir la siguiente publicación o mejorar la página.",
+          "Markethink opera este ritmo semanal como un sistema de marketing con IA gestionado por expertos. El equipo dirige y revisa el trabajo, tu empresa decide qué sale publicado y las campañas dentro del alcance se conectan con la captura de prospectos y el seguimiento en CRM. Trae una campaña estancada a una demo con Markethink y revisaremos exactamente dónde se rompió el traspaso.",
+        ],
+        links: [
+          { paragraphIndex: 1, anchor: "demo con Markethink", href: "/es/solicitar-demo/" },
+        ],
+      },
+      {
+        heading: "¿Qué deberían revisar los fundadores cada lunes?",
+        body: [
+          "Elige una campaña y deja estas respuestas escritas en su brief. Para una campaña que ya está en marcha, este repaso cabe en una revisión de 15 minutos.",
+        ],
+        bullets: [
+          "Asigna una persona y una fecha: nombra quién publica cada pieza. Por ejemplo, quién deja en vivo la página de evaluación el jueves y añade la URL final al brief.",
+          "Revisa los borradores exactos en conjunto: agrupa la página y la publicación en un mismo lote de aprobación, registra qué versión aprobó el dueño y pide nueva confirmación si cambia la oferta, la audiencia o una afirmación.",
+          "Define el orden de lanzamiento: publica primero la página de destino, ábrela en el teléfono y verifica el llamado a la acción antes de programar publicaciones que apunten a ella.",
+          "Prueba el traspaso del prospecto: envía el formulario en vivo, confirma que el CRM registra la consulta con su origen y verifica que el responsable del seguimiento la recibe y sabe cuándo responder.",
+          "Deja lista la revisión del lunes siguiente: comprueba qué salió publicado, qué consultas cumplieron el criterio y cuáles pasaron a llamada, y elige un ajuste concreto para la siguiente ronda.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Quién debe ser responsable de cada entregable de marketing?",
+        answer:
+          "Nombra a la persona responsable de llevar la pieza a producción y confirmar que salió publicada. Quien redacta, quien revisa y quien aprueba pueden tener roles separados.",
+      },
+      {
+        question: "¿Con qué frecuencia debe revisar el dueño el trabajo de marketing?",
+        answer:
+          "Comienza con un lote semanal de aprobaciones y una fecha límite clara. Acuerda además quién puede decidir si surge algo urgente entre revisiones.",
+      },
+      {
+        question: "¿Qué conviene probar antes de enviar tráfico a una página de destino?",
+        answer:
+          "Prueba el enlace en vivo y envía una consulta real de prueba. Confirma que llega al CRM con la información de origen esperada y que se asigna a la persona responsable del seguimiento.",
+      },
+    ],
+  },
+  {
+    sourceSlug: "how-to-set-a-small-business-marketing-budget",
+    slug: "como-definir-el-presupuesto-de-marketing-de-una-pequena-empresa",
+    title: "Cómo definir el presupuesto de marketing de una pequeña empresa",
+    seoTitle: "Presupuesto de marketing para pequeñas empresas y pymes | Markethink",
+    description:
+      "Fija un presupuesto de marketing mensual que tu pequeña empresa o pyme pueda sostener, define qué debe cubrir ese dinero y decide qué seguir financiando según los resultados.",
+    excerpt:
+      "Una guía práctica para calcular un presupuesto mensual sostenible, repartirlo entre las etapas reales de compra y medir qué está devolviendo clientes.",
+    label: "GUÍA PRÁCTICA",
+    ...staticBlogImage(
+      "/images/blog-how-to-set-a-small-business-marketing-budget.png",
+      "El dueño de un taller de muebles y una colaboradora revisan muestras de telas sobre la mesa de trabajo."
+    ),
+    publishedDate: "2026-11-29",
+    updatedDate: "2026-12-15",
+    readingTime: "6 min de lectura",
+    category: "Ideas",
+    keywords: [
+      "presupuesto de marketing",
+      "presupuesto de marketing para pequeñas empresas",
+      "marketing para pymes",
+      "presupuesto mensual de marketing",
+      "asignación de presupuesto de marketing",
+    ],
+    author: { name: "Markethink", title: "Publicado por el equipo de Markethink", schemaType: "Organization", url: "https://markethink.ai/es/" },
+    intro: [
+      "Empieza con un presupuesto de marketing del 7 % al 8 % de tus ingresos mensuales promedio si las ventas son estables y te queda efectivo disponible después de cubrir los costos operativos. Las guías publicadas para pequeñas empresas y pymes suelen ubicar la inversión en marketing entre el 7 % y el 8 % de los ingresos, con un rango más amplio del 5 % al 20 % según los objetivos de crecimiento. Mantenerte cerca del extremo conservador te permite financiar una oferta completa, desde el primer anuncio hasta el seguimiento, manteniendo un gasto mensual manejable. Antes de comprometerte, comprueba que puedes cubrirlo en un mes lento después de nómina, proveedores e impuestos.",
+      "Supón que diriges un taller de muebles a medida con ingresos mensuales promedio de USD 25.000. Al 8 %, tu presupuesto mensual es de USD 2.000. Podrías asignar USD 900 a anuncios locales para mesas de comedor a medida, USD 600 a la página del proyecto y su formulario de cotización, USD 300 a organizar las consultas y dar seguimiento, y USD 200 a revisar qué consultas se convierten en anticipos. Así financias una forma de llegar a compradores, darles información clara para pedir cotización y ver qué sucede después.",
+    ],
+    seoHubLink: {
+      copy: "Para conectar tu presupuesto con una operación semanal ordenada, consulta",
+      anchor: "marketing con IA para pequeñas empresas y pymes",
+      href: "/es/marketing-con-ia-para-pequenas-empresas/",
+    },
+    recommendedGuide: {
+      copy: "Si estás comparando cómo invertir ese presupuesto entre equipo interno, freelancers o agencia, lee",
+      anchor: "Marketing externo o equipo interno: ¿a quién debería contratar una pequeña empresa?",
+      href: "/es/blog/marketing-externo-vs-equipo-interno-pequenas-empresas/",
+    },
+    relatedSlugs: [],
+    sections: [
+      {
+        heading: "¿Cuánto puedes invertir en marketing cada mes sin comprometer la caja?",
+        body: [
+          "Usa un promedio que refleje tus ventas normales y compáralo con el efectivo que esperas tener disponible. Si tu negocio es estacional, revisa un año completo para que tanto los meses fuertes como los tranquilos cuenten en el cálculo. Un buen mes en facturación todavía puede dejarte corto de caja si los clientes pagan después de tus vencimientos.",
+          "Elige un objetivo concreto para el mes: más solicitudes de cotización para un servicio con capacidad disponible, más pedidos repetidos de clientes anteriores o más citas en días tranquilos. Escoge una oferta que tu equipo pueda entregar bien y calcula cuánto te queda de cada venta después de costos directos. Ese margen te indica cuánto puedes invertir para ganar un cliente.",
+          "Si el efectivo está ajustado, empieza por debajo del rango y dale al dinero una sola función. Revisa algunas consultas recientes y detecta dónde se frenaron. Si los mensajes quedan sin responder, invierte los primeros dólares en responder a tiempo. Si los clientes repiten la misma pregunta antes de reservar, coloca la respuesta directamente en la página del servicio.",
+        ],
+      },
+      {
+        heading: "¿Qué debería comprar tu presupuesto de marketing?",
+        body: [
+          "Construye la asignación de tu presupuesto alrededor de los pasos reales que sigue un cliente. Pregunta a quien ejecuta el trabajo qué saldrá publicado, quién es responsable y cómo sabrás que está cumpliendo su función.",
+          "Si contratas ayuda externa, pide el desglose antes de acordar una cuota mensual. Aclara qué parte va directamente a pauta publicitaria, qué parte paga el tiempo del equipo y qué cubre herramientas o producción. Pregunta quién gestiona las aprobaciones y quién verifica que los prospectos lleguen desde el sitio web hasta la persona que da seguimiento.",
+        ],
+        bullets: [
+          "Una forma de llegar a las personas correctas: elige un canal acorde a la oferta. Los anuncios locales ponen un servicio frente a compradores cercanos; un correo a clientes anteriores les da un motivo claro para volver.",
+          "Un lugar donde tomar una decisión: ofrece una página que explique el servicio, muestre el trabajo real y facilite reservar, comprar o pedir cotización. Prueba el formulario tú mismo y comprueba adónde llega el mensaje.",
+          "Un plan para cada consulta: asigna un responsable para la primera respuesta y el seguimiento, y registra cada consulta y su estado en un solo lugar para que nadie quede sin respuesta.",
+          "Una revisión breve y accionable: pregunta qué salió publicado, cuánto costó, qué consultas entraron y cuáles se convirtieron en ventas, y acuerda qué mantener, corregir o pausar.",
+        ],
+      },
+      {
+        heading: "¿Cómo sabes si la inversión está funcionando?",
+        body: [
+          "Al final del mes, siéntate con las facturas y la lista de consultas. Anota cuánto invertiste, cuántas consultas calificadas entraron, cuántas se convirtieron en clientes y qué compraron. Una consulta calificada es aquella que tu equipo realmente puede atender: en el taller de muebles, alguien dentro de la zona de entrega que pide una mesa en un plazo viable.",
+          "Divide lo invertido en una campaña entre las consultas calificadas atribuibles a ella para obtener tu costo por consulta calificada. Cuando esas oportunidades hayan tenido tiempo de cerrar, divide esa misma inversión entre los clientes ganados y compáralo con lo que te queda de margen después de costos directos. Mantén las cotizaciones abiertas en seguimiento para revisarlas conforme decidan los clientes.",
+          "Si las personas correctas llegan a la página pero pocas piden cotización, revisa la página y prueba el formulario. Si entran buenas consultas pero pocas se convierten en trabajos, revisa las respuestas y el tiempo que tardaron en recibir atención. Destina el presupuesto del mes siguiente a corregir un problema concreto o repetir una campaña que ya funcionó.",
+        ],
+      },
+      {
+        heading: "¿Cómo puede ayudarte Markethink a poner el presupuesto a trabajar?",
+        body: [
+          "Markethink ejecuta tus campañas, actualiza las páginas donde llegan los compradores y conecta las nuevas consultas con tu CRM y seguimiento en un solo lugar. Expertos en marketing dirigen y revisan cada paso. En la revisión mensual, tu equipo ve con claridad qué se publicó, qué consultas entraron y dónde conviene concentrar el presupuesto del siguiente mes.",
+          "Trae tu presupuesto actual y una oferta que quieras hacer crecer. Solicita una demo en nuestra página para revisar juntos el punto de partida más rentable.",
+        ],
+        links: [
+          { paragraphIndex: 1, anchor: "Solicita una demo", href: "/es/solicitar-demo/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Debo usar los ingresos o las ganancias para definir mi presupuesto de marketing?",
+        answer:
+          "Usa los ingresos para estimar un punto de partida. Usa las ganancias y el efectivo disponible para decidir cuánto puedes sostener realmente. Dos empresas con la misma facturación pueden tener márgenes muy distintos después de mano de obra y materiales.",
+      },
+      {
+        question: "¿Mi presupuesto mensual de marketing debe incluir pauta y honorarios?",
+        answer:
+          "Sí. Suma lo que inviertes directamente en anuncios más el trabajo y las herramientas que pagas para ejecutarlos, junto con gastos como correo electrónico o mejoras del sitio web. Registra los proyectos puntuales en líneas separadas.",
+      },
+      {
+        question: "¿Cuándo conviene aumentar el presupuesto de marketing?",
+        answer:
+          "Auméntalo cuando puedas identificar de dónde vienen los clientes, las ventas dejen margen suficiente para cubrir el costo de adquisición y tu equipo tenga capacidad para atender más trabajo. Empieza reforzando el canal o la oferta que ya trae el perfil de cliente que buscas.",
+      },
+    ],
+  },
+  {
+    sourceSlug: "how-to-win-more-customers-with-online-reviews",
+    slug: "como-ganar-mas-clientes-con-resenas-en-linea",
+    title: "Cómo conseguir reseñas en Google y ganar más clientes",
+    seoTitle: "Cómo conseguir reseñas en Google y ganar más clientes | Markethink",
+    description:
+      "Aprende cómo conseguir reseñas en Google al cerrar cada trabajo, cómo responder reseñas negativas y positivas, y dónde mostrar opiniones en tu sitio web.",
+    excerpt:
+      "Convierte los comentarios reales de tus clientes en una rutina simple para conseguir reseñas en Google, responder opiniones y mostrar prueba visible junto a tu botón de cotización.",
+    label: "GUÍA PRÁCTICA",
+    ...staticBlogImage(
+      "/images/blog-how-to-win-more-customers-with-online-reviews.png",
+      "El dueño de una pequeña empresa escribe una nota en el mostrador junto a una computadora portátil cerrada."
+    ),
+    publishedDate: "2026-11-29",
+    updatedDate: "2026-12-15",
+    readingTime: "6 min de lectura",
+    category: "Ideas",
+    keywords: [
+      "como conseguir reseñas en google",
+      "como responder reseñas negativas",
+      "ganar clientes con reseñas",
+      "cómo pedir reseñas a clientes",
+      "reseñas de clientes en tu sitio web",
+    ],
+    author: { name: "Markethink", title: "Publicado por el equipo de Markethink", schemaType: "Organization", url: "https://markethink.ai/es/" },
+    intro: [
+      "Puedes conseguir más reseñas en Google y ganar clientes si pides comentarios honestos al cerrar cada trabajo, respondes a cada opinión y colocas una cita útil cerca de tu botón de reserva o formulario de cotización. Elige una reseña que responda una duda que escuchas a diario por teléfono o en persona: si llegan a la hora acordada o si explican el precio con claridad. Tu página de servicio cuenta cómo trabajas; una reseña muestra cómo se vivió en un trabajo real.",
+      "Construye la rutina alrededor de lo que tu equipo ya hace. Vincula la solicitud a un paso habitual al finalizar un trabajo, asigna a una persona para responder reseñas y elige una página de servicio donde un cliente nuevo decide si llamar, reservar o pedir presupuesto.",
+    ],
+    seoHubLink: {
+      copy: "Si quieres conectar tus páginas de servicio, reseñas y seguimiento de prospectos en una sola operación, conoce",
+      anchor: "marketing con IA para pequeñas empresas y pymes",
+      href: "/es/marketing-con-ia-para-pequenas-empresas/",
+    },
+    recommendedGuide: {
+      copy: "Para fortalecer cómo los buscadores y asistentes de IA verifican la confianza de tu negocio, lee",
+      anchor: "Cómo lograr que tu negocio aparezca en búsquedas con IA",
+      href: "/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/",
+    },
+    relatedSlugs: [],
+    sections: [
+      {
+        heading: "¿Cuándo conviene pedir una reseña en Google?",
+        body: [
+          "Escoge un momento fijo dentro de tu flujo habitual. Un plomero puede pedirla después de revisar la reparación con el cliente; un contador, después de entregar el primer paquete de reportes mensuales. Usa el mismo hito para todos los clientes que llegan a ese punto para que el equipo sepa exactamente cuándo enviar la solicitud.",
+          "Envía un mensaje corto por el mismo canal que ya usas con el cliente e incluye un enlace directo al formulario de reseñas. Abre ese enlace desde tu teléfono antes de guardarlo en tu plantilla; si lleva a un perfil general o obliga a buscar la sucursal correcta, corrígelo antes de enviarlo.",
+          "Prueba un mensaje sencillo al cerrar el trabajo: 'Gracias por recibirnos hoy. Si tienes un minuto, te agradeceríamos mucho una reseña honesta sobre cómo fue el servicio. Aquí tienes el enlace directo para dejarla.'",
+          "Si quieres dar una guía breve, pregunta qué trabajo realizaron y cómo fue la experiencia, dejando que el cliente elija sus palabras y su calificación. Evita ofrecer descuentos, regalos o textos preescritos. Asigna un responsable y marca en las notas cuando la solicitud ya se envió para que cada cliente reciba un solo mensaje.",
+        ],
+      },
+      {
+        heading: "¿Cómo responder a reseñas positivas y negativas?",
+        body: [
+          "Ante una reseña positiva, agradece al cliente y retoma un detalle concreto que mencionó. Por ejemplo: 'Gracias por tomarte el tiempo de escribir esto. Me alegra saber que el equipo explicó la reparación antes de empezar.'",
+          "Ante una reseña negativa, revisa primero las notas del trabajo antes de contestar. Reconoce la preocupación con claridad y ofrece una vía directa para hablar con quien puede resolverlo. Si sabes qué salió mal, admítelo en lenguaje directo sin exponer direcciones, facturas ni datos privados en público.",
+          "Por ejemplo: 'No cumplimos con el horario de llegada acordado y debimos avisarte antes. Por favor llama a nuestra oficina y pregunta por el encargado de servicio para revisar lo ocurrido y acordar el siguiente paso.'",
+          "Asegúrate de que el encargado conozca el caso y dé seguimiento. Si varios clientes mencionan el mismo problema, corrige la parte del proceso que lo provoca, como definir quién avisa ante un retraso y en qué momento lo hace.",
+        ],
+      },
+      {
+        heading: "¿Dónde colocar las reseñas en tu sitio web?",
+        body: [
+          "Empieza por una página de servicio donde quieras aumentar las reservas o solicitudes de cotización. Piensa qué podría frenar a un comprador: alguien que compara pintores suele preocuparse por cómo cuidarán los muebles y si dejarán los espacios limpios al final del día. Coloca una reseña que hable de esos detalles justo cerca del botón de cotización.",
+          "Usa las palabras reales del cliente y conserva suficiente contexto para que la cita tenga sentido. Antes de reutilizarla, revisa las condiciones de la plataforma donde se publicó y pide permiso al cliente para destacarla. Si usas un extracto, no recortes matices que cambien el sentido original.",
+          "Publica la cita en texto legible y revisa la página en un teléfono para asegurarte de que el visitante pueda leer la reseña y ver de inmediato cómo reservar o pedir presupuesto.",
+        ],
+      },
+      {
+        heading: "Tres pasos que puedes aplicar esta semana",
+        body: [
+          "No necesitas rehacer todo tu sitio para empezar a aprovechar tus reseñas. Empieza con estas tres acciones concretas:",
+        ],
+        bullets: [
+          "Envía la primera solicitud: guarda un mensaje breve con tu enlace de reseñas probado, envíalo al cerrar el próximo trabajo y márcalo en las notas del cliente.",
+          "Asigna quién responde: contesta las reseñas pendientes y asigna cualquier caso que requiera llamada a alguien con capacidad de resolverlo.",
+          "Agrega una reseña a una página de servicio: elige una cita que responda una duda habitual antes de comprar, colócala cerca del botón de reserva o cotización y revísala desde el teléfono.",
+        ],
+      },
+      {
+        heading: "Comprueba qué aparece en las conversaciones de venta",
+        body: [
+          "Incorpora las reseñas a tu revisión habitual de marketing. Revisa qué trabajos cerrados recibieron solicitud, qué reseñas esperan respuesta y qué temas repiten los clientes. Cuando un prospecto mencione una reseña, pregunta qué le llamó la atención y regístralo en tu CRM o bitácora de consultas. Esas notas te dicen qué preguntas conviene responder en tu próxima actualización web.",
+          "Facilita el contacto y da seguimiento cuando escriban. En nuestra página para solicitar una demo puedes preguntarle al equipo cómo conectar tus páginas de servicio, la captura de prospectos y el seguimiento en CRM con tu forma real de cerrar trabajos.",
+        ],
+        links: [
+          { paragraphIndex: 1, anchor: "solicitar una demo", href: "/es/solicitar-demo/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Cuándo debo pedirle una reseña a un cliente?",
+        answer:
+          "Pídela una vez que el cliente haya podido ver el resultado o usar lo que entregaste. Elige un hito que todo el equipo pueda identificar en cada trabajo, como la revisión final o la primera entrega completada.",
+      },
+      {
+        question: "¿Qué digo si no puedo vincular una reseña negativa con un trabajo específico?",
+        answer:
+          "Reconoce la preocupación e invita a la persona a contactar al responsable que puede revisar el caso. Pide los detalles por vía privada para verificar lo ocurrido antes de prometer una solución.",
+      },
+      {
+        question: "¿Dónde conviene colocar la primera reseña en mi sitio web?",
+        answer:
+          "Colócala en una página de servicio cerca del siguiente paso comercial, como un botón de reserva o formulario de cotización, eligiendo una cita que responda una duda frecuente de los compradores.",
+      },
+    ],
+  },
   {
     sourceSlug: "outsourced-marketing-vs-in-house-small-business",
     slug: "marketing-externo-vs-equipo-interno-pequenas-empresas",
@@ -38,7 +497,7 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
       "La respuesta breve: contrata según la brecha que realmente tienes. Una persona empleada suele ser la mejor opción cuando la empresa necesita decisiones internas de tiempo completo, cerca del producto y de ventas. Un equipo externo puede encajar cuando necesitas varias especialidades, un ritmo de trabajo definido y ejecución con responsables claros, pero no suficiente trabajo continuo para un departamento interno completo. Un modelo híbrido puede ser mejor que cualquiera de las dos opciones por separado.",
       "Esta es una guía de decisión, no una promesa de que externalizar siempre cueste menos ni de que la IA reemplace a quien dirige el marketing. Antes de firmar un contrato, compara alcance, costo total, responsabilidades y el traspaso de las campañas a la gestión de prospectos.",
     ],
-    seoHubLink: { copy: "Para conocer un modelo operativo gestionado más amplio, consulta", anchor: "el marketing con IA para pequeñas empresas", href: "/ai-marketing-for-small-business/" },
+    seoHubLink: { copy: "Para conocer un modelo operativo gestionado más amplio, consulta", anchor: "el marketing con IA para pequeñas empresas", href: "/es/marketing-con-ia-para-pequenas-empresas/" },
     recommendedGuide: { copy: "Para entender el alcance de un equipo externo, lee", anchor: "qué gestiona realmente una agencia de marketing con IA", href: "/es/blog/que-es-una-agencia-de-marketing-con-ia/" },
     relatedSlugs: [],
     sections: [
@@ -149,12 +608,12 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
     seoHubLink: {
       copy: "Para conocer la operación de marketing más amplia que mantiene el contexto de marca conectado con las campañas y las aprobaciones, consulta",
       anchor: "marketing con IA para pequeñas empresas",
-      href: "/ai-marketing-for-small-business/",
+      href: "/es/marketing-con-ia-para-pequenas-empresas/",
     },
     recommendedGuide: {
       copy: "Para pasar de la identidad a la ejecución, consulta",
       anchor: "Cómo usar la IA para marketing: una guía práctica para pequeñas empresas",
-      href: "/blog/how-to-use-ai-for-marketing-small-business/",
+      href: "/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/",
     },
     relatedSlugs: [],
     sections: [
@@ -797,6 +1256,209 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
       { question: "¿Es más importante hacer marketing con constancia que probar nuevas herramientas de IA?", answer: "Para la mayoría de las empresas en crecimiento, sí. Las herramientas de IA pueden aportar velocidad, pero la constancia ayuda a generar confianza, claridad y entregas repetibles. La combinación más sólida es un sistema de marketing constante que use herramientas de IA con el contexto adecuado de marca y campaña." },
       { question: "¿Con qué frecuencia debería una empresa publicar contenido de marketing?", answer: "La frecuencia adecuada depende del equipo y del mercado, pero un punto de partida útil es un enfoque de campaña mensual apoyado por contenido semanal. El objetivo no es solo publicar más, sino mantener un marketing constante y conectado que ayude a los compradores a avanzar hacia una decisión." },
       { question: "¿Qué diferencia a Markethink de una herramienta independiente de contenido con IA?", answer: "Markethink está diseñado para conocer la marca y organizar el trabajo en torno a campañas, aprobaciones, actualizaciones del sitio web, artículos, contenido para redes sociales y comentarios. Una herramienta independiente puede crear un borrador, pero Markethink ayuda a que la operación de marketing mejore con el tiempo, bajo la dirección de expertos." },
+    ],
+  },
+  {
+    sourceSlug: "hidden-cost-disconnected-marketing-apps-prompts-docs",
+    slug: "el-costo-oculto-de-apps-prompts-y-documentos-de-marketing-desconectados",
+    title: "El costo oculto de aplicaciones, prompts y documentos de marketing desconectados",
+    seoTitle: "Herramientas de marketing con IA desconectadas: costo oculto | Markethink",
+    description:
+      "Las herramientas desconectadas crean un freno invisible: cambio constante de contexto, explicaciones repetidas, aprobaciones perdidas y campañas que nunca se conectan.",
+    excerpt:
+      "Las aplicaciones dispersas crean un freno silencioso que obliga a repetir contexto, pierde aprendizajes y vuelve más lenta cada campaña.",
+    label: "OPERACIÓN DE MARKETING",
+    ...editorialImage("/blog/hidden-cost-disconnected-marketing-apps-prompts-docs/"),
+    imageAlt:
+      "Escena editorial conceptual que contrasta documentos y herramientas dispersas con una operación de marketing organizada.",
+    publishedDate: "2026-08-12",
+    updatedDate: "2026-12-15",
+    readingTime: "7 min de lectura",
+    category: "Operación de marketing",
+    keywords: [
+      "herramientas de marketing con IA",
+      "herramientas de marketing desconectadas",
+      "sistema operativo de marketing",
+      "gestión de prompts de IA",
+      "operaciones de marketing",
+    ],
+    author: { name: "Santiago Sosa", title: "Fundador de Markethink" },
+    intro: [
+      "La mayoría de los conjuntos de herramientas de marketing no se rompen de forma dramática. Frenan al negocio en silencio.",
+      "Un prompt vive en una herramienta. Las notas de marca viven en un documento. Las actualizaciones web están en un tablero de tareas. Las ideas de blog viven en una hoja de cálculo. Los borradores de redes están en otra aplicación. La retroalimentación se queda en un chat. El equipo sigue trabajando, pero cada campaña arrastra fricción extra. Esa fricción es el costo oculto del marketing desconectado.",
+    ],
+    seoHubLink: {
+      copy: "El problema de fondo no es cuántas aplicaciones usas, sino si tienes un sistema. Explora nuestra guía de",
+      anchor: "marketing con IA para pequeñas empresas y pymes",
+      href: "/es/marketing-con-ia-para-pequenas-empresas/",
+    },
+    recommendedGuide: {
+      copy: "Reemplaza el trabajo disperso con un flujo conectado en",
+      anchor: "Cómo usar la IA para marketing: guía práctica para pequeñas empresas",
+      href: "/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/",
+    },
+    relatedSlugs: [],
+    sections: [
+      {
+        heading: "El costo real es repetir el contexto",
+        body: [
+          "Cuando el trabajo de marketing se reparte entre aplicaciones desconectadas, las personas dedican una cantidad sorprendente de tiempo a reconstruir contexto: qué estamos vendiendo, para quién es, qué tono aprobamos la última vez, dónde está la oferta vigente o cuál versión de la página de destino es la final.",
+          "Cada explicación repetida tiene un costo. Quizá no aparezca en una factura de software, pero se nota en entregas más lentas, borradores más débiles y campañas menos coherentes.",
+        ],
+      },
+      {
+        heading: "Los prompts no son una estrategia",
+        body: [
+          "Las bibliotecas de prompts pueden servir de apoyo, pero no alcanzan. Un prompt puede pedirle a la IA que escriba con cierto estilo, pero rara vez carga el contexto completo del negocio: audiencia, oferta, evidencia, objetivo de campaña, prioridades vigentes, aprobaciones e historial de comentarios.",
+          "Cuando un equipo depende de prompts sueltos, la calidad del resultado depende de quién recuerde pegar el contexto correcto ese día. Eso vuelve frágil la operación.",
+        ],
+      },
+      {
+        heading: "Las herramientas desconectadas hacen perder aprendizaje",
+        body: [
+          "La mayor pérdida no es solo el tiempo, sino el aprendizaje. Cada campaña enseña algo concreto al negocio: qué mensaje se aprobó, qué oferta quedó más clara, qué audiencia respondió, qué línea visual funcionó y qué canal trajo mejores consultas. Si ese aprendizaje queda atrapado en comentarios, capturas o tareas sueltas, la siguiente campaña vuelve a empezar desde cero.",
+        ],
+        bullets: [
+          "El texto aprobado no actualiza la voz de marca.",
+          "Las piezas visuales descartadas no afinan la dirección creativa.",
+          "Las campañas exitosas no alimentan el siguiente brief.",
+          "Los comentarios de prospectos no orientan futuros contenidos ni mensajes.",
+          "Las mejoras del sitio web no informan las próximas páginas de destino.",
+        ],
+      },
+      {
+        heading: "Un sistema operativo de marketing reduce la fricción",
+        body: [
+          "Un sistema operativo de marketing no necesita reemplazar todas tus herramientas. Necesita crear un lugar confiable donde el contexto del negocio, el flujo de campañas, las aprobaciones y el aprendizaje se mantengan conectados.",
+          "El objetivo es bajar el costo de volver a empezar. Cuando el sistema conoce la marca y la campaña vigente, cada nueva pieza parte con un contexto mucho mejor.",
+        ],
+      },
+      {
+        heading: "Cómo ayuda Markethink a ordenar la operación",
+        body: [
+          "Markethink está diseñado para operar por encima del caos de herramientas. Aprende el negocio, organiza el flujo de marketing y convierte ideas en piezas de campaña para sitio web, blog, redes, páginas de destino y oportunidades de prospectos.",
+          "Lo más importante no es que todo viva en una sola pantalla, sino que el negocio conserve su memoria en un único sistema y la aplique en cada punto donde sucede el marketing.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Por qué son un problema las aplicaciones de marketing desconectadas?",
+        answer:
+          "Porque obligan al equipo a repetir contexto, hacen perder retroalimentación, duplican trabajo y dificultan conectar sitio web, blog, redes y captación de prospectos. El costo oculto es una ejecución más lenta y menos consistente.",
+      },
+      {
+        question: "¿Las empresas deberían usar menos herramientas de marketing?",
+        answer:
+          "No necesariamente. El objetivo no es reducir herramientas por principio, sino contar con un sistema operativo claro que conecte contexto de marca, dirección de campaña, aprobaciones y aprendizaje entre las herramientas que el negocio ya utiliza.",
+      },
+      {
+        question: "¿Cómo se pueden gestionar mejor los prompts de IA?",
+        answer:
+          "Los prompts rinden mucho mejor cuando se apoyan en memoria de marca estructurada y contexto de campaña. En lugar de depender de prompts aislados, conéctalos con audiencia, oferta, tono de voz, evidencia, aprobaciones y objetivos comerciales.",
+      },
+    ],
+  },
+  {
+    sourceSlug: "scattered-ideas-to-client-opportunities",
+    slug: "de-ideas-dispersas-a-campanas-que-generan-oportunidades-de-clientes",
+    title: "De ideas dispersas a campañas que generan oportunidades reales de clientes",
+    seoTitle: "Estrategia de campañas: de ideas de marketing a clientes | Markethink",
+    description:
+      "Las ideas solo generan crecimiento cuando se convierten en campañas con audiencia clara, oferta definida, mensaje, destino y ruta de seguimiento.",
+    excerpt:
+      "Cómo convertir observaciones diarias de fundadores, clientes y ventas en campañas conectadas con páginas, contenido y seguimiento real.",
+    label: "ESTRATEGIA DE CAMPAÑAS",
+    ...editorialImage("/blog/scattered-ideas-to-client-opportunities/"),
+    imageAlt:
+      "Escena editorial conceptual que muestra el paso de notas dispersas a una campaña estructurada para generar clientes.",
+    publishedDate: "2026-08-12",
+    updatedDate: "2026-12-15",
+    readingTime: "8 min de lectura",
+    category: "Estrategia de campañas",
+    keywords: [
+      "estrategias de marketing",
+      "estrategia de campañas",
+      "ideas de marketing digital",
+      "brief de campaña de marketing",
+      "generación de oportunidades de clientes",
+    ],
+    author: { name: "Santiago Sosa", title: "Fundador de Markethink" },
+    intro: [
+      "La mayoría de las empresas tienen muchas ideas de marketing. El problema es que resulta fácil anotar ideas y difícil convertirlas en oportunidades reales.",
+      "Un fundador comenta una nueva oferta. Alguien en ventas escucha la misma objeción tres veces. Un cliente hace una gran pregunta. Surge una tendencia en el mercado o una nueva oportunidad de alianza. Cualquiera de esas señales puede convertirse en marketing efectivo, pero solo si el negocio tiene una forma de organizarla. La diferencia entre ideas dispersas y oportunidades reales es un sistema de campañas.",
+    ],
+    seoHubLink: {
+      copy: "Para las pequeñas empresas que usan IA para avanzar más rápido, la pieza que suele faltar es el sistema de campañas alrededor del borrador. Revisa nuestra guía de",
+      anchor: "marketing con IA para pequeñas empresas y pymes",
+      href: "/es/marketing-con-ia-para-pequenas-empresas/",
+    },
+    recommendedGuide: {
+      copy: "Construye ese sistema paso a paso con",
+      anchor: "Cómo usar la IA para marketing: guía práctica para pequeñas empresas",
+      href: "/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/",
+    },
+    relatedSlugs: [],
+    sections: [
+      {
+        heading: "Una idea todavía no es una campaña",
+        body: [
+          "Una idea se vuelve útil cuando se conecta con un comprador, una oferta, un mensaje, un destino y un siguiente paso. Sin esas piezas, la idea suele terminar en una publicación aislada o en un documento sin terminar.",
+          "Una campaña le da un trabajo concreto a la idea: define para quién es el mensaje, qué debe entender, adónde debe ir y qué hará la empresa cuando la persona interactúe.",
+        ],
+      },
+      {
+        heading: "El brief de campaña es el puente",
+        body: [
+          "Un brief sencillo es una de las herramientas más valiosas en marketing porque transforma una idea suelta en dirección accionable. No necesita ser largo, pero sí responder las preguntas correctas.",
+        ],
+        bullets: [
+          "¿Quién es la audiencia?",
+          "¿A qué problema o deseo estamos respondiendo?",
+          "¿Qué oferta o servicio debe impulsar la campaña?",
+          "¿Qué evidencia hace creíble el mensaje?",
+          "¿Qué piezas se necesitan: página, artículo, redes, correo, lista de prospectos o prospección?",
+          "¿Qué acción debería realizar el comprador a continuación?",
+        ],
+      },
+      {
+        heading: "Las campañas deben conectar web, contenido y prospectos",
+        body: [
+          "Una campaña es mucho más sólida cuando todas las piezas trabajan juntas. Un artículo explica el problema. Una publicación en redes aporta visibilidad. Una página de destino aclara la oferta. Una lista de prospectos identifica quién debería verla. Un mensaje de seguimiento hace avanzar la conversación.",
+          "Ahí es donde muchos negocios pierden impulso: crean una sola pieza y dejan incompleto el resto del recorrido.",
+        ],
+      },
+      {
+        heading: "Las oportunidades de prospectos y alianzas deben nutrir el plan de contenido",
+        body: [
+          "Un sistema moderno de marketing no solo publica contenido; también ayuda al negocio a detectar nuevas oportunidades. Cuando el sistema presta atención a compradores, clientes potenciales, socios de referencia o ángulos de alianza, esa inteligencia orienta la siguiente campaña.",
+          "El contenido resulta mucho más útil cuando responde a señales reales del mercado. Si una firma nota mayor interés por un servicio específico, la siguiente campaña puede centrarse en confianza, proceso de trabajo, evaluación inicial o una consulta directa. Si una empresa de servicios detecta una oportunidad de alianza, la siguiente campaña puede respaldar esa relación con una página dedicada y una secuencia de contacto.",
+        ],
+      },
+      {
+        heading: "Cómo convierte Markethink las ideas en oportunidades",
+        body: [
+          "Markethink ayuda a ordenar el camino desde la idea hasta la campaña. Guarda la memoria de marca, estructura el brief, apoya la creación de piezas, respalda mejoras en sitio web y blog y mantiene el seguimiento de oportunidades de clientes o alianzas.",
+          "El objetivo es práctico: menos ideas archivadas sin avanzar y más campañas que acercan a las personas correctas a convertirse en clientes, socios o conversaciones calificadas.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "¿Cómo se convierte una idea de marketing en una campaña?",
+        answer:
+          "Empieza definiendo audiencia, oferta, mensaje, evidencia, piezas necesarias y siguiente paso. Luego crea activos conectados como página de destino, artículo, contenido social y ruta de seguimiento para que la idea genere una oportunidad comercial real.",
+      },
+      {
+        question: "¿Qué hace que una campaña genere oportunidades de clientes?",
+        answer:
+          "Una campaña crea oportunidades cuando responde a una necesidad real del comprador, enlaza con una oferta relevante, ofrece un destino claro y cuenta con un siguiente paso de seguimiento como consulta, lista de prospectos, referencia o alianza.",
+      },
+      {
+        question: "¿Puede Markethink ayudar con prospectos y alianzas?",
+        answer:
+          "Sí. Markethink integra una vista inteligente de oportunidades donde el sistema investiga posibles clientes, socios de referencia y ángulos comerciales, y los organiza con contexto y próximos pasos sugeridos para revisión.",
+      },
     ],
   },
 ];
