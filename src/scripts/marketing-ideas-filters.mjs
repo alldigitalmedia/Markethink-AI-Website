@@ -22,6 +22,8 @@ export function initMarketingIdeaFilters(root) {
   const cards = [...root.querySelectorAll("[data-idea-card]")];
   if (!controls || !query || !tier || !category || !reset || !status || !empty) return;
 
+  const template = status.dataset.statusTemplate || "Showing {visible} of {total} ideas";
+
   const update = () => {
     let visible = 0;
     const filters = { query: query.value, tier: tier.value, category: category.value };
@@ -30,7 +32,9 @@ export function initMarketingIdeaFilters(root) {
       card.hidden = !show;
       if (show) visible += 1;
     });
-    status.textContent = `Showing ${visible} of ${cards.length} ideas`;
+    status.textContent = template
+      .replace("{visible}", String(visible))
+      .replace("{total}", String(cards.length));
     empty.hidden = visible !== 0;
   };
   query.addEventListener("input", update);
