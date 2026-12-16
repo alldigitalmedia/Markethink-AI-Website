@@ -28,9 +28,9 @@ const isAiSearchInteractiveGuide = post.sourceSlug === "how-to-show-up-in-ai-sea
 const isSeoContentFeedbackLoop = post.sourceSlug === "seo-content-feedback-loop";
 const isEditorialTeam = isAiMarketingPracticalGuide || isAiSearchInteractiveGuide || isSeoContentFeedbackLoop;
 const isOutsourcingBuyerGuide = post.sourceSlug === "outsourced-marketing-vs-in-house-small-business";
-const isConsistentMarketing = post.sourceSlug === "consistent-marketing-beats-chasing-ai-tools";
 const isCompanyAuthored = post.author.schemaType === "Organization";
 const usesTeamLedCta = isAiMarketingPracticalGuide || isAiSearchInteractiveGuide;
+const hasCustomIntroLinks = Boolean(post.seoHubLink || post.recommendedGuide);
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -99,7 +99,7 @@ const breadcrumbSchema = {
     { lang: "es", href: canonical },
     { lang: "x-default", href: englishCanonical },
   ]}
-  structuredData={[articleSchema, faqSchema, breadcrumbSchema]}
+  structuredData={post.faq.length > 0 ? [articleSchema, faqSchema, breadcrumbSchema] : [articleSchema, breadcrumbSchema]}
 >
   <Navbar lang="es" alternatePath={`/blog/${post.sourceSlug}/`} />
   <main class="article-page">
@@ -127,7 +127,9 @@ const breadcrumbSchema = {
           </div>
           <div class="article-hero-image animate-scale-in">
             <picture>
-              <source media="(max-width: 680px)" srcset={post.imageMobile} type="image/webp" width="960" height="720" />
+              {post.imageMobile.endsWith(".webp") && (
+                <source media="(max-width: 680px)" srcset={post.imageMobile} type="image/webp" width="960" height="720" />
+              )}
               <img src={post.image} alt={post.imageAlt} width="1440" height="810" fetchpriority="high" decoding="async" />
             </picture>
             <div class="hero-visual-rail" aria-label="El modelo operativo gestionado">
@@ -170,19 +172,18 @@ const breadcrumbSchema = {
                   {post.recommendedGuide?.copy} <a href={post.recommendedGuide?.href}>{post.recommendedGuide?.anchor}</a>.
                 </p>
               </>
-            ) : isConsistentMarketing ? (
+            ) : hasCustomIntroLinks ? (
               <>
-                <p class="article-hub-link">{post.seoHubLink?.copy} <a href={post.seoHubLink?.href}>{post.seoHubLink?.anchor}</a>.</p>
-                <p class="article-hub-link">{post.recommendedGuide?.copy} <a href={post.recommendedGuide?.href}>{post.recommendedGuide?.anchor}</a>.</p>
-              </>
-            ) : isAiMarketingPracticalGuide ? (
-              <>
-                <p class="article-hub-link">
-                  {post.seoHubLink?.copy} <a href={post.seoHubLink?.href}>{post.seoHubLink?.anchor}</a>.
-                </p>
-                <p class="article-hub-link">
-                  {post.recommendedGuide?.copy} <a href={post.recommendedGuide?.href}>{post.recommendedGuide?.anchor}</a>.
-                </p>
+                {post.seoHubLink && (
+                  <p class="article-hub-link">
+                    {post.seoHubLink.copy} <a href={post.seoHubLink.href}>{post.seoHubLink.anchor}</a>.
+                  </p>
+                )}
+                {post.recommendedGuide && (
+                  <p class="article-hub-link">
+                    {post.recommendedGuide.copy} <a href={post.recommendedGuide.href}>{post.recommendedGuide.anchor}</a>.
+                  </p>
+                )}
               </>
             ) : (
               <p class="article-hub-link">
@@ -244,7 +245,7 @@ const breadcrumbSchema = {
             <a href="/es/solicitar-demo/" class="button">Solicitar una demo</a>
           </section>}
 
-          <section class="article-faq">
+          {post.faq.length > 0 && <section class="article-faq">
             <p class="article-cta-label">Preguntas frecuentes</p>
             <h2>Preguntas comunes</h2>
             {post.faq.map((item) => (
@@ -253,7 +254,7 @@ const breadcrumbSchema = {
                 <p>{item.answer}</p>
               </details>
             ))}
-          </section>
+          </section>}
 
           {!isEditorialTeam && !isCompanyAuthored && <BlogAuthor author={santiagoSosaAuthorEs} lang="es" theme="dark" />}
         </div>
