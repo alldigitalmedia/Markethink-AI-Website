@@ -19,9 +19,36 @@ const featureVisuals: Record<string, { image: string; alt: string; label: string
   coordinate: { image: 'expert-team-photo.webp', alt: 'Equipo de marketing colaborando con materiales de campaña en un estudio creativo', label: 'PERSONAS, CONTEXTO Y CONTINUIDAD', title: 'El gran trabajo se hace en equipo.' },
   learn: { image: 'campaign-review-photo.webp', alt: 'Estratega revisando propuestas de sitios web, pruebas de campañas sociales y fotografías del negocio en la pared de un estudio', label: 'CADA RONDA APROVECHA LA ANTERIOR', title: 'Conserva el conocimiento. Afina el siguiente resumen de campaña.' },
 };
+const structuredData = [
+  {
+    '@type': 'WebPage',
+    '@id': 'https://markethink.ai/es/funciones/#webpage',
+    url: 'https://markethink.ai/es/funciones/',
+    name: 'Funciones de marketing digital con IA y gestión experta | Markethink',
+    description: 'Conecta sitio web, SEO, contenido, campañas, publicidad, prospectos, CRM y seguimiento en una operación de marketing digital con IA dirigida por expertos.',
+    inLanguage: 'es',
+    dateModified: '2026-12-16',
+    publisher: { '@id': 'https://markethink.ai/#organization' },
+  },
+  {
+    '@type': 'Service',
+    '@id': 'https://markethink.ai/es/funciones/#service',
+    name: 'Plataforma y equipo gestionado de marketing con IA de Markethink',
+    serviceType: 'Operación gestionada de marketing con IA',
+    provider: { '@id': 'https://markethink.ai/#organization' },
+    url: 'https://markethink.ai/es/funciones/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://markethink.ai/es/' },
+      { '@type': 'ListItem', position: 2, name: 'Funciones', item: 'https://markethink.ai/es/funciones/' },
+    ],
+  },
+];
 ---
 
-<Layout title="Funciones de marketing digital con IA y gestión experta | Markethink" description="Conecta sitio web, SEO, contenido, campañas, publicidad, prospectos, CRM y seguimiento en una operación de marketing digital con IA dirigida por expertos." canonical="https://markethink.ai/es/funciones/" lang="es" alternates={[{ lang: 'en', href: 'https://markethink.ai/features/' }, { lang: 'es', href: 'https://markethink.ai/es/funciones/' }, { lang: 'x-default', href: 'https://markethink.ai/features/' }] }>
+<Layout title="Funciones de marketing digital con IA y gestión experta | Markethink" description="Conecta sitio web, SEO, contenido, campañas, publicidad, prospectos, CRM y seguimiento en una operación de marketing digital con IA dirigida por expertos." canonical="https://markethink.ai/es/funciones/" lang="es" structuredData={structuredData} alternates={[{ lang: 'en', href: 'https://markethink.ai/features/' }, { lang: 'es', href: 'https://markethink.ai/es/funciones/' }, { lang: 'x-default', href: 'https://markethink.ai/features/' }] }>
   <div class="features-page">
     <a class="features-skip" href="#features-main">Saltar al contenido</a>
     <Navbar lang="es" alternatePath="/features/" />
@@ -66,7 +93,8 @@ const featureVisuals: Record<string, { image: string; alt: string; label: string
               <div class="capability-grid">{group.features.map((feature, index) => <article class="capability-card">
                 <FeatureDeliverable group={group.id} index={index} />
                 <div class="capability-copy"><h4>{featureTools[feature.title] && <ToolLogo id={featureTools[feature.title]} />}<span class="capability-link-label">{feature.title}</span></h4>
-                <p>{feature.description}</p><span class="capability-detail">{feature.detail}</span></div>
+                <p>{feature.description}</p><span class="capability-detail">{feature.detail}</span>
+                {feature.title === 'Visibilidad en búsquedas con IA' && <a class="aio-service" href="/es/optimizacion-busqueda-con-ia/">Explorar servicios de búsqueda con IA ↗</a>}</div>
               </article>)}</div>
             </div>
           </section>)}</div>

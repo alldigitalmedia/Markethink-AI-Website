@@ -3,13 +3,35 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 
-const lastUpdated = "December 10, 2026";
+const lastUpdated = "December 16, 2026";
+const canonical = "https://markethink.ai/docs/";
+const alternates = [
+  { lang: "en", href: canonical },
+  { lang: "es", href: "https://markethink.ai/es/docs/" },
+  { lang: "x-default", href: canonical },
+];
 const structuredData = [
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: "Markethink Docs | How Working With Markethink Works",
+    description: "Explore the Markethink Client Handbook: how onboarding, Brand Brain, review cards, weekly approvals, and account ownership work from day one.",
+    inLanguage: "en",
+    dateModified: "2026-12-16",
+    reviewedBy: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      url: "https://markethink.ai/authors/santiago-sosa/",
+    },
+    publisher: { "@id": "https://markethink.ai/#organization" },
+  },
   {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" },
-      { "@type": "ListItem", position: 2, name: "Docs", item: "https://markethink.ai/docs/" },
+      { "@type": "ListItem", position: 2, name: "Docs", item: canonical },
     ],
   },
 ];
@@ -18,10 +40,11 @@ const structuredData = [
 <Layout
   title="Markethink Docs | How Working With Markethink Works"
   description="Explore the Markethink Client Handbook: how onboarding, Brand Brain, review cards, weekly approvals, and account ownership work from day one."
-  canonical="https://markethink.ai/docs/"
+  canonical={canonical}
+  alternates={alternates}
   structuredData={structuredData}
 >
-  <Navbar />
+  <Navbar alternatePath="/es/docs/" />
   <main class="docs-page">
     <section class="docs-hero">
       <div class="container docs-hero-inner animate-fade-up">
@@ -47,8 +70,9 @@ const structuredData = [
           <a href="/docs/ownership-and-privacy/">Account Ownership &amp; Privacy</a>
           <p class="sidebar-label secondary">Explore Markethink</p>
           <a href="/features/">Features</a>
+          <a href="/ai-search-optimization/">AI Search Optimization</a>
           <a href="/who-we-help/">Who We Help</a>
-          <a href="/blog/marketing-agency-alternatives/">Agency Alternatives</a>
+          <a href="/compare/alternatives-to-a-marketing-agency/">Agency Alternatives</a>
         </aside>
 
         <article class="docs-card animate-fade-up">
@@ -108,7 +132,7 @@ const structuredData = [
           <section id="next-steps" class="docs-section">
             <h2>Where to go next</h2>
             <p>
-              Continue to <a href="/docs/review-cards-and-approvals/">Review Cards, Edits, and Publishing Approvals</a>, inspect <a href="/docs/ownership-and-privacy/">Account Ownership and Data Privacy</a>, or read <a href="/blog/marketing-agency-alternatives/">Marketing Agency Alternatives</a> on our Insights blog to compare operating models.
+              Continue to <a href="/docs/review-cards-and-approvals/">Review Cards, Edits, and Publishing Approvals</a>, inspect <a href="/docs/ownership-and-privacy/">Account Ownership and Data Privacy</a>, explore our <a href="/ai-search-optimization/">AI search optimization services</a>, or read <a href="/compare/alternatives-to-a-marketing-agency/">Affordable Marketing Agency Alternatives</a> to compare operating models.
             </p>
           </section>
         </article>

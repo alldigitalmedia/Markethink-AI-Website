@@ -3,14 +3,30 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 
-const lastUpdated = "December 10, 2026";
+const lastUpdated = "December 16, 2026";
+const canonical = "https://markethink.ai/docs/ownership-and-privacy/";
+const alternates = [
+  { lang: "en", href: canonical },
+  { lang: "es", href: "https://markethink.ai/es/docs/propiedad-y-privacidad/" },
+  { lang: "x-default", href: canonical },
+];
 const structuredData = [
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: "Account Ownership and Data Privacy | Markethink Docs",
+    description: "How Markethink protects your brand: full client ownership of domains, websites, ad accounts, and CRM data, strict workspace isolation, and approval-gated publishing.",
+    inLanguage: "en",
+    dateModified: "2026-12-16",
+    publisher: { "@id": "https://markethink.ai/#organization" },
+  },
   {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" },
       { "@type": "ListItem", position: 2, name: "Docs", item: "https://markethink.ai/docs/" },
-      { "@type": "ListItem", position: 3, name: "Account Ownership & Privacy", item: "https://markethink.ai/docs/ownership-and-privacy/" },
+      { "@type": "ListItem", position: 3, name: "Account Ownership & Privacy", item: canonical },
     ],
   },
   {
@@ -48,10 +64,11 @@ const structuredData = [
 <Layout
   title="Account Ownership and Data Privacy | Markethink Docs"
   description="How Markethink protects your brand: full client ownership of domains, websites, ad accounts, and CRM data, strict workspace isolation, and approval-gated publishing."
-  canonical="https://markethink.ai/docs/ownership-and-privacy/"
+  canonical={canonical}
+  alternates={alternates}
   structuredData={structuredData}
 >
-  <Navbar />
+  <Navbar alternatePath="/es/docs/propiedad-y-privacidad/" />
   <main class="docs-page">
     <section class="docs-hero">
       <div class="container docs-hero-inner animate-fade-up">
@@ -74,6 +91,7 @@ const structuredData = [
           <p class="sidebar-label secondary">Explore Markethink</p>
           <a href="/privacy/">Privacy Policy</a>
           <a href="/features/">Features</a>
+          <a href="/ai-search-optimization/">AI Search Optimization</a>
           <a href="/schedule-a-walkthrough/">Schedule a Walkthrough</a>
         </aside>
 

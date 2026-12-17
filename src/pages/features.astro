@@ -19,12 +19,39 @@ const featureVisuals: Record<string, { image: string; alt: string; label: string
   coordinate: { image: 'expert-team-photo.webp', alt: 'Illustrative marketing team collaborating around campaign materials in a creative studio', label: 'PEOPLE, CONTEXT & MOMENTUM', title: 'Great work is a team effort.' },
   learn: { image: 'campaign-review-photo.webp', alt: 'Illustrative strategist reviewing website layouts, social campaign proofs, and business photography on a studio wall', label: 'EVERY ROUND BUILDS ON THE LAST', title: 'Keep the knowledge. Sharpen the next brief.' },
 };
+const structuredData = [
+  {
+    '@type': 'WebPage',
+    '@id': 'https://markethink.ai/features/#webpage',
+    url: 'https://markethink.ai/features/',
+    name: 'Features - Your marketing, connected and managed | Markethink',
+    description: 'Your dedicated AI marketing agent, managed by expert marketers. Explore web, design, social publishing, meeting recording, lead research, CRM, SEO, advertising, and connected workflows.',
+    inLanguage: 'en',
+    dateModified: '2026-12-16',
+    publisher: { '@id': 'https://markethink.ai/#organization' },
+  },
+  {
+    '@type': 'Service',
+    '@id': 'https://markethink.ai/features/#service',
+    name: 'Markethink Managed AI Marketing Platform & Team',
+    serviceType: 'Managed AI marketing operations',
+    provider: { '@id': 'https://markethink.ai/#organization' },
+    url: 'https://markethink.ai/features/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://markethink.ai/' },
+      { '@type': 'ListItem', position: 2, name: 'Features', item: 'https://markethink.ai/features/' },
+    ],
+  },
+];
 ---
 
-<Layout title="Features - Your marketing, connected and managed | Markethink" description="Your dedicated AI marketing agent, managed by expert marketers. Explore web, design, social publishing, meeting recording, lead research, CRM, SEO, advertising, and connected workflows." canonical="https://markethink.ai/features/" alternates={[{ lang: 'en', href: 'https://markethink.ai/features/' }, { lang: 'es', href: 'https://markethink.ai/es/funciones/' }, { lang: 'x-default', href: 'https://markethink.ai/features/' }] }>
+<Layout title="Features - Your marketing, connected and managed | Markethink" description="Your dedicated AI marketing agent, managed by expert marketers. Explore web, design, social publishing, meeting recording, lead research, CRM, SEO, advertising, and connected workflows." canonical="https://markethink.ai/features/" structuredData={structuredData} alternates={[{ lang: 'en', href: 'https://markethink.ai/features/' }, { lang: 'es', href: 'https://markethink.ai/es/funciones/' }, { lang: 'x-default', href: 'https://markethink.ai/features/' }] }>
   <div class="features-page">
     <a class="features-skip" href="#features-main">Skip to content</a>
-    <Navbar />
+    <Navbar alternatePath="/es/funciones/" />
     <main id="features-main">
       <section class="features-hero" aria-labelledby="features-title">
         <div class="hero-cinematic" aria-hidden="true"><img src="/images/features/marketing-studio-photo.webp" width="1536" height="1024" alt="" fetchpriority="high" /></div>
@@ -67,7 +94,7 @@ const featureVisuals: Record<string, { image: string; alt: string; label: string
                 <FeatureDeliverable group={group.id} index={index} />
                 <div class="capability-copy"><h4>{featureTools[feature.title] && <ToolLogo id={featureTools[feature.title]} />}<span class="capability-link-label">{feature.title}</span></h4>
                 <p>{feature.description}</p><span class="capability-detail">{feature.detail}</span>
-                {feature.title === 'AI-search visibility' && <a class="aio-service" href="/ai-search-optimization/">Explore AI Search Optimization ↗</a>}</div>
+                {feature.title === 'AI-search visibility' && <a class="aio-service" href="/ai-search-optimization/">Explore AI search optimization services ↗</a>}</div>
               </article>)}</div>
             </div>
           </section>)}</div>
