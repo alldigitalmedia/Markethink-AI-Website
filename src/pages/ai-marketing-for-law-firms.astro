@@ -5,17 +5,13 @@ import Footer from "../components/Footer.astro";
 
 const pageTitle = "Law Firm Marketing, Powered by AI and Managed by Experts | Markethink";
 const pageDescription = "Law firm marketing for SEO, practice-area pages, Google Ads, local visibility, content, and intake follow-up, directed by expert marketers and approved by your firm.";
-const lastUpdated = "September 2026";
+const lastUpdated = "December 2026";
 const canonicalUrl = "https://markethink.ai/ai-marketing-for-law-firms/";
 const walkthroughHref = "/schedule-a-walkthrough/?source=ai-marketing-for-law-firms";
-
-const keywords = [
-  "law firm marketing",
-  "legal marketing",
-  "law firm SEO",
-  "attorney marketing",
-  "AI marketing for law firms",
-  "legal intake",
+const alternates = [
+  { lang: "en", href: canonicalUrl },
+  { lang: "es", href: "https://markethink.ai/es/marketing-con-ia-para-bufetes/" },
+  { lang: "x-default", href: canonicalUrl },
 ];
 
 const painPoints = [
@@ -84,19 +80,30 @@ const faqs = [
   { question: "How does expert review work?", answer: "AI can support research, outlines, drafting, and continuity across the work. Expert marketers set the priority, shape the message, review quality, and prepare the material for firm approval. The firm retains control over sensitive public language before it is published." },
   { question: "How does content stay in the firm's voice?", answer: "Work begins with the firm's existing pages, attorney input, approved language, audience, and prior edits. Those decisions guide future drafts so articles, practice-area pages, email, and social content sound consistent without forcing every piece through the same generic template." },
   { question: "What should happen after a prospective client submits an inquiry?", answer: "A practical intake workflow should preserve the inquiry source and service context, assign a response owner, and make the next step clear. Response drafts should acknowledge the inquiry and explain what happens next rather than offer legal advice. The firm's intake team decides how to respond and when an attorney should become involved." },
-  { question: "How does a law firm get started with Markethink?", answer: "Request available walkthrough times. We will discuss the firm's current website, search visibility, content, paid campaigns, intake, and follow-up, then identify the clearest area where an expert-managed marketing workflow could help." },
+  { question: "How does a law firm get started with Markethink?", answer: "Request available walkthrough times. We will discuss the firm's current website, search visibility, content, paid campaigns, intake, and follow-up, then identify the clearest area where an expert-managed marketing workflow could help. Managed plans start from $1,000/month, with final scope confirmed in writing." },
 ];
 
+const founderReviewer = {
+  "@type": "Person",
+  "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+  name: "Santiago Sosa",
+  jobTitle: "Founder",
+  url: "https://markethink.ai/authors/santiago-sosa/",
+  description: "Founder of Markethink. Running digital marketing operations since 2004, including Marketing Director at a law office from 2010 to 2017.",
+  knowsAbout: ["Law firm marketing", "Digital marketing operations"],
+  worksFor: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" },
+};
+
 const structuredData = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: "AI Marketing for Law Firms", description: pageDescription, url: canonicalUrl, inLanguage: "en", dateModified: "2026-09-20", reviewedBy: { "@type": "Organization", name: "Markethink marketing team" }, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "WebPage", name: "AI Marketing for Law Firms", description: pageDescription, url: canonicalUrl, inLanguage: "en", dateModified: "2026-12-16", lastReviewed: "2026-12-16", reviewedBy: founderReviewer, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
   { "@context": "https://schema.org", "@type": "Service", name: "AI Marketing for Law Firms", serviceType: "Expert-managed law firm marketing for SEO, content, paid search, local visibility, intake, and follow-up", areaServed: "United States", provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, audience: { "@type": "Audience", audienceType: "Law firms, attorneys, and legal service practices" }, description: "Markethink supports law firm marketing across practice-area pages, SEO, Google Ads, local visibility, content, and intake follow-up, with AI-assisted production directed by expert marketers and approved by the firm." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" }, { "@type": "ListItem", position: 2, name: "AI Marketing for Law Firms", item: canonicalUrl }] },
 ];
 ---
 
-<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-law-firms-hero-v3.svg" canonical={canonicalUrl} structuredData={structuredData}>
-  <Navbar ctaLabel="Request available times" ctaHref={walkthroughHref} />
+<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-law-firms-hero-v3.svg" canonical={canonicalUrl} alternates={alternates} structuredData={structuredData}>
+  <Navbar ctaLabel="Request available times" ctaHref={walkthroughHref} alternatePath="/es/marketing-con-ia-para-bufetes/" />
   <main class="law-page">
     <section class="law-hero">
       <div class="container hero-grid">
@@ -246,14 +253,114 @@ const structuredData = [
         <div class="section-header">
           <p class="subtitle">DELIVERABLES AND REVIEW</p>
           <h2>What does a law firm receive from Markethink?</h2>
-          <p class="section-description dark-copy">The exact mix depends on the firm's priorities. These are the work categories Markethink can prepare and the decisions that remain with the firm.</p>
+          <p class="section-description dark-copy">The exact mix depends on the firm's priorities. These are the work categories Markethink can prepare and how the managed model compares on monthly cost and control.</p>
         </div>
-        <div class="comparison-table">
-          <div class="table-head"><span>Work area</span><span>What is prepared</span><span>How your firm is involved</span></div>
-          {comparisonRows.map(([category, prepared, involvement]) => (
-            <div class="table-row"><span>{category}</span><span>{prepared}</span><span>{involvement}</span></div>
-          ))}
+
+        <div class="comparison-table-scroll" role="region" aria-labelledby="comparison-table-caption" tabindex="0">
+          <table class="comparison-table">
+            <caption id="comparison-table-caption">What Markethink prepares and where your firm stays involved</caption>
+            <thead>
+              <tr>
+                <th scope="col">Work area</th>
+                <th scope="col">What is prepared</th>
+                <th scope="col">How your firm is involved</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisonRows.map(([category, prepared, involvement]) => (
+                <tr>
+                  <th scope="row">{category}</th>
+                  <td>{prepared}</td>
+                  <td>{involvement}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+
+        <div class="comparison-table-scroll" role="region" aria-labelledby="legal-models-caption" tabindex="0">
+          <table class="comparison-table model-table">
+            <caption id="legal-models-caption">Legal marketing models compared: monthly cost and trade-offs</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Typical monthly cost</th>
+                <th scope="col">What you get</th>
+                <th scope="col">What to weigh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-markethink">
+                <th scope="row">Markethink AI + Expert Legal Marketing</th>
+                <td>
+                  <span class="cost">From $1,000/month</span>
+                  <span class="cost-note">Ad spend is billed directly in your own accounts, with no agency markup.</span>
+                </td>
+                <td>
+                  Marketing work prepared for your firm by AI with expert oversight. You approve it through
+                  <a href="/docs/review-cards-and-approvals/">review cards before anything is sent or published</a>.
+                </td>
+                <td>
+                  Works best when someone at the firm can approve work on a regular rhythm. See
+                  <a href="/docs/ownership-and-privacy/">how ownership and privacy work</a>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Traditional Legal Marketing Agency</th>
+                <td>
+                  <span class="cost">$5,000 to $50,000/month</span>
+                  <span class="cost-note">Retainer range per Clutch. Ad spend is separate.</span>
+                </td>
+                <td>An account team, a set scope of services and periodic reporting.</td>
+                <td>Scope, contract length, reporting detail and account ownership vary by agency, so confirm each in writing.</td>
+              </tr>
+              <tr>
+                <th scope="row">In-House Marketing Specialist</th>
+                <td>
+                  <span class="cost">About $9,376/month</span>
+                  <span class="cost-note">Directional BLS estimate for one hire: median wage plus benefits.</span>
+                </td>
+                <td>One dedicated person inside the firm who learns your practice areas and your voice.</td>
+                <td>One person rarely covers strategy, writing, design, ads and analytics. Software, ad spend, recruiting and management time are extra.</td>
+              </tr>
+              <tr>
+                <th scope="row">Freelance / DIY</th>
+                <td>
+                  <span class="cost">Varies by scope</span>
+                  <span class="cost-note">No single public benchmark is used here.</span>
+                </td>
+                <td>Individual tasks done by a freelancer, or by an attorney or staff member in spare hours.</td>
+                <td>The firm coordinates strategy, quality and follow-through, and attorney time spent on marketing is time away from client work.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="table-sources">
+          <strong>Sources and limits.</strong>
+          The agency range comes from the
+          <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">Clutch Digital Marketing Agency Pricing Guide 2026</a>
+          (updated September 21, 2026) and covers digital marketing agencies in general, not legal specialists only.
+          The in-house figure is directional: the U.S. BLS median wage for
+          <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">market research analysts and marketing specialists</a>
+          is $78,760 per year ($6,563 per month, May 2025), divided by 0.70 to reflect the 30.0% benefits share of total compensation for private industry workers in the
+          <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">BLS Employer Costs for Employee Compensation</a>
+          release (June 2026). For reference, the BLS median wage for
+          <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm" target="_blank" rel="noopener">marketing managers</a>
+          is $166,790 per year ($13,899 per month) before benefits.
+          These are national medians, not quotes for your market, and they exclude ad spend, software and recruiting.
+          For the full comparison, see
+          <a href="/compare/alternatives-to-a-marketing-agency/">alternatives to a marketing agency</a>.
+        </p>
+
+        <aside class="founder-review" aria-labelledby="founder-review-title">
+          <p class="founder-review-label" id="founder-review-title">Reviewed by the founder</p>
+          <p class="founder-review-body">
+            <a href="/authors/santiago-sosa/">Santiago Sosa, Founder</a> of Markethink, has run digital
+            marketing operations since 2004 and was Marketing Director at a law office from 2010 to 2017.
+            This page was reviewed against that hands-on experience of marketing a legal practice from the inside.
+          </p>
+        </aside>
       </div>
     </section>
 
@@ -270,8 +377,9 @@ const structuredData = [
           <div class="supporting-link">
             <p>Related guidance:</p>
             <ul>
+              <li><a href="/ai-search-optimization/">AI search optimization and visibility audits</a></li>
               <li><a href="/blog/how-to-show-up-in-ai-search/">How to show up in AI search</a></li>
-              <li><a href="/blog/brand-memory-feedback-approved-campaigns/">How brand memory turns feedback into faster approved campaigns</a></li>
+              <li><a href="/docs/review-cards-and-approvals/">How review cards and firm approvals work before publishing</a></li>
             </ul>
           </div>
         </div>
@@ -446,12 +554,24 @@ const structuredData = [
   .pipeline-steps span { padding: .65rem .85rem; border: 1px solid rgba(245,245,241,.2); border-radius: 999px; background: rgba(7,14,23,.52); font-size: .76rem; letter-spacing: .04em; }
 
   .comparison-section .section-header { max-width: 900px; }
-  .comparison-table { border: 1px solid rgba(255,255,255,.12); border-radius: 1.5rem; overflow: hidden; background: rgba(255,255,255,.035); }
-  .table-head, .table-row { display: grid; grid-template-columns: .9fr 1.1fr 1.4fr; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .table-head { color: #69d254; font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; }
-  .table-row:last-child { border-bottom: 0; }
-  .table-row span:first-child { font-weight: 700; color: #f5f5f1; }
-  .table-row span { color: rgba(255,255,255,.68); line-height: 1.6; }
+  .comparison-section .comparison-table-scroll { margin-top: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.025); }
+  .comparison-section .comparison-table-scroll:focus-visible { outline: 2px solid #69d254; outline-offset: 3px; }
+  .comparison-section .comparison-table { display: table; width: 100%; min-width: 680px; margin: 0; border: 0; border-radius: 0; border-collapse: collapse; text-align: left; font-size: .96rem; line-height: 1.55; color: rgba(255,255,255,.82); }
+  .comparison-section .comparison-table caption { caption-side: top; padding: 18px 20px; text-align: left; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .comparison-section .comparison-table th, .comparison-section .comparison-table td { padding: 16px 20px; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .comparison-section .comparison-table thead th { font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #69d254; background: rgba(255,255,255,.04); }
+  .comparison-section .comparison-table tbody th { width: 24%; font-weight: 600; color: #fff; }
+  .comparison-section .comparison-table tbody tr:last-child th, .comparison-section .comparison-table tbody tr:last-child td { border-bottom: 0; }
+  .comparison-section .comparison-table .is-markethink th, .comparison-section .comparison-table .is-markethink td { background: rgba(105,210,84,.08); }
+  .comparison-section .comparison-table .is-markethink th { box-shadow: inset 3px 0 0 #69d254; }
+  .comparison-section .comparison-table .cost { display: block; font-weight: 600; color: #fff; white-space: nowrap; }
+  .comparison-section .comparison-table .cost-note { display: block; margin-top: 4px; font-size: .86rem; color: rgba(255,255,255,.66); }
+  .comparison-section .comparison-table a, .comparison-section .table-sources a, .comparison-section .founder-review a { color: #69d254; text-decoration: underline; text-underline-offset: 2px; }
+  .comparison-section .table-sources { margin-top: 16px; font-size: .86rem; line-height: 1.6; color: rgba(255,255,255,.66); }
+  .comparison-section .table-sources strong { color: #fff; }
+  .comparison-section .founder-review { margin-top: 28px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.12); border-left: 3px solid #69d254; border-radius: 12px; background: rgba(255,255,255,.03); }
+  .comparison-section .founder-review-label { margin: 0 0 6px; font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #69d254; }
+  .comparison-section .founder-review-body { margin: 0; line-height: 1.6; color: rgba(255,255,255,.82); }
 
   .seo-section, .fit-section { background: #edf4ea; }
   .supporting-link { margin-top: 1.2rem; border: 1px solid rgba(15,18,19,.1); border-radius: 1.2rem; background: #f5f5f1; padding: 1.1rem; }
@@ -496,10 +616,12 @@ const structuredData = [
     .law-hero { min-height: 900px; }
     .hero-copy { max-width: 78vw; }
     .law-hero::after { background: linear-gradient(90deg, rgba(5,10,14,.98) 0%, rgba(5,10,14,.82) 55%, rgba(5,10,14,.24) 100%), linear-gradient(0deg, rgba(5,10,14,.65), transparent 45%); }
-    .table-head { display: none; }
-    .table-row { grid-template-columns: 1fr; }
-    .table-row span:first-child { color: #69d254; }
     .pipeline-copy { margin-left: 0; max-width: 68vw; }
+  }
+  @media (max-width: 720px) {
+    .comparison-section .comparison-table { min-width: 600px; font-size: .92rem; }
+    .comparison-section .comparison-table caption, .comparison-section .comparison-table th, .comparison-section .comparison-table td { padding: 12px 14px; }
+    .comparison-section .founder-review { padding: 16px; }
   }
   @media (max-width: 640px) {
     .law-page .section { padding: 5.25rem 0; }

@@ -80,11 +80,21 @@ const faqs = [
   { question: "¿Cómo funciona la revisión experta?", answer: "La IA apoya investigación, esquemas, borradores y continuidad. Expertos en marketing definen la prioridad, pulen el mensaje y revisan calidad antes de enviar el material a aprobación de la firma." },
   { question: "¿Cómo se mantiene el contenido en la voz del bufete?", answer: "Partimos de las páginas existentes, el criterio de los abogados, el lenguaje aprobado y las ediciones previas. Esas decisiones guían los borradores futuros para sonar coherentes sin caer en plantillas genéricas." },
   { question: "¿Qué debe pasar después de que un posible cliente envía una consulta?", answer: "Un flujo práctico conserva el origen y el asunto consultado, asigna responsable y deja claro el siguiente paso. Los borradores acusan recibo y explican cómo continuar sin dar asesoría legal; el equipo del bufete decide la respuesta." },
-  { question: "¿Cómo empieza un bufete con Markethink?", answer: "Solicita horarios disponibles para una demo. Conversaremos sobre el sitio web, búsqueda, contenido, campañas pagadas, consultas y seguimiento para identificar el primer frente de mayor impacto." },
+  { question: "¿Cómo empieza un bufete con Markethink?", answer: "Solicita horarios disponibles para una demo. Conversaremos sobre el sitio web, búsqueda, contenido, campañas pagadas, consultas y seguimiento para identificar el primer frente de mayor impacto. Los planes gestionados comienzan desde $1,000 USD/mes, con alcance confirmado por escrito." },
 ];
 
+const reviewedByPerson = {
+  "@type": "Person",
+  "@id": "https://markethink.ai/es/autores/santiago-sosa/#person",
+  name: "Santiago Sosa",
+  jobTitle: "Fundador",
+  url: "https://markethink.ai/es/autores/santiago-sosa/",
+  description: "Fundador de Markethink y ex Director de Marketing en un bufete de abogados de 2010 a 2017.",
+  worksFor: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" },
+};
+
 const structuredData = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para bufetes de abogados", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified: "2026-12-14", reviewedBy: { "@type": "Organization", name: "Equipo de marketing de Markethink" }, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para bufetes de abogados", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified: "2026-12-16", lastReviewed: "2026-12-16", reviewedBy: reviewedByPerson, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
   { "@context": "https://schema.org", "@type": "Service", name: "Marketing con IA para bufetes de abogados", serviceType: "Marketing para bufetes gestionado por expertos en SEO, contenido, búsqueda pagada, visibilidad local y seguimiento de consultas", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, audience: { "@type": "Audience", audienceType: "Bufetes de abogados y firmas legales" }, description: "Markethink apoya el marketing de bufetes en páginas de áreas de práctica, SEO, Google Ads, visibilidad local, contenido y seguimiento de consultas, dirigido por expertos y aprobado por la firma." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" }, { "@type": "ListItem", position: 2, name: "Marketing con IA para bufetes", item: canonicalUrl }] },
@@ -241,14 +251,104 @@ const structuredData = [
         <div class="section-header">
           <p class="subtitle">ENTREGABLES Y REVISIÓN</p>
           <h2>¿Qué recibe un bufete de Markethink?</h2>
-          <p class="section-description dark-copy">La combinación exacta depende de las prioridades de la firma. Estas son las áreas de trabajo que Markethink prepara y las decisiones que siempre conserva el bufete.</p>
+          <p class="section-description dark-copy">La combinación exacta depende de las prioridades de la firma. Estas son las áreas de trabajo que Markethink prepara y cómo se compara el modelo gestionado en costo mensual y control.</p>
         </div>
-        <div class="comparison-table">
-          <div class="table-head"><span>Área de trabajo</span><span>Qué se prepara</span><span>Cómo participa tu bufete</span></div>
-          {comparisonRows.map(([category, prepared, involvement]) => (
-            <div class="table-row"><span>{category}</span><span>{prepared}</span><span>{involvement}</span></div>
-          ))}
+
+        <div class="table-scroll" role="region" aria-label="División de trabajo entre Markethink y el bufete" tabindex="0">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Área de trabajo</th>
+                <th scope="col">Qué se prepara</th>
+                <th scope="col">Cómo participa tu bufete</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisonRows.map(([category, prepared, involvement]) => (
+                <tr>
+                  <th scope="row">{category}</th>
+                  <td>{prepared}</td>
+                  <td>{involvement}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+
+        <div class="legal-models-block">
+          <div class="legal-models-header">
+            <h3>Cómo se compara Markethink frente a otras opciones de marketing legal</h3>
+            <p>
+              Referencia de costos mensuales en USD y control operativo para bufetes que evalúan externalizar o contratar internamente. Consulta el desglose completo en <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">alternativas a una agencia de marketing</a>.
+            </p>
+          </div>
+
+          <div class="table-scroll" role="region" aria-label="Comparativa de modelos y costos de marketing para bufetes" tabindex="0">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Costo mensual de referencia</th>
+                  <th scope="col">Revisión y control del socio</th>
+                  <th scope="col">Propiedad y continuidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-highlight">
+                  <th scope="row">Markethink (sistema gestionado)</th>
+                  <td>
+                    <strong class="price-main">Desde $1,000 USD/mes</strong>
+                    <span class="price-note">Inversión publicitaria facturada directo en las cuentas del bufete.</span>
+                  </td>
+                  <td>
+                    Cada artículo, anuncio y publicación pasa por <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">tarjetas de revisión y aprobaciones</a> antes de salir al aire.
+                  </td>
+                  <td>
+                    <a href="/es/docs/propiedad-y-privacidad/">Propiedad total</a> de cuentas publicitarias, sitio y datos del despacho, con ejecución semanal continua.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Agencia legal tradicional</th>
+                  <td>
+                    <strong class="price-main">$5,000 a $50,000 USD/mes</strong>
+                    <span class="price-note">Pauta aparte. Referencia de la <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">guía de precios 2026 de Clutch</a> (actualizada el 21 de septiembre de 2026).</span>
+                  </td>
+                  <td>Ciclos largos de borradores por correo y reuniones periódicas de cuenta.</td>
+                  <td>Alcance, permanencia y propiedad de cuentas varían según contrato; conviene confirmarlos por escrito.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Especialista interno</th>
+                  <td>
+                    <strong class="price-main">~$9,376 USD/mes (direccional)</strong>
+                    <span class="price-note">Salario mediano de $78,760 USD/año ($6,563/mes) según <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">U.S. BLS OOH (mayo 2025)</a>, más 30.0% de prestaciones privadas según <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">U.S. BLS ECEC (junio 2026)</a>.</span>
+                  </td>
+                  <td>Supervisión cercana en el despacho, pero requiere tiempo constante de los socios para priorizar y revisar.</td>
+                  <td>Propiedad total de activos, aunque una sola persona rara vez cubre SEO, pauta, contenido, diseño y analítica a la vez.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Freelancer / por cuenta propia</th>
+                  <td>
+                    <strong class="price-main">Tarifa variable por proyecto u hora</strong>
+                    <span class="price-note">Más el tiempo no facturable del socio para coordinar y dar seguimiento.</span>
+                  </td>
+                  <td>Control directo sobre cada pieza, asumiendo la carga operativa diaria.</td>
+                  <td>Ejecución intermitente que suele pausarse en semanas con alta carga de casos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-sources">
+            Fuentes públicas: <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">Clutch Digital Marketing Agency Pricing Guide 2026</a> (actualizada el 21 de septiembre de 2026); <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">U.S. BLS Occupational Outlook Handbook</a> (mayo 2025); <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">U.S. BLS ECEC</a> (junio 2026). El costo direccional de ~$9,376 USD/mes refleja $6,563 USD/mes divididos entre 0.70 cuando las prestaciones equivalen al 30.0% de la compensación total. Ver <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">comparativa completa</a>.
+          </p>
+        </div>
+
+        <aside class="founder-review-callout" aria-label="Revisión editorial y experiencia en marketing legal">
+          <p class="founder-review-byline"><a href="/es/autores/santiago-sosa/">Revisado por Santiago Sosa, Fundador</a></p>
+          <p class="founder-review-copy">
+            Santiago Sosa fue Director de Marketing en un bufete de abogados de 2010 a 2017 antes de fundar Markethink. Esa experiencia directa con socios, recepción de consultas y lenguaje legal guía nuestro flujo de <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">aprobación previa</a> y <a href="/es/docs/propiedad-y-privacidad/">propiedad directa de cuentas</a>.
+          </p>
+        </aside>
       </div>
     </section>
 
@@ -265,6 +365,7 @@ const structuredData = [
           <div class="supporting-link">
             <p>Guías relacionadas:</p>
             <ul>
+              <li><a href="/es/optimizacion-busqueda-con-ia/">Optimización para búsquedas con IA y auditorías de visibilidad</a></li>
               <li><a href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">Cómo lograr que tu negocio aparezca en búsquedas con IA</a></li>
               <li><a href="/es/marketing-con-ia-para-pequenas-empresas/">Marketing con IA para pequeñas empresas</a></li>
             </ul>
@@ -434,12 +535,25 @@ const structuredData = [
   .pipeline-steps { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
   .pipeline-steps span { padding: .65rem .85rem; border: 1px solid rgba(245,245,241,.2); border-radius: 999px; background: rgba(7,14,23,.52); font-size: .76rem; letter-spacing: .04em; }
   .comparison-section .section-header { max-width: 900px; }
-  .comparison-table { border: 1px solid rgba(255,255,255,.12); border-radius: 1.5rem; overflow: hidden; background: rgba(255,255,255,.035); }
-  .table-head, .table-row { display: grid; grid-template-columns: .9fr 1.1fr 1.4fr; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .table-head { color: #69d254; font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; }
-  .table-row:last-child { border-bottom: 0; }
-  .table-row span:first-child { font-weight: 700; color: #f5f5f1; }
-  .table-row span { color: rgba(255,255,255,.68); line-height: 1.6; }
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.025); }
+  .comparison-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.86); }
+  .comparison-table thead th { padding: 1rem 1.25rem; font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #69d254; background: rgba(105,210,84,.08); border-bottom: 1px solid rgba(255,255,255,.14); }
+  .comparison-table tbody th, .comparison-table tbody td { padding: 1rem 1.25rem; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .comparison-table tbody th { font-weight: 600; color: #fff; width: 24%; }
+  .comparison-table tbody tr:last-child th, .comparison-table tbody tr:last-child td { border-bottom: 0; }
+  .comparison-table tbody tr.is-highlight { background: rgba(105,210,84,.09); }
+  .comparison-table tbody tr.is-highlight th { color: #69d254; box-shadow: inset 3px 0 0 #69d254; }
+  .comparison-table a, .legal-models-header a, .table-sources a, .founder-review-callout a { color: #69d254; text-decoration: underline; text-underline-offset: 3px; }
+  .legal-models-block { margin-top: 2.5rem; }
+  .legal-models-header { max-width: 72ch; margin-bottom: 1.25rem; }
+  .legal-models-header h3 { font-family: var(--font-body); margin: 0 0 .5rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: #fff; }
+  .legal-models-header p { margin: 0; color: rgba(255,255,255,.76); line-height: 1.6; }
+  .price-main { display: block; color: #fff; font-weight: 600; }
+  .price-note { display: block; margin-top: .3rem; font-size: .84rem; color: rgba(255,255,255,.7); }
+  .table-sources { margin: .9rem 0 0; font-size: .84rem; line-height: 1.55; color: rgba(255,255,255,.66); }
+  .founder-review-callout { margin-top: 2rem; padding: 1.25rem 1.4rem; border-radius: 14px; border: 1px solid rgba(105,210,84,.32); border-left: 3px solid #69d254; background: rgba(105,210,84,.06); }
+  .founder-review-byline { margin: 0 0 .45rem; font-size: .92rem; font-weight: 600; color: #fff; }
+  .founder-review-copy { margin: 0; font-size: .92rem; line-height: 1.6; color: rgba(255,255,255,.82); }
   .seo-section, .fit-section { background: #edf4ea; }
   .supporting-link { margin-top: 1.2rem; border: 1px solid rgba(15,18,19,.1); border-radius: 1.2rem; background: #f5f5f1; padding: 1.1rem; }
   .supporting-link p { margin: 0 0 .6rem; font-weight: 700; color: #0f1213; }
@@ -476,10 +590,12 @@ const structuredData = [
     .law-hero { min-height: 900px; }
     .hero-copy { max-width: 78vw; }
     .law-hero::after { background: linear-gradient(90deg, rgba(5,10,14,.98) 0%, rgba(5,10,14,.82) 55%, rgba(5,10,14,.24) 100%), linear-gradient(0deg, rgba(5,10,14,.65), transparent 45%); }
-    .table-head { display: none; }
-    .table-row { grid-template-columns: 1fr; }
-    .table-row span:first-child { color: #69d254; }
     .pipeline-copy { margin-left: 0; max-width: 68vw; }
+  }
+  @media (max-width: 720px) {
+    .comparison-table { min-width: 600px; font-size: .88rem; }
+    .comparison-table thead th, .comparison-table tbody th, .comparison-table tbody td { padding: .85rem .95rem; }
+    .founder-review-callout { padding: 1rem 1.1rem; }
   }
   @media (max-width: 640px) {
     .law-page .section { padding: 5.25rem 0; }

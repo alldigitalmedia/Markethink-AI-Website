@@ -7,7 +7,7 @@ const pageTitle = "Marketing con IA para pequeñas empresas, gestionado por expe
 const pageDescription = "Marketing con IA para pequeñas empresas, gestionado por expertos. Conecta planificación de campañas, contenido, actualizaciones web, aprobaciones, prospectos, CRM y aprendizaje semanal.";
 const canonicalUrl = "https://markethink.ai/es/marketing-con-ia-para-pequenas-empresas/";
 const walkthroughHref = "/es/solicitar-demo/";
-const dateModified = "2026-12-14";
+const dateModified = "2026-12-16";
 const alternates = [
   { lang: "en", href: "https://markethink.ai/ai-marketing-for-small-business/" },
   { lang: "es", href: canonicalUrl },
@@ -50,14 +50,22 @@ const faqs = [
   { question: "¿Puede la IA llevar todo el marketing de una pequeña empresa?", answer: "La IA puede apoyar muchas tareas, pero el negocio sigue necesitando criterio humano, dirección de oferta, aprobaciones y conocimiento real del cliente. Markethink mantiene a las personas al mando mientras vuelve más ordenada y constante la operación semanal." },
   { question: "¿Markethink es un generador de contenido con IA?", answer: "No. Markethink es un sistema de marketing. Organiza campañas, crea materiales, gestiona aprobaciones, recuerda comentarios y mejora el trabajo cada semana. La creación de contenido es una parte del sistema, no el producto aislado." },
   { question: "¿Para qué tipo de pequeña empresa encaja bien?", answer: "Encaja muy bien para empresas de servicios, agencias, marcas inmobiliarias, marcas de bienestar, compañías B2B y equipos en crecimiento que necesitan avanzar de forma constante en campañas, sitio web, contenido y prospectos." },
-  { question: "¿Cómo empezamos?", answer: "Comienza con una demo o auditoría del sistema de marketing. Revisamos tu sitio web, ofertas, audiencia, campañas y flujo de aprobación, y trazamos el primer frente que Markethink debería mejorar." },
+  { question: "¿Cómo empezamos?", answer: "Comienza con una demo o auditoría del sistema de marketing. Revisamos tu sitio web, ofertas, audiencia, campañas y flujo de aprobación, y trazamos el primer frente que Markethink debería mejorar. Los planes gestionados comienzan desde $1,000 USD/mes, con alcance confirmado por escrito." },
   { question: "¿Cuáles son los mejores casos de uso de la IA en marketing para pequeñas empresas?", answer: "Los más útiles son claridad de oferta, planificación de campañas, borradores de contenido, mejoras de páginas de destino, investigación de prospectos, seguimiento por correo y memoria de aprobaciones. La mejor configuración conecta estas tareas en lugar de aislarlas." },
   { question: "¿Las pequeñas empresas siguen necesitando estrategia de marketing si usan IA?", answer: "Sí. La IA acelera la producción, pero la estrategia define audiencia, oferta, evidencia, canal, llamado a la acción y seguimiento. Sin esa dirección se produce más volumen pero no necesariamente más impulso." },
   { question: "¿En qué se diferencia un sistema de marketing de las herramientas de IA?", answer: "Las herramientas resuelven tareas sueltas. Un sistema de marketing conecta contexto de negocio, plan de campaña, piezas, aprobaciones, seguimiento de prospectos y aprendizaje semanal para mejorar en lugar de reiniciar cada semana." },
 ];
 
+const founderReviewer = {
+  "@type": "Person",
+  "@id": "https://markethink.ai/es/autores/santiago-sosa/#person",
+  name: "Santiago Sosa",
+  jobTitle: "Fundador",
+  url: "https://markethink.ai/es/autores/santiago-sosa/",
+};
+
 const structuredData = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para pequeñas empresas", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para pequeñas empresas", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified, lastReviewed: dateModified, reviewedBy: founderReviewer, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
   { "@context": "https://schema.org", "@type": "Service", name: "Marketing con IA para pequeñas empresas", serviceType: "Sistema de marketing con IA gestionado por expertos para campañas, contenido, sitio web, aprobaciones, prospectos y CRM", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, description: "Markethink ayuda a las pequeñas empresas a conectar estrategia de campaña, producción de marketing, revisión experta, aprobaciones, captación de prospectos, seguimiento en CRM y mejora continua." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" }, { "@type": "ListItem", position: 2, name: "Marketing con IA para pequeñas empresas", item: canonicalUrl }] },
@@ -88,13 +96,93 @@ const structuredData = [
 
     <section class="section rhythm-section"><div class="container rhythm-grid"><div class="rhythm-visual"><img src="/images/ai-marketing-small-business-rhythm.svg" alt="Diagrama del ritmo semanal de Markethink que conecta auditoría, planificación, creación, aprobaciones y seguimiento" width="1100" height="620" loading="lazy" /></div><div class="rhythm-copy"><p class="subtitle">EL RITMO SEMANAL</p><h2>De ideas dispersas a campañas que avanzan.</h2><p>Markethink está construido para el trabajo que las pequeñas empresas necesitan mantener en movimiento: actualizaciones del sitio web, páginas de campaña, artículos, redes sociales, investigación de prospectos, rondas de revisión y mensajes de seguimiento.</p><ul><li>Aclara la oferta antes de producir más contenido.</li><li>Convierte una idea de campaña en piezas para web, blog, redes y seguimiento.</li><li>Mantén ordenadas las aprobaciones para no reiniciar desde cero.</li><li>Usa cada comentario para afinar los siguientes borradores y campañas.</li></ul></div></div></section>
 
-    <section class="section light-green"><div class="container"><div class="section-header"><p class="subtitle">ELIGE EL MODELO CORRECTO</p><h2>¿Herramientas de IA, agencia o un solo sistema gestionado?</h2><p class="section-description">La elección correcta depende de si necesitas ayuda para una tarea puntual, ejecución externa o una operación conectada que mejora con cada aprobación y resultado.</p></div><div class="comparison-list"><article><strong>Herramientas individuales de IA</strong><br />Útiles cuando alguien en tu equipo ya lidera estrategia, contexto de marca, producción, revisión, publicación y seguimiento.</article><article><strong>Agencia tradicional o de IA</strong><br />Útil cuando buscas ejecución externa, pero la calidad depende de qué tan bien se mantengan conectadas estrategia, aprobaciones, prospectos y aprendizaje.</article><article><strong>Sistema gestionado de Markethink</strong><br />Campañas, contenido, mejoras web, revisión experta, aprobaciones, prospectos, seguimiento en CRM y la siguiente decisión avanzan en un solo ritmo operativo.</article></div><div class="tool-category-grid">{toolCategories.map(([title, copy]) => (<article><h3>{title}</h3><p>{copy}</p></article>))}</div></div></section>
+    <section class="section light-green">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">ELIGE EL MODELO CORRECTO</p>
+          <h2>¿Herramientas de IA, agencia o un solo sistema gestionado?</h2>
+          <p class="section-description">La elección correcta depende de si necesitas ayuda para una tarea puntual, ejecución externa o una operación conectada que mejora con cada aprobación y resultado.</p>
+        </div>
+        <div class="comparison-list">
+          <article><strong>Herramientas individuales de IA</strong><br />Útiles cuando alguien en tu equipo ya lidera estrategia, contexto de marca, producción, revisión, publicación y seguimiento.</article>
+          <article><strong>Agencia tradicional o de IA</strong><br />Útil cuando buscas ejecución externa, pero la calidad depende de qué tan bien se mantengan conectadas estrategia, aprobaciones, prospectos y aprendizaje.</article>
+          <article><strong>Sistema gestionado de Markethink</strong><br />Campañas, contenido, mejoras web, revisión experta, aprobaciones, prospectos, seguimiento en CRM y la siguiente decisión avanzan en un solo ritmo operativo.</article>
+        </div>
+
+        <div class="model-compare">
+          <div class="model-table-scroll" role="region" aria-label="Comparativa de costos y modelos de marketing" tabindex="0">
+            <table class="model-table">
+              <caption>Cuatro modelos para ejecutar el marketing de una pequeña empresa, con referencias públicas verificadas.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col" class="is-markethink">Sistema gestionado Markethink</th>
+                  <th scope="col">Agencia tradicional</th>
+                  <th scope="col">Especialista interno (BLS)</th>
+                  <th scope="col">Herramientas de IA por cuenta propia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Costo mensual estimado</th>
+                  <td class="is-markethink">Desde $1,000 USD/mes</td>
+                  <td>$5,000 a $50,000 USD/mes (<a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">Clutch</a>)</td>
+                  <td>$6,563 USD/mes salario mediano, ~$9,376 USD/mes con prestaciones (<a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">BLS</a>)</td>
+                  <td>Suscripciones variables según el conjunto de herramientas, más tus propias horas</td>
+                </tr>
+                <tr>
+                  <th scope="row">Inversión publicitaria (pauta)</th>
+                  <td class="is-markethink">Facturada directo en las cuentas del cliente, sin recargos</td>
+                  <td>Pauta aparte de la cuota mensual</td>
+                  <td>Pauta aparte desde tus cuentas</td>
+                  <td>Facturada directo en tus cuentas</td>
+                </tr>
+                <tr>
+                  <th scope="row">Quién ejecuta el trabajo</th>
+                  <td class="is-markethink">Markethink planifica, produce y opera el marketing</td>
+                  <td>El equipo de cuenta de la agencia</td>
+                  <td>Una sola persona con las habilidades de su perfil</td>
+                  <td>Tú, herramienta por herramienta</td>
+                </tr>
+                <tr>
+                  <th scope="row">Aprobaciones y control</th>
+                  <td class="is-markethink">Envíos, publicaciones, gasto y cambios web pasan por <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">tarjetas de revisión</a></td>
+                  <td>Depende del contrato y del ciclo de reportes</td>
+                  <td>Control directo con gestión diaria de personal</td>
+                  <td>Control total con toda la carga de revisión sobre ti</td>
+                </tr>
+                <tr>
+                  <th scope="row">Propiedad de cuentas</th>
+                  <td class="is-markethink">Todo opera en cuentas a tu nombre (<a href="/es/docs/propiedad-y-privacidad/">propiedad y privacidad</a>)</td>
+                  <td>Varía según contrato; conviene confirmarlo por escrito</td>
+                  <td>Propiedad del negocio</td>
+                  <td>Propiedad del negocio</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="model-table-sources">
+            <p><strong>Fuentes y alcance.</strong></p>
+            <ul>
+              <li>Agencias: <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">Clutch, Digital Marketing Agency Pricing Guide 2026</a> (actualizada el 21 de septiembre de 2026), $5,000 a $50,000 USD/mes, pauta aparte.</li>
+              <li>Salarios internos en EE. UU.: U.S. BLS, medianas mayo 2025: $78,760 USD/año ($6,563/mes) para <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">analistas de mercado y especialistas</a>, y $166,790 USD/año ($13,899/mes) para <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm" target="_blank" rel="noopener">gerentes de marketing</a>.</li>
+              <li>Prestaciones: <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">U.S. BLS Employer Costs for Employee Compensation</a> (junio 2026) ubica las prestaciones privadas en 30.0% de la compensación total, lo que da totales mensuales direccionales de ~$9,376 USD/mes para especialista y ~$19,856 USD/mes para gerente (sin incluir software ni reclutamiento).</li>
+              <li>Markethink inicia desde $1,000 USD/mes con alcance confirmado por escrito. Desglose completo en <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">alternativas a una agencia de marketing</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tool-category-grid">{toolCategories.map(([title, copy]) => (<article><h3>{title}</h3><p>{copy}</p></article>))}</div>
+      </div>
+    </section>
 
     <section class="section dark"><div class="container fit-grid"><div class="fit-card"><p class="subtitle">BUEN ENCAJE</p><h2>Hecho para equipos que necesitan que el marketing salga.</h2><ul><li>Pequeñas empresas con una oferta real pero ejecución de marketing intermitente.</li><li>Empresas de servicios y equipos B2B que buscan conversaciones más calificadas.</li><li>Agencias que quieren un sistema confiable para entregar trabajo constante a clientes.</li></ul></div><div class="fit-card muted"><p class="subtitle">NO ES PARA TI SI</p><h2>No es para volumen barato de contenido.</h2><ul><li>Solo buscas un generador automático de subtítulos de autoservicio.</li><li>Quieres publicar sin revisión ni criterio humano.</li><li>Buscas promesas garantizadas de prospectos, ingresos o viralidad.</li></ul></div></div></section>
 
     <section class="section proof-section"><div class="container proof-grid"><div><p class="subtitle">POR QUÉ CONFIAR EN ESTE ENFOQUE</p><h2>Construido desde la realidad semanal del marketing en pequeñas empresas.</h2></div><div class="proof-copy"><p>Markethink nació alrededor de lo que normalmente frena el ritmo: resúmenes poco claros, campañas que cambian a mitad de camino, piezas dispersas, aprobaciones lentas, seguimiento débil y dificultad para convertir buenas ideas en trabajo publicado.</p><p>No usamos casos fabricados, contadores falsos ni promesas infladas. La demostración empieza con tu negocio, tus brechas actuales y el primer flujo que generaría impulso real.</p><div class="supporting-link">
             <p>Sigue profundizando con estas guías relacionadas:</p>
             <ul>
+              <li><a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">Alternativas a una agencia de marketing comparadas (2027)</a></li>
               <li><a href="/es/blog/que-es-una-agencia-de-marketing-con-ia/">Qué debe gestionar realmente una agencia de marketing con IA</a></li>
               <li><a href="/es/blog/marketing-externo-vs-equipo-interno-pequenas-empresas/">Cómo decidir entre equipo interno o marketing externo</a></li>
               <li><a href="/es/blog/como-usar-la-ia-para-marketing-en-pequenas-empresas/">Cómo usar la IA para marketing: guía práctica para pequeñas empresas</a></li>
@@ -102,9 +190,9 @@ const structuredData = [
               <li><a href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">Cómo lograr que tu negocio aparezca en búsquedas con IA</a></li>
               <li><a href="/es/estrategia-seo-y-busqueda-con-ia/">Sigue la estrategia pública de SEO y búsqueda con IA de Markethink</a></li>
               <li><a href="/es/blog/ciclo-de-retroalimentacion-de-contenido-seo/">Cómo un ciclo de retroalimentación SEO mejora las páginas existentes</a></li>
-              <li><a href="/es/blog/por-que-la-constancia-en-marketing-supera-perseguir-cada-nueva-herramienta-de-ia/">Por qué la constancia en marketing supera perseguir cada nueva herramienta de IA</a></li>
+              <li><a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">Cómo funcionan las tarjetas de revisión y aprobaciones</a></li>
             </ul>
-          </div><p class="content-update"><strong>Actualizado el 14 de diciembre de 2026.</strong> Esta página explica el modelo gestionado de marketing con IA, casos de uso prácticos y la conexión entre campañas, aprobaciones, prospectos y seguimiento.</p></div></div></section>
+          </div><p class="content-update">Actualizado el <time datetime="2026-12-16">16 de diciembre de 2026</time> · Revisado por <a href="/es/autores/santiago-sosa/">Santiago Sosa</a>, Fundador</p><p class="content-review-note">Santiago lidera operaciones de marketing digital desde 2004 y fue Director de Marketing en un bufete de abogados de 2010 a 2017.</p></div></div></section>
 
     <section class="section dark"><div class="container"><div class="section-header"><p class="subtitle">PLAN DE IMPLEMENTACIÓN</p><h2>Cómo empezar a usar marketing con IA sin convertirlo en otro proyecto pendiente.</h2><p class="section-description dark-copy">La meta no es instalar todas las herramientas. La meta es crear una ruta repetible desde el contexto de negocio hasta campañas aprobadas.</p></div><div class="implementation-list">{implementationSteps.map(([title, copy]) => (<article><h3>{title}</h3><p>{copy}</p></article>))}</div></div></section>
 
@@ -116,5 +204,5 @@ const structuredData = [
 </Layout>
 
 <style>
-  .seo-page{background:var(--bg-primary);color:var(--text-invert)}.seo-hero{padding:9rem 0 5rem;min-height:100vh;display:flex;align-items:center}.hero-grid,.two-column,.rhythm-grid,.fit-grid,.proof-grid,.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}.hero-copy{display:flex;flex-direction:column;gap:1.4rem}.hero-copy h1,h2{font-size:clamp(2.7rem,5.4vw,5.5rem);line-height:1;letter-spacing:-.035em}.hero-description,.rich-copy,.rhythm-copy,.proof-copy{font-size:1rem;line-height:1.8;color:rgba(255,255,255,.72)}.light-green .rich-copy,.rhythm-copy,.proof-copy{color:rgba(15,18,19,.72)}.button-group,.trust-row,.proof-links{display:flex;flex-wrap:wrap;gap:1rem}.trust-row span,.proof-links a{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.55rem .85rem;color:rgba(255,255,255,.72);font-size:.82rem;background:rgba(255,255,255,.045)}.hero-visual img,.rhythm-visual img{width:100%;height:auto;border-radius:var(--radius-medium);box-shadow:0 30px 100px rgba(0,0,0,.34)}.section-header{max-width:820px;margin-bottom:2.5rem}.research-context{margin-top:1rem;color:rgba(15,18,19,.72);font-size:.92rem;line-height:1.65}.research-context a{color:#245f1f;font-weight:700;text-decoration:underline;text-underline-offset:.18em}.use-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.tool-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}.use-case-grid article,.tool-category-grid article{border:1px solid rgba(15,18,19,.1);border-radius:20px;background:#f5f5f1;padding:1.25rem}.use-case-grid h3,.tool-category-grid h3{font-family:var(--font-body);font-size:1.05rem;margin-bottom:.55rem}.use-case-grid p,.tool-category-grid p{color:rgba(15,18,19,.7);font-size:.92rem;line-height:1.65}.implementation-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}.implementation-list article{border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.045);padding:1.25rem}.implementation-list h3{font-family:var(--font-body);font-size:1rem;margin-bottom:.55rem}.implementation-list p{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.6}.dark-copy{color:rgba(255,255,255,.65)}.system-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.system-card,.fit-card{border:1px solid rgba(255,255,255,.11);border-radius:var(--radius-medium);background:rgba(255,255,255,.045);padding:1.5rem}.system-card h3{font-family:var(--font-body);font-size:1.15rem;margin-bottom:.7rem}.system-card p,.fit-card li{color:rgba(255,255,255,.66);line-height:1.65;font-size:.93rem}.rhythm-section,.proof-section,.seo-final-cta{background:#f5f5f1;color:var(--text-primary)}.rhythm-copy ul,.fit-card ul{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem}.comparison-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.comparison-list article{border:1px solid rgba(15,18,19,.1);border-radius:20px;background:#f5f5f1;color:rgba(15,18,19,.72);padding:1.25rem;line-height:1.65}.content-update{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(15,18,19,.1);font-size:.9rem;color:rgba(15,18,19,.62)}.fit-card.muted{background:#171b1c}.proof-links a{background:#fff;color:rgba(15,18,19,.78);border-color:rgba(15,18,19,.1)}.faq-list{display:flex;flex-direction:column;gap:.85rem}details{border:1px solid rgba(15,18,19,.1);border-radius:18px;background:#f5f5f1;padding:1.1rem 1.25rem}summary{cursor:pointer;font-weight:700;color:var(--text-primary)}details p{margin-top:.7rem;color:rgba(15,18,19,.68);line-height:1.65}.seo-final-cta{padding:0 0 7rem}.final-panel{border-radius:32px;background:#0f1213;color:#f5f5f1;padding:clamp(2rem,6vw,4rem);text-align:center}.final-panel p{max-width:680px;margin:1rem auto 1.5rem;color:rgba(255,255,255,.68);line-height:1.8}@media(max-width:991px){.hero-grid,.two-column,.rhythm-grid,.fit-grid,.proof-grid,.faq-grid,.comparison-list{grid-template-columns:1fr}.system-grid,.use-case-grid,.tool-category-grid,.implementation-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:767px){.seo-hero{padding-top:7rem;min-height:auto}.system-grid,.use-case-grid,.tool-category-grid,.implementation-list{grid-template-columns:1fr}}
+  .seo-page{background:var(--bg-primary);color:var(--text-invert)}.seo-hero{padding:9rem 0 5rem;min-height:100vh;display:flex;align-items:center}.hero-grid,.two-column,.rhythm-grid,.fit-grid,.proof-grid,.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}.hero-copy{display:flex;flex-direction:column;gap:1.4rem}.hero-copy h1,h2{font-size:clamp(2.7rem,5.4vw,5.5rem);line-height:1;letter-spacing:-.035em}.hero-description,.rich-copy,.rhythm-copy,.proof-copy{font-size:1rem;line-height:1.8;color:rgba(255,255,255,.72)}.light-green .rich-copy,.rhythm-copy,.proof-copy{color:rgba(15,18,19,.72)}.button-group,.trust-row,.proof-links{display:flex;flex-wrap:wrap;gap:1rem}.trust-row span,.proof-links a{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.55rem .85rem;color:rgba(255,255,255,.72);font-size:.82rem;background:rgba(255,255,255,.045)}.hero-visual img,.rhythm-visual img{width:100%;height:auto;border-radius:var(--radius-medium);box-shadow:0 30px 100px rgba(0,0,0,.34)}.section-header{max-width:820px;margin-bottom:2.5rem}.research-context{margin-top:1rem;color:rgba(15,18,19,.72);font-size:.92rem;line-height:1.65}.research-context a{color:#245f1f;font-weight:700;text-decoration:underline;text-underline-offset:.18em}.use-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.tool-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}.use-case-grid article,.tool-category-grid article{border:1px solid rgba(15,18,19,.1);border-radius:20px;background:#f5f5f1;padding:1.25rem}.use-case-grid h3,.tool-category-grid h3{font-family:var(--font-body);font-size:1.05rem;margin-bottom:.55rem}.use-case-grid p,.tool-category-grid p{color:rgba(15,18,19,.7);font-size:.92rem;line-height:1.65}.implementation-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}.implementation-list article{border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.045);padding:1.25rem}.implementation-list h3{font-family:var(--font-body);font-size:1rem;margin-bottom:.55rem}.implementation-list p{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.6}.dark-copy{color:rgba(255,255,255,.65)}.system-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.system-card,.fit-card{border:1px solid rgba(255,255,255,.11);border-radius:var(--radius-medium);background:rgba(255,255,255,.045);padding:1.5rem}.system-card h3{font-family:var(--font-body);font-size:1.15rem;margin-bottom:.7rem}.system-card p,.fit-card li{color:rgba(255,255,255,.66);line-height:1.65;font-size:.93rem}.rhythm-section,.proof-section,.seo-final-cta{background:#f5f5f1;color:var(--text-primary)}.rhythm-copy ul,.fit-card ul{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem}.comparison-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.comparison-list article{border:1px solid rgba(15,18,19,.1);border-radius:20px;background:#f5f5f1;color:rgba(15,18,19,.72);padding:1.25rem;line-height:1.65}.model-compare{margin-top:32px}.model-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#f5f5f1;border:1px solid rgba(15,18,19,.14);border-radius:14px}.model-table-scroll:focus-visible{outline:3px solid #245f1f;outline-offset:3px}.model-table{width:100%;min-width:860px;border-collapse:collapse;font-size:15px;line-height:1.55;color:#0f1213}.model-table caption{caption-side:bottom;padding:12px 18px;font-size:13px;text-align:left;opacity:.72}.model-table th,.model-table td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(15,18,19,.1)}.model-table thead th{background:#0f1213;color:#f5f5f1;font-size:13px;font-weight:700}.model-table thead th.is-markethink{box-shadow:inset 0 -4px 0 #69d254}.model-table tbody th{width:16%;font-weight:700}.model-table td.is-markethink{background:#fff;font-weight:600}.model-table tbody tr:last-child th,.model-table tbody tr:last-child td{border-bottom:0}.model-table a,.model-table-sources a,.content-update a{color:#245f1f;text-decoration:underline;text-underline-offset:3px}.model-table-sources{margin-top:20px;max-width:80ch;font-size:14px;line-height:1.6;color:#0f1213}.model-table-sources p{margin:0 0 6px}.model-table-sources ul{margin:0;padding-left:18px}.model-table-sources li+li{margin-top:6px}.content-update{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(15,18,19,.1);font-size:.9rem;color:rgba(15,18,19,.72)}.content-review-note{margin:4px 0 0;font-size:.86rem;color:rgba(15,18,19,.66)}.fit-card.muted{background:#171b1c}.proof-links a{background:#fff;color:rgba(15,18,19,.78);border-color:rgba(15,18,19,.1)}.faq-list{display:flex;flex-direction:column;gap:.85rem}details{border:1px solid rgba(15,18,19,.1);border-radius:18px;background:#f5f5f1;padding:1.1rem 1.25rem}summary{cursor:pointer;font-weight:700;color:var(--text-primary)}details p{margin-top:.7rem;color:rgba(15,18,19,.68);line-height:1.65}.seo-final-cta{padding:0 0 7rem}.final-panel{border-radius:32px;background:#0f1213;color:#f5f5f1;padding:clamp(2rem,6vw,4rem);text-align:center}.final-panel p{max-width:680px;margin:1rem auto 1.5rem;color:rgba(255,255,255,.68);line-height:1.8}@media(max-width:991px){.hero-grid,.two-column,.rhythm-grid,.fit-grid,.proof-grid,.faq-grid,.comparison-list{grid-template-columns:1fr}.system-grid,.use-case-grid,.tool-category-grid,.implementation-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:767px){.seo-hero{padding-top:7rem;min-height:auto}.system-grid,.use-case-grid,.tool-category-grid,.implementation-list{grid-template-columns:1fr}.model-table-scroll{border-radius:10px}.model-table{min-width:720px;font-size:14px}.model-table th,.model-table td{padding:12px}}
 </style>

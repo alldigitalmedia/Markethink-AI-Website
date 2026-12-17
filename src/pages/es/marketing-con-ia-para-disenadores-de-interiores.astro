@@ -52,11 +52,19 @@ const faqs = [
   { question: "¿Qué incluye la auditoría enfocada?", answer: "Revisa la oferta del estudio, sitio web, visuales de proyectos, oportunidad de campaña y proceso de consultas. Identificamos el primer paso de mayor valor y recomendamos cómo avanzar. No incluye inversión en anuncios, rediseño total ni contenido ilimitado." },
   { question: "¿Sirve para campañas de anuncios pagados?", answer: "Sí. La página y la primera campaña se preparan pensando tanto en tráfico pagado (mensaje coherente, oferta clara y solicitud directa) como en búsqueda orgánica." },
   { question: "¿Markethink hará que nuestro estudio se vea genérico?", answer: "No. El objetivo central es aprender tu negocio y proteger el criterio visual, la voz, las aprobaciones y el perfil de cliente ideal del estudio." },
-  { question: "¿Qué ocurre después de solicitar la auditoría?", answer: "Revisamos tu estudio, oferta y principal cuello de botella. Si vemos buen encaje, te respondemos con el enfoque inicial recomendado y el siguiente paso." },
+  { question: "¿Qué ocurre después de solicitar la auditoría?", answer: "Revisamos tu estudio, oferta y principal cuello de botella. Si vemos buen encaje, te respondemos con el enfoque inicial recomendado y el siguiente paso. Los planes gestionados comienzan desde $1,000 USD/mes, con alcance confirmado por escrito." },
 ];
 
+const reviewedByPerson = {
+  "@type": "Person",
+  "@id": "https://markethink.ai/es/autores/santiago-sosa/#person",
+  name: "Santiago Sosa",
+  jobTitle: "Fundador",
+  url: "https://markethink.ai/es/autores/santiago-sosa/",
+};
+
 const structuredData = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para diseñadores de interiores", description: pageDescription, url: canonicalUrl, inLanguage: "es", publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Marketing con IA para diseñadores de interiores", description: pageDescription, url: canonicalUrl, inLanguage: "es", dateModified: "2026-12-16", lastReviewed: "2026-12-16", reviewedBy: reviewedByPerson, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
   { "@context": "https://schema.org", "@type": "Service", name: "Marketing con IA para diseñadores de interiores", serviceType: "Sistema de marketing para estudios de diseño de interiores", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, description: "Markethink ayuda a los estudios de diseño de interiores a organizar campañas, crear piezas de marketing, gestionar aprobaciones y mejorar el seguimiento de consultas." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" }, { "@type": "ListItem", position: 2, name: "Marketing con IA para diseñadores de interiores", item: canonicalUrl }] },
@@ -220,6 +228,82 @@ const structuredData = [
       </div>
     </section>
 
+    <section class="section dark studio-compare-section" aria-labelledby="studio-compare-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">COMPARATIVA DE OPCIONES</p>
+          <h2 id="studio-compare-title">Cómo se compara Markethink con las opciones habituales de un estudio</h2>
+          <p class="studio-compare-lead">
+            Compara costos mensuales verificados, cuidado estético de marca y propiedad real de cuentas antes de elegir cómo impulsar la captación de proyectos de tu estudio.
+          </p>
+        </div>
+
+        <div class="studio-table-scroll" role="region" aria-label="Comparativa de opciones y costos de marketing para estudios de diseño de interiores" tabindex="0">
+          <table class="studio-compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Opción de marketing</th>
+                <th scope="col">Costo mensual de referencia</th>
+                <th scope="col">Dirección creativa y aprobaciones</th>
+                <th scope="col">Propiedad y continuidad del estudio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-highlight">
+                <th scope="row">Sistema gestionado Markethink</th>
+                <td>
+                  <strong class="studio-price-main">Desde $1,000 USD/mes</strong>
+                  <span class="studio-price-note">Inversión publicitaria facturada directo en las cuentas del cliente.</span>
+                </td>
+                <td>
+                  Cada publicación visual, caso de proyecto y campaña pasa por <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">tarjetas de revisión y aprobaciones</a> antes de publicarse.
+                </td>
+                <td>
+                  <a href="/es/docs/propiedad-y-privacidad/">Propiedad total</a> de portafolio, cuentas publicitarias y datos del estudio, con ritmo editorial constante.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Agencia tradicional</th>
+                <td>
+                  <strong class="studio-price-main">$5,000 a $50,000 USD/mes</strong>
+                  <span class="studio-price-note">Pauta aparte. Referencia de la <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">guía de precios 2026 de Clutch</a> (actualizada el 21 de septiembre de 2026).</span>
+                </td>
+                <td>Revisiones lentas a través de ejecutivos de cuenta que suelen restar agilidad para cuidar la estética del estudio.</td>
+                <td>Igualas altas y contratos rígidos, a menudo con menor acceso directo a cuentas y métricas.</td>
+              </tr>
+              <tr>
+                <th scope="row">Especialista interno</th>
+                <td>
+                  <strong class="studio-price-main">~$9,376 USD/mes (direccional)</strong>
+                  <span class="studio-price-note">Salario mediano de $78,760 USD/año ($6,563/mes) según <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">U.S. BLS OOH (mayo 2025)</a>, más 30.0% de prestaciones privadas según <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">U.S. BLS ECEC (junio 2026)</a>.</span>
+                </td>
+                <td>Cercanía con el equipo de diseño, aunque exige horas de dirección y gestión por parte de los socios del estudio.</td>
+                <td>Propiedad total de activos, pero una sola persona rara vez domina SEO local, pauta, contenido visual y analítica al mismo tiempo.</td>
+              </tr>
+              <tr>
+                <th scope="row">Freelancer / por cuenta propia</th>
+                <td>
+                  <strong class="studio-price-main">Tarifa variable por proyecto u hora</strong>
+                  <span class="studio-price-note">Más el tiempo del estudio dedicado a coordinar, redactar y publicar.</span>
+                </td>
+                <td>Control directo sobre cada pieza, a cambio de absorber la operación de marketing entre entregas y visitas de obra.</td>
+                <td>Presencia irregular que suele detenerse cuando el estudio está al máximo de proyectos activos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="studio-compare-sources">
+          Fuentes públicas: <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">Clutch Digital Marketing Agency Pricing Guide 2026</a> (actualizada el 21 de septiembre de 2026); <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">U.S. BLS Occupational Outlook Handbook</a> (salarios medianos mayo 2025); <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">U.S. BLS ECEC</a> (junio 2026). Total mensual direccional calculado con $6,563 USD/mes divididos entre 0.70 cuando las prestaciones equivalen al 30.0% de la compensación total.
+        </p>
+
+        <div class="studio-compare-meta">
+          <a class="studio-compare-cta" href="/es/comparar/alternativas-a-una-agencia-de-marketing/">Ver la comparativa completa de alternativas a una agencia de marketing</a>
+          <p class="studio-review-byline">Actualizado el <time datetime="2026-12-16">16 de diciembre de 2026</time> · <a href="/es/autores/santiago-sosa/">Revisado por Santiago Sosa, Fundador</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section faq-section">
       <div class="container faq-grid">
         <div>
@@ -282,7 +366,7 @@ const structuredData = [
           </label>
           <div class="form-recaptcha" data-netlify-recaptcha="true" style="min-height:78px;margin-bottom:14px"></div>
           <button type="submit" class="button form-button">Solicitar auditoría de marketing para mi estudio</button>
-          <p class="form-note">Los paquetes dependen del alcance. La auditoría se enfoca en una prioridad real del estudio y evaluación de encaje.</p>
+          <p class="form-note">Los planes gestionados comienzan desde $1,000 USD/mes y dependen del alcance. La auditoría se enfoca en una prioridad real del estudio y evaluación de encaje.</p>
         </form>
       </div>
     </section>
@@ -329,6 +413,22 @@ const structuredData = [
   .fit-card.muted { background: #171b1c; color: #f5f5f1; border-color: rgba(255,255,255,.1); }
   .fit-card h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); }
   .fit-card.muted li::before { background: rgba(255,255,255,.28); }
+  .studio-compare-lead { max-width: 68ch; margin-top: 12px; color: rgba(237,244,234,.8); line-height: 1.7; }
+  .studio-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(237,244,234,.14); border-radius: 14px; background: rgba(237,244,234,.025); }
+  .studio-compare-table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left; font-size: .95rem; line-height: 1.55; color: rgba(237,244,234,.88); }
+  .studio-compare-table thead th { padding: 1rem 1.25rem; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #69d254; background: rgba(105,210,84,.08); border-bottom: 1px solid rgba(237,244,234,.14); }
+  .studio-compare-table tbody th, .studio-compare-table tbody td { padding: 1.05rem 1.25rem; vertical-align: top; border-bottom: 1px solid rgba(237,244,234,.08); }
+  .studio-compare-table tbody th { width: 22%; font-weight: 600; color: #fff; }
+  .studio-compare-table tbody tr:last-child th, .studio-compare-table tbody tr:last-child td { border-bottom: 0; }
+  .studio-compare-table tbody tr.is-highlight { background: rgba(105,210,84,.09); }
+  .studio-compare-table tbody tr.is-highlight th { color: #69d254; box-shadow: inset 3px 0 0 #69d254; }
+  .studio-compare-table a, .studio-compare-sources a, .studio-compare-meta a { color: #69d254; text-decoration: underline; text-underline-offset: 3px; }
+  .studio-price-main { display: block; color: #fff; font-weight: 600; }
+  .studio-price-note { display: block; margin-top: .3rem; font-size: .85rem; color: rgba(237,244,234,.72); }
+  .studio-compare-sources { margin: .9rem 0 0; font-size: .84rem; line-height: 1.55; color: rgba(237,244,234,.66); }
+  .studio-compare-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1.35rem; padding-top: 1.1rem; border-top: 1px solid rgba(237,244,234,.12); }
+  .studio-compare-cta { font-size: .95rem; font-weight: 600; }
+  .studio-review-byline { margin: 0; font-size: .9rem; color: rgba(237,244,234,.82); }
   .faq-list { display: grid; gap: .85rem; }
   details { border: 1px solid rgba(15,18,19,.1); border-radius: 1.1rem; background: #fff; padding: 1rem 1.15rem; }
   summary { cursor: pointer; font-weight: 700; color: #0f1213; }
@@ -343,5 +443,6 @@ const structuredData = [
   .form-note { color: rgba(15,18,19,.58); line-height: 1.55; font-size: .86rem; }
   .hidden-field { display: none; }
   @media (max-width: 980px) { .hero-grid, .two-column, .visual-grid, .offer-grid, .fit-grid, .faq-grid, .application-grid { grid-template-columns: 1fr; } .system-grid, .pain-grid, .process-grid { grid-template-columns: 1fr 1fr; } .interior-hero { padding-top: 7rem; } }
+  @media (max-width: 720px) { .studio-compare-table { min-width: 600px; font-size: .88rem; } .studio-compare-table thead th, .studio-compare-table tbody th, .studio-compare-table tbody td { padding: .85rem .95rem; } }
   @media (max-width: 640px) { .system-grid, .pain-grid, .process-grid, .field-grid { grid-template-columns: 1fr; } .hero-copy h1, .section-header h2, .offer-card h2, .workflow-copy h2, .fit-card h2, .faq-grid h2, .application-copy h2, .intent-section h2 { font-size: clamp(2.3rem, 13vw, 3.6rem); } .interior-hero { min-height: auto; } }
 </style>
