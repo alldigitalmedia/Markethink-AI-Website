@@ -8,6 +8,12 @@ const siteUrl = "https://markethink.ai";
 const releaseDate = "2026-08-25";
 const spanishCoreReleaseDate = "2026-09-15";
 const spanishParityReleaseDate = "2026-12-15";
+const sprintUpdateDate = "2026-12-16";
+
+const retiredBlogSlugs = new Set([
+  "consistent-marketing-beats-chasing-ai-tools",
+  "brand-memory-feedback-approved-campaigns",
+]);
 
 type AlternateSet = {
   en: string;
@@ -40,28 +46,28 @@ const staticPages: SitemapPage[] = [
     path: "/integrations/google-ads/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-11-17",
+    lastmod: sprintUpdateDate,
     alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
     path: "/es/integraciones/google-ads/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
     path: "/compare/alternatives-to-a-marketing-agency/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-12-15",
+    lastmod: sprintUpdateDate,
     alternates: { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
   },
   {
     path: "/es/comparar/alternativas-a-una-agencia-de-marketing/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
   },
   {
@@ -124,27 +130,28 @@ const staticPages: SitemapPage[] = [
     path: "/",
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: releaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/", es: "/es/" },
   },
   {
     path: "/es/",
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: spanishCoreReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/", es: "/es/" },
   },
   {
     path: "/blog/",
     priority: "0.8",
     changefreq: "weekly",
+    lastmod: sprintUpdateDate,
     alternates: { en: "/blog/", es: "/es/blog/" },
   },
   {
     path: "/es/blog/",
     priority: "0.8",
     changefreq: "weekly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/blog/", es: "/es/blog/" },
   },
   {
@@ -227,13 +234,14 @@ const staticPages: SitemapPage[] = [
     path: "/ai-marketing-for-small-business/",
     priority: "0.9",
     changefreq: "monthly",
+    lastmod: sprintUpdateDate,
     alternates: { en: "/ai-marketing-for-small-business/", es: "/es/marketing-con-ia-para-pequenas-empresas/" },
   },
   {
     path: "/es/marketing-con-ia-para-pequenas-empresas/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/ai-marketing-for-small-business/", es: "/es/marketing-con-ia-para-pequenas-empresas/" },
   },
   {
@@ -337,26 +345,28 @@ const staticPages: SitemapPage[] = [
     path: "/ai-marketing-for-law-firms/",
     priority: "0.9",
     changefreq: "monthly",
+    lastmod: sprintUpdateDate,
     alternates: { en: "/ai-marketing-for-law-firms/", es: "/es/marketing-con-ia-para-bufetes/" },
   },
   {
     path: "/es/marketing-con-ia-para-bufetes/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/ai-marketing-for-law-firms/", es: "/es/marketing-con-ia-para-bufetes/" },
   },
   {
     path: "/ai-marketing-for-interior-designers/",
     priority: "0.9",
     changefreq: "monthly",
+    lastmod: sprintUpdateDate,
     alternates: { en: "/ai-marketing-for-interior-designers/", es: "/es/marketing-con-ia-para-disenadores-de-interiores/" },
   },
   {
     path: "/es/marketing-con-ia-para-disenadores-de-interiores/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: sprintUpdateDate,
     alternates: { en: "/ai-marketing-for-interior-designers/", es: "/es/marketing-con-ia-para-disenadores-de-interiores/" },
   },
   {
@@ -375,16 +385,18 @@ const staticPages: SitemapPage[] = [
   },
 ];
 
-const articlePages: SitemapPage[] = insightPosts.map((post) => {
-  const spanishPost = spanishInsightPosts.find((item) => item.sourceSlug === post.slug);
-  return {
-    path: `/blog/${post.slug}/`,
-    priority: "0.7",
-    changefreq: "monthly",
-    lastmod: post.updatedDate,
-    ...(spanishPost ? { alternates: { en: `/blog/${post.slug}/`, es: `/es/blog/${spanishPost.slug}/` } } : {}),
-  };
-});
+const articlePages: SitemapPage[] = insightPosts
+  .filter((post) => !retiredBlogSlugs.has(post.slug))
+  .map((post) => {
+    const spanishPost = spanishInsightPosts.find((item) => item.sourceSlug === post.slug);
+    return {
+      path: `/blog/${post.slug}/`,
+      priority: "0.7",
+      changefreq: "monthly",
+      lastmod: post.updatedDate,
+      ...(spanishPost ? { alternates: { en: `/blog/${post.slug}/`, es: `/es/blog/${spanishPost.slug}/` } } : {}),
+    };
+  });
 
 const spanishArticlePages: SitemapPage[] = spanishInsightPosts.map((post) => ({
   path: `/es/blog/${post.slug}/`,
