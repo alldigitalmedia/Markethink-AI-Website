@@ -13,7 +13,7 @@ import {
   resolveBlogAuthor,
 } from "../../data/blogAuthors";
 import { insightPosts, type BlogPost } from "../../data/blogPosts";
-import { getMarkdownBlogPosts } from "../../data/blogMarkdown";
+import { getMarkdownBlogPosts, parseInlineRuns } from "../../data/blogMarkdown";
 import { allSpanishInsightPosts as spanishInsightPosts } from "../../data/blogPostsEsAll";
 
 export async function getStaticPaths() {
@@ -203,7 +203,19 @@ const breadcrumbSchema = {
 
         <div class="article-content">
           <section class="article-intro">
-            {post.intro.map((paragraph) => <p>{paragraph}</p>)}
+            {post.intro.map((paragraph) => (
+              <p>
+                {parseInlineRuns(paragraph).map((run) =>
+                  run.href ? (
+                    <a class="agency-context-link" href={run.href}>{run.text}</a>
+                  ) : run.bold ? (
+                    <strong>{run.text}</strong>
+                  ) : (
+                    run.text
+                  ),
+                )}
+              </p>
+            ))}
             {
               post.seoHubLink && (
                 isRepresentativeAgencyGuide ? (
@@ -274,13 +286,33 @@ const breadcrumbSchema = {
                       <div class="agency-table-scroll" role="region" aria-labelledby={`${section.id}-heading`} tabindex="0">
                         <table class="agency-comparison" aria-labelledby={`${section.id}-heading`}>
                           <thead><tr>{block.headers.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
-                          <tbody>{block.rows.map((row) => <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
+                          <tbody>{block.rows.map((row) => <tr>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
                         </table>
                       </div>
                     )
                   ))}
                   {section.body.map((paragraph) => (
-                    <p>{paragraph}</p>
+                    <p>
+                      {parseInlineRuns(paragraph).map((run) =>
+                        run.href ? (
+                          <a class="agency-context-link" href={run.href}>{run.text}</a>
+                        ) : run.bold ? (
+                          <strong>{run.text}</strong>
+                        ) : (
+                          run.text
+                        ),
+                      )}
+                    </p>
+                  ))}
+                  {!isRepresentativeAgencyGuide && section.blocks?.map((block) => (
+                    block.type === "table" && (
+                      <div class="agency-table-scroll" role="region" aria-label={section.heading} tabindex="0">
+                        <table class="agency-comparison" aria-label={section.heading}>
+                          <thead><tr>{block.headers.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+                          <tbody>{block.rows.map((row) => <tr>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
+                        </table>
+                      </div>
+                    )
                   ))}
                   {isOutsourcingBuyerGuide && section.heading === "Who should a small business hire to manage all its marketing?" && (
                     <p class="article-hub-link"><a href="/compare/alternatives-to-a-marketing-agency/">compare all five options side by side</a></p>
@@ -300,7 +332,17 @@ const breadcrumbSchema = {
                   {section.bullets && (
                     <ul>
                       {section.bullets.map((item) => (
-                        <li>{item}</li>
+                        <li>
+                          {parseInlineRuns(item).map((run) =>
+                            run.href ? (
+                              <a class="agency-context-link" href={run.href}>{run.text}</a>
+                            ) : run.bold ? (
+                              <strong>{run.text}</strong>
+                            ) : (
+                              run.text
+                            ),
+                          )}
+                        </li>
                       ))}
                     </ul>
                   )}

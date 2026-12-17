@@ -3,57 +3,100 @@ import { santiagoSosaAuthor, type BlogAuthorInput } from "./blogAuthors";
 import { insightPosts, type BlogPost } from "./blogPosts";
 
 // Markdown posts (src/content/blog/<slug>.md) mapped onto the BlogPost shape so
-// the existing blog pages render them like the TypeScript posts in blogPosts.ts.
+// the existing blog pages render them with tables, links, and founder attribution.
 
 type Section = BlogPost["sections"][number];
 type Faq = BlogPost["faq"][number];
+export type InlineRun = {
+  text: string;
+  href?: string;
+  bold?: boolean;
+};
+
 type Block =
   | { kind: "heading"; level: number; text: string }
   | { kind: "paragraph"; text: string }
   | { kind: "bullet"; text: string }
-  | { kind: "image"; alt: string; src: string };
+  | { kind: "image"; alt: string; src: string }
+  | { kind: "table"; headers: string[]; rows: string[][] };
 
 const SITE_URL = "https://markethink.ai";
 const WORDS_PER_MINUTE = 220;
 const EXCERPT_MAX_LENGTH = 160;
 const FAQ_HEADING = /^(faqs?|frequently asked questions)$/i;
 
-// Generic fallback art: the blog index's own sharing collage, so a post without
-// images never borrows another article's hero.
 const DEFAULT_IMAGE =
   "https://dashboard.markethink.ai/generated/landing/markethink/markethink/markethink-blog-index-og-1200x630.jpg";
 const DEFAULT_IMAGE_ALT =
   "Nine illustrative business-owner editorial scenes showing marketing decisions across retail, making, hospitality, and service businesses.";
 
-// Bylines the TypeScript posts already use. Any other name gets "Markethink" as
-// its title. "Markethink Editorial Team" (the default) resolves to Santiago Sosa
-// through resolveBlogAuthor in blogAuthors.ts.
 const KNOWN_AUTHORS: Record<string, BlogAuthorInput> = {
   [santiagoSosaAuthor.name.toLowerCase()]: santiagoSosaAuthor,
-  markethink: {
-    name: "Markethink",
-    title: "Published by the Markethink team",
-    schemaType: "Organization",
-    url: `${SITE_URL}/`,
-  },
+  markethink: santiagoSosaAuthor,
 };
 
 const typeScriptSlugs = new Set(insightPosts.map((post) => post.slug));
 
-// The article page prints paragraphs as plain text, so inline markdown is
-// reduced to its visible words (a link keeps its anchor text).
 function plainText(markdown: string): string {
   return markdown
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/(\*\*|__)(.+?)\1/g, "$2")
-    .replace(/\*([^*\s][^*]*?)\*/g, "$1")
+    .replace(/\*([^*\\s][^*]*?)\*/g, "$1")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-function tokenize(body: string): Block[] {
+function cleanRichInline(markdown: string): string {
+  return markdown
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function parseInlineRuns(text: string): InlineRun[] {
+  const runs: InlineRun[] = [];
+  const pattern = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  let cursor = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > cursor) {
+      runs.push({ text: text.slice(cursor, match.index) });
+    }
+    if (match[1] && match[2]) {
+      runs.push({ text: match[1], href: match[2] });
+    } else if (match[3]) {
+      runs.push({ text: match[3], bold: true });
+    }
+    cursor = match.index + match[0].length;
+  }
+
+  if (cursor < text.length) {
+    runs.push({ text: text.slice(cursor) });
+  }
+  return runs.length ? runs : [{ text }];
+}
+
+function splitTableCells(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => plainText(cell));
+}
+
+function isTableDivider(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed.includes("|") || !trimmed.includes("-")) return false;
+  const cells = trimmed.replace(/^\|/, "").replace(/\|$/, "").split("|");
+  return cells.length >= 2 && cells.every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+}
+
+function splitMarkdownBlocks(body: string): Block[] {
   const blocks: Block[] = [];
   let paragraph: string[] = [];
   const endParagraph = () => {
@@ -61,8 +104,33 @@ function tokenize(body: string): Block[] {
     paragraph = [];
   };
 
-  for (const rawLine of body.replace(/\r\n?/g, "\n").split("\n")) {
+  const lines = body.replace(/\r\n?/g, "\n").split("\n");
+  for (let i = 0; i < lines.length; i += 1) {
+    const rawLine = lines[i];
     const line = rawLine.trim();
+    const nextLine = lines[i + 1]?.trim() ?? "";
+
+    if (line.includes("|") && isTableDivider(nextLine)) {
+      endParagraph();
+      const headers = splitTableCells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length) {
+        const rowLine = lines[i].trim();
+        if (!rowLine || !rowLine.includes("|")) {
+          i -= 1;
+          break;
+        }
+        const cells = splitTableCells(rowLine);
+        if (cells.length >= 2) rows.push(cells);
+        i += 1;
+      }
+      if (headers.length >= 2 && rows.length > 0) {
+        blocks.push({ kind: "table", headers, rows });
+      }
+      continue;
+    }
+
     const heading = line.match(/^(#{1,6})\s+(.*?)\s*#*$/);
     const image = line.match(/^!\[([^\]]*)\]\(\s*(\S+?)(?:\s+"[^"]*")?\s*\)$/);
     const bullet = line.match(/^(?:[-*+]|\d+[.)])\s+(.*)$/);
@@ -89,9 +157,6 @@ function tokenize(body: string): Block[] {
   return blocks;
 }
 
-// intro = paragraphs before the first "##"; each "##" opens a section whose
-// paragraphs become body and whose list items become bullets; a "## FAQ"
-// section becomes faq from "**Question?**" lines and the paragraphs after them.
 function parseBody(body: string) {
   const intro: string[] = [];
   const sections: Section[] = [];
@@ -99,8 +164,8 @@ function parseBody(body: string) {
   let section: Section | undefined;
   let inFaq = false;
 
-  for (const block of tokenize(body)) {
-    if (block.kind === "heading" && block.level === 1) continue; // title is front matter
+  for (const block of splitMarkdownBlocks(body)) {
+    if (block.kind === "heading" && block.level === 1) continue;
     if (block.kind === "heading" && block.level === 2) {
       const heading = plainText(block.text);
       inFaq = FAQ_HEADING.test(heading);
@@ -112,6 +177,16 @@ function parseBody(body: string) {
       if (section && !section.image) {
         section.image = block.src;
         section.imageAlt = block.alt;
+      }
+      continue;
+    }
+    if (block.kind === "table") {
+      if (section) {
+        (section.blocks ??= []).push({
+          type: "table",
+          headers: block.headers,
+          rows: block.rows,
+        });
       }
       continue;
     }
@@ -133,7 +208,7 @@ function parseBody(body: string) {
       }
       continue;
     }
-    const text = plainText(block.text);
+    const text = cleanRichInline(block.text);
     if (!text) continue;
     if (!section) intro.push(text);
     else if (block.kind === "bullet") (section.bullets ??= []).push(text);
@@ -170,8 +245,6 @@ function authorFrom(name: string): BlogAuthorInput {
   return KNOWN_AUTHORS[trimmed.toLowerCase()] ?? { name: trimmed, title: "Markethink" };
 }
 
-// The sharing image as an absolute URL. A malformed value never breaks the build: the default image is used and the
-// entry is named in the warning.
 function absoluteImageUrl(value: string, entryId: string): string {
   try {
     return new URL(value, SITE_URL).toString();
@@ -208,7 +281,6 @@ export function markdownEntryToBlogPost(entry: CollectionEntry<"blog">): BlogPos
   };
 }
 
-// Non-draft markdown posts, newest first. A TypeScript post always wins a slug.
 export async function getMarkdownBlogPosts(): Promise<BlogPost[]> {
   const entries = await getCollection("blog", ({ data }) => !data.draft);
   return entries
@@ -223,8 +295,6 @@ export async function getMarkdownBlogPosts(): Promise<BlogPost[]> {
     .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
 }
 
-// Keeps the curated order of `curated` and places each markdown post (newest
-// first) ahead of the first curated post published before it.
 export function mergeNewestFirst(curated: BlogPost[], markdown: BlogPost[]): BlogPost[] {
   const merged: BlogPost[] = [];
   let next = 0;

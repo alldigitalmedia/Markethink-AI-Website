@@ -126,8 +126,12 @@ export const approvalWorkflowPostEs: SpanishBlogPost = {
   ],
 };
 
+const retiredSpanishSlugs = new Set([
+  "alternativas-a-una-agencia-de-marketing",
+]);
+
 export const allSpanishInsightPosts: SpanishBlogPost[] = [
   ...spanishInsightPosts.slice(0, 11),
   approvalWorkflowPostEs,
   ...spanishInsightPosts.slice(11),
-];
+].filter((post) => !retiredSpanishSlugs.has(post.slug));
