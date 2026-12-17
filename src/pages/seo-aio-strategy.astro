@@ -25,6 +25,11 @@ const {
   sharingImageHeight,
   sharingImageAlt,
 } = ROADMAP_META;
+const alternates = [
+  { lang: "en", href: canonical },
+  { lang: "es", href: "https://markethink.ai/es/estrategia-seo-y-busqueda-con-ia/" },
+  { lang: "x-default", href: canonical },
+];
 const groupedPhases = PHASES.map((phase) => ({
   ...phase,
   entries: roadmapEntries.filter((entry) => entry.phaseId === phase.id),
@@ -65,6 +70,12 @@ const articleSchema = {
 const webPageSchema = {
   "@type": "WebPage",
   dateModified: lastSubstantiveUpdate,
+  reviewedBy: {
+    "@type": "Person",
+    "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+    name: "Santiago Sosa",
+    url: "https://markethink.ai/authors/santiago-sosa/",
+  },
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: sharingImageUrl,
@@ -87,6 +98,7 @@ const breadcrumbSchema = {
   title={pageTitle}
   description={pageDescription}
   canonical={canonical}
+  alternates={alternates}
   image={sharingImageUrl}
   imageAlt={sharingImageAlt}
   imageWidth={sharingImageWidth}
@@ -94,7 +106,7 @@ const breadcrumbSchema = {
   type="article"
   structuredData={[webPageSchema, articleSchema, breadcrumbSchema]}
 >
-  <header class="site-header"><Navbar ctaLabel="Request available times" /></header>
+  <header class="site-header"><Navbar ctaLabel="Request available times" alternatePath="/es/estrategia-seo-y-busqueda-con-ia/" /></header>
   <main id="top" class="strategy-page">
     <article>
       <header class="strategy-hero">
@@ -121,7 +133,7 @@ const breadcrumbSchema = {
             <span>Last substantive update: <time datetime={lastSubstantiveUpdate}>{displayDate(lastSubstantiveUpdate)}</time></span>
             <a href={`#${latestUpdateId}`}>Latest update</a>
           </div>
-          <p class="window-note">Day ranges such as Days 1–5 and Days 6–12 are target windows in the initial foundation phase, not recorded sprint dates, a claimed start, or an endpoint for the ongoing strategy.</p>
+          <p class="window-note">Day ranges such as Days 1 to 5 and Days 6 to 12 are target windows in the initial foundation phase, not recorded sprint dates, a claimed start, or an endpoint for the ongoing strategy.</p>
           <div class="timeline-opening" aria-label="Roadmap target windows">
             {PHASES.slice(0, 6).map((phase, index) => (
               <a href={`#${phase.id}`}>
@@ -151,7 +163,7 @@ const breadcrumbSchema = {
               <article><span>02</span><div><h3>Keep proof close to the claim.</h3><p>Use approved evidence, state its limits, and leave missing results unfilled.</p></div></article>
               <article><span>03</span><div><h3>Measure three different outcomes.</h3><p>Organic discovery, observed AI-search representation, and qualified inquiries are separate signals.</p></div></article>
             </div>
-            <p class="contextual-link-note">For the repeatable method behind improving existing pages, use our <a href="/blog/seo-content-feedback-loop/">SEO content feedback loop</a>.</p>
+            <p class="contextual-link-note">For the repeatable method behind improving existing pages, use our <a href="/blog/seo-content-feedback-loop/">SEO content feedback loop</a>. If you want our team to run this audit and implementation for your business, explore our <a href="/ai-search-optimization/">AI search optimization services</a>.</p>
           </div>
         </div>
       </section>
@@ -354,7 +366,7 @@ const breadcrumbSchema = {
             <p>We will map the buyer question, page ownership, evidence, measurement, and next decision before recommending more content.</p>
           </div>
           <div class="closing-action">
-            <a class="button" href="/ai-search-optimization/">Explore AI Search Optimization</a>
+            <a class="button" href="/ai-search-optimization/#audit">Request an AI visibility audit</a>
             <p>For a broader marketing discussion, <a href="/schedule-a-walkthrough/">request available times</a>.</p>
           </div>
         </div>

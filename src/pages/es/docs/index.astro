@@ -3,7 +3,7 @@ import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../../components/Navbar.astro";
 import Footer from "../../../components/Footer.astro";
 
-const lastUpdated = "14 de diciembre de 2026";
+const lastUpdated = "16 de diciembre de 2026";
 const canonical = "https://markethink.ai/es/docs/";
 const alternates = [
   { lang: "en", href: "https://markethink.ai/docs/" },
@@ -11,6 +11,22 @@ const alternates = [
   { lang: "x-default", href: "https://markethink.ai/docs/" },
 ];
 const structuredData = [
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: "Documentación de Markethink | Cómo funciona trabajar con Markethink",
+    description: "Explora el Manual del Cliente de Markethink: cómo funcionan la incorporación, la memoria de marca, las tarjetas de revisión, las aprobaciones semanales y la propiedad de cuentas.",
+    inLanguage: "es",
+    dateModified: "2026-12-16",
+    reviewedBy: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      url: "https://markethink.ai/es/autores/santiago-sosa/",
+    },
+    publisher: { "@id": "https://markethink.ai/#organization" },
+  },
   {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -55,6 +71,7 @@ const structuredData = [
           <a href="/es/docs/propiedad-y-privacidad/">Propiedad de cuentas y privacidad</a>
           <p class="sidebar-label secondary">Explora Markethink</p>
           <a href="/es/funciones/">Funciones</a>
+          <a href="/es/optimizacion-busqueda-con-ia/">Optimización de búsqueda con IA</a>
           <a href="/es/para-quien-es/">Para quién es</a>
           <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">Alternativas a una agencia</a>
         </aside>
@@ -116,7 +133,7 @@ const structuredData = [
           <section id="siguientes-pasos" class="docs-section">
             <h2>Dónde continuar</h2>
             <p>
-              Continúa con <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">Tarjetas de revisión, ediciones y aprobaciones</a>, revisa <a href="/es/docs/propiedad-y-privacidad/">Propiedad de cuentas y privacidad de datos</a> o lee <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">Alternativas a una agencia de marketing</a> para comparar modelos operativos.
+              Continúa con <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">Tarjetas de revisión, ediciones y aprobaciones</a>, revisa <a href="/es/docs/propiedad-y-privacidad/">Propiedad de cuentas y privacidad de datos</a>, explora nuestros <a href="/es/optimizacion-busqueda-con-ia/">servicios de optimización de búsqueda con IA</a> o lee <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">Alternativas a una agencia de marketing</a> para comparar modelos operativos.
             </p>
           </section>
         </article>

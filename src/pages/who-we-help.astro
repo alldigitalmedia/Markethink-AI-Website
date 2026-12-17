@@ -52,6 +52,7 @@ const structuredData = [
     description: pageDescription,
     url: canonicalUrl,
     inLanguage: "en",
+    dateModified: "2026-12-16",
     publisher: {
       "@type": "Organization",
       name: "Markethink",
@@ -81,7 +82,7 @@ const structuredData = [
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonical={canonicalUrl} structuredData={structuredData} alternates={[{ lang: "en", href: canonicalUrl }, { lang: "es", href: "https://markethink.ai/es/para-quien-es/" }, { lang: "x-default", href: canonicalUrl }]}>
-  <Navbar />
+  <Navbar alternatePath="/es/para-quien-es/" />
   <main class="who-page">
     <section class="who-hero">
       <div class="container hero-grid">
@@ -91,7 +92,7 @@ const structuredData = [
         </div>
         <div class="hero-copy animate-fade-up">
           <p>Markethink learns the business, organizes the campaign, creates the work, keeps approvals moving, and connects marketing to leads and follow-up.</p>
-          <p>AI provides the speed and consistency. A real marketing team directs the strategy, reviews the work, and stays accountable.</p>
+          <p>AI provides the speed and consistency. A real marketing team directs the strategy, reviews the work, and stays accountable. Looking specifically to <a href="/ai-search-optimization/">get recommended by AI assistants</a>? You can start with a standalone AI visibility audit.</p>
           <a href="#business-types" class="button">Find your path</a>
         </div>
       </div>
@@ -165,6 +166,7 @@ const structuredData = [
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(3rem,8vw,8rem); align-items: end; }
   .who-hero h1 { max-width: 54rem; margin-top: 1rem; font-size: clamp(4rem,7vw,7.4rem); line-height: .9; letter-spacing: -.055em; text-wrap: balance; }
   .hero-copy { max-width: 34rem; display: flex; flex-direction: column; gap: 1rem; color: rgba(245,245,241,.7); line-height: 1.72; }
+  .hero-copy a:not(.button) { color: #aee8a0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
   .hero-copy .button { align-self: flex-start; margin-top: .4rem; }
   .operation-line { position: relative; display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr auto 1fr auto; gap: .85rem; align-items: center; margin-top: clamp(4rem,7vw,7rem); padding: 1rem 1.15rem; border: 1px solid rgba(255,255,255,.11); border-radius: 999px; background: rgba(255,255,255,.035); color: rgba(245,245,241,.62); font-size: .76rem; letter-spacing: .04em; }
   .operation-line i { display: block; height: 1px; background: linear-gradient(90deg, rgba(105,210,84,.2), #69d254, rgba(105,210,84,.2)); }

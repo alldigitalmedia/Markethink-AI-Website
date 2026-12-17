@@ -16,6 +16,11 @@ import { b2bEditorialImages } from "../../data/b2bEditorialImages";
 
 const standaloneBrief = getStandaloneBrief();
 const cover = b2bEditorialImages[0];
+const alternates = [
+  { lang: "en", href: PLAYBOOK_META.canonical },
+  { lang: "es", href: "https://markethink.ai/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/" },
+  { lang: "x-default", href: PLAYBOOK_META.canonical },
+];
 
 const escapeHtml = (value) => value
   .replaceAll("&", "&amp;")
@@ -148,7 +153,7 @@ const pageJsonLd = {
   url: PLAYBOOK_META.canonical,
   mainEntityOfPage: PLAYBOOK_META.canonical,
   datePublished: PLAYBOOK_META.reviewedDate,
-  dateModified: PLAYBOOK_META.reviewedDate,
+  dateModified: "2026-12-16",
   version: PLAYBOOK_META.version,
   image: {
     "@type": "ImageObject",
@@ -178,12 +183,13 @@ const breadcrumbsJsonLd = {
   title={PLAYBOOK_META.seoTitle}
   description={PLAYBOOK_META.description}
   canonical={PLAYBOOK_META.canonical}
+  alternates={alternates}
   image={cover.sharing}
   imageAlt={cover.alt}
   type="article"
   structuredData={[pageJsonLd, breadcrumbsJsonLd]}
 >
-  <Navbar />
+  <Navbar alternatePath="/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/" />
 
   <main>
     <article>
@@ -274,6 +280,7 @@ const breadcrumbsJsonLd = {
           <div>
             <p>Markethink's living public SEO and AI-search strategy preserves decisions, source limits, shipped work, statuses and review notes. Use it to understand the operating rhythm, not as independent evidence for another business.</p>
             <a href="/seo-aio-strategy/">Open the public implementation log</a>
+            <p class="service-bridge">Prefer our team to run your AI visibility audit and ship the fixes? <a href="/ai-search-optimization/">Explore AI search optimization services</a>.</p>
           </div>
         </div>
       </section>
@@ -448,6 +455,8 @@ const breadcrumbsJsonLd = {
   .example-inner h2 { color: #f5f5f1; }
   .example-inner p { margin: 0; color: #d8d9d6; font-size: 1.05rem; line-height: 1.68; }
   .example-inner a { display: inline-block; margin-top: 22px; color: #8ee47c; font-weight: 750; text-underline-offset: 5px; }
+  .example-inner .service-bridge { margin-top: 18px; color: #bfc2c0; font-size: .95rem; }
+  .example-inner .service-bridge a { display: inline; margin-top: 0; }
   .agent-section { padding: 78px 0; background: #edf4ea; scroll-margin-top: 100px; }
   .agent-grid { display: grid; grid-template-columns: minmax(280px,.78fr) minmax(0,1.22fr); gap: clamp(50px,8vw,112px); }
   .agent-grid header > p:not(.eyebrow):not(.agent-support) { max-width: 520px; margin: 22px 0; color: #42494a; font-size: 1.02rem; line-height: 1.62; }

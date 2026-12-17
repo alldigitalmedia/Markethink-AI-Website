@@ -3,14 +3,30 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 
-const lastUpdated = "December 10, 2026";
+const lastUpdated = "December 16, 2026";
+const canonical = "https://markethink.ai/docs/review-cards-and-approvals/";
+const alternates = [
+  { lang: "en", href: canonical },
+  { lang: "es", href: "https://markethink.ai/es/docs/tarjetas-de-revision-y-aprobaciones/" },
+  { lang: "x-default", href: canonical },
+];
 const structuredData = [
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: "Review Cards and Publishing Approvals | Markethink Docs",
+    description: "See how Markethink review cards, plain-English revision rounds, owner publishing approvals, and live link verification work in your app.",
+    inLanguage: "en",
+    dateModified: "2026-12-16",
+    publisher: { "@id": "https://markethink.ai/#organization" },
+  },
   {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" },
       { "@type": "ListItem", position: 2, name: "Docs", item: "https://markethink.ai/docs/" },
-      { "@type": "ListItem", position: 3, name: "Review Cards & Approvals", item: "https://markethink.ai/docs/review-cards-and-approvals/" },
+      { "@type": "ListItem", position: 3, name: "Review Cards & Approvals", item: canonical },
     ],
   },
   {
@@ -40,10 +56,11 @@ const structuredData = [
 <Layout
   title="Review Cards and Publishing Approvals | Markethink Docs"
   description="See how Markethink review cards, plain-English revision rounds, owner publishing approvals, and live link verification work in your app."
-  canonical="https://markethink.ai/docs/review-cards-and-approvals/"
+  canonical={canonical}
+  alternates={alternates}
   structuredData={structuredData}
 >
-  <Navbar />
+  <Navbar alternatePath="/es/docs/tarjetas-de-revision-y-aprobaciones/" />
   <main class="docs-page">
     <section class="docs-hero">
       <div class="container docs-hero-inner animate-fade-up">
@@ -65,6 +82,7 @@ const structuredData = [
           <a href="/docs/ownership-and-privacy/">Account Ownership &amp; Privacy</a>
           <p class="sidebar-label secondary">Explore Markethink</p>
           <a href="/features/">Features</a>
+          <a href="/ai-search-optimization/">AI Search Optimization</a>
           <a href="/who-we-help/">Who We Help</a>
           <a href="/schedule-a-walkthrough/">Schedule a Walkthrough</a>
         </aside>
