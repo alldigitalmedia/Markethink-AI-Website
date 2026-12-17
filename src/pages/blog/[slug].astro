@@ -16,9 +16,25 @@ import { insightPosts, type BlogPost } from "../../data/blogPosts";
 import { getMarkdownBlogPosts, parseInlineRuns } from "../../data/blogMarkdown";
 import { allSpanishInsightPosts as spanishInsightPosts } from "../../data/blogPostsEsAll";
 
+const retiredBlogSlugs = new Set([
+  "consistent-marketing-beats-chasing-ai-tools",
+  "brand-memory-feedback-approved-campaigns",
+]);
+
+const activeInsightPosts = insightPosts.filter(
+  (item) => !retiredBlogSlugs.has(item.slug),
+);
+
 export async function getStaticPaths() {
+  const retired = new Set([
+    "consistent-marketing-beats-chasing-ai-tools",
+    "brand-memory-feedback-approved-campaigns",
+  ]);
   const markdownPosts = await getMarkdownBlogPosts();
-  return [...insightPosts, ...markdownPosts].map((post) => ({
+  return [
+    ...insightPosts.filter((post) => !retired.has(post.slug)),
+    ...markdownPosts,
+  ].map((post) => ({
     params: { slug: post.slug },
     props: { post },
   }));
@@ -50,9 +66,9 @@ const socialImageWidth = 1200;
 const socialImageHeight = 630;
 const relatedPosts = post.relatedSlugs?.length
   ? post.relatedSlugs
-      .map((slug) => insightPosts.find((item) => item.slug === slug))
+      .map((slug) => activeInsightPosts.find((item) => item.slug === slug))
       .filter((item): item is BlogPost => Boolean(item))
-  : insightPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  : activeInsightPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -242,7 +258,7 @@ const breadcrumbSchema = {
                     {post.recommendedGuide.copy}{" "}
                     <a href={post.recommendedGuide.href}>{post.recommendedGuide.anchor}</a>. For current adoption,
                     use-case, trust, and human-review evidence, explore the{" "}
-                    <a href="/ai-marketing-statistics/">AI Marketing Statistics 2026 research ledger</a>.
+                    <a href="/ai-marketing-statistics/">AI Marketing Statistics 2027 research ledger</a>.
                   </p>
                 ) : isAiLogoBrandIdentityGuide ? (
                   <p class="article-hub-link article-hub-link--guide">
@@ -315,7 +331,7 @@ const breadcrumbSchema = {
                     )
                   ))}
                   {isOutsourcingBuyerGuide && section.heading === "Who should a small business hire to manage all its marketing?" && (
-                    <p class="article-hub-link"><a href="/compare/alternatives-to-a-marketing-agency/">compare all five options side by side</a></p>
+                    <p class="article-hub-link">Want all six models side by side? <a href="/compare/alternatives-to-a-marketing-agency/">Compare affordable alternatives to a marketing agency</a>.</p>
                   )}
                   {section.image && (
                     <figure class="article-section-image">
@@ -352,12 +368,112 @@ const breadcrumbSchema = {
           }
 
           {isOutsourcingBuyerGuide && (
+            <section class="article-section" aria-label="2027 in-house versus agency cost and control comparison">
+              <h2>In-house vs. agency vs. managed AI system: 2027 cost comparison</h2>
+              <p>Most small businesses compare only two extremes: hiring full-time in-house or signing a traditional agency retainer. Adding a managed AI marketing system clarifies the third path on real monthly cost, skill breadth, and owner control.</p>
+              <div class="agency-table-scroll" role="region" aria-label="In-house vs agency vs Markethink cost comparison" tabindex="0">
+                <table class="agency-comparison" aria-label="In-house vs agency vs Markethink cost comparison">
+                  <thead>
+                    <tr>
+                      <th scope="col">Factor</th>
+                      <th scope="col">In-House Marketing Hire</th>
+                      <th scope="col">Traditional Marketing Agency</th>
+                      <th scope="col">Markethink Managed AI System</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Monthly cost (before ad spend)</th>
+                      <td>About $9,376/month for a specialist ($78,760/yr median wage + 30% benefits) or $19,811/month for a manager ($166,410/yr median + 30% benefits)</td>
+                      <td>$5,000 to $50,000/month retainer on Clutch benchmarks, often with onboarding fees</td>
+                      <td>From $1,000/month, with ad spend billed directly in your own ad accounts</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Skill coverage</th>
+                      <td>Deep brand context, limited to one person's specialties</td>
+                      <td>Broad channel specialists, often split across junior account teams</td>
+                      <td>Dedicated AI speed plus senior marketing strategists covering web, SEO, ads, content, and follow-up</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Owner control and approvals</th>
+                      <td>Direct daily management, requires your time to direct and review</td>
+                      <td>Varies by contract and monthly status calls</td>
+                      <td>Every send, post, ad spend change, and site publish waits on your approval cards</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Account ownership</th>
+                      <td>100% yours</td>
+                      <td>Varies by contract; confirm ad, domain, and analytics custody in writing</td>
+                      <td>100% yours across website, ad accounts, analytics, and lists</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Best fit</th>
+                      <td>Steady high-volume workload and budget for $110k to $235k+ annual total comp</td>
+                      <td>Enterprise or funded multi-channel budgets needing large account teams</td>
+                      <td>Growing businesses that want weekly execution without agency markups or full-time payroll</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="article-hub-link">See all six models, including freelancers and fractional CMOs, in our <a href="/compare/alternatives-to-a-marketing-agency/">2027 guide to affordable marketing agency alternatives</a>, or explore <a href="/blog/how-to-set-a-small-business-marketing-budget/">how to set a small business marketing budget</a>.</p>
+            </section>
+          )}
+
+          {isRepresentativeAgencyGuide && (
+            <section class="article-section" aria-label="2027 AI marketing agency pricing and accountability comparison">
+              <h2>AI marketing agency pricing and accountability in 2027</h2>
+              <p>Before hiring any AI marketing agency, separate three things in writing: monthly management fees, direct ad spend custody, and who approves work before it reaches customers.</p>
+              <div class="agency-table-scroll" role="region" aria-label="AI marketing agency pricing and model comparison" tabindex="0">
+                <table class="agency-comparison" aria-label="AI marketing agency pricing and model comparison">
+                  <thead>
+                    <tr>
+                      <th scope="col">What to check</th>
+                      <th scope="col">Traditional Retainer Agency</th>
+                      <th scope="col">Typical AI Marketing Agency</th>
+                      <th scope="col">Markethink Managed AI System</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Typical monthly fee</th>
+                      <td>$5,000 to $50,000/month (<a class="agency-context-link" href="https://clutch.co/agencies/digital-marketing/pricing">Clutch 2026</a>)</td>
+                      <td>$2,500 to $12,000+/month depending on channels and custom builds</td>
+                      <td>From $1,000/month, scaled to agreed scope</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Human oversight</th>
+                      <td>Account manager plus channel specialists; slower turnaround</td>
+                      <td>Varies widely; watch for unreviewed bulk AI drafts</td>
+                      <td>Expert marketers direct strategy and verify every deliverable before review</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Approval before publishing</th>
+                      <td>Email threads or slide decks</td>
+                      <td>Often automated schedules or ad-hoc chat messages</td>
+                      <td>Structured <a class="agency-context-link" href="/docs/review-cards-and-approvals/">review cards</a> before emails, posts, spend, or site launches go live</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Account ownership</th>
+                      <td>Check contract clauses for ad and domain ownership</td>
+                      <td>Check who owns prompts, workflows, and connected ad accounts</td>
+                      <td>Full client <a class="agency-context-link" href="/docs/ownership-and-privacy/">ownership and privacy</a> across every connected account</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="article-hub-link">Ready to evaluate a managed partner? Explore <a href="/">Markethink's AI marketing agency and managed system</a> or compare <a href="/compare/alternatives-to-a-marketing-agency/">six alternatives to hiring a marketing agency</a>.</p>
+            </section>
+          )}
+
+          {isOutsourcingBuyerGuide && (
             <section class="article-section" aria-label="Sources and limitations">
               <h2>Sources and limits</h2>
-              <p>The cost context above comes from first-party U.S. government data, not vendor estimates. A national occupational median and an economy-wide benefits average are different populations; neither is a quote for your business or an agency-fee benchmark. The hiring framework is Markethink’s analysis, not a government recommendation.</p>
+              <p>The cost context above comes from first-party U.S. government data and published directory benchmarks, not custom quotes. A national occupational median and an economy-wide benefits average describe different populations; neither is a quote for your business. The hiring framework is Markethink’s analysis, not a government recommendation.</p>
               <ul>
                 <li><a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm">U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: marketing-manager wages (May 2025)</a></li>
-                <li><a href="https://www.bls.gov/news.release/ecec.htm">U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation (June 2026)</a></li>
+                <li><a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm">U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: market research analysts and marketing specialists (May 2025)</a></li>
+                <li><a href="https://www.bls.gov/news.release/ecec.nr0.htm">U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation (June 2026)</a></li>
+                <li><a href="https://clutch.co/agencies/digital-marketing/pricing">Clutch, Digital Marketing Agency Pricing Guide (updated September 21, 2026)</a></li>
                 <li><a href="https://www.sba.gov/counseling/manage-your-business">U.S. Small Business Administration, manage your business: cost-benefit analysis and hiring</a></li>
               </ul>
             </section>

@@ -7,12 +7,20 @@ import { editorialInsightPosts as curatedInsightPosts } from "../../data/blogPos
 import { getMarkdownBlogPosts, mergeNewestFirst } from "../../data/blogMarkdown";
 import { getB2BEditorialImage } from "../../data/b2bEditorialImages";
 
-// Approved placement order for the TypeScript posts, with markdown posts merged in newest first.
-const editorialInsightPosts = mergeNewestFirst(curatedInsightPosts, await getMarkdownBlogPosts());
+const retiredBlogSlugs = new Set([
+  "consistent-marketing-beats-chasing-ai-tools",
+  "brand-memory-feedback-approved-campaigns",
+]);
+
+// Approved placement order for active TypeScript posts, with markdown posts merged in newest first.
+const editorialInsightPosts = mergeNewestFirst(
+  curatedInsightPosts.filter((post) => !retiredBlogSlugs.has(post.slug)),
+  await getMarkdownBlogPosts(),
+);
 
 const title = "AI Marketing Insights and Campaign Systems | Markethink";
 const description =
-  "Read Markethink insights on consistent marketing, brand memory, AI workflows, campaign systems, and turning ideas into client opportunities.";
+  "Read Markethink insights on small business marketing budgets, agency costs, AI search visibility, SEO refresh loops, and connected campaign workflows.";
 const socialImage = "https://dashboard.markethink.ai/generated/landing/markethink/markethink/markethink-blog-index-og-1200x630.jpg";
 const socialImageAlt = "Nine illustrative business-owner editorial scenes showing marketing decisions across retail, making, hospitality, and service businesses.";
 const statisticsImage = getB2BEditorialImage("/ai-marketing-statistics/");
@@ -21,7 +29,7 @@ const categoryLinks = [
   { label: "All insights", href: "#all-insights" },
   { label: "AI marketing", href: "#what-is-an-ai-marketing-agency" },
   { label: "Search + research", href: "#seo-content-feedback-loop" },
-  { label: "Brand + operations", href: "#how-to-use-ai-to-create-an-impactful-logo-and-brand-identity-for-your-business" },
+  { label: "Budget + hiring", href: "#how-to-set-a-small-business-marketing-budget" },
   { label: "Campaign strategy", href: "#scattered-ideas-to-client-opportunities" },
 ];
 
@@ -33,22 +41,22 @@ const guideLinks = [
     href: "/ai-marketing-for-small-business/",
   },
   {
+    label: "Compare options",
+    title: "Affordable alternatives to a marketing agency",
+    copy: "Compare six small business marketing models on real BLS and Clutch cost benchmarks, ownership, and weekly deliverables.",
+    href: "/compare/alternatives-to-a-marketing-agency/",
+  },
+  {
+    label: "AI visibility",
+    title: "AI search optimization and visibility audits",
+    copy: "Find out when ChatGPT, Perplexity, Gemini, and Google AI Overviews recommend your business and which pages to fix first.",
+    href: "/ai-search-optimization/",
+  },
+  {
     label: "Strategy library",
     title: "AI marketing strategies and agent skills",
     copy: "Use reviewed methods, practical playbooks, and complete instructions for capable AI agents.",
     href: "/ai-marketing-strategies/",
-  },
-  {
-    label: "For law firms",
-    title: "AI marketing for law firms",
-    copy: "Connect SEO, AEO, content, advertising, intake, approvals, and follow-up with expert review.",
-    href: "/ai-marketing-for-law-firms/",
-  },
-  {
-    label: "For design studios",
-    title: "AI marketing for interior designers",
-    copy: "Turn project work into connected campaigns, content, approvals, inquiries, and follow-up.",
-    href: "/ai-marketing-for-interior-designers/",
   },
 ];
 
@@ -100,7 +108,7 @@ const structuredData = [
         </div>
         <div class="hero-deck animate-fade-up">
           <p>
-            Practical thinking on AI marketing, brand memory, campaign workflow, content systems, and turning scattered ideas into client opportunities.
+            Practical thinking on AI marketing, small business budgets, AI search visibility, campaign workflows, and turning scattered ideas into client opportunities.
           </p>
           <p class="hero-note">Research, field guides, and operating principles for marketing that keeps moving.</p>
         </div>
@@ -119,13 +127,13 @@ const structuredData = [
         <a class="research-card animate-fade-up" href="/ai-marketing-statistics/">
           <div class="research-copy">
             <p class="research-label"><span></span> Featured research</p>
-            <h2 id="featured-research-title">AI Marketing Statistics 2026</h2>
+            <h2 id="featured-research-title">AI Marketing Statistics 2027</h2>
             <p class="research-summary">
               A selective, source-led collection of AI marketing evidence with original sources, populations, research dates, definitions, sample sizes, and limitations kept close enough to check.
             </p>
             <div class="research-meta" aria-label="Research details">
-              <span>Substantively reviewed Sep 12, 2026</span>
-              <span>60 statistics · 9 original sources</span>
+              <span>Substantively reviewed Dec 14, 2026</span>
+              <span>80 statistics · 9 original sources</span>
             </div>
             <span class="research-cta">Explore the research <b aria-hidden="true">↗</b></span>
           </div>
