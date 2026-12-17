@@ -5,9 +5,25 @@ import AiSearchStory from "../components/AiSearchStory.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/ai-search.css";
 
+const siteUrl = "https://markethink.ai";
+const canonical = `${siteUrl}/ai-search-optimization/`;
+const esUrl = `${siteUrl}/es/optimizacion-busqueda-con-ia/`;
+const dateModified = "2026-12-16";
+
+const title = "AI Search Optimization Services (AEO, GEO, AI SEO) | Markethink";
+const description =
+  "AI search optimization services for ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot. Start with an AI visibility audit. Plans from $1,000/month.";
+
+const alternates = [
+  { lang: "en", href: canonical },
+  { lang: "es", href: esUrl },
+  { lang: "x-default", href: canonical },
+];
+
 const platforms = [
   ["openai", "ChatGPT"], ["google", "AI Overviews"], ["gemini", "Gemini"], ["perplexity", "Perplexity"],
 ];
+
 const examples = [
   {
     label: "Our site", query: "Can I hire Markethink for AI search alone?",
@@ -38,39 +54,313 @@ const examples = [
     edit: ["Pay hourly teams in ", "Florida and Georgia", " together in a single payroll run."],
   },
 ];
-const questions = [
-  ["Can I keep my marketing team?", "Yes. You can hire us just for the audit, have your team implement the recommendations, or ask us to make and monitor the changes you approve."],
-  ["How is this different from SEO?", "Search engine optimization helps people and search engines find and understand your pages. We build on that work by testing buyer questions in AI search, looking at the sources behind the answers and checking whether they describe your business accurately."],
-  ["Can you guarantee a recommendation?", "No. Answers can vary by wording, location, date and platform. We record what we see, keep the sources and repeat the same questions so you can judge what changed."],
-  ["How much does it cost?", "Pricing depends on how many services, markets and competitors you want to cover. A marketer will confirm the scope and quote before you decide. Ongoing work is optional."],
+
+const auditChecks = [
+  {
+    num: "01",
+    name: "Presence",
+    detail: "Whether ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot name your business for the questions buyers actually ask.",
+  },
+  {
+    num: "02",
+    name: "Accuracy",
+    detail: "Whether what those assistants say about your services, pricing posture, credentials and service area is right.",
+  },
+  {
+    num: "03",
+    name: "Competitors",
+    detail: "Which competitors get recommended instead of you, and which buyer questions trigger them.",
+  },
+  {
+    num: "04",
+    name: "Sources",
+    detail: "Which website pages, profiles, directories and reviews the assistants cite, and where your evidence is missing.",
+  },
+  {
+    num: "05",
+    name: "Prioritized fixes",
+    detail: "A ranked list of pages and copy edits to ship first, with the specific reason and sample wording for each.",
+  },
 ];
-const service = {
-  "@type": "Service", name: "AI Search Optimization",
-  url: "https://markethink.ai/ai-search-optimization/",
-  description: "A standalone AI visibility audit, buyer question research and optional website improvements managed by Markethink.",
+
+const acronyms = [
+  {
+    term: "AI SEO",
+    full: "AI search engine optimization",
+    meaning: "The everyday name. Search engine optimization adapted to assistants and results that answer with AI.",
+  },
+  {
+    term: "AIO",
+    full: "AI optimization",
+    meaning: "The broadest label for making a brand visible to AI systems. Some teams also use AIO to refer to Google AI Overviews.",
+  },
+  {
+    term: "AEO",
+    full: "Answer engine optimization",
+    meaning: "Structuring content so an assistant can lift a direct, accurate answer and credit your site for it.",
+  },
+  {
+    term: "GEO",
+    full: "Generative engine optimization",
+    meaning: "Earning mentions, citations and recommendations in answers written by generative models such as ChatGPT, Gemini, Perplexity, Claude and Copilot.",
+  },
+];
+
+const seoComparison = [
+  {
+    dimension: "Primary goal",
+    seo: "Rank your pages high in the list of links and earn the click.",
+    aiSearch: "Be the source an AI assistant quotes, cites or recommends inside its answer.",
+  },
+  {
+    dimension: "Search surface",
+    seo: "Google and Bing results pages, maps and featured snippets.",
+    aiSearch: "ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity, Claude and Copilot.",
+  },
+  {
+    dimension: "Content structure",
+    seo: "Pages built around a search term and its variations.",
+    aiSearch: "Direct answers up front, clear questions and headings, plus facts, tables and definitions that stand on their own.",
+  },
+  {
+    dimension: "Technical foundation",
+    seo: "Crawlable, fast, mobile-friendly pages with clean indexing.",
+    aiSearch: "All of the above, plus structured data, content readable without scripts, and crawl rules that allow AI search bots.",
+  },
+  {
+    dimension: "Authority signals",
+    seo: "Backlinks and domain reputation.",
+    aiSearch: "Consistent brand mentions on trusted sites, reviews, named experts and original data that others cite.",
+  },
+  {
+    dimension: "How success is measured",
+    seo: "Rankings, organic clicks and conversions.",
+    aiSearch: "Share of AI answers, citation accuracy by platform, visits from AI assistants and qualified inquiries.",
+  },
+];
+
+const seoTogether =
+  "AI assistants lean on pages that are already crawlable and trusted. Strong SEO is the base, and AEO / GEO is the layer on top: one plan, not two.";
+
+const optionColumns = [
+  { name: "Markethink standalone AI visibility audit", featured: false },
+  { name: "Markethink ongoing managed plans", featured: true },
+  { name: "Typical AI SEO / AEO agency", featured: false },
+  { name: "DIY AI visibility tools", featured: false },
+];
+
+const optionRows = [
+  {
+    label: "Price",
+    cells: [
+      "Fixed one-time quote confirmed by scope",
+      "From $1,000/month",
+      "$2,500 to $12,000/month",
+      "Monthly software fee, varies by tool",
+    ],
+  },
+  {
+    label: "What it is",
+    cells: [
+      "One-time audit of how AI assistants describe and cite your business, with a ranked fix list and sample copy.",
+      "Ongoing AI search optimization, page edits, content, technical fixes and reporting, handled for you.",
+      "Monthly agency retainer for strategy, content and reporting. Scope varies widely.",
+      "Self-serve dashboards that monitor AI mentions and citations.",
+    ],
+  },
+  {
+    label: "Assistants covered",
+    cells: [
+      "ChatGPT, Google AI Overviews, Gemini, Perplexity (plus Claude and Copilot where relevant)",
+      "Same multi-platform coverage tracked on a recurring schedule",
+      "Varies by agency and tool stack",
+      "Depends on software plan tier",
+    ],
+  },
+  {
+    label: "Who does the work",
+    cells: [
+      "Markethink runs the audit. Your team or Markethink applies the edits.",
+      "Markethink does the work. You approve every change before it goes live.",
+      "The agency account team.",
+      "You and your internal team.",
+    ],
+  },
+  {
+    label: "Best for",
+    cells: [
+      "Seeing exactly where you stand before committing to monthly execution.",
+      "Owners who want an alternative to a $2,500+ agency retainer and want the work shipped.",
+      "Companies needing a large account team and broad multi-department scope.",
+      "In-house SEO teams with dedicated writing and engineering bandwidth.",
+    ],
+  },
+  {
+    label: "Commitment",
+    cells: [
+      "One time. Ongoing work is optional.",
+      "Monthly plan.",
+      "Often 6 to 12 month minimum contracts.",
+      "Monthly or annual software subscription.",
+    ],
+  },
+  {
+    label: "Main limit",
+    cells: [
+      "Shows what to fix. Does not execute the edits unless you add implementation.",
+      "Compounds over months rather than overnight.",
+      "Higher cost, and pricing is usually gated behind sales calls.",
+      "Tracks the visibility gap. Does not fix your pages.",
+    ],
+  },
+];
+
+const questions: [string, string][] = [
+  [
+    "What is AI search optimization called (AEO, GEO, AIO, AI SEO)?",
+    "They are different names for largely the same discipline. AEO stands for answer engine optimization, GEO for generative engine optimization, AIO for AI optimization, and AI SEO is the everyday shorthand. All of them describe making your business easy for AI assistants such as ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot to find, verify, quote and recommend. Markethink uses AI search optimization as the plain-language umbrella term.",
+  ],
+  [
+    "How is AI search optimization different from traditional SEO?",
+    "Traditional SEO aims to rank your pages in a list of links and earn the click. AI search optimization builds on that foundation by testing buyer questions across AI assistants, auditing the cited sources behind each answer, tightening direct answers and structured data, and checking whether third-party sources describe your business accurately. Most businesses need both inside one plan.",
+  ],
+  [
+    "What does an AI visibility audit check, and which assistants do you test?",
+    "Our standalone AI visibility audit checks five things across your market: presence, accuracy, competitors, cited sources and prioritized page fixes. We test a locked set of real buyer questions across ChatGPT, Google AI Overviews, Gemini and Perplexity (and include Claude and Copilot where relevant to your category), delivering dated answers, source links and sample copy your team can act on immediately.",
+  ],
+  [
+    "How much does AI search optimization cost?",
+    "Markethink ongoing managed plans start at $1,000 per month, and our standalone AI visibility audit is priced as a fixed one-time quote confirmed after reviewing your services, markets and competitors. For comparison, published 2026 pricing for AI SEO, AEO and GEO agency retainers typically ranges from $2,500 to $12,000 per month (Optimist, November 2026; Clutch, 2026). Ongoing work is always optional.",
+  ],
+  [
+    "How long does AI search optimization take to show results?",
+    "A standalone AI visibility audit gives you an immediate baseline and prioritized roadmap. Once approved page updates, technical fixes and entity corroboration go live, search and AI assistants need time to recrawl and reflect the changes. Most businesses review early movement across their locked question set within 4 to 8 weeks, while durable citation growth compounds over months.",
+  ],
+  [
+    "Can I keep my marketing team, or should I hire an AI SEO agency?",
+    "You can keep your current marketing team. Hire Markethink solely for the standalone AI visibility audit and let your team implement the fixes, or choose our managed plans starting at $1,000 per month as a practical alternative to a traditional AI SEO, AEO or GEO agency retainer. AI handles the repeatable research and drafting while experienced marketers review everything before you approve it.",
+  ],
+  [
+    "Can you guarantee a recommendation in ChatGPT or Google AI Overviews?",
+    "No. AI answers vary by wording, location, date and platform, and no provider can guarantee a fixed placement inside an AI answer. Instead, we lock your buyer question set, save dated answers and cited sources, repeat the same checks after edits, and track visits and inquiries from AI assistants separately from mentions.",
+  ],
+];
+
+const santiagoId = `${siteUrl}/authors/santiago-sosa/#person`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: "en",
+      dateModified,
+      lastReviewed: dateModified,
+      reviewedBy: { "@id": santiagoId },
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${canonical}#service` },
+      breadcrumb: { "@id": `${canonical}#breadcrumb` },
+      relatedLink: [
+        `${siteUrl}/blog/how-to-show-up-in-ai-search/`,
+        `${siteUrl}/marketing-ideas/ai-seo-content-engine/`,
+        `${siteUrl}/ai-marketing-strategies/seo-aio-playbook/`,
+        `${siteUrl}/seo-aio-strategy/`,
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${canonical}#service`,
+      name: "AI Search Optimization Services",
+      alternateName: [
+        "AI SEO",
+        "AI SEO agency alternative",
+        "AI optimization (AIO)",
+        "Answer engine optimization (AEO)",
+        "Generative engine optimization (GEO)",
+        "AI visibility audit",
+      ],
+      serviceType: "AI search optimization services",
+      description,
+      url: canonical,
+      provider: { "@id": `${siteUrl}/#organization` },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Standalone AI visibility audit",
+          description: "Fixed-quote one-time review of how AI assistants describe and cite your business, with a ranked fix list and sample copy.",
+          url: `${canonical}#audit`,
+        },
+        {
+          "@type": "Offer",
+          name: "Ongoing managed AI search optimization plans",
+          description: "Ongoing AI search optimization, page edits, content and reporting managed by Markethink.",
+          url: `${canonical}#pricing-options`,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: 1000,
+            priceCurrency: "USD",
+            unitCode: "MON",
+            unitText: "month",
+          },
+        },
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": santiagoId,
+      name: "Santiago Sosa",
+      jobTitle: "Founder",
+      description: "Founder of Markethink.ai with 20+ years in digital marketing and search.",
+      url: `${siteUrl}/authors/santiago-sosa/`,
+      sameAs: ["https://www.linkedin.com/in/santiago-sosa-a1a7a518/"],
+      worksFor: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      inLanguage: "en",
+      mainEntity: questions.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "AI Search Optimization", item: canonical },
+      ],
+    },
+  ],
 };
 ---
 <Layout
-  title="AI Search Optimization (AIO) & Visibility Audits | Markethink"
-  description="Find out when AI recommends your business, who else appears and which pages to improve. Request a standalone AI visibility audit from Markethink."
-  canonical={service.url}
-  structuredData={service}
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={alternates}
+  structuredData={structuredData}
   image="/images/ai-search/cover.webp"
-  imageAlt="Markethink AI Search Optimization. Does AI recommend your business?"
+  imageAlt="Markethink AI Search Optimization Services. Does AI recommend your business?"
   imageWidth={1200} imageHeight={630}
   includeSiteEntities
 >
   <a class="aio-skip" href="#main">Skip to content</a>
   <header class="aio-site-header">
-    <Navbar ctaLabel="Request an audit" ctaHref="#audit" />
+    <Navbar ctaLabel="Request an audit" ctaHref="#audit" alternatePath="/es/optimizacion-busqueda-con-ia/" />
   </header>
   <div class="aio">
     <main id="main">
       <section class="hero" aria-labelledby="headline">
         <div class="bound intro">
           <div class="pitch">
-            <p class="tag"><span class="signal"></span>AI Search Optimization</p>
-            <h1 id="headline">Does AI recommend <em>your business?</em></h1>
+            <h1 id="headline"><span class="h1-kicker"><span class="signal"></span>AI search optimization services</span>Does AI recommend <em>your business?</em></h1>
             <p class="lead">Our marketers find out which competitors AI names, check the sources it cites and help you fix the gaps on your site.</p>
             <form class="start" id="start" hidden>
               <input aria-label="Your business website" placeholder="yourwebsite.com" inputmode="url" autocomplete="url" required pattern=".*[^ ].*" />
@@ -126,7 +416,7 @@ const service = {
       <section class="engines" aria-label="Search platforms we review">
         <div class="bound">
           <span class="tag">Where we check</span>
-          {platforms.map(([name,label]) => <span class="engine"><img src={`/images/ai-search/${name}.svg`} alt={name === "google" ? "Google" : ""} width="29" height="29" />{label}</span>)}
+          {platforms.map(([name,label]) => <span class="engine"><img src={`/images/ai-search/${name}.svg`} alt={`${label} logo`} width="29" height="29" />{label}</span>)}
         </div>
       </section>
       <AiSearchStory />
@@ -140,7 +430,7 @@ const service = {
           <li>
             <div class="delivery">Dated answers
               <span class="stamps" aria-hidden="true">
-                {platforms.map(([name],i) => <img width="30" height="30" src={`/images/ai-search/${name}.svg`} alt="" style={`--order:${i}`} />)}
+                {platforms.map(([name,label],i) => <img width="30" height="30" src={`/images/ai-search/${name}.svg`} alt={`${label} icon`} style={`--order:${i}`} />)}
               </span>
             </div>
             <h3>See who makes the shortlist</h3>
@@ -169,6 +459,150 @@ const service = {
           </li>
         </ol>
       </section>
+
+      <section class="aio-compare" id="audit-checks" aria-labelledby="audit-checks-title">
+        <div class="bound">
+          <header class="aio-compare-head">
+            <h2 id="audit-checks-title">What your AI visibility audit checks</h2>
+            <p class="aio-compare-lede">
+              One blended visibility score hides where you win and where you lose, so we report separately by assistant and by buyer question type.
+            </p>
+          </header>
+
+          <div class="aio-audit-grid">
+            {auditChecks.map((item) => (
+              <article class="aio-audit-item">
+                <span class="aio-audit-num">{item.num}</span>
+                <h3>{item.name}</h3>
+                <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <p class="aio-method-box">
+            <strong>How we run it:</strong> we lock your buyer question set, record the date and assistant for every answer, and rerun the exact same set after edits so results compare like for like. Because AI answers vary between runs, we report how often you appear and how accurately you are described, and we track visits and inquiries from AI assistants alongside mentions.
+          </p>
+        </div>
+      </section>
+
+      <section class="aio-compare" id="ai-search-vs-seo" aria-labelledby="ai-search-vs-seo-title">
+        <div class="bound">
+          <header class="aio-compare-head">
+            <h2 id="ai-search-vs-seo-title">AI search optimization (AEO, GEO, AI SEO) vs. traditional SEO</h2>
+            <p class="aio-compare-lede">
+              AI search optimization, also called AI SEO, AIO, AEO and GEO, is the work of making your business easy for AI assistants to find, verify, cite and recommend. That means
+              <strong>ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot</strong>, not only the classic list of blue links.
+            </p>
+          </header>
+
+          <dl class="aio-terms">
+            {acronyms.map((item) => (
+              <div class="aio-term">
+                <dt><abbr title={item.full}>{item.term}</abbr></dt>
+                <dd><strong>{item.full}</strong>{item.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p class="aio-scroll-hint" aria-hidden="true">Swipe sideways to see every column.</p>
+          <div class="aio-table-scroll" role="region" aria-labelledby="ai-search-vs-seo-caption" tabindex="0">
+            <table class="aio-compare-table">
+              <caption id="ai-search-vs-seo-caption">Traditional SEO compared with AI search optimization (AEO / GEO)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">Traditional SEO</th>
+                  <th scope="col" class="is-featured">AI search optimization (AEO / GEO)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seoComparison.map((row) => (
+                  <tr>
+                    <th scope="row">{row.dimension}</th>
+                    <td>{row.seo}</td>
+                    <td class="is-featured">{row.aiSearch}</td>
+                  </tr>
+                ))}
+                <tr class="aio-compare-together">
+                  <th scope="row">How they work together</th>
+                  <td colspan="2">{seoTogether}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="aio-compare-note">
+            Prefer to run the checks yourself? Read our step-by-step guide on
+            <a href="/blog/how-to-show-up-in-ai-search/">how to show up in AI search yourself</a>
+            or explore our <a href="/marketing-ideas/ai-seo-content-engine/">AI SEO content engine</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="aio-compare" id="pricing-options" aria-labelledby="pricing-options-title">
+        <div class="bound">
+          <header class="aio-compare-head">
+            <h2 id="pricing-options-title">An alternative to hiring an AI SEO, AEO or GEO agency</h2>
+            <p class="aio-compare-lede">
+              Pricing for AI SEO, AEO and GEO agency retainers is usually hidden behind sales calls. Here is how the main options compare, including our standalone audit and managed plans, so you can decide before talking to anyone.
+            </p>
+          </header>
+
+          <p class="aio-scroll-hint" aria-hidden="true">Swipe sideways to see every column.</p>
+          <div class="aio-table-scroll" role="region" aria-labelledby="pricing-options-caption" tabindex="0">
+            <table class="aio-compare-table aio-compare-table--options">
+              <caption id="pricing-options-caption">Markethink standalone audit and managed plans compared with a typical AI SEO / AEO agency and DIY tools</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  {optionColumns.map((col) => (
+                    <th scope="col" class:list={{ "is-featured": col.featured }}>{col.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {optionRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    {row.cells.map((cell, i) => (
+                      <td class:list={{ "is-featured": optionColumns[i].featured }}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="aio-compare-note">
+            <strong>Sources and limits.</strong> Agency retainer range: published 2026 AI SEO agency pricing from Optimist (November 2026) and <a href="https://clutch.co/seo-firms/pricing" rel="noopener noreferrer" target="_blank">Clutch (2026)</a>. These are directional market ranges, not quotes, and individual agencies price above and below them. Markethink pricing is current as of <time datetime="2026-12-16">December 16, 2026</time>. No provider, including Markethink, can guarantee placement inside an AI answer. To start with the one-time option, request your <a href="#audit">AI visibility audit</a> below.
+          </p>
+
+          <p class="aio-reviewed">
+            <span class="aio-reviewed-label">Reviewed by</span>
+            <a class="aio-reviewed-name" href="/authors/santiago-sosa/">Santiago Sosa</a>
+            <span class="aio-reviewed-role">Founder of Markethink.ai, 20+ years in digital marketing and search</span>
+            <span class="aio-reviewed-date">Last reviewed <time datetime="2026-12-16">December 16, 2026</time></span>
+          </p>
+
+          <nav class="aio-compare-links" aria-label="Related Markethink resources">
+            <div class="aio-compare-links-grid">
+              <a href="/blog/how-to-show-up-in-ai-search/">
+                <strong>How to show up in AI search yourself</strong>
+                <span>Step-by-step DIY checklist, AI crawler access rules and 20-prompt rubric.</span>
+              </a>
+              <a href="/marketing-ideas/ai-seo-content-engine/">
+                <strong>AI SEO content engine</strong>
+                <span>Our 21-step editorial workflow for building search-ready content.</span>
+              </a>
+              <a href="/ai-marketing-strategies/seo-aio-playbook/">
+                <strong>SEO + AI search playbook</strong>
+                <span>The 30-day implementation playbook and ongoing optimization sequence.</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </section>
+
       <div class="band" id="audit">
         <section class="bound intake" aria-labelledby="audit-title">
           <div>
