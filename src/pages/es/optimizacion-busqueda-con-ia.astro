@@ -5,15 +5,25 @@ import AiSearchStory from "../../components/AiSearchStory.astro";
 import Footer from "../../components/Footer.astro";
 import "../../styles/ai-search.css";
 
-const canonical = "https://markethink.ai/es/optimizacion-busqueda-con-ia/";
+const siteUrl = "https://markethink.ai";
+const canonical = `${siteUrl}/es/optimizacion-busqueda-con-ia/`;
+const enUrl = `${siteUrl}/ai-search-optimization/`;
+const dateModified = "2026-12-16";
+
+const title = "Servicios de SEO con IA y Optimización de Búsqueda con IA | Markethink";
+const description =
+  "Servicios de optimización de búsqueda con IA (SEO con IA, AEO y GEO) para ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude y Copilot. Auditoría independiente o planes desde $1,000 USD al mes.";
+
 const alternates = [
-  { lang: "en", href: "https://markethink.ai/ai-search-optimization/" },
+  { lang: "en", href: enUrl },
   { lang: "es", href: canonical },
-  { lang: "x-default", href: "https://markethink.ai/ai-search-optimization/" },
+  { lang: "x-default", href: enUrl },
 ];
+
 const platforms = [
   ["openai", "ChatGPT"], ["google", "AI Overviews"], ["gemini", "Gemini"], ["perplexity", "Perplexity"],
 ];
+
 const examples = [
   {
     label: "Nuestro sitio", query: "¿Puedo contratar a Markethink solo para búsqueda con IA?",
@@ -44,27 +54,301 @@ const examples = [
     edit: ["Paga a equipos por hora en ", "Florida y Georgia", " juntos en una sola corrida de nómina."],
   },
 ];
-const questions = [
-  ["¿Puedo mantener mi equipo actual de marketing?", "Sí. Puedes contratarnos solo para la auditoría, dejar que tu equipo implemente las recomendaciones o pedirnos que apliquemos y monitoreemos los cambios que apruebes."],
-  ["¿En qué se diferencia esto del SEO?", "El SEO ayuda a que personas y buscadores encuentren y comprendan tus páginas. Construimos sobre esa base probando preguntas reales de compradores en búsqueda con IA, revisando las fuentes detrás de cada respuesta y verificando si describen tu negocio con precisión."],
-  ["¿Pueden garantizar una recomendación?", "No. Las respuestas cambian según la redacción, ubicación, fecha y plataforma. Documentamos lo que observamos, guardamos las fuentes y repetimos las mismas preguntas para que evalúes qué cambió."],
-  ["¿Cuánto cuesta?", "El precio depende de cuántos servicios, mercados y competidores quieras cubrir. Un experto en marketing confirmará alcance y cotización antes de que decidas. El seguimiento continuo es opcional."],
+
+const auditChecks = [
+  {
+    num: "01",
+    name: "Presencia",
+    detail: "Si ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude y Copilot nombran tu negocio ante las preguntas reales de tus compradores.",
+  },
+  {
+    num: "02",
+    name: "Precisión",
+    detail: "Si lo que dicen sobre tus servicios, precios, credenciales y zona de atención es correcto.",
+  },
+  {
+    num: "03",
+    name: "Competidores",
+    detail: "Qué competidores recomiendan en tu lugar y para qué preguntas exactas aparecen.",
+  },
+  {
+    num: "04",
+    name: "Fuentes citadas",
+    detail: "Qué páginas web, perfiles, directorios y reseñas citan los asistentes, y dónde falta evidencia tuya.",
+  },
+  {
+    num: "05",
+    name: "Ajustes priorizados",
+    detail: "Una lista ordenada de páginas y textos para mejorar primero, con la razón concreta y redacción sugerida para cada una.",
+  },
 ];
-const service = {
-  "@type": "Service", name: "Optimización para búsqueda con IA",
-  url: canonical,
-  description: "Auditoría independiente de visibilidad en IA, investigación de preguntas de compradores y mejoras opcionales del sitio web gestionadas por Markethink.",
+
+const acronyms = [
+  {
+    term: "SEO con IA",
+    full: "Posicionamiento y SEO para búsqueda con IA",
+    meaning: "El nombre cotidiano. SEO adaptado a los asistentes y resultados que responden con IA.",
+  },
+  {
+    term: "AIO",
+    full: "Optimización para IA",
+    meaning: "El término más amplio para hacer visible una marca ante sistemas de IA. A veces también se usa para hablar de los AI Overviews de Google.",
+  },
+  {
+    term: "AEO",
+    full: "Optimización para motores de respuesta",
+    meaning: "Estructurar el contenido para que un asistente pueda extraer una respuesta directa y exacta y darle crédito a tu sitio.",
+  },
+  {
+    term: "GEO",
+    full: "Optimización para motores generativos",
+    meaning: "Ganar menciones, citas y recomendaciones en respuestas de modelos generativos como ChatGPT, Gemini, Perplexity, Claude y Copilot.",
+  },
+];
+
+const seoComparison = [
+  {
+    dimension: "Objetivo principal",
+    seo: "Posicionar tus páginas en la lista de enlaces y ganar el clic.",
+    aiSearch: "Ser la fuente que el asistente de IA cita o recomienda dentro de su respuesta.",
+  },
+  {
+    dimension: "Dónde ocurre la búsqueda",
+    seo: "Resultados de Google y Bing, mapas y fragmentos destacados.",
+    aiSearch: "ChatGPT, AI Overviews y Modo IA de Google, Gemini, Perplexity, Claude y Copilot.",
+  },
+  {
+    dimension: "Estructura del contenido",
+    seo: "Páginas construidas alrededor de un término de búsqueda y sus variaciones.",
+    aiSearch: "Respuestas directas al inicio, preguntas y encabezados claros, además de datos, tablas y definiciones que se entienden por sí solos.",
+  },
+  {
+    dimension: "Base técnica",
+    seo: "Páginas rastreables, rápidas, adaptadas a móvil y bien indexadas.",
+    aiSearch: "Todo lo anterior, más datos estructurados, contenido legible sin scripts y reglas de rastreo que dejan entrar a los buscadores de IA.",
+  },
+  {
+    dimension: "Señales de autoridad",
+    seo: "Enlaces entrantes y reputación del dominio.",
+    aiSearch: "Menciones coherentes de la marca en sitios confiables, reseñas, expertos con nombre y datos originales que otros citan.",
+  },
+  {
+    dimension: "Cómo se mide el éxito",
+    seo: "Posiciones, clics orgánicos y conversiones.",
+    aiSearch: "Participación en respuestas de IA, precisión de citas por plataforma, visitas desde asistentes de IA y consultas calificadas.",
+  },
+];
+
+const seoTogether =
+  "Los asistentes de IA se apoyan en páginas que ya son rastreables y confiables. Un buen SEO es la base, y AEO / GEO es la capa que va encima: un solo plan, no dos.";
+
+const optionColumns = [
+  { name: "Auditoría de visibilidad en IA de Markethink (independiente)", featured: false },
+  { name: "Planes gestionados continuos de Markethink", featured: true },
+  { name: "Agencia típica de SEO con IA / AEO", featured: false },
+  { name: "Herramientas de visibilidad en IA por tu cuenta", featured: false },
+];
+
+const optionRows = [
+  {
+    label: "Precio",
+    cells: [
+      "Cotización fija única según alcance",
+      "Desde $1,000 USD al mes",
+      "De $2,500 a $12,000 USD al mes",
+      "Cuota mensual de software, varía según herramienta",
+    ],
+  },
+  {
+    label: "Qué es",
+    cells: [
+      "Auditoría única de cómo los asistentes de IA describen y citan tu negocio, con lista priorizada de mejoras y textos de ejemplo.",
+      "Optimización de búsqueda con IA, ediciones web, contenido, ajustes técnicos e informes continuos, a cargo de nosotros.",
+      "Iguala mensual de agencia para estrategia, contenido e informes. El alcance varía mucho.",
+      "Paneles de autoservicio que monitorean menciones y citas en IA.",
+    ],
+  },
+  {
+    label: "Asistentes cubiertos",
+    cells: [
+      "ChatGPT, Google AI Overviews, Gemini, Perplexity (más Claude y Copilot cuando aplica)",
+      "Misma cobertura multiplataforma monitoreada de forma periódica",
+      "Varía según la agencia y sus herramientas",
+      "Depende del nivel de suscripción",
+    ],
+  },
+  {
+    label: "Quién hace el trabajo",
+    cells: [
+      "Markethink hace la auditoría. Tu equipo o Markethink aplican los cambios.",
+      "Markethink hace el trabajo. Tú apruebas cada cambio antes de publicarlo.",
+      "El equipo de cuenta de la agencia.",
+      "Tú y tu equipo interno.",
+    ],
+  },
+  {
+    label: "Ideal para",
+    cells: [
+      "Saber exactamente dónde estás antes de comprometerte con un plan mensual.",
+      "Dueños que buscan una alternativa a una agencia de $2,500+ al mes y quieren el trabajo ejecutado.",
+      "Empresas que necesitan un equipo grande y un alcance multidepartamental.",
+      "Equipos internos de SEO con tiempo dedicado para redactar e implementar.",
+    ],
+  },
+  {
+    label: "Compromiso",
+    cells: [
+      "Una sola vez. El seguimiento continuo es opcional.",
+      "Plan mensual.",
+      "Suelen exigir contratos mínimos de 6 a 12 meses.",
+      "Suscripción mensual o anual de software.",
+    ],
+  },
+  {
+    label: "Límite principal",
+    cells: [
+      "Muestra qué corregir. No ejecuta los cambios salvo que sumes implementación.",
+      "Los resultados se acumulan en meses, no de un día para otro.",
+      "Mayor costo, y el precio suele requerir llamadas comerciales.",
+      "Detecta la brecha de visibilidad. No corrige tus páginas.",
+    ],
+  },
+];
+
+const questions: [string, string][] = [
+  [
+    "¿Cómo se llama la optimización de búsqueda con IA (AEO, GEO, AIO, SEO con IA)?",
+    "Son distintos nombres para prácticamente la misma disciplina. AEO significa optimización para motores de respuesta, GEO optimización para motores generativos, AIO optimización para IA, y SEO con IA es la forma cotidiana de decirlo. Todos describen lograr que asistentes como ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude y Copilot encuentren, verifiquen, citen y recomienden tu negocio. En Markethink usamos optimización de búsqueda con IA como término general.",
+  ],
+  [
+    "¿En qué se diferencia la optimización de búsqueda con IA del SEO tradicional?",
+    "El SEO tradicional busca posicionar tus páginas en una lista de enlaces y ganar el clic. La optimización de búsqueda con IA construye sobre esa base probando preguntas reales de compradores en asistentes de IA, auditando las fuentes citadas detrás de cada respuesta, afinando respuestas directas y datos estructurados y comprobando si fuentes externas describen tu negocio con precisión. La mayoría de los negocios necesita ambos en un solo plan.",
+  ],
+  [
+    "¿Qué revisa una auditoría de visibilidad en IA y qué asistentes evalúan?",
+    "Nuestra auditoría independiente de visibilidad en IA revisa cinco frentes en tu mercado: presencia, precisión, competidores, fuentes citadas y ajustes priorizados por página. Probamos un conjunto fijo de preguntas reales de compradores en ChatGPT, Google AI Overviews, Gemini y Perplexity (e incluimos Claude y Copilot cuando aplica a tu categoría), entregando respuestas fechadas, enlaces fuente y textos de ejemplo listos para usar.",
+  ],
+  [
+    "¿Cuánto cuesta la optimización de búsqueda con IA?",
+    "Los planes gestionados continuos de Markethink empiezan en $1,000 USD al mes, y nuestra auditoría independiente de visibilidad en IA tiene una cotización fija única confirmada tras revisar tus servicios, mercados y competidores. Como referencia, los precios publicados en 2026 para agencias de SEO con IA, AEO y GEO suelen ir de $2,500 a $12,000 USD al mes (Optimist, noviembre de 2026; Clutch, 2026). El seguimiento continuo siempre es opcional.",
+  ],
+  [
+    "¿Cuánto tarda en mostrar resultados la optimización de búsqueda con IA?",
+    "Una auditoría independiente de visibilidad en IA te da una línea base inmediata y una hoja de ruta priorizada. Una vez publicadas las mejoras aprobadas en páginas, base técnica y menciones externas, los buscadores y asistentes de IA necesitan tiempo para volver a rastrear y reflejar los cambios. La mayoría de los negocios evalúa los primeros avances en su lista fija de preguntas entre las semanas 4 y 8, mientras las citas estables crecen a lo largo de los meses.",
+  ],
+  [
+    "¿Puedo mantener mi equipo actual de marketing o conviene contratar una agencia de SEO con IA?",
+    "Puedes mantener tu equipo actual de marketing. Contrata a Markethink solo para la auditoría independiente de visibilidad en IA y deja que tu equipo implemente los ajustes, o elige nuestros planes gestionados desde $1,000 USD al mes como una alternativa práctica frente a una agencia tradicional de SEO con IA, AEO o GEO. La IA realiza la investigación y los borradores repetibles mientras especialistas revisan todo antes de que tú lo apruebes.",
+  ],
+  [
+    "¿Pueden garantizar una recomendación en ChatGPT o Google AI Overviews?",
+    "No. Las respuestas de IA cambian según la redacción, ubicación, fecha y plataforma, y ningún proveedor puede garantizar una posición fija dentro de una respuesta generada por IA. En cambio, fijamos tus preguntas de comprador, guardamos respuestas fechadas y fuentes citadas, repetimos las mismas comprobaciones tras las ediciones y medimos visitas y consultas provenientes de asistentes de IA por separado de las menciones.",
+  ],
+];
+
+const santiagoId = `${siteUrl}/authors/santiago-sosa/#person`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: "es",
+      dateModified,
+      lastReviewed: dateModified,
+      reviewedBy: { "@id": santiagoId },
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${canonical}#service` },
+      breadcrumb: { "@id": `${canonical}#breadcrumb` },
+      relatedLink: [
+        `${siteUrl}/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/`,
+        `${siteUrl}/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/`,
+        `${siteUrl}/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/`,
+        `${siteUrl}/es/estrategia-seo-y-busqueda-con-ia/`,
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${canonical}#service`,
+      name: "Servicios de Optimización de Búsqueda con IA",
+      alternateName: [
+        "SEO con IA",
+        "Alternativa a agencia SEO con IA",
+        "Optimización para IA (AIO)",
+        "Optimización para motores de respuesta (AEO)",
+        "Optimización para motores generativos (GEO)",
+        "Auditoría de visibilidad en IA",
+      ],
+      serviceType: "Servicios de optimización de búsqueda con IA",
+      description,
+      url: canonical,
+      provider: { "@id": `${siteUrl}/#organization` },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Auditoría de visibilidad en IA independiente",
+          description: "Revisión única con cotización fija sobre cómo los asistentes de IA describen y citan tu negocio, con lista priorizada de mejoras y textos de ejemplo.",
+          url: `${canonical}#audit`,
+        },
+        {
+          "@type": "Offer",
+          name: "Planes gestionados continuos de búsqueda con IA",
+          description: "Optimización de búsqueda con IA, ediciones web, contenido e informes continuos gestionados por Markethink.",
+          url: `${canonical}#precios-y-opciones`,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: 1000,
+            priceCurrency: "USD",
+            unitCode: "MON",
+            unitText: "mes",
+          },
+        },
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": santiagoId,
+      name: "Santiago Sosa",
+      jobTitle: "Fundador",
+      description: "Fundador de Markethink.ai, con más de 20 años en marketing digital y búsqueda.",
+      url: `${siteUrl}/es/autores/santiago-sosa/`,
+      sameAs: ["https://www.linkedin.com/in/santiago-sosa-a1a7a518/"],
+      worksFor: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      inLanguage: "es",
+      mainEntity: questions.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/es/` },
+        { "@type": "ListItem", position: 2, name: "Optimización de búsqueda con IA", item: canonical },
+      ],
+    },
+  ],
 };
 ---
 <Layout
-  title="Optimización para búsqueda con IA (AIO) y auditorías de visibilidad | Markethink"
-  description="Descubre cuándo la IA recomienda tu negocio, quién más aparece y qué páginas mejorar. Solicita una auditoría independiente de visibilidad en IA con Markethink."
+  title={title}
+  description={description}
   canonical={canonical}
   lang="es"
   alternates={alternates}
-  structuredData={service}
+  structuredData={structuredData}
   image="/images/ai-search/cover.webp"
-  imageAlt="Optimización para búsqueda con IA de Markethink. ¿La IA recomienda tu negocio?"
+  imageAlt="Servicios de optimización para búsqueda con IA de Markethink. ¿La IA recomienda tu negocio?"
   imageWidth={1200} imageHeight={630}
   includeSiteEntities
 >
@@ -77,8 +361,7 @@ const service = {
       <section class="hero" aria-labelledby="headline">
         <div class="bound intro">
           <div class="pitch">
-            <p class="tag"><span class="signal"></span>Optimización para búsqueda con IA</p>
-            <h1 id="headline">¿La IA recomienda <em>tu negocio?</em></h1>
+            <h1 id="headline"><span class="h1-kicker"><span class="signal"></span>Servicios de búsqueda con IA y SEO con IA</span>¿La IA recomienda <em>tu negocio?</em></h1>
             <p class="lead">Nuestros expertos revisan a qué competidores nombra la IA, analizan las fuentes que cita y te ayudan a cerrar las brechas en tu sitio web.</p>
             <form class="start" id="start" hidden>
               <input aria-label="Sitio web de tu negocio" placeholder="tunegocio.com" inputmode="url" autocomplete="url" required pattern=".*[^ ].*" />
@@ -134,7 +417,7 @@ const service = {
       <section class="engines" aria-label="Plataformas de búsqueda que revisamos">
         <div class="bound">
           <span class="tag">Dónde revisamos</span>
-          {platforms.map(([name,label]) => <span class="engine"><img src={`/images/ai-search/${name}.svg`} alt={name === "google" ? "Google" : ""} width="29" height="29" />{label}</span>)}
+          {platforms.map(([name,label]) => <span class="engine"><img src={`/images/ai-search/${name}.svg`} alt={`Logo de ${label}`} width="29" height="29" />{label}</span>)}
         </div>
       </section>
       <AiSearchStory lang="es" />
@@ -148,7 +431,7 @@ const service = {
           <li>
             <div class="delivery">Respuestas fechadas
               <span class="stamps" aria-hidden="true">
-                {platforms.map(([name],i) => <img width="30" height="30" src={`/images/ai-search/${name}.svg`} alt="" style={`--order:${i}`} />)}
+                {platforms.map(([name,label],i) => <img width="30" height="30" src={`/images/ai-search/${name}.svg`} alt={`Icono de ${label}`} style={`--order:${i}`} />)}
               </span>
             </div>
             <h3>Descubre quién entra en la lista corta</h3>
@@ -177,6 +460,151 @@ const service = {
           </li>
         </ol>
       </section>
+
+      <section class="aio-compare" id="que-revisa-la-auditoria" aria-labelledby="audit-checks-title">
+        <div class="bound">
+          <header class="aio-compare-head">
+            <h2 id="audit-checks-title">Qué revisa tu auditoría de visibilidad en IA</h2>
+            <p class="aio-compare-lede">
+              Un puntaje único oculta dónde ganas y dónde pierdes, así que reportamos por separado según cada asistente y cada tipo de pregunta del comprador.
+            </p>
+          </header>
+
+          <div class="aio-audit-grid">
+            {auditChecks.map((item) => (
+              <article class="aio-audit-item">
+                <span class="aio-audit-num">{item.num}</span>
+                <h3>{item.name}</h3>
+                <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <p class="aio-method-box">
+            <strong>Cómo la ejecutamos:</strong> fijamos la lista de preguntas de tus compradores, registramos la fecha y el asistente de cada respuesta y repetimos exactamente las mismas preguntas tras las ediciones para comparar en igualdad de condiciones. Como las respuestas de IA varían entre consultas, reportamos con qué frecuencia apareces y qué tan preciso es lo que dicen de ti, y medimos visitas y consultas desde asistentes de IA junto con las menciones.
+          </p>
+        </div>
+      </section>
+
+      <section class="aio-compare" id="busqueda-con-ia-vs-seo" aria-labelledby="busqueda-con-ia-vs-seo-title">
+        <div class="bound">
+          <header class="aio-compare-head">
+            <h2 id="busqueda-con-ia-vs-seo-title">Optimización de búsqueda con IA (AEO, GEO, SEO con IA) frente al SEO tradicional</h2>
+            <p class="aio-compare-lede">
+              La optimización de búsqueda con IA, también llamada SEO con IA, AIO, AEO y GEO, es el trabajo de lograr que los asistentes de IA encuentren, verifiquen, citen y recomienden tu negocio. Hablamos de
+              <strong>ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude y Copilot</strong>, no solo de la lista clásica de enlaces azules.
+            </p>
+          </header>
+
+          <dl class="aio-terms">
+            {acronyms.map((item) => (
+              <div class="aio-term">
+                <dt><abbr title={item.full}>{item.term}</abbr></dt>
+                <dd><strong>{item.full}</strong>{item.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p class="aio-scroll-hint" aria-hidden="true">Desliza hacia los lados para ver todas las columnas.</p>
+          <div class="aio-table-scroll" role="region" aria-labelledby="busqueda-con-ia-vs-seo-caption" tabindex="0">
+            <table class="aio-compare-table">
+              <caption id="busqueda-con-ia-vs-seo-caption">SEO tradicional comparado con la optimización de búsqueda con IA (AEO / GEO)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dimensión</th>
+                  <th scope="col">SEO tradicional</th>
+                  <th scope="col" class="is-featured">Optimización de búsqueda con IA (AEO / GEO)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seoComparison.map((row) => (
+                  <tr>
+                    <th scope="row">{row.dimension}</th>
+                    <td>{row.seo}</td>
+                    <td class="is-featured">{row.aiSearch}</td>
+                  </tr>
+                ))}
+                <tr class="aio-compare-together">
+                  <th scope="row">Cómo trabajan juntos</th>
+                  <td colspan="2">{seoTogether}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="aio-compare-note">
+            ¿Prefieres hacer las pruebas por tu cuenta? Lee nuestra guía paso a paso sobre
+            <a href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">cómo lograr que tu negocio aparezca en búsquedas con IA</a>
+            o explora nuestro
+            <a href="/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/">motor de contenido SEO con IA</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="aio-compare" id="precios-y-opciones" aria-labelledby="precios-y-opciones-title">
+        <div class="bound">
+          <header class="aio-compare-head">
+            <h2 id="precios-y-opciones-title">Una alternativa a contratar una agencia de SEO con IA, AEO o GEO</h2>
+            <p class="aio-compare-lede">
+              El precio de las igualas de agencias de SEO con IA, AEO y GEO suele ocultarse detrás de llamadas comerciales. Así se comparan las principales opciones, incluida nuestra auditoría independiente y planes gestionados, para que elijas antes de hablar con nadie.
+            </p>
+          </header>
+
+          <p class="aio-scroll-hint" aria-hidden="true">Desliza hacia los lados para ver todas las columnas.</p>
+          <div class="aio-table-scroll" role="region" aria-labelledby="precios-y-opciones-caption" tabindex="0">
+            <table class="aio-compare-table aio-compare-table--options">
+              <caption id="precios-y-opciones-caption">Auditoría independiente y planes gestionados de Markethink frente a una agencia típica de SEO con IA / AEO y herramientas por tu cuenta</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Opción</th>
+                  {optionColumns.map((col) => (
+                    <th scope="col" class:list={{ "is-featured": col.featured }}>{col.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {optionRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    {row.cells.map((cell, i) => (
+                      <td class:list={{ "is-featured": optionColumns[i].featured }}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="aio-compare-note">
+            <strong>Fuentes y límites.</strong> Rango de agencias: precios publicados en 2026 para agencias de SEO con IA según Optimist (noviembre de 2026) y <a href="https://clutch.co/seo-firms/pricing" rel="noopener noreferrer" target="_blank">Clutch (2026)</a>. Son rangos orientativos de mercado, no cotizaciones, y cada agencia puede cobrar más o menos. Los precios de Markethink están vigentes al <time datetime="2026-12-16">16 de diciembre de 2026</time>. Ningún proveedor, incluido Markethink, puede garantizar una posición dentro de una respuesta de IA. Para empezar con la opción de pago único, solicita tu <a href="#audit">auditoría de visibilidad en IA</a> abajo.
+          </p>
+
+          <p class="aio-reviewed">
+            <span class="aio-reviewed-label">Revisado por</span>
+            <a class="aio-reviewed-name" href="/es/autores/santiago-sosa/">Santiago Sosa</a>
+            <span class="aio-reviewed-role">Fundador de Markethink.ai, más de 20 años en marketing digital y búsqueda</span>
+            <span class="aio-reviewed-date">Última revisión: <time datetime="2026-12-16">16 de diciembre de 2026</time></span>
+          </p>
+
+          <nav class="aio-compare-links" aria-label="Recursos relacionados de Markethink">
+            <div class="aio-compare-links-grid">
+              <a href="/es/blog/como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia/">
+                <strong>Cómo aparecer en búsquedas con IA por tu cuenta</strong>
+                <span>Lista paso a paso, reglas para rastreadores de IA y revisión mensual de 20 preguntas.</span>
+              </a>
+              <a href="/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/">
+                <strong>Motor de contenido SEO con IA</strong>
+                <span>Nuestro flujo editorial de 21 pasos para crear contenido listo para búsqueda.</span>
+              </a>
+              <a href="/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/">
+                <strong>Guía de SEO y búsqueda con IA</strong>
+                <span>Plan de implementación de 30 días y secuencia continua de optimización.</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </section>
+
       <div class="band" id="audit">
         <section class="bound intake" aria-labelledby="audit-title">
           <div>
