@@ -3,31 +3,143 @@ import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../../components/Navbar.astro";
 import Footer from "../../../components/Footer.astro";
 
+const siteUrl = "https://markethink.ai";
 const title = "El motor de contenido SEO con IA: flujo editorial de 21 pasos | Markethink";
-const description = "Un flujo visual de seis etapas para contenido SEO asistido por IA: investigación, brief, borrador, visuales, revisión humana y publicación con ciclo de aprendizaje.";
-const canonical = "https://markethink.ai/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/";
+const description = "Un flujo visual de seis etapas y 21 pasos para contenido SEO asistido por IA: investigación, brief, borrador, visuales, revisión humana y publicación con ciclo de aprendizaje.";
+const canonical = `${siteUrl}/es/ideas-de-marketing/motor-de-contenido-seo-con-ia/`;
+const enUrl = `${siteUrl}/marketing-ideas/ai-seo-content-engine/`;
 const overviewUrl = "https://dashboard.markethink.ai/generated/landing/markethink/ai-seo-content-engine/overview-v2.png";
+const datePublished = "2026-12-11";
+const dateModified = "2026-12-16";
+
+const stagesSummary = [
+  {
+    stage: "Investigación",
+    steps: "01 a 06",
+    ai: "Reúne preguntas de compradores, evalúa demanda y resultados actuales, organiza evidencia propia y registra fuentes.",
+    gate: "El especialista valida la pregunta del comprador y verifica fechas y límites de cada fuente.",
+    output: "Una oportunidad con fuentes, no una lista suelta de palabras clave.",
+  },
+  {
+    stage: "Brief",
+    steps: "07 a 09",
+    ai: "Estructura el brief editorial y define qué diagramas, tablas comparativas o capturas hacen falta.",
+    gate: "Decisión humana 01: un experto aprueba el enfoque, el lector y la evidencia.",
+    output: "Un brief aprobado con enfoque claro y evidencia.",
+  },
+  {
+    stage: "Borrador",
+    steps: "10 a 12",
+    ai: "Construye un borrador con respuesta directa en la voz de marca y vincula cada fuente a su afirmación.",
+    gate: "El revisor verifica matices y resuelve los puntos con evidencia pendiente.",
+    output: "Un borrador estructurado con respaldo rastreable.",
+  },
+  {
+    stage: "Visuales",
+    steps: "13 a 15",
+    ai: "Produce diagramas, gráficos comparativos o capturas originales a partir del brief aprobado.",
+    gate: "El editor revisa etiquetas, cifras, contraste, texto alternativo y lectura en móvil.",
+    output: "Piezas visuales originales que justifican su lugar.",
+  },
+  {
+    stage: "Revisión",
+    steps: "16 a 18",
+    ai: "Corre revisiones previas de respaldo en fuentes, repetición, enlaces internos y legibilidad móvil.",
+    gate: "Decisión humana 02: el editor responsable aprueba la versión exacta que se publica.",
+    output: "Una sola versión completa lista para publicar.",
+  },
+  {
+    stage: "Publicar + aprender",
+    steps: "19 a 21",
+    ai: "Prepara metadatos y datos estructurados, publica tras la aprobación y sigue Search Console y GA4.",
+    gate: "El estratega evalúa consultas calificadas y devuelve nuevas preguntas a Investigación.",
+    output: "Una página verificada y el brief para el siguiente ciclo.",
+  },
+];
+
+const faqItems = [
+  {
+    q: "¿Qué debe incluir el primer brief?",
+    a: "Registra al lector, su pregunta, tu enfoque propuesto, los enlaces fuente, el especialista que puede aportar experiencia y la decisión concreta que el artículo debe facilitar. Por ejemplo, en lugar de escribir sobre software CRM general, responde qué debe migrar un equipo comercial pequeño antes de cambiar de CRM con una lista real de verificación y una comparación de alternativas.",
+  },
+  {
+    q: "¿Qué accesos se necesitan antes de operarlo?",
+    a: "Las estimaciones de búsqueda requieren una fuente de investigación. El análisis propio necesita documentos y cuentas autorizadas. Search Console, GA4 y la publicación requieren su propia conexión autorizada. Un equipo puede completar el mismo flujo de forma manual cuando alguna conexión no esté disponible.",
+  },
+  {
+    q: "¿Cuándo debe devolverse un borrador?",
+    a: "Regresa a investigación cuando la evidencia sea débil. Regresa al brief cuando el enfoque sea genérico. Regresa a borrador cuando la estructura esconda la respuesta. No publiques un artículo débil solo porque todos los pasos tengan marca de completado.",
+  },
+  {
+    q: "¿Puede la IA escribir contenido SEO que posicione?",
+    a: "Sí, cuando una persona aporta lo que la IA no tiene: experiencia directa, cifras verificadas y una revisión editorial final. Google premia el contenido útil sin importar cómo se produce y penaliza las páginas generadas a escala sin valor añadido. La IA acelera la investigación, el esquema y el borrador, mientras personas responsables deciden qué se publica.",
+  },
+];
+
+const santiago = {
+  "@type": "Person",
+  "@id": `${siteUrl}/authors/santiago-sosa/#person`,
+  name: "Santiago Sosa",
+  jobTitle: "Fundador",
+  url: `${siteUrl}/es/autores/santiago-sosa/`,
+  sameAs: ["https://www.linkedin.com/in/santiago-sosa-a1a7a518/"],
+};
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: "es",
+  datePublished,
+  dateModified,
+  lastReviewed: dateModified,
+  reviewedBy: santiago,
+  breadcrumb: { "@id": `${canonical}#breadcrumb` },
+};
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "El motor de contenido SEO con IA",
+  "@id": `${canonical}#article`,
+  headline: "El motor de contenido SEO con IA: flujo editorial de 21 pasos",
   description,
   url: canonical,
   inLanguage: "es",
-  author: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/es/" },
-  about: ["Contenido asistido por IA", "Flujos editoriales", "Optimización para motores de búsqueda"],
+  datePublished,
+  dateModified,
+  author: santiago,
+  publisher: { "@type": "Organization", name: "Markethink", url: `${siteUrl}/es/` },
+  mainEntityOfPage: { "@id": `${canonical}#webpage` },
+  about: ["Contenido asistido por IA", "Flujos editoriales", "Optimización para motores de búsqueda", "Optimización de búsqueda con IA"],
   citation: [
     "https://x.com/shannholmberg/status/2127061819911283028",
     "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
     "https://support.google.com/webmasters/answer/7576553?hl=es",
   ],
 };
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${canonical}#faq`,
+  inLanguage: "es",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
+  "@id": `${canonical}#breadcrumb`,
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://markethink.ai/es/" },
-    { "@type": "ListItem", position: 2, name: "Ideas de marketing", item: "https://markethink.ai/es/ideas-de-marketing/" },
+    { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/es/` },
+    { "@type": "ListItem", position: 2, name: "Ideas de marketing", item: `${siteUrl}/es/ideas-de-marketing/` },
     { "@type": "ListItem", position: 3, name: "El motor de contenido SEO con IA", item: canonical },
   ],
 };
@@ -43,11 +155,11 @@ const breadcrumbSchema = {
   type="article"
   lang="es"
   alternates={[
-    { lang: "en", href: "https://markethink.ai/marketing-ideas/ai-seo-content-engine/" },
+    { lang: "en", href: enUrl },
     { lang: "es", href: canonical },
-    { lang: "x-default", href: "https://markethink.ai/marketing-ideas/ai-seo-content-engine/" },
+    { lang: "x-default", href: enUrl },
   ]}
-  structuredData={[articleSchema, breadcrumbSchema]}
+  structuredData={[webPageSchema, articleSchema, faqSchema, breadcrumbSchema]}
 >
   <Navbar lang="es" alternatePath="/marketing-ideas/ai-seo-content-engine/" />
   <a class="engine-skip" href="#workflow">Ir al flujo de trabajo</a>
@@ -96,6 +208,35 @@ const breadcrumbSchema = {
           <img src={overviewUrl} width="1536" height="1024" loading="lazy" decoding="async" alt="Resumen del flujo: Investigación, Brief, dirección experta, Borrador, Visuales, Revisión, aprobación humana y Publicación con aprendizaje de vuelta a Investigación. Lee la versión detallada de 21 pasos abajo." />
           <figcaption>Vista general original del proceso en seis etapas. Lee la fila superior de izquierda a derecha y luego la fila inferior de derecha a izquierda. El flujo detallado en español aparece a continuación.</figcaption>
         </figure>
+        <div class="stage-summary" aria-labelledby="stage-summary-title">
+          <h3 id="stage-summary-title">El flujo de contenido SEO con IA de 21 pasos, de un vistazo</h3>
+          <div class="stage-scroll" role="region" aria-labelledby="stage-summary-title" tabindex="0">
+            <table class="stage-table">
+              <caption>Seis etapas, 21 pasos: qué hace la IA, dónde aprueba una persona y qué produce cada etapa.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Etapa</th>
+                  <th scope="col">Pasos</th>
+                  <th scope="col">Papel de la IA</th>
+                  <th scope="col">Aprobación humana</th>
+                  <th scope="col">Resultado principal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stagesSummary.map((s, i) => (
+                  <tr>
+                    <th scope="row"><span class="stage-num">{i + 1}</span>{s.stage}</th>
+                    <td>{s.steps}</td>
+                    <td>{s.ai}</td>
+                    <td>{s.gate}</td>
+                    <td>{s.output}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="stage-next">¿Prefieres que operemos y auditemos este flujo SEO con IA por ti? Explora nuestro servicio de <a href="/es/optimizacion-busqueda-con-ia/">optimización de búsqueda con IA</a>.</p>
+        </div>
       </section>
 
       <section class="workflow-wrap" id="workflow" aria-labelledby="workflow-title">
@@ -207,6 +348,7 @@ const breadcrumbSchema = {
           <details open><summary>¿Qué debe incluir el primer brief?<span aria-hidden="true">+</span></summary><div><p>Registra al lector, su pregunta, tu enfoque propuesto, los enlaces fuente, el especialista que puede aportar experiencia y la decisión concreta que el artículo debe facilitar.</p><p class="example-note"><strong>Ejemplo ilustrativo:</strong> en lugar de escribir sobre "software CRM", responde "¿Qué debe migrar un equipo comercial pequeño antes de cambiar de CRM?" y agrega una lista real de verificación y una comparación de alternativas.</p></div></details>
           <details><summary>¿Qué accesos se necesitan antes de operarlo?<span aria-hidden="true">+</span></summary><div><p>Las estimaciones de búsqueda requieren una fuente de investigación. El análisis propio necesita documentos y cuentas autorizadas. Search Console, GA4 y la publicación requieren su propia conexión autorizada. Un equipo puede completar el mismo flujo de forma manual cuando alguna conexión no esté disponible.</p></div></details>
           <details><summary>¿Cuándo debe devolverse un borrador?<span aria-hidden="true">+</span></summary><div><p>Regresa a investigación cuando la evidencia sea débil. Regresa al brief cuando el enfoque sea genérico. Regresa a borrador cuando la estructura esconda la respuesta. No publiques un artículo débil solo porque todos los pasos tengan marca de completado.</p></div></details>
+          <details><summary>{faqItems[3].q}<span aria-hidden="true">+</span></summary><div><p>{faqItems[3].a}</p></div></details>
         </div>
       </section>
 
@@ -229,7 +371,7 @@ const breadcrumbSchema = {
         <div>
           <p class="engine-eyebrow">Contexto, no atajos</p>
           <h2 id="sources-title">Trabajo original.<br /><em>Respaldado en fuentes.</em></h2>
-          <p>El diagrama y el flujo de esta página son una interpretación original de Markethink. Enseñan un proceso, no un resultado garantizado en buscadores.</p>
+          <p>El diagrama y el flujo de esta página son una interpretación original de Markethink. Enseñan un proceso, no un resultado garantizado en buscadores. Revisado por <a href="/es/autores/santiago-sosa/">Santiago Sosa</a>, Fundador de Markethink.ai, el <time datetime="2026-12-16">16 de diciembre de 2026</time>.</p>
         </div>
         <ol>
           <li><span>Inspiración</span><a href="https://x.com/shannholmberg/status/2127061819911283028">Publicación de Shann Holmberg sobre motores SEO <span aria-hidden="true">↗</span></a><p>Punto de partida de esta exploración editorial. Ni el gráfico ni el texto han sido reproducidos.</p></li>
@@ -239,7 +381,7 @@ const breadcrumbSchema = {
       </section>
       <footer class="engine-article-footer engine-shell">
         <a href="/es/ideas-de-marketing/">← Volver a Ideas de marketing</a>
-        <p>Siguiente lectura recomendada: <a href="/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/">la guía de crecimiento SEO y búsqueda con IA ↗</a></p>
+        <p>Siguientes lecturas: <a href="/es/optimizacion-busqueda-con-ia/">servicio de optimización de búsqueda con IA ↗</a> · <a href="/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/">la guía de crecimiento SEO y búsqueda con IA ↗</a></p>
       </footer>
     </article>
   </main>
@@ -288,6 +430,19 @@ body:has(.engine-page) .mt-site-header { background:#0f1213!important; }
 .engine-overview figure { margin:0; }
 .engine-overview img { display:block; width:100%; height:auto; border:1px solid #b4b6b6; }
 .engine-overview figcaption { max-width:800px; font-size:11px; line-height:1.8; color:#686b6c; margin-top:13px; }
+.stage-summary { margin:2.5rem 0 0; color:var(--ink); }
+.stage-summary h3 { margin:0 0 0.85rem; font-size:clamp(24px,2.4vw,32px); line-height:1.1; }
+.stage-scroll { overflow-x:auto; border:1px solid var(--ink); border-radius:12px; background:var(--paper); }
+.stage-scroll:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.stage-table { width:100%; min-width:740px; border-collapse:collapse; font-size:0.9rem; line-height:1.5; }
+.stage-table caption { caption-side:top; padding:0.75rem 1rem; text-align:left; font-size:0.84rem; color:var(--muted); }
+.stage-table th, .stage-table td { padding:0.75rem 1rem; text-align:left; vertical-align:top; border-top:1px solid rgba(15,18,19,0.14); }
+.stage-table thead th { background:var(--ink); color:var(--paper); font-size:0.74rem; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; }
+.stage-table tbody tr:nth-child(even) { background:var(--wash); }
+.stage-table tbody th { font-weight:700; white-space:nowrap; }
+.stage-num { display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; margin-right:0.5rem; border-radius:50%; background:var(--green); color:var(--ink); font-size:0.72rem; font-weight:700; }
+.stage-next { margin:0.9rem 0 0!important; font-size:0.92rem; line-height:1.6; }
+.stage-next a { font-weight:700; text-decoration:underline 2px var(--green); text-underline-offset:3px; }
 @media(max-width:800px) { .overview-heading { display:block; } .engine-overview { padding-bottom:40px; } }
 .workflow-wrap { padding:0 0 80px; }
 .workflow-paper { border:1px solid #b4b6b6; background:#f5f5f1; padding:30px 46px 24px; box-shadow:0 12px 24px rgba(15,18,19,.035); }

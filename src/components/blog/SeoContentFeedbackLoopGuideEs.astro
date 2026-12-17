@@ -1,3 +1,39 @@
+---
+const refreshMatrixRows = [
+  {
+    decision: "Actualizar",
+    clicks: "En caída o estancados",
+    impressions: "Estables o en aumento",
+    overlap: "Ninguna otra página apunta a la misma búsqueda",
+    conversion: "Sigue ligada a un servicio u oferta que vendes",
+    action: "Renueva datos, ejemplos, título e introducción. Conserva la URL.",
+  },
+  {
+    decision: "Consolidar",
+    clicks: "Repartidos entre dos o más páginas",
+    impressions: "Compartidas, con páginas que se turnan la posición en las mismas búsquedas",
+    overlap: "Sí: dos o más páginas responden la misma pregunta",
+    conversion: "Al menos una de las páginas trae contactos",
+    action: "Une lo mejor en la URL más fuerte y redirige 301 las demás hacia ella.",
+  },
+  {
+    decision: "Redirigir",
+    clicks: "Pocos o ninguno",
+    impressions: "Bajas, pero otros sitios o páginas aún la enlazan",
+    overlap: "Una página mejor ya cubre el tema",
+    conversion: "El tema importa, esta URL ya no",
+    action: "Redirección permanente (301) a la página más parecida. No hace falta reescribir.",
+  },
+  {
+    decision: "Eliminar",
+    clicks: "Ninguno en 12 meses o más",
+    impressions: "Ninguna o casi ninguna",
+    overlap: "No hay página relacionada a la cual apuntar",
+    conversion: "Sin relación con lo que vendes, desactualizada o fuera de tema",
+    action: "Retírala, devuelve 410 o 404 y quita los enlaces internos hacia ella.",
+  },
+];
+---
 <div class="loop-guide">
   <section id="seccion-1" class="guide-section">
     <p class="eyebrow">EL PROBLEMA OPERATIVO</p>
@@ -79,6 +115,40 @@
       <li><strong>Problema de descubrimiento:</strong> añade enlaces internos relevantes y rastreables con textos descriptivos.</li>
       <li><strong>Problema técnico:</strong> corrige problemas de indexación, URL canónica, redirecciones, disponibilidad o enlaces rotos.</li>
     </ul>
+
+    <div class="loop-matrix">
+      <h3 id="refresh-matrix-title">Actualizar, consolidar, redirigir o eliminar: la matriz de decisión para renovar contenido</h3>
+      <p>Abre la página en Search Console, elige los últimos 6 meses y lee la fila que mejor la describe.</p>
+      <div class="matrix-scroll" role="region" aria-labelledby="refresh-matrix-title" tabindex="0">
+        <table>
+          <caption>Qué señales de Search Console indican actualizar, consolidar, redirigir o eliminar una página.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Decisión</th>
+              <th scope="col">Clics</th>
+              <th scope="col">Impresiones</th>
+              <th scope="col">Intención duplicada</th>
+              <th scope="col">Relevancia comercial</th>
+              <th scope="col">Qué hacer</th>
+            </tr>
+          </thead>
+          <tbody>
+            {refreshMatrixRows.map((row) => (
+              <tr>
+                <th scope="row"><span class="matrix-pill">{row.decision}</span></th>
+                <td>{row.clicks}</td>
+                <td>{row.impressions}</td>
+                <td>{row.overlap}</td>
+                <td>{row.conversion}</td>
+                <td>{row.action}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">Compara los mismos meses contra el año anterior antes de decidir para no confundir una baja estacional con una caída real. Si dos filas aplican, elige la que está más arriba en la tabla.</p>
+    </div>
+
     <div class="callout">
       <strong>El AEO no requiere una colección separada de trucos.</strong>
       <p>La guía actual de Google indica que los mismos fundamentos de SEO respaldan la visibilidad en AI Overviews y AI Mode. No existe un requisito especial de archivos exclusivos para IA, fragmentación forzada del contenido o una reescritura diseñada solo para motores de respuesta. El contenido útil, original y rastreable sigue siendo la base.</p>
@@ -163,6 +233,7 @@
       <div><span>Semana 3</span><strong>Revisar y publicar</strong><p>Confirma afirmaciones, voz, diseño y medición antes de publicar.</p></div>
       <div><span>Semana 4+</span><strong>Medir y aprender</strong><p>Compara periodos equivalentes, considera la tendencia del sitio y registra qué debe cambiar después.</p></div>
     </div>
+    <p>Para ver la secuencia viva de implementación que respalda este ciclo mensual, consulta la <a href="/es/estrategia-seo-y-busqueda-con-ia/">estrategia de SEO y búsqueda con IA</a> de Markethink. ¿Quieres que un especialista audite y opere este ciclo en Google y asistentes de IA? Explora nuestro servicio de <a href="/es/optimizacion-busqueda-con-ia/">optimización de búsqueda con IA</a> o adapta la <a href="/es/estrategias-de-marketing-con-ia/guia-seo-y-busqueda-con-ia/">guía de SEO y búsqueda con IA</a>.</p>
     <p>El contenido nuevo sigue siendo importante. El objetivo no es dejar de publicar. Es dejar de tratar la publicación como la meta final. Una operación de contenido útil aprende de cada página que publica.</p>
   </section>
 
@@ -225,6 +296,18 @@
   .check-list li { padding: 1rem 1rem 1rem 2.8rem; border: 1px solid rgba(15,18,19,.11); border-radius: .8rem; background: #f8f8f5; color: #4f5454; line-height: 1.55; position: relative; }
   .check-list li:before { content: "✓"; position: absolute; left: 1rem; color: #367c2a; font-weight: 800; }
   .check-list strong { color: #1a1f20; }
+  .loop-matrix { margin: 2rem 0; color: #0f1213; }
+  .loop-matrix h3 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.25; color: #0f1213; }
+  .loop-matrix > p { max-width: 49rem; color: #303536; font-size: 1rem; line-height: 1.65; margin: 0 0 1rem; }
+  .matrix-scroll { overflow-x: auto; border: 1px solid #0f1213; border-radius: 12px; }
+  .matrix-scroll:focus-visible { outline: 2px solid #69d254; outline-offset: 2px; }
+  .loop-matrix table { width: 100%; min-width: 780px; border-collapse: collapse; background: #fff; font-size: .9rem; line-height: 1.48; }
+  .loop-matrix caption { caption-side: top; padding: .75rem 1rem; text-align: left; font-size: .84rem; color: #526052; background: #f8f8f5; }
+  .loop-matrix th, .loop-matrix td { padding: .75rem .9rem; text-align: left; vertical-align: top; border-top: 1px solid rgba(15,18,19,.14); color: #303536; }
+  .loop-matrix thead th { background: #0f1213; color: #fff; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
+  .loop-matrix tbody tr:nth-child(even) { background: #edf4ea; }
+  .matrix-pill { display: inline-block; padding: .2rem .6rem; border-radius: 999px; background: #69d254; color: #0f1213; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .matrix-note { margin: .8rem 0 0 !important; font-size: .88rem !important; color: #4f5454 !important; }
   .callout { margin-top: 1.5rem; padding: 1.4rem; border-left: 4px solid #69d254; border-radius: 0 1rem 1rem 0; background: #edf4ea; }
   .callout > strong { display: block; margin-bottom: .5rem; color: #172017; font-size: 1.12rem; }
   .callout p { color: #455045; line-height: 1.65; }

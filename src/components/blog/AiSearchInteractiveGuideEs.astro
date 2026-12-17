@@ -1,5 +1,43 @@
 ---
 const imageBase = "/images/ai-search-guide";
+const crawlerChecklist = [
+  {
+    name: "Búsqueda de ChatGPT",
+    bot: "OAI-SearchBot",
+    source: "Su propio rastreador de búsqueda más índices asociados, incluido Bing",
+    check: "Permite OAI-SearchBot, confirma que la página esté indexada en Bing y responde la pregunta en el primer párrafo.",
+  },
+  {
+    name: "AI Overviews de Google",
+    bot: "Googlebot",
+    source: "El índice normal de la Búsqueda de Google",
+    check: "No hace falta ningún archivo ni marcado especial. La página debe estar indexada, poder mostrar un fragmento y ser útil para la pregunta.",
+  },
+  {
+    name: "Perplexity",
+    bot: "PerplexityBot",
+    source: "Su propio índice más visitas en vivo a las páginas cuando alguien pregunta",
+    check: "Permite PerplexityBot, publica datos claros con fecha y cita tus fuentes originales.",
+  },
+  {
+    name: "Claude",
+    bot: "ClaudeBot",
+    source: "Búsqueda web en vivo cuando una pregunta necesita información actual",
+    check: "Permite ClaudeBot junto con Claude-SearchBot y Claude-User, que gestionan la búsqueda y las visitas solicitadas por usuarios.",
+  },
+];
+const robotsSample = `User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Allow: /`;
+const monthlyPromptSteps = [
+  "Escribe 20 preguntas una sola vez y úsalas cada mes: 5 sobre tu marca, 5 de tu categoría y ciudad, 5 de problemas que resuelves y 5 que te comparan con alternativas.",
+  "El mismo día de cada mes, haz las 20 en ChatGPT, Google, Perplexity y Claude, sin iniciar sesión o en un chat nuevo.",
+  "Califica cada respuesta de 0 a 3: 0 no te menciona, 1 te menciona, 2 te menciona con enlace a tu sitio, 3 te recomienda primero y con datos correctos.",
+  "Anota quién aparece en tu lugar y cualquier dato equivocado sobre tus horarios, precios o servicios.",
+  "Suma cada plataforma sobre 60, compara con el mes anterior y corrige primero las cinco preguntas con puntaje más bajo.",
+];
 ---
 
 <div class="ai-guide" data-ai-search-guide>
@@ -565,6 +603,49 @@ const imageBase = "/images/ai-search-guide";
       </details>
     </div>
 
+    <section class="crawler-check" id="ai-platform-check" aria-labelledby="ai-platform-check-title">
+      <h3 id="ai-platform-check-title">Cómo aparecer en ChatGPT y otras respuestas de IA: lista de plataformas y rastreadores</h3>
+      <p>
+        Un asistente de IA no puede recomendar una página que no puede leer. Cada plataforma descubre las páginas con un rastreador y un índice distintos, así que verifica el acceso de los cuatro antes de cambiar el texto.
+      </p>
+      <div class="table-wrap" role="region" aria-labelledby="ai-platform-check-title" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Plataforma</th>
+              <th scope="col">Rastreador a permitir</th>
+              <th scope="col">De dónde salen las respuestas</th>
+              <th scope="col">Qué revisar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {crawlerChecklist.map((p) => (
+              <tr>
+                <th scope="row">{p.name}</th>
+                <td><code>{p.bot}</code></td>
+                <td>{p.source}</td>
+                <td>{p.check}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <pre class="crawler-sample"><code>{robotsSample}</code></pre>
+      <p class="crawler-note">
+        Bloquear un rastreador de entrenamiento como GPTBot no te saca de la búsqueda de ChatGPT. Bloquear OAI-SearchBot sí. Googlebot ya está permitido salvo que lo hayas bloqueado. Si tu robots.txt ya bloquea carpetas privadas para todos los rastreadores, repite esas líneas Disallow en este grupo.
+      </p>
+      <aside class="prompt-check" aria-labelledby="prompt-check-title">
+        <h4 id="prompt-check-title">La revisión mensual de 20 preguntas</h4>
+        <ol>{monthlyPromptSteps.map((step) => <li>{step}</li>)}</ol>
+        <p>
+          Los asistentes confían en negocios que pueden corroborar en más de un lugar. Mantén el nombre, dirección, teléfono y descripción de una línea idénticos en tu sitio, tu Perfil de Negocio de Google, LinkedIn y directorios principales, y respalda cada guía con un experto con nombre y página de biografía.
+        </p>
+        <p class="prompt-check-next">
+          ¿Prefieres que lo auditemos y gestionemos por ti? Explora nuestro servicio de <a href="/es/optimizacion-busqueda-con-ia/">optimización de búsqueda con IA y auditoría de visibilidad</a>.
+        </p>
+      </aside>
+    </section>
+
     <figure class="section-visual">
       <img
         src={`${imageBase}/section-6-measurement.svg`}
@@ -713,7 +794,7 @@ const imageBase = "/images/ai-search-guide";
     </div>
 
     <p>
-      Markethink es un sistema de marketing con IA gestionado por expertos. Conoce <a href="/es/">cómo conecta las actualizaciones del sitio web, el contenido, las campañas, los prospectos y el seguimiento</a>. También puedes revisar <a href="/es/para-quien-es/">a quién ayuda Markethink</a> o <a href="/es/solicitar-demo/">solicitar horarios disponibles para una demostración</a> y conversar sobre lo que necesita tu empresa.
+      Markethink es un sistema de marketing con IA gestionado por expertos. Conoce nuestro enfoque de <a href="/es/marketing-con-ia-para-pequenas-empresas/">marketing con IA para pequeñas empresas</a>, revisa <a href="/es/para-quien-es/">a quién ayuda Markethink</a> o explora nuestro servicio independiente de <a href="/es/optimizacion-busqueda-con-ia/">optimización de búsqueda con IA y auditorías de visibilidad</a> para revisar cómo aparece tu marca hoy.
     </p>
 
     <figure class="section-visual">
@@ -946,6 +1027,66 @@ const imageBase = "/images/ai-search-guide";
     background: #edf4ea;
     color: #303536;
     line-height: 1.65;
+  }
+  .crawler-check {
+    margin: 2.25rem 0 0;
+  }
+  .crawler-check h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    color: #0f1213;
+  }
+  .crawler-check td code {
+    white-space: nowrap;
+    font-size: 0.88em;
+    font-weight: 700;
+  }
+  .crawler-sample {
+    margin: 1rem 0 0.65rem;
+    padding: 0.95rem 1.15rem;
+    overflow-x: auto;
+    border-radius: 0.9rem;
+    background: #0f1213;
+    color: #f5f5f1;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  .crawler-note {
+    font-size: 0.92rem;
+  }
+  .prompt-check {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 1.4rem;
+    border-left: 4px solid #69d254;
+    border-radius: 0 1rem 1rem 0;
+    background: #edf4ea;
+    color: #0f1213;
+  }
+  .prompt-check h4 {
+    margin: 0 0 0.65rem;
+    font-size: 1.05rem;
+    color: #0f1213;
+  }
+  .prompt-check ol {
+    margin: 0 0 0.85rem;
+    padding-left: 1.25rem;
+  }
+  .prompt-check li {
+    line-height: 1.6;
+    color: #303536;
+  }
+  .prompt-check li + li {
+    margin-top: 0.4rem;
+  }
+  .prompt-check p {
+    font-size: 0.96rem;
+    margin: 0 0 0.75rem;
+  }
+  .prompt-check-next {
+    margin-bottom: 0 !important;
+  }
+  .prompt-check-next a {
+    font-weight: 700;
   }
   .audit-shell {
     display: grid;

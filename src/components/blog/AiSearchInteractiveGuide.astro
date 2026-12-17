@@ -1,5 +1,43 @@
 ---
 const imageBase = "/images/ai-search-guide";
+const crawlerChecklist = [
+  {
+    name: "ChatGPT search",
+    bot: "OAI-SearchBot",
+    source: "Its own search crawler plus partner search indexes, including Bing",
+    check: "Allow OAI-SearchBot, confirm the page is indexed in Bing, and answer the question in the first paragraph.",
+  },
+  {
+    name: "Google AI Overviews",
+    bot: "Googlebot",
+    source: "The regular Google Search index",
+    check: "No special file or markup is needed. The page must be indexed, able to show a snippet, and directly useful for the question.",
+  },
+  {
+    name: "Perplexity",
+    bot: "PerplexityBot",
+    source: "Its own index plus live visits to pages when someone asks",
+    check: "Allow PerplexityBot, publish clear dated facts, and cite original sources.",
+  },
+  {
+    name: "Claude",
+    bot: "ClaudeBot",
+    source: "Live web search when a question needs current information",
+    check: "Allow ClaudeBot along with Claude-SearchBot and Claude-User, which handle search and user-requested page visits.",
+  },
+];
+const robotsSample = `User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Allow: /`;
+const monthlyPromptSteps = [
+  "Write 20 prompts once and reuse them every month: 5 about your brand, 5 for your category and city, 5 for problems you solve, and 5 comparing you with alternatives.",
+  "On the same day each month, run all 20 in ChatGPT, Google, Perplexity and Claude, signed out or in a fresh chat.",
+  "Score each answer from 0 to 3: 0 not mentioned, 1 mentioned, 2 mentioned with a link to your site, 3 recommended first with correct facts.",
+  "Note who appears instead of you and any wrong fact about your hours, prices or services.",
+  "Total each platform out of 60, compare with last month, and fix the five lowest-scoring prompts first.",
+];
 ---
 
 <div class="ai-guide" data-ai-search-guide>
@@ -648,6 +686,49 @@ const imageBase = "/images/ai-search-guide";
       </details>
     </div>
 
+    <section class="crawler-check" id="ai-platform-check" aria-labelledby="ai-platform-check-title">
+      <h3 id="ai-platform-check-title">How to rank in ChatGPT and other AI answers: platform and crawler checklist</h3>
+      <p>
+        An AI assistant cannot recommend a page it cannot read. Each platform finds pages through a different crawler and search index, so verify access for all four before rewriting copy.
+      </p>
+      <div class="table-wrap" role="region" aria-labelledby="ai-platform-check-title" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Crawler to allow</th>
+              <th scope="col">Where answers come from</th>
+              <th scope="col">What to check</th>
+            </tr>
+          </thead>
+          <tbody>
+            {crawlerChecklist.map((p) => (
+              <tr>
+                <th scope="row">{p.name}</th>
+                <td><code>{p.bot}</code></td>
+                <td>{p.source}</td>
+                <td>{p.check}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <pre class="crawler-sample"><code>{robotsSample}</code></pre>
+      <p class="crawler-note">
+        Blocking a training crawler such as GPTBot does not remove your pages from ChatGPT search. Blocking OAI-SearchBot does. Googlebot is already allowed unless you blocked it. If your robots.txt file already blocks private folders for all crawlers, repeat those Disallow lines in this group.
+      </p>
+      <aside class="prompt-check" aria-labelledby="prompt-check-title">
+        <h4 id="prompt-check-title">The 20-prompt monthly tracking rubric</h4>
+        <ol>{monthlyPromptSteps.map((step) => <li>{step}</li>)}</ol>
+        <p>
+          Assistants trust businesses they can corroborate in more than one place. Keep your business name, address, phone and one-line description identical on your site, Google Business Profile, LinkedIn and major directories, and attach a named expert with a bio page to every guide.
+        </p>
+        <p class="prompt-check-next">
+          Prefer to have this audited and managed for you? Explore our <a href="/ai-search-optimization/">AI search optimization service and visibility audit</a>.
+        </p>
+      </aside>
+    </section>
+
     <figure class="section-visual">
       <img
         src={`${imageBase}/section-6-measurement.svg`}
@@ -1059,6 +1140,66 @@ const imageBase = "/images/ai-search-guide";
     background: #edf4ea;
     color: #303536;
     line-height: 1.65;
+  }
+  .crawler-check {
+    margin: 2.25rem 0 0;
+  }
+  .crawler-check h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    color: #0f1213;
+  }
+  .crawler-check td code {
+    white-space: nowrap;
+    font-size: 0.88em;
+    font-weight: 700;
+  }
+  .crawler-sample {
+    margin: 1rem 0 0.65rem;
+    padding: 0.95rem 1.15rem;
+    overflow-x: auto;
+    border-radius: 0.9rem;
+    background: #0f1213;
+    color: #f5f5f1;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  .crawler-note {
+    font-size: 0.92rem;
+  }
+  .prompt-check {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 1.4rem;
+    border-left: 4px solid #69d254;
+    border-radius: 0 1rem 1rem 0;
+    background: #edf4ea;
+    color: #0f1213;
+  }
+  .prompt-check h4 {
+    margin: 0 0 0.65rem;
+    font-size: 1.05rem;
+    color: #0f1213;
+  }
+  .prompt-check ol {
+    margin: 0 0 0.85rem;
+    padding-left: 1.25rem;
+  }
+  .prompt-check li {
+    line-height: 1.6;
+    color: #303536;
+  }
+  .prompt-check li + li {
+    margin-top: 0.4rem;
+  }
+  .prompt-check p {
+    font-size: 0.96rem;
+    margin: 0 0 0.75rem;
+  }
+  .prompt-check-next {
+    margin-bottom: 0 !important;
+  }
+  .prompt-check-next a {
+    font-weight: 700;
   }
   .audit-shell {
     display: grid;
