@@ -7,22 +7,27 @@ const pageTitle = "Interior Design Marketing, Managed by Experts | Markethink";
 const pageDescription = "Interior design marketing managed by experts and powered by AI. Turn studio projects into campaigns, content, search visibility, inquiries, and follow-up.";
 const canonicalUrl = "https://markethink.ai/ai-marketing-for-interior-designers/";
 const applyHref = "#apply";
+const alternates = [
+  { lang: "en", href: canonicalUrl },
+  { lang: "es", href: "https://markethink.ai/es/marketing-con-ia-para-disenadores-de-interiores/" },
+  { lang: "x-default", href: canonicalUrl },
+];
 
 const signals = ["Interior design studios", "Focused marketing audit", "Selective fit review"];
 
 const painPoints = [
-  ["Beautiful projects sit in folders", "Your completed work should become campaigns, portfolio stories, emails, posts, and follow-up — not disappear after the install photos are approved."],
+  ["Beautiful projects sit in folders", "Your completed work should become campaigns, portfolio stories, emails, posts, and follow-up, rather than disappearing after the install photos are approved."],
   ["Marketing restarts every week", "One person asks for captions, another asks for ads, another asks for a newsletter. The studio loses the thread and the work slows down."],
   ["Inquiries need better follow-up", "A good-fit homeowner, developer, or referral should not land in a spreadsheet with no campaign context or next step."],
 ];
 
 const systemPieces = [
   ["Studio memory", "Your services, locations, project types, tone, visuals, approvals, and buyer objections stay organized so every new asset starts with context."],
-  ["Campaign planning", "We turn one growth priority — full-home projects, remodels, consultations, or trade relationships — into a focused campaign path."],
+  ["Campaign planning", "We turn one growth priority (full-home projects, remodels, consultations, or trade relationships) into a focused campaign path."],
   ["Content and landing assets", "Project photos, design decisions, process notes, FAQs, emails, social posts, and landing sections are built together so the message stays consistent."],
   ["Approval rhythm", "Edits, visual preferences, and wording changes are captured so the next round starts sharper instead of repeating the same feedback."],
   ["Inquiry follow-up", "Lead notes, reply drafts, next-step messages, and CRM-style follow-up stay connected to the campaign that created the conversation."],
-  ["Weekly shipping", "Every week has a clear set of work to review, approve, and move — not a random list of marketing tasks."],
+  ["Weekly shipping", "Every week has a clear set of work to review, approve, and move, instead of a random list of marketing tasks."],
 ];
 
 const auditIncludes = [
@@ -46,20 +51,29 @@ const faqs = [
   { question: "Is this only for large interior design firms?", answer: "No. The strongest fit is a studio with real project work, a clear service offer, and a desire to market more consistently. That can be a boutique studio, a growing firm, or a design-build business." },
   { question: "What does the focused audit include?", answer: "The audit reviews the studio offer, website, project visuals, campaign opportunity, and inquiry path. We identify the strongest first move and recommend the next step. It does not include ad spend, a full website rebuild, or unlimited content." },
   { question: "Can this support paid ads?", answer: "Yes. The page and first campaign are built with paid traffic in mind: clear message match, a direct offer, a specific audience, and a simple application path. We still keep the page useful for organic search." },
-  { question: "Will Markethink make our studio look generic?", answer: "No. The whole point is to learn the business and preserve the studio's voice, visual taste, approval preferences, and ideal-client direction. The system should make your marketing more consistent, not flatter the brand." },
-  { question: "What happens after I request the audit?", answer: "We review the studio, the offer, and the first marketing problem. If there is a fit, we reply with the recommended first focus and the next step." },
+  { question: "Will Markethink make our studio look generic?", answer: "No. The whole point is to learn the business and preserve the studio's voice, visual taste, approval preferences, and ideal-client direction. The system should make your marketing more consistent, not flatten the brand." },
+  { question: "What happens after I request the audit?", answer: "We review the studio, the offer, and the first marketing problem. If there is a fit, we reply with the recommended first focus and the next step. Managed plans start from $1,000/month, with final scope confirmed in writing." },
 ];
 
+const founderReviewer = {
+  "@type": "Person",
+  "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+  name: "Santiago Sosa",
+  jobTitle: "Founder",
+  url: "https://markethink.ai/authors/santiago-sosa/",
+  description: "Founder of Markethink. Running digital marketing operations since 2004.",
+};
+
 const structuredData = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: "AI Marketing for Interior Designers", description: pageDescription, url: canonicalUrl, inLanguage: "en", publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "WebPage", name: "AI Marketing for Interior Designers", description: pageDescription, url: canonicalUrl, inLanguage: "en", dateModified: "2026-12-16", lastReviewed: "2026-12-16", reviewedBy: founderReviewer, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
   { "@context": "https://schema.org", "@type": "Service", name: "AI Marketing for Interior Designers", serviceType: "Marketing system for interior design studios", areaServed: ["United States", "Latin America"], provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, description: "Markethink helps interior design studios organize campaigns, create marketing assets, manage approvals, and improve inquiry follow-up." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" }, { "@type": "ListItem", position: 2, name: "AI Marketing for Interior Designers", item: canonicalUrl }] },
 ];
 ---
 
-<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-interior-designers-hero.svg" canonical={canonicalUrl} structuredData={structuredData}>
-  <Navbar />
+<Layout title={pageTitle} description={pageDescription} image="/images/ai-marketing-interior-designers-hero.svg" canonical={canonicalUrl} alternates={alternates} structuredData={structuredData}>
+  <Navbar alternatePath="/es/marketing-con-ia-para-disenadores-de-interiores/" />
   <main class="interior-page">
     <section class="interior-hero">
       <div class="container hero-grid">
@@ -94,7 +108,7 @@ const structuredData = [
             A strong studio already has material: finished rooms, design decisions, client questions, process notes, vendor relationships, referrals, and a clear point of view. The problem is that those assets rarely become a connected marketing rhythm.
           </p>
           <p>
-            That is where Markethink comes in. It turns the studio's work into campaigns, landing-page direction, social posts, emails, lead follow-up, and approval memory — so the marketing keeps moving without losing the brand.
+            That is where Markethink comes in. It turns the studio's work into campaigns, landing-page direction, social posts, emails, lead follow-up, and approval memory so the marketing keeps moving without losing the brand.
           </p>
         </div>
       </div>
@@ -215,6 +229,96 @@ const structuredData = [
       </div>
     </section>
 
+    <section class="section dark studio-compare-section" aria-labelledby="studio-compare-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="subtitle">COST AND CONTROL COMPARED</p>
+          <h2 id="studio-compare-title">How studio marketing options compare</h2>
+          <p class="studio-compare-intro">
+            Four common ways a design studio gets its marketing done, with public cost benchmarks where they exist.
+          </p>
+        </div>
+
+        <div class="studio-table-scroll" role="region" aria-labelledby="studio-compare-caption" tabindex="0">
+          <table class="studio-compare-table">
+            <caption id="studio-compare-caption">Studio marketing options compared: monthly cost and trade-offs</caption>
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">Typical monthly cost</th>
+                <th scope="col">What you get</th>
+                <th scope="col">What to weigh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-markethink">
+                <th scope="row">Markethink Managed Studio System</th>
+                <td>
+                  <span class="cost">From $1,000/month</span>
+                  <span class="cost-note">Ad spend is billed directly in your own accounts, with no agency markup.</span>
+                </td>
+                <td>
+                  Marketing work prepared for your studio by AI with expert oversight. You approve it through
+                  <a href="/docs/review-cards-and-approvals/">review cards before anything is sent or published</a>.
+                </td>
+                <td>
+                  Works best when someone at the studio can approve work on a regular rhythm. See
+                  <a href="/docs/ownership-and-privacy/">how ownership and privacy work</a>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Traditional Marketing Agency</th>
+                <td>
+                  <span class="cost">$5,000 to $50,000/month</span>
+                  <span class="cost-note">Retainer range per Clutch. Ad spend is separate.</span>
+                </td>
+                <td>An account team, a set scope of services and periodic reporting.</td>
+                <td>Scope, contract length, reporting detail and account ownership vary by agency, so confirm each in writing.</td>
+              </tr>
+              <tr>
+                <th scope="row">In-House Marketing Coordinator</th>
+                <td>
+                  <span class="cost">About $9,376/month</span>
+                  <span class="cost-note">Directional BLS estimate for one hire: median wage plus benefits.</span>
+                </td>
+                <td>One dedicated person inside the studio who learns your projects, clients and visual style.</td>
+                <td>One person rarely covers strategy, writing, photography direction, ads and analytics. Software, ad spend, recruiting and management time are extra.</td>
+              </tr>
+              <tr>
+                <th scope="row">Freelancer / DIY</th>
+                <td>
+                  <span class="cost">Varies by scope</span>
+                  <span class="cost-note">No single public benchmark is used here.</span>
+                </td>
+                <td>Individual tasks done by a freelancer, or by the principal designer in spare hours.</td>
+                <td>The studio coordinates strategy, quality and follow-through, and design hours spent on marketing are hours away from client projects.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="studio-sources">
+          <strong>Sources and limits.</strong>
+          The agency range comes from the
+          <a href="https://clutch.co/agencies/digital-marketing/pricing" target="_blank" rel="noopener">Clutch Digital Marketing Agency Pricing Guide 2026</a>
+          (updated September 21, 2026). The in-house figure is directional and uses the closest BLS occupation category:
+          <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" target="_blank" rel="noopener">market research analysts and marketing specialists</a>,
+          with a median wage of $78,760 per year ($6,563 per month, May 2025), divided by 0.70 to reflect the 30.0% benefits share of total compensation for private industry workers in the
+          <a href="https://www.bls.gov/news.release/ecec.nr0.htm" target="_blank" rel="noopener">BLS Employer Costs for Employee Compensation</a>
+          release (June 2026). For reference, the BLS median wage for
+          <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm" target="_blank" rel="noopener">marketing managers</a>
+          is $166,790 per year ($13,899 per month) before benefits.
+          These are national medians, not quotes for your market, and they exclude ad spend, software and recruiting.
+          For the full comparison, see
+          <a href="/compare/alternatives-to-a-marketing-agency/">alternatives to a marketing agency</a>.
+        </p>
+
+        <p class="studio-reviewed">
+          Updated <time datetime="2026-12-16">December 16, 2026</time> · Reviewed by <a href="/authors/santiago-sosa/">Santiago Sosa, Founder</a>, who has run digital marketing operations since 2004.
+        </p>
+      </div>
+    </section>
+
     <section class="section faq-section">
       <div class="container faq-grid">
         <div>
@@ -277,7 +381,7 @@ const structuredData = [
           </label>
           <div class="form-recaptcha" data-netlify-recaptcha="true" style="min-height:78px;margin-bottom:14px"></div>
           <button type="submit" class="button form-button">Request My Studio Marketing Audit</button>
-          <p class="form-note">Packages depend on scope. The audit is focused around one studio priority and a fit review.</p>
+          <p class="form-note">Managed plans start from $1,000/month and depend on scope. The audit is focused around one studio priority and a fit review.</p>
         </form>
       </div>
     </section>
@@ -324,6 +428,23 @@ const structuredData = [
   .fit-card.muted { background: #171b1c; color: #f5f5f1; border-color: rgba(255,255,255,.1); }
   .fit-card h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); }
   .fit-card.muted li::before { background: rgba(255,255,255,.28); }
+  .studio-compare-section .studio-compare-intro { max-width: 60ch; margin-top: 12px; color: rgba(255,255,255,.78); line-height: 1.7; }
+  .studio-compare-section .studio-table-scroll { margin-top: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.025); }
+  .studio-compare-section .studio-table-scroll:focus-visible { outline: 2px solid #69d254; outline-offset: 3px; }
+  .studio-compare-section .studio-compare-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; font-size: .96rem; line-height: 1.55; color: rgba(255,255,255,.82); }
+  .studio-compare-section .studio-compare-table caption { caption-side: top; padding: 18px 20px; text-align: left; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .studio-compare-section .studio-compare-table th, .studio-compare-section .studio-compare-table td { padding: 16px 20px; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .studio-compare-section .studio-compare-table thead th { font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #69d254; background: rgba(255,255,255,.04); }
+  .studio-compare-section .studio-compare-table tbody th { width: 24%; font-weight: 600; color: #fff; }
+  .studio-compare-section .studio-compare-table tbody tr:last-child th, .studio-compare-section .studio-compare-table tbody tr:last-child td { border-bottom: 0; }
+  .studio-compare-section .studio-compare-table .is-markethink th, .studio-compare-section .studio-compare-table .is-markethink td { background: rgba(105,210,84,.08); }
+  .studio-compare-section .studio-compare-table .is-markethink th { box-shadow: inset 3px 0 0 #69d254; }
+  .studio-compare-section .studio-compare-table .cost { display: block; font-weight: 600; color: #fff; white-space: nowrap; }
+  .studio-compare-section .studio-compare-table .cost-note { display: block; margin-top: 4px; font-size: .86rem; color: rgba(255,255,255,.66); }
+  .studio-compare-section .studio-compare-table a, .studio-compare-section .studio-sources a, .studio-compare-section .studio-reviewed a { color: #69d254; text-decoration: underline; text-underline-offset: 2px; }
+  .studio-compare-section .studio-sources { margin-top: 16px; font-size: .86rem; line-height: 1.6; color: rgba(255,255,255,.66); }
+  .studio-compare-section .studio-sources strong { color: #fff; }
+  .studio-compare-section .studio-reviewed { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: .92rem; color: rgba(255,255,255,.82); }
   .faq-list { display: grid; gap: .85rem; }
   details { border: 1px solid rgba(15,18,19,.1); border-radius: 1.1rem; background: #fff; padding: 1rem 1.15rem; }
   summary { cursor: pointer; font-weight: 700; color: #0f1213; }
@@ -338,5 +459,6 @@ const structuredData = [
   .form-note { color: rgba(15,18,19,.58); line-height: 1.55; font-size: .86rem; }
   .hidden-field { display: none; }
   @media (max-width: 980px) { .hero-grid, .two-column, .visual-grid, .offer-grid, .fit-grid, .faq-grid, .application-grid { grid-template-columns: 1fr; } .system-grid, .pain-grid, .process-grid { grid-template-columns: 1fr 1fr; } .interior-hero { padding-top: 7rem; } }
+  @media (max-width: 720px) { .studio-compare-section .studio-compare-table { min-width: 600px; font-size: .92rem; } .studio-compare-section .studio-compare-table caption, .studio-compare-section .studio-compare-table th, .studio-compare-section .studio-compare-table td { padding: 12px 14px; } }
   @media (max-width: 640px) { .system-grid, .pain-grid, .process-grid, .field-grid { grid-template-columns: 1fr; } .hero-copy h1, .section-header h2, .offer-card h2, .workflow-copy h2, .fit-card h2, .faq-grid h2, .application-copy h2, .intent-section h2 { font-size: clamp(2.3rem, 13vw, 3.6rem); } .interior-hero { min-height: auto; } }
 </style>
