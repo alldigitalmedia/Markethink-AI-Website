@@ -17,6 +17,8 @@ export const staticBilingualRoutes: BilingualRoutePair[] = [
   { en: "/docs/ownership-and-privacy/", es: "/es/docs/propiedad-y-privacidad/" },
   { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
   { en: "/compare/markethink-vs-freelancer/", es: "/es/comparar/markethink-vs-freelancer/" },
+  { en: "/compare/best-aeo-and-ai-seo-agencies/", es: "/es/comparar/mejores-agencias-aeo-y-seo-ia/" },
+  { en: "/compare/fractional-marketing-team-vs-ai-marketing-agency/", es: "/es/comparar/equipo-de-marketing-fraccional-vs-agencia-de-marketing-con-ia/" },
   { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   { en: "/ai-search-optimization/", es: "/es/optimizacion-busqueda-con-ia/" },
   { en: "/ai-search-optimization/thanks/", es: "/es/optimizacion-busqueda-con-ia/gracias/" },

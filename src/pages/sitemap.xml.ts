@@ -47,14 +47,14 @@ const staticPages: SitemapPage[] = [
     path: "/integrations/google-ads/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
     path: "/es/integraciones/google-ads/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
@@ -62,12 +62,28 @@ const staticPages: SitemapPage[] = [
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-12-22",
+    alternates: { en: "/compare/best-aeo-and-ai-seo-agencies/", es: "/es/comparar/mejores-agencias-aeo-y-seo-ia/" },
+  },
+  {
+    path: "/es/comparar/mejores-agencias-aeo-y-seo-ia/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-22",
+    alternates: { en: "/compare/best-aeo-and-ai-seo-agencies/", es: "/es/comparar/mejores-agencias-aeo-y-seo-ia/" },
   },
   {
     path: "/compare/fractional-marketing-team-vs-ai-marketing-agency/",
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-12-22",
+    alternates: { en: "/compare/fractional-marketing-team-vs-ai-marketing-agency/", es: "/es/comparar/equipo-de-marketing-fraccional-vs-agencia-de-marketing-con-ia/" },
+  },
+  {
+    path: "/es/comparar/equipo-de-marketing-fraccional-vs-agencia-de-marketing-con-ia/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-22",
+    alternates: { en: "/compare/fractional-marketing-team-vs-ai-marketing-agency/", es: "/es/comparar/equipo-de-marketing-fraccional-vs-agencia-de-marketing-con-ia/" },
   },
   {
     path: "/compare/alternatives-to-a-marketing-agency/",
@@ -80,7 +96,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/comparar/alternativas-a-una-agencia-de-marketing/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
   },
   {
@@ -150,7 +166,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/",
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/", es: "/es/" },
   },
   {
@@ -282,7 +298,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/optimizacion-busqueda-con-ia/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/ai-search-optimization/", es: "/es/optimizacion-busqueda-con-ia/" },
   },
   {
@@ -296,7 +312,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/estrategia-seo-y-busqueda-con-ia/",
     priority: "0.8",
     changefreq: "weekly",
-    lastmod: spanishParityReleaseDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/seo-aio-strategy/", es: "/es/estrategia-seo-y-busqueda-con-ia/" },
   },
   {
@@ -359,14 +375,14 @@ const staticPages: SitemapPage[] = [
     path: "/ai-marketing-for-law-firms/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/ai-marketing-for-law-firms/", es: "/es/marketing-con-ia-para-bufetes/" },
   },
   {
     path: "/es/marketing-con-ia-para-bufetes/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/ai-marketing-for-law-firms/", es: "/es/marketing-con-ia-para-bufetes/" },
   },
   {
@@ -380,7 +396,7 @@ const staticPages: SitemapPage[] = [
     path: "/es/marketing-con-ia-para-disenadores-de-interiores/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/ai-marketing-for-interior-designers/", es: "/es/marketing-con-ia-para-disenadores-de-interiores/" },
   },
   {
