@@ -58,6 +58,12 @@ const staticPages: SitemapPage[] = [
     alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
+    path: "/compare/best-aeo-and-ai-seo-agencies/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-22",
+  },
+  {
     path: "/compare/alternatives-to-a-marketing-agency/",
     priority: "0.8",
     changefreq: "monthly",
@@ -263,7 +269,7 @@ const staticPages: SitemapPage[] = [
     path: "/ai-search-optimization/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/ai-search-optimization/", es: "/es/optimizacion-busqueda-con-ia/" },
   },
   {
