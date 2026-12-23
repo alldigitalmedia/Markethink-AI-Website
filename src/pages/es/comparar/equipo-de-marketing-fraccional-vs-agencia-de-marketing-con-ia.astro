@@ -1,0 +1,462 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Footer from "../../../components/Footer.astro";
+
+const title = "Marketing Fraccional vs. Agencia con IA (2027) | Markethink";
+const description =
+  "Compara un equipo de marketing fraccional o CMO fraccional frente a una agencia de marketing con IA en 2027: costos reales de BLS, Clutch y mejor encaje.";
+const canonical = "https://markethink.ai/es/comparar/equipo-de-marketing-fraccional-vs-agencia-de-marketing-con-ia/";
+const alternates = [
+  { lang: "en", href: "https://markethink.ai/compare/fractional-marketing-team-vs-ai-marketing-agency/" },
+  { lang: "es", href: canonical },
+  { lang: "x-default", href: "https://markethink.ai/compare/fractional-marketing-team-vs-ai-marketing-agency/" },
+];
+
+const faqs = [
+  {
+    q: "¿Cuál es la diferencia principal entre un equipo de marketing fraccional y una agencia de marketing con IA?",
+    a: "Un equipo de marketing fraccional te da especialistas humanos sénior a tiempo parcial (normalmente liderados por un CMO fraccional) que definen posicionamiento, plan anual y supervisión de personal o proveedores. Una agencia de marketing con IA como Markethink combina producción dedicada con IA y expertos humanos en marketing para entregar cada semana activos publicados en SEO, sitio web, redes sociales, correo, anuncios y reportes desde $1,000 USD al mes.",
+  },
+  {
+    q: "¿Cuánto cuesta un equipo de marketing fraccional frente a Markethink en 2027?",
+    a: "El costo del marketing fraccional tiene dos capas: el líder estratégico sénior más los especialistas o contratistas que ejecutan el trabajo. Los programas B2B de CMO fraccional publicados pueden rondar $25,000 USD por 90 días (cerca de $8,333 USD al mes) solo por liderazgo antes de sumar redactores, gestión de pauta u operaciones de marketing (The Geisheker Group, diciembre de 2026). Los planes gestionados de Markethink comienzan desde $1,000 USD al mes con revisión experta incluida y pauta facturada directo en tus cuentas.",
+  },
+  {
+    q: "¿Cuándo conviene más un equipo de marketing fraccional que una agencia de marketing con IA?",
+    a: "Un equipo fraccional suele encajar mejor cuando la empresa supera $2M+ USD de facturación anual, ya tiene personal interno o contratistas por dirigir y necesita presencia ejecutiva en reuniones de dirección para alinear posicionamiento, reportes de junta y ventas.",
+  },
+  {
+    q: "¿Cuál es el mejor modelo de marketing externalizado para una pequeña empresa por debajo de $2M USD?",
+    a: "La mayoría de las empresas por debajo de $2M USD no tienen un equipo interno esperando dirección ejecutiva; su cuello de botella real es la ejecución semanal constante. Una agencia de marketing con IA con revisión experta humana entrega actualizaciones web, páginas SEO, correos, publicaciones sociales y gestión de anuncios cada semana sin pagar tres igualas fraccionales ni un salario interno de ~$9,376 USD/mes.",
+  },
+  {
+    q: "¿Se puede combinar un CMO fraccional con una agencia de marketing con IA?",
+    a: "Sí. Muchas empresas en crecimiento contratan a un CMO fraccional para posicionamiento trimestral, arquitectura de ofertas y alineación comercial, mientras usan Markethink como motor semanal de ejecución para producir, actualizar y publicar páginas, correos, redes y reportes con tarjetas de aprobación.",
+  },
+  {
+    q: "¿Una agencia de marketing fraccional es lo mismo que una agencia de marketing tradicional?",
+    a: "No exactamente. Las agencias tradicionales asignan un ejecutivo de cuenta y un alcance mensual fijo ($5,000 a $50,000 USD al mes según Clutch). Una agencia fraccional integra especialistas a tiempo parcial en tus flujos y herramientas, aunque igualmente requiere liderazgo claro y metas compartidas para no dispersarse.",
+  },
+  {
+    q: "¿Quién conserva la propiedad del sitio web, cuentas publicitarias e historial con Markethink?",
+    a: "Tú. Tu sitio web, Google Search Console, analítica, Google Ads, Meta, base de correos y activos de marca permanecen siempre en cuentas propiedad de tu empresa, y nada se publica ni gasta presupuesto sin tu aprobación previa en una tarjeta de revisión.",
+  },
+];
+
+const structuredData = [
+  {
+    "@type": "Article",
+    "@id": `${canonical}#article`,
+    headline: "Equipo de marketing fraccional vs. agencia de marketing con IA (2027)",
+    description,
+    url: canonical,
+    inLanguage: "es",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    image: "https://markethink.ai/images/hero-image.png",
+    author: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      jobTitle: "Fundador",
+      url: "https://markethink.ai/es/autores/santiago-sosa/",
+    },
+    about: [
+      { "@type": "Thing", name: "Marketing fraccional" },
+      { "@type": "Thing", name: "Equipo de marketing fraccional" },
+      { "@type": "Thing", name: "Agencia de marketing con IA" },
+      { "@type": "Thing", name: "Agencia de marketing para pequeñas empresas" },
+    ],
+    citation: [
+      "https://www.geisheker.com/fractional-marketing/",
+      "https://clutch.co/agencies/digital-marketing/pricing",
+      "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm",
+      "https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm",
+      "https://www.bls.gov/news.release/ecec.nr0.htm",
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: "https://markethink.ai/es/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Alternativas a una agencia de marketing",
+        item: "https://markethink.ai/es/comparar/alternativas-a-una-agencia-de-marketing/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Equipo de marketing fraccional vs. agencia de marketing con IA",
+        item: canonical,
+      },
+    ],
+  },
+];
+
+const contents = [
+  { label: "Comparativa frente a frente", id: "comparativa-frente-a-frente" },
+  { label: "Qué es realmente el marketing fraccional", id: "que-es-marketing-fraccional" },
+  { label: "El costo en dos capas de los equipos fraccionales", id: "costo-dos-capas-fraccional" },
+  { label: "Cuándo gana un equipo fraccional", id: "cuando-gana-equipo-fraccional" },
+  { label: "Cuándo gana una agencia con IA", id: "cuando-gana-agencia-ia" },
+  { label: "Comparativa de costos 2027 con fuentes", id: "comparativa-costos-2027" },
+  { label: "Cómo combinar ambos modelos", id: "como-combinar-ambos-modelos" },
+  { label: "6 preguntas antes de contratar", id: "preguntas-antes-de-contratar" },
+  { label: "Preguntas frecuentes", id: "faq" },
+  { label: "Fuentes y límites", id: "fuentes-y-limites" },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={alternates}
+  image="/images/hero-image.png"
+  type="article"
+  lang="es"
+  includeSiteEntities={true}
+  structuredData={structuredData}
+>
+  <Navbar lang="es" alternatePath="/compare/fractional-marketing-team-vs-ai-marketing-agency/" />
+  <main class="article-page">
+    <article>
+      <header class="article-hero">
+        <div class="container article-hero-copy">
+          <h1>Equipo de marketing fraccional vs. agencia de marketing con IA (2027)</h1>
+          <p class="article-meta">Por Santiago Sosa, Fundador · Publicado el 22 de diciembre de 2026</p>
+          <p class="article-excerpt">
+            Un equipo de marketing fraccional aporta liderazgo sénior y especialistas a tiempo parcial sin nómina ejecutiva completa. Una agencia de marketing con IA combina producción asistida por IA con expertos en marketing para entregar ejecución semanal desde $1,000 USD al mes. Aquí comparamos ambos modelos con costos reales de 2027, ritmo semanal, control y etapa de empresa.
+          </p>
+          <div class="article-hero-actions">
+            <a class="button" href="/es/solicitar-demo/">Solicitar una demo</a>
+            <a class="button is-secondary" href="#comparativa-costos-2027">Comparar costos 2027</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="article-sidebar" aria-label="En esta guía">
+          <nav class="sidebar-panel" aria-label="Contenido del artículo">
+            <p class="sidebar-label">En esta guía</p>
+            <ol>
+              {contents.map((item) => (
+                <li><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <p>
+            Los dueños que buscan una <strong>agencia de marketing para pequeñas empresas</strong> sin cuotas desproporcionadas suelen reducir la decisión a dos modelos modernos: contratar un <strong>equipo de marketing fraccional</strong> (o CMO fraccional) o trabajar con una <strong>agencia de marketing con IA</strong>. Ambos buscan resolver el mismo fallo de las agencias tradicionales: costos fijos altos y ejecución lenta.
+          </p>
+          <p>
+            La diferencia depende de tu cuello de botella real. Un equipo de marketing fraccional está diseñado para aportar <em>dirección ejecutiva a tiempo parcial</em> (habitualmente a partir de $2M+ USD de ingresos). Una agencia de marketing con IA como <a href="/es/">Markethink</a> está diseñada para garantizar <em>ejecución semanal constante revisada por expertos</em> con un presupuesto accesible para pequeñas empresas.
+          </p>
+
+          <h2 id="comparativa-frente-a-frente">
+            Equipo de marketing fraccional vs. agencia de marketing con IA: frente a frente
+          </h2>
+          <p>
+            Así se comparan los equipos fraccionales, las agencias de marketing con IA, las agencias tradicionales y las contrataciones internas en los seis factores que determinan si el marketing produce clientes.
+          </p>
+
+          <div class="table-scroll table-scroll--overview" role="region" aria-label="Tabla comparativa entre equipo de marketing fraccional y agencia de marketing con IA" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Factor</th>
+                  <th scope="col">Equipo de marketing fraccional</th>
+                  <th scope="col">Agencia de marketing con IA (Markethink)</th>
+                  <th scope="col">Agencia tradicional</th>
+                  <th scope="col">Contratación interna</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fortaleza principal</strong></td>
+                  <td>Liderazgo sénior parcial y estrategia B2B multiespecialista</td>
+                  <td>Ejecución semanal constante en varios canales con revisión experta humana</td>
+                  <td>Grandes campañas creativas, RR. PP. y compra masiva de medios</td>
+                  <td>Presencia diaria de tiempo completo junto a ventas y operación</td>
+                </tr>
+                <tr>
+                  <td><strong>Quién marca la dirección</strong></td>
+                  <td>CMO fraccional o director estratégico parcial</td>
+                  <td>Expertos humanos en marketing más tus prioridades de negocio</td>
+                  <td>Estratega de cuenta de la agencia</td>
+                  <td>Dueño o gerente interno de marketing</td>
+                </tr>
+                <tr>
+                  <td><strong>Quién publica cada semana</strong></td>
+                  <td>Especialistas parciales o contratistas y personal aparte</td>
+                  <td>Sistema de marketing con IA revisado por expertos antes de tu aprobación</td>
+                  <td>Personal junior o intermedio de cada canal de la agencia</td>
+                  <td>Tu empleado en nómina (a menudo saturado en demasiados frentes)</td>
+                </tr>
+                <tr>
+                  <td><strong>Referencia pública de costo</strong></td>
+                  <td>Solo liderazgo B2B puede costar $25,000 USD por 90 días (~$8,333 USD/mes) más especialistas (Geisheker, dic 2026)</td>
+                  <td>Desde $1,000 USD/mes; pauta facturada directo en tus propias cuentas</td>
+                  <td>$5,000 a $50,000 USD/mes de cuota, pauta aparte (Clutch)</td>
+                  <td>~$9,376 USD/mes especialista o ~$19,856 USD/mes gerente con 30% de prestaciones (BLS)</td>
+                </tr>
+                <tr>
+                  <td><strong>Etapa ideal de empresa</strong></td>
+                  <td>$2M+ USD de facturación con equipo interno o presupuesto para varios especialistas</td>
+                  <td>Pequeñas y medianas empresas que necesitan entregas semanales sin sumar nómina</td>
+                  <td>Marcas consolidadas con presupuesto de $5,000 a $50,000+ USD/mes en iguala</td>
+                  <td>Más de 40 horas semanales constantes y margen estable de nómina</td>
+                </tr>
+                <tr>
+                  <td><strong>Principal riesgo</strong></td>
+                  <td>Pagar estrategia sénior mientras las ediciones web y campañas diarias siguen lentas</td>
+                  <td>No cubre comerciales de TV, grandes rodajes ni presencia ejecutiva en juntas directivas</td>
+                  <td>Cuotas fijas altas, contratos largos y rotación de ejecutivos de cuenta</td>
+                  <td>Nómina fija alta; una sola persona rara vez domina SEO, pauta, diseño y redacción</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="que-es-marketing-fraccional">
+            Qué es realmente el marketing fraccional (y un equipo fraccional)
+          </h2>
+          <p>
+            El <strong>marketing fraccional</strong> consiste en incorporar perfiles experimentados a tiempo parcial en lugar de pagar salarios ejecutivos de tiempo completo. Un CMO fraccional suele dedicar unas horas a la semana a tus juntas de liderazgo para fijar posicionamiento, presupuestos y métricas. Un <strong>equipo de marketing fraccional</strong> completo añade especialistas parciales bajo ese líder para demanda, contenido, operaciones y diseño.
+          </p>
+          <p>
+            A diferencia de contratar freelancers sueltos, un equipo fraccional bien organizado trabaja bajo un solo líder y un tablero común. Aun así, cada especialista divide su semana entre varios clientes, por lo que la claridad de prioridades y seguimiento resulta indispensable.
+          </p>
+
+          <h2 id="costo-dos-capas-fraccional">
+            El costo oculto en dos capas que muchas PyMEs pasan por alto
+          </h2>
+          <p>
+            La sorpresa más habitual al cotizar marketing fraccional es descubrir que el presupuesto viene en <strong>dos capas separadas</strong>:
+          </p>
+          <ul>
+            <li><strong>Capa 1: Liderazgo sénior (CMO o director fraccional).</strong> Paquetes públicos de CMO fraccional B2B sénior pueden costar $25,000 USD por 90 días (unos $8,333 USD al mes) únicamente por el líder estratégico (The Geisheker Group, diciembre de 2026). Incluso esquemas de asesoría reducidos suelen costar varios miles al mes por pocas horas.</li>
+            <li><strong>Capa 2: Plazas de ejecución (Contenido, SEO, Pauta, Web, Operaciones).</strong> Las presentaciones estratégicas no redactan páginas de destino, no actualizan el sitio web, no envían boletines ni optimizan Google Ads. Si no tienes personal interno en nómina, tendrás que sumar pagos mensuales aparte para contratistas o especialistas parciales.</li>
+          </ul>
+          <p>
+            Esa doble capa explica por qué las propias firmas de CMO fraccional suelen recomendar un equipo completo a partir de <strong>$2M+ USD en ingresos anuales</strong>, y no para pequeñas empresas en etapa ágil.
+          </p>
+
+          <h2 id="cuando-gana-equipo-fraccional">
+            Cuándo conviene elegir un equipo de marketing fraccional
+          </h2>
+          <p>Elige un equipo fraccional o CMO fraccional cuando tu verdadero límite sea la dirección ejecutiva y no la producción semanal:</p>
+          <ul>
+            <li><strong>Ya cuentas con ejecutores sin una guía unificada:</strong> tienes uno o dos coordinadores internos, una agencia o freelancers confiables y necesitas un líder sénior que los alinee bajo un mismo plan comercial.</li>
+            <li><strong>Necesitas presencia en comité directivo o ante inversionistas:</strong> preparas levantamiento de capital, un giro de categoría o una alineación B2B compleja entre marketing y ventas.</li>
+            <li><strong>Tu presupuesto cubre liderazgo y producción:</strong> puedes financiar cómodamente dirección sénior parcial junto con las plazas de ejecución o la nómina necesaria para implementar cada iniciativa.</li>
+          </ul>
+
+          <h2 id="cuando-gana-agencia-ia">
+            Cuándo gana una agencia de marketing con IA en pequeñas empresas
+          </h2>
+          <p>
+            La mayoría de las pequeñas empresas vive el problema inverso: el dueño conoce bien a sus clientes y su oferta, pero las mejoras web, el <a href="/es/optimizacion-busqueda-con-ia/">SEO y posicionamiento en búsqueda con IA</a>, las redes sociales, los correos y los ajustes de anuncios se detienen cada vez que se llena la operación diaria.
+          </p>
+          <p>
+            Una agencia de marketing con IA como Markethink resuelve primero la ejecución sin renunciar al criterio humano. Un sistema dedicado aprende tu voz, ofertas y reglas de aprobación, prepara tus campañas y actualizaciones semanales y expertos en marketing revisan cada pieza antes de que llegue a tu <a href="/es/docs/tarjetas-de-revision-y-aprobaciones/">tarjeta de aprobación</a>.
+          </p>
+          <ul>
+            <li><strong>Un plan conectado desde $1,000 USD/mes:</strong> cubre páginas web, SEO y búsqueda con IA, redes sociales, campañas de correo, anuncios pagados e informes semanales en lenguaje claro sin pagar cuatro igualas separadas.</li>
+            <li><strong>Cero publicaciones sin permiso:</strong> nada sale al aire, se envía a clientes ni gasta presupuesto hasta que das clic en aprobar, y conservas 100% de <a href="/es/docs/propiedad-y-privacidad/">propiedad de cuentas y privacidad</a>.</li>
+            <li><strong>Memoria que mejora cada mes:</strong> cada corrección queda guardada en el contexto de tu negocio para que el sexto mes sea más preciso que la primera semana. Conoce más en <a href="/es/blog/que-es-una-agencia-de-marketing-con-ia/">qué es una agencia de marketing con IA</a> y <a href="/es/marketing-con-ia-para-pequenas-empresas/">marketing con IA para pequeñas empresas</a>.</li>
+          </ul>
+
+          <h2 id="comparativa-costos-2027">
+            Comparativa de costos 2027 con fuentes: fraccional vs. agencia con IA vs. interno
+          </h2>
+          <p>
+            Compara cada opción de marketing externalizado sobre los mismos entregables de 90 días (páginas publicadas, correos enviados, campañas activas y prospectos registrados), no solo por tarifa horaria o título del puesto.
+          </p>
+
+          <div class="table-scroll" role="region" aria-label="Tabla de comparación de costos mensuales 2027 con fuentes" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Referencia pública verificada</th>
+                  <th scope="col">Qué se paga aparte</th>
+                  <th scope="col">Fuente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Markethink (agencia de marketing con IA)</strong></td>
+                  <td>Desde $1,000 USD/mes</td>
+                  <td>Pauta directa en tus propias cuentas; breve tiempo semanal de aprobación</td>
+                  <td>Markethink (diciembre 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>CMO fraccional / equipo fraccional</strong></td>
+                  <td>Varía según horas y plazas; ejemplo público B2B sénior de 90 días: $25,000 USD (~$8,333 USD/mes)</td>
+                  <td>Especialistas de ejecución, contratistas, pauta y herramientas salvo paquete cerrado</td>
+                  <td>The Geisheker Group (diciembre 2026); confirmar alcance desglosado por escrito</td>
+                </tr>
+                <tr>
+                  <td><strong>Agencia tradicional de marketing</strong></td>
+                  <td>$5,000 a $50,000 USD/mes de iguala</td>
+                  <td>Inversión publicitaria y producción fuera de alcance</td>
+                  <td>Clutch Digital Marketing Agency Pricing Guide 2026 (sep 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>Especialista de marketing interno</strong></td>
+                  <td>$78,760 USD/año salario mediano ($6,563/mes); ~$9,376 USD/mes total direccional con 30.0% de prestaciones</td>
+                  <td>Reclutamiento, herramientas, capacitación, contratistas especialistas y pauta</td>
+                  <td>U.S. BLS Occupational Outlook Handbook (mayo 2025) y ECEC (junio 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>Gerente de marketing interno</strong></td>
+                  <td>$166,790 USD/año salario mediano ($13,899/mes); ~$19,856 USD/mes total direccional con 30.0% de prestaciones</td>
+                  <td>Reclutamiento, equipo o contratistas de ejecución, software y pauta</td>
+                  <td>U.S. BLS Occupational Outlook Handbook (mayo 2025) y ECEC (junio 2026)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            ¿Quieres revisar las seis opciones incluyendo freelancers, estudios cerrados y hacerlo por tu cuenta? Lee nuestra guía completa de <a href="/es/comparar/alternativas-a-una-agencia-de-marketing/">alternativas accesibles a una agencia de marketing</a>.
+          </p>
+
+          <h2 id="como-combinar-ambos-modelos">
+            ¿Puede una empresa en crecimiento combinar estrategia fraccional con una agencia con IA?
+          </h2>
+          <p>
+            Sí. Uno de los esquemas más eficientes para compañías entre $1M y $10M USD de facturación es separar la estrategia trimestral de la ejecución diaria: sumar un asesor o CMO fraccional para posicionamiento y alineación comercial, y usar una agencia de marketing con IA como Markethink para sostener el calendario semanal de páginas web, SEO y marketing AIO, campañas de correo y optimización de anuncios.
+          </p>
+          <p>
+            Así evitas el error número uno del modelo fraccional (pagar tarifas ejecutivas por una gran estrategia que nadie tiene tiempo de implementar) manteniendo un gasto mensual predecible.
+          </p>
+
+          <h2 id="preguntas-antes-de-contratar">
+            6 preguntas antes de contratar un equipo fraccional o proveedor externo
+          </h2>
+          <ol>
+            <li><strong>¿La tarifa incluye ejecución práctica o únicamente estrategia y supervisión?</strong> Pide por escrito qué saldrá publicado en los primeros 30 y 90 días.</li>
+            <li><strong>¿Quién es el único responsable si el ritmo o los resultados se frenan?</strong> Evita sumar tres especialistas parciales desconectados sin un dueño integral del embudo.</li>
+            <li><strong>¿Quién revisa cada página, correo y anuncio antes de publicarlo?</strong> Confirma control de calidad humano y tu derecho de aprobación final.</li>
+            <li><strong>¿Todos los accesos, cuentas publicitarias, analítica y archivos del sitio quedan a nombre de nuestra empresa?</strong> Nunca dejes permisos maestros en manos de un tercero.</li>
+            <li><strong>¿Cómo se conectan la búsqueda en Google, el posicionamiento en IA y el seguimiento de prospectos?</strong> Asegúrate de que las visitas se vinculen con el CRM y la atención comercial.</li>
+            <li><strong>¿Cuál es el desembolso total real a 90 días sumando liderazgo, especialistas, software y pauta?</strong> Compara siempre totales completos y no solo la cuota titular.</li>
+          </ol>
+
+          <h2 id="faq">Preguntas frecuentes</h2>
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+
+          <h2 id="fuentes-y-limites">Fuentes y límites</h2>
+          <ul>
+            <li>
+              <a href="https://www.geisheker.com/fractional-marketing/" rel="noopener noreferrer" target="_blank">
+                The Geisheker Group, What Is a Fractional Marketing Team (actualizado el 17 de diciembre de 2026)
+              </a>
+            </li>
+            <li>
+              <a href="https://clutch.co/agencies/digital-marketing/pricing" rel="noopener noreferrer" target="_blank">
+                Clutch, Digital Marketing Agency Pricing Guide 2026 (actualizada el 21 de septiembre de 2026)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" rel="noopener noreferrer" target="_blank">
+                U.S. Bureau of Labor Statistics, Market Research Analysts (salarios medianos de mayo de 2025)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm" rel="noopener noreferrer" target="_blank">
+                U.S. Bureau of Labor Statistics, Advertising, Promotions, and Marketing Managers (salarios medianos de mayo de 2025)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/news.release/ecec.nr0.htm" rel="noopener noreferrer" target="_blank">
+                U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation (junio de 2026)
+              </a>
+            </li>
+          </ul>
+          <p>
+            Las medianas salariales, rangos de agencias y ejemplos públicos de programas fraccionales son referencias orientativas de mercado, no cotizaciones a medida para tu ciudad o industria. Los totales internos direccionales aplican la proporción de prestaciones privadas de la BLS de junio de 2026 (30.0%) sobre los salarios medianos de mayo de 2025 y excluyen reclutamiento, software y pauta. Los precios de Markethink están vigentes al <time datetime="2026-12-22">22 de diciembre de 2026</time>.
+          </p>
+
+          <h2 id="decide-con-tus-numeros">¿No sabes qué modelo encaja mejor con tu etapa?</h2>
+          <p>
+            Cuéntanos tu carga actual de marketing, presupuesto y meta de crecimiento. Te diremos con claridad si necesitas un estratega fraccional, una contratación interna o un equipo gestionado de marketing con IA. <a href="/es/solicitar-demo/">Solicitar una demo</a>.
+          </p>
+          <hr />
+          <p>
+            <strong>Sobre el autor:</strong> Santiago Sosa fundó Markethink en 2026 en Miami. Dirige operaciones de marketing digital desde 2004 y fue director de marketing en un bufete de abogados de 2010 a 2017. <a href="/es/autores/santiago-sosa/">Más sobre Santiago</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer lang="es" />
+</Layout>
+
+<style>
+  .article-page { background: #F5F5F1; color: #0F1213; }
+  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 3rem; background: #0F1213; color: #F5F5F1; }
+  .article-hero-copy { max-width: 58rem; }
+  .article-hero h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+  .article-meta { margin-top: 1.3rem; color: #B4B6B6; font-size: .85rem; }
+  .article-excerpt { max-width: 48rem; margin-top: 1.5rem; color: #F5F5F1; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
+  .article-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
+  .article-layout { display: grid; grid-template-columns: minmax(13rem, 15rem) minmax(0, 44rem); gap: clamp(2.4rem, 5vw, 5rem); justify-content: center; padding-top: clamp(2.8rem, 5vw, 4.8rem); padding-bottom: 10rem; }
+  .article-sidebar { position: sticky; top: 6.5rem; align-self: start; }
+  .sidebar-panel { padding: 1.15rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .sidebar-label { margin-bottom: .9rem; font-size: .75rem; font-weight: 700; }
+  .sidebar-panel ol { display: grid; gap: .75rem; padding-left: 1rem; }
+  .sidebar-panel a { color: #0F1213; font-size: .8rem; line-height: 1.45; }
+  .article-content { max-width: 44rem; min-width: 0; }
+  .article-content :global(p), .article-content :global(li) { color: #0F1213; font-size: 1rem; line-height: 1.78; }
+  .article-content :global(p + p) { margin-top: 1.1rem; }
+  .article-content :global(h2) { margin: clamp(2.8rem, 5vw, 4.1rem) 0 1.15rem; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2.25rem, 4.3vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; scroll-margin-top: 6rem; }
+  .article-content :global(h2:first-child) { margin-top: 0; }
+  .article-content :global(a) { color: #0F1213; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .article-content :global(a:hover) { text-decoration-thickness: 2px; }
+  .article-content :global(ul), .article-content :global(ol) { display: grid; gap: .8rem; margin: 1.3rem 0; padding: 1.5rem 1.5rem 1.5rem 2.4rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .article-content :global(hr) { margin: 2rem 0; border: 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(.table-scroll) { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; }
+  .article-content :global(table) { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.6; }
+  .article-content :global(th), .article-content :global(td) { min-width: 9rem; padding: .9rem; border-bottom: 1px solid rgba(15,18,19,.14); vertical-align: top; text-align: left; }
+  .article-content :global(th) { background: #EDF4EA; font-weight: 700; }
+  .article-content :global(tr:last-child td) { border-bottom: 0; }
+  .article-content :global(details) { padding: 1.3rem 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(summary) { cursor: pointer; font-weight: 600; }
+  .article-content :global(details p) { margin-top: .8rem; }
+  .article-page :global(a:focus-visible), .article-content :global(summary:focus-visible), .article-content :global(.table-scroll:focus-visible) { outline: 2px solid #0F1213; outline-offset: 4px; }
+  @media (min-width: 1024px) {
+    .article-content :global(.table-scroll--overview table) { table-layout: fixed; }
+    .article-content :global(.table-scroll--overview th), .article-content :global(.table-scroll--overview td) { min-width: 0; padding: .8rem .5rem; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 991px) { .article-layout { grid-template-columns: minmax(0, 1fr); } .article-sidebar { position: static; order: 2; } .article-content { max-width: 46rem; } }
+  @media (max-width: 767px) { .article-hero { padding: 7.3rem 0 2.5rem; } .article-layout { gap: 2.4rem; padding-top: 2.6rem; } .article-hero h1 { font-size: clamp(2.5rem, 11vw, 3.45rem); } }
+</style>
