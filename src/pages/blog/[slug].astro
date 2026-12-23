@@ -333,6 +333,27 @@ const breadcrumbSchema = {
                   {isOutsourcingBuyerGuide && section.heading === "Who should a small business hire to manage all its marketing?" && (
                     <p class="article-hub-link">Want all six models side by side? <a href="/compare/alternatives-to-a-marketing-agency/">Compare affordable alternatives to a marketing agency</a>.</p>
                   )}
+                  {isRepresentativeAgencyGuide && section.id === "section-8" && (
+                    <div class="agency-scorecard" data-agency-scorecard>
+                      <p class="agency-scorecard-kicker">INTERACTIVE VETTING SCORECARD</p>
+                      <h3>Score any AI marketing agency before you sign</h3>
+                      <p class="agency-scorecard-intro">Check each standard the agency proves in writing on your intro call:</p>
+                      <div class="agency-scorecard-items">
+                        <label><input type="checkbox" data-score-check /><span>Documents our voice, offers, proof, and approval rules before drafting</span></label>
+                        <label><input type="checkbox" data-score-check /><span>Names the senior human marketer reviewing strategy, claims, and quality</span></label>
+                        <label><input type="checkbox" data-score-check /><span>Connects website updates, SEO, social, email, and ads under one brief</span></label>
+                        <label><input type="checkbox" data-score-check /><span>Shows a clear handoff from campaign clicks to CRM leads and follow-up</span></label>
+                        <label><input type="checkbox" data-score-check /><span>Carries our edits and approved preferences into future campaigns</span></label>
+                        <label><input type="checkbox" data-score-check /><span>Requires explicit owner approval before emails, posts, spend, or site edits go live</span></label>
+                        <label><input type="checkbox" data-score-check /><span>Leaves 100% ownership of our website, domain, lists, and ad accounts with us</span></label>
+                        <label><input type="checkbox" data-score-check /><span>States monthly fees, ad spend custody, and custom-work limits clearly in writing</span></label>
+                      </div>
+                      <div class="agency-scorecard-result" aria-live="polite">
+                        <strong data-score-count>0 / 8 verified</strong>
+                        <span data-score-verdict>Check each item a candidate proves to see how strong their operating model is.</span>
+                      </div>
+                    </div>
+                  )}
                   {section.image && (
                     <figure class="article-section-image">
                       <img
@@ -569,6 +590,28 @@ const breadcrumbSchema = {
   <Footer walkthroughLabel={isAiSearchInteractiveGuide ? "Request available times" : undefined} />
 </Layout>
 
+{isRepresentativeAgencyGuide && (
+  <script is:inline>
+    (() => {
+      const card = document.querySelector("[data-agency-scorecard]");
+      if (!card) return;
+      const checks = Array.from(card.querySelectorAll("[data-score-check]"));
+      const countEl = card.querySelector("[data-score-count]");
+      const verdictEl = card.querySelector("[data-score-verdict]");
+      const update = () => {
+        const score = checks.filter((c) => c.checked).length;
+        if (countEl) countEl.textContent = `${score} / ${checks.length} verified`;
+        if (!verdictEl) return;
+        if (score === 0) verdictEl.textContent = "Check each item a candidate proves to see how strong their operating model is.";
+        else if (score <= 3) verdictEl.textContent = "High risk: looks closer to unreviewed AI output or a vague retainer. Ask for specifics in writing.";
+        else if (score <= 6) verdictEl.textContent = "Mixed fit: verify the unchecked ownership, approval, and review gaps before signing.";
+        else verdictEl.textContent = "Strong operating bar: clear human accountability, owner control, and connected execution.";
+      };
+      checks.forEach((c) => c.addEventListener("change", update));
+    })();
+  </script>
+)}
+
 <style is:global>
   @media (max-width: 359px) {
     .audit-grid {
@@ -608,6 +651,16 @@ const breadcrumbSchema = {
   .agency-comparison thead { background: #e0edda; }
   .agency-comparison tbody th { background: #eaf2e6; font-weight: 650; }
   .agency-comparison tbody tr:last-child > * { border-bottom: 0; }
+  .agency-scorecard { margin-top: 1.75rem; padding: 1.5rem; border: 1px solid rgba(49,91,40,0.22); border-radius: 1rem; background: #fbfaf5; }
+  .agency-scorecard-kicker { color: #315b28 !important; font-size: 0.72rem !important; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 !important; }
+  .agency-scorecard h3 { margin: 0.45rem 0 0.4rem; color: #0f1213; font-size: 1.6rem; line-height: 1.15; }
+  .agency-scorecard-intro { margin: 0 0 1rem !important; font-size: 0.94rem !important; color: #4e554f !important; }
+  .agency-scorecard-items { display: grid; gap: 0.65rem; }
+  .agency-scorecard-items label { display: grid; grid-template-columns: 1.15rem 1fr; gap: 0.65rem; align-items: start; padding: 0.7rem 0.85rem; border: 1px solid rgba(15,18,19,0.1); border-radius: 0.7rem; background: #ffffff; cursor: pointer; color: #0f1213; font-size: 0.92rem; line-height: 1.45; }
+  .agency-scorecard-items input { margin-top: 0.2rem; accent-color: #315b28; width: 1rem; height: 1rem; }
+  .agency-scorecard-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.55rem 0.9rem; margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 0.75rem; background: #e8f2e3; color: #0f1213; }
+  .agency-scorecard-result strong { color: #23481c; font-size: 0.96rem; white-space: nowrap; }
+  .agency-scorecard-result span { font-size: 0.9rem; color: #303a31; }
   @media (max-width: 600px) {
     .agency-comparison { font-size: 0.76rem; line-height: 1.45; }
     .agency-comparison th, .agency-comparison td { padding: 0.65rem 0.35rem; }

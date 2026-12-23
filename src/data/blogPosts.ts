@@ -338,24 +338,25 @@ export const insightPosts: BlogPost[] = [
   },
   {
     slug: "what-is-an-ai-marketing-agency",
-    title: "What Is an AI Marketing Agency? What You're Actually Buying",
-    seoTitle: "What Is an AI Marketing Agency? (And How to Vet One)",
+    title: "What Is an AI Marketing Agency? Services, Costs & Examples",
+    seoTitle: "What Is an AI Marketing Agency? Services, Costs & Examples",
     description:
-      "What an AI marketing agency actually manages, where expert marketers stay in charge, and 8 questions to tell real execution apart from a repackaged prompt.",
+      "Learn what an AI marketing agency is, how it differs from AI agents, core services, 2027 pricing tiers, real examples, and an 8-point vetting scorecard.",
     excerpt:
-      "What an AI marketing agency actually manages, where expert marketers stay in charge, and 8 questions to tell real execution apart from a repackaged prompt.",
+      "Learn what an AI marketing agency is, how it differs from AI agents, core services, 2027 pricing tiers, real examples, and an 8-point vetting scorecard.",
     label: "BUYER’S GUIDE",
     ...editorialImage("/blog/what-is-an-ai-marketing-agency/"),
     publishedDate: "2026-08-30",
-    updatedDate: "2026-12-01",
-    readingTime: "12 min read",
+    updatedDate: "2026-12-22",
+    readingTime: "14 min read",
     category: "AI Marketing",
     keywords: [
       "what is an AI marketing agency",
-      "what does an AI marketing agency do",
       "AI marketing agency services",
-      "AI marketing agency responsibilities",
-      "AI marketing agency vs traditional agency",
+      "AI marketing agency cost",
+      "AI marketing agency examples",
+      "AI marketing agency vs AI agent",
+      "AI automation agency vs AI marketing agency",
       "managed AI marketing",
     ],
     author: {
@@ -364,74 +365,109 @@ export const insightPosts: BlogPost[] = [
       bio: "About the author: Santiago Sosa is the founder of Markethink.ai, with more than 20 years of experience in marketing, digital strategy, and growth.",
     },
     intro: [
-      "Search \"AI marketing agency\" today and you'll run into two extremes. Half the results are traditional shops that slapped \"AI\" onto their homepage without changing how they deliver. The other half are operators reselling raw prompts with nobody checking strategy, brand voice, or accuracy.",
-      "Neither one solves the actual problem a growing business has.",
-      "An AI marketing agency uses AI to speed up research, production, organization, and repeat execution, while real marketers still direct the strategy, review the work, protect your brand, and stay accountable for what goes live.",
-      "Instead of leaving you with disconnected tools and half-finished drafts, a capable agency runs one connected marketing operation across your website, content, social media, campaigns, ads, lead capture, CRM, and follow-up.",
-      "Here's what a real one manages day to day, where human judgment still belongs, and how to vet a provider before you sign a retainer."
+      "An AI marketing agency is a managed marketing partner that pairs artificial intelligence for research, production, organization, and repeat execution with experienced human marketers who direct strategy, verify claims, protect brand voice, and stay accountable for what ships.",
+      "Unlike a self-serve AI tool or a traditional agency billing slowly by the hour, a real AI marketing agency runs one connected weekly operation across your website, SEO and AI search visibility, content, social media, email, paid ads, lead capture, CRM, and follow-up.",
+      "Search for an AI marketing agency today and the label gets stretched across very different offers: traditional retainers that added chat prompts behind the scenes, small automation shops building fragile no-code scripts, and autonomous software tools calling themselves agencies. This guide breaks down how those models differ, what services are actually included, what AI marketing agencies cost in 2027, real examples of connected execution, and an interactive 8-point scorecard to vet any provider before signing."
     ],
     relatedSlugs: [
       "how-to-use-ai-for-marketing-small-business",
-      "consistent-marketing-beats-chasing-ai-tools",
-      "brand-memory-feedback-approved-campaigns",
+      "how-to-show-up-in-ai-search",
+      "outsourced-marketing-vs-in-house-small-business",
     ],
     sections: [
       {
         "id": "agency-model-comparison",
-        "heading": "AI Tool vs. Traditional Agency vs. AI Marketing Agency",
+        "heading": "AI Marketing Agency vs. AI Agent vs. AI Automation Agency",
         "body": [],
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Before getting into the workflow, it helps to separate the three models buyers usually compare:"
+            "text": "Search results often blur four very different categories that share the word AI. An AI marketing agency is a team and operating system you hire to run marketing campaigns. An AI marketing agent is software that automates a narrow task inside a platform. An AI automation agency (AAA) typically builds one-off no-code workflows, while a traditional agency runs manual channel execution."
           },
           {
             "type": "table",
             "headers": [
               "What You're Buying",
-              "Self-Serve AI Tool",
+              "AI Marketing Agent (Software)",
+              "AI Automation Agency (AAA)",
               "Traditional Agency",
               "AI Marketing Agency (Expert-Managed)"
             ],
             "rows": [
               [
-                "Who drives strategy",
-                "You and your team",
-                "Agency strategists",
-                "Expert marketers directing the system"
+                "Core deliverable",
+                "Self-serve software or single-task bot",
+                "No-code workflow or chatbot build",
+                "Manual channel retainers and decks",
+                "Connected weekly campaigns across channels"
               ],
               [
-                "Speed & repeat work",
-                "Fast, yet manual to coordinate",
-                "Slower, tied to billable hours",
-                "Fast production inside one connected loop"
+                "Who drives strategy",
+                "You and your internal team",
+                "You define the brief; they wire triggers",
+                "Account managers and channel specialists",
+                "Senior marketers directing the AI system"
               ],
               [
                 "Brand memory",
-                "Resets in every new chat",
-                "Lives in slides or account managers' heads",
-                "Saved across briefs, approvals, and feedback"
+                "Limited to prompts or one tool",
+                "Hard-coded into static scripts",
+                "Lives in slide decks or staff turnover",
+                "Saved across briefs, approvals, and edits"
               ],
               [
-                "Quality & claim review",
-                "Entirely on you",
-                "Human review, often slow",
-                "Expert review + your sign-off before launch"
+                "Quality & approval",
+                "Entirely on your team",
+                "Breaks quietly when APIs or rules shift",
+                "Human review, often slow turnaround",
+                "Expert review plus owner approval cards"
               ],
               [
-                "Lead & CRM connection",
-                "Separate tools to wire up",
-                "Often stops at clicks or forms",
-                "Tied directly to lead capture, CRM, and follow-up"
+                "Typical 2027 cost",
+                "$50 to $500+/month per tool",
+                "$1,000 to $5,000 setup + maintenance",
+                "$5,000 to $50,000/month (Clutch 2026)",
+                "From $1,000/month to $12,000+/month by scope"
               ]
             ]
           },
           {
             "type": "paragraph",
-            "text": "If your bigger question is hiring versus outsourcing altogether, compare an in-house marketing hire with an outsourced team to weigh ownership and real cost.",
+            "text": "If your bigger question is hiring full-time versus outsourcing altogether, compare an in-house marketing hire with an outsourced team to weigh ownership and total cost.",
             "link": {
               "anchor": "compare an in-house marketing hire with an outsourced team",
               "href": "https://markethink.ai/blog/outsourced-marketing-vs-in-house-small-business/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ai-marketing-agency-services",
+        "heading": "AI marketing agency services: what is actually included",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Scope varies by tier, so always get deliverables in writing. A full-stack, expert-managed AI marketing agency typically covers seven connected service lanes:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Websites and landing pages: Messaging upgrades, new service or offer pages, conversion hierarchy, and ongoing edits inside your existing website.",
+              "SEO and AI search optimization (AEO and GEO): Technical crawl health, keyword-backed buyer guides, structured FAQs, and clear factual positioning so Google and AI assistants can cite your business accurately.",
+              "Editorial content and research: Source-backed articles, comparison guides, and industry playbooks written in your brand voice with human claim checks.",
+              "Social media and creative direction: Platform-ready posts, carousels, visual assets, and publishing calendars reviewed before going live.",
+              "Email campaigns and newsletters: Editorial newsletters, launch announcements, and nurture sequences aligned to active offers.",
+              "Paid advertising coordination: Search and social ad structure, landing-page message match, search-term reviews, and transparent direct billing in your own ad accounts.",
+              "Lead capture, CRM, and follow-up: Organizing incoming inquiries with source context, preparing follow-up drafts, and feeding recurring buyer objections back into future campaigns."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Some businesses start with a single focused lane rather than replacing their entire team. For example, companies that already handle social or sales internally often start with standalone AI search optimization services to close visibility gaps across Google and AI assistants first.",
+            "link": {
+              "anchor": "AI search optimization services",
+              "href": "https://markethink.ai/ai-search-optimization/"
             }
           }
         ]
@@ -543,6 +579,42 @@ export const insightPosts: BlogPost[] = [
         "imageAlt": "A connected marketing work map showing website, content, social, campaigns, and advertising flowing into leads, CRM, and follow-up"
       },
       {
+        "id": "real-examples",
+        "heading": "Real examples of an AI marketing agency in action",
+        "body": [],
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Most agency guides describe AI in abstract buzzwords. In practice, a managed AI marketing operation shows up as concrete, reviewable deliverables shipped every week across industries:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Luxury hospitality and villa rentals: Synchronizing a seasonal property launch across a dedicated residence page, editorial email newsletters, multi-slide Instagram carousels, and high-intent search ads using one verified property brief.",
+              "Interior design and home-service studios: Turning finished project photography and homeowner questions into landing pages, local SEO guides, visual social sequences, and inquiry follow-up drafts.",
+              "B2B technology and consulting firms: Building bilingual websites, solution architecture pages, comparison guides, and outbound lead lists tied directly into CRM follow-up.",
+              "Law firms and professional services: Publishing practice-area pages and clear buyer FAQs reviewed for accuracy and compliance before anything goes live."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "To inspect real websites, editorial emails, and social campaigns delivered through this workflow, browse what Markethink clients have shipped.",
+            "link": {
+              "anchor": "what Markethink clients have shipped",
+              "href": "https://markethink.ai/shipped/"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "You can also see how every website update, email send, and social post passes through structured review cards and approvals so nothing goes public without owner sign-off.",
+            "link": {
+              "anchor": "structured review cards and approvals",
+              "href": "https://markethink.ai/docs/review-cards-and-approvals/"
+            }
+          }
+        ]
+      },
+      {
         "id": "section-4",
         "heading": "What happens after someone clicks (leads, CRM, and follow-up)",
         "body": [],
@@ -623,9 +695,9 @@ export const insightPosts: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Review depth can flex depending on the asset, yet accountability stays clear even when AI helped produce the work. For current data on AI adoption, trust, and human-review practices, explore our AI Marketing Statistics 2026 research ledger.",
+            "text": "Review depth can flex depending on the asset, yet accountability stays clear even when AI helped produce the work. For current data on AI adoption, trust, and human-review practices, explore our AI Marketing Statistics 2027 research ledger.",
             "link": {
-              "anchor": "AI Marketing Statistics 2026",
+              "anchor": "AI Marketing Statistics 2027",
               "href": "https://markethink.ai/ai-marketing-statistics/"
             }
           }
@@ -678,7 +750,7 @@ export const insightPosts: BlogPost[] = [
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Ask a provider to walk you through one real campaign from business goal to lead follow-up, and bring these eight questions to the call:"
+            "text": "Ask a provider to walk you through one real campaign from business goal to lead follow-up, and score their answers against these eight checks:"
           },
           {
             "type": "list",
@@ -740,23 +812,35 @@ export const insightPosts: BlogPost[] = [
     faq: [
       {
         "question": "What is an AI marketing agency?",
-        "answer": "An AI marketing agency uses AI to speed up research, drafting, organization, adaptation, and repeat execution, while expert marketers direct strategy, review quality, exercise judgment, and stay accountable. A strong one connects campaigns across your website, content, social media, ads, leads, CRM, and follow-up."
+        "answer": "An AI marketing agency is a managed marketing partner that uses AI to speed up research, drafting, organization, adaptation, and repeat execution, while expert marketers direct strategy, verify claims, protect brand voice, and stay accountable for what ships across websites, content, social media, email, ads, leads, and CRM follow-up."
       },
       {
-        "question": "What does an AI marketing agency do?",
-        "answer": "Depending on scope, it manages brand context, campaign briefs, website updates, articles, social media, ad coordination, lead capture, CRM updates, follow-up drafts, approvals, reporting, and next-campaign planning. Ask for the exact scope in writing before you start."
+        "question": "What is the difference between an AI marketing agency and an AI marketing agent?",
+        "answer": "An AI marketing agency is a company combining human strategists and AI systems to run your ongoing marketing campaigns. An AI marketing agent is software that performs specific automated tasks. An agency may use AI agents behind the scenes, while still owning strategy, review, and brand quality."
+      },
+      {
+        "question": "What services does an AI marketing agency offer?",
+        "answer": "Typical AI marketing agency services include website and landing-page updates, SEO and AI search optimization (AEO and GEO), editorial content, social media creative, email newsletters, paid advertising management, and lead capture with CRM follow-up. Confirm exact scope and account ownership in writing before starting."
+      },
+      {
+        "question": "How much does an AI marketing agency cost in 2027?",
+        "answer": "Monthly fees vary widely by model and scope. Traditional agency retainers commonly range from $5,000 to $50,000/month (per Clutch pricing benchmarks), typical AI marketing agencies charge roughly $2,500 to $12,000+/month, and Markethink managed AI marketing plans start from $1,000/month with ad spend billed directly in your own accounts."
+      },
+      {
+        "question": "What is the difference between an AI marketing agency and an AI automation agency?",
+        "answer": "An AI automation agency (AAA) typically builds isolated no-code workflows, chatbots, or lead-routing scripts for a one-time setup fee plus light maintenance. An AI marketing agency owns ongoing marketing execution across messaging, website updates, SEO, creative, campaigns, and pipeline follow-up."
       },
       {
         "question": "Is an AI marketing agency the same as an AI marketing tool?",
-        "answer": "No. A tool helps with a single task and leaves your team to handle strategy, brand context, quality checks, publishing, and lead follow-up. An AI marketing agency runs the connected day-to-day operation with expert marketers directing and reviewing the work."
+        "answer": "No. A self-serve tool helps with isolated tasks and leaves your team responsible for strategy, brand context, fact checks, publishing, and lead follow-up. An AI marketing agency runs the connected day-to-day operation with expert marketers directing and reviewing the work."
       },
       {
         "question": "Does an AI marketing agency remove the need for human marketers?",
-        "answer": "No. The strongest setup gives your business or marketing team faster production, cleaner organization, and better memory between campaigns, while real people stay responsible for strategy, judgment, approvals, and key customer relationships."
+        "answer": "No. The strongest setup pairs AI production speed and cross-campaign memory with experienced marketers who own positioning, creative quality, claim verification, and diagnosis, while the business owner approves key customer-facing moves."
       },
       {
-        "question": "How do I evaluate an AI marketing agency?",
-        "answer": "Ask how they learn your business, who owns strategy and review, how channels stay coordinated, what requires your approval, where leads and follow-up live, how real results shape the next brief, and what custom work is scoped separately."
+        "question": "How do I evaluate an AI marketing agency before signing?",
+        "answer": "Confirm in writing how they capture your brand context, who reviews work before publishing, how channels stay aligned on one campaign, who owns your ad accounts and website, what requires owner approval, how lead follow-up works, and what falls outside the standard monthly fee."
       }
     ],
   },
