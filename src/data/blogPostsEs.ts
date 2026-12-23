@@ -692,25 +692,26 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
   {
     sourceSlug: "what-is-an-ai-marketing-agency",
     slug: "que-es-una-agencia-de-marketing-con-ia",
-    title: "¿Qué es una agencia de marketing con IA? Lo que realmente gestiona",
-    seoTitle: "¿Qué es una agencia de marketing con IA? Guía para compradores | Markethink",
+    title: "¿Qué es una agencia de marketing con IA? Guía y criterios 2027",
+    seoTitle: "Qué es una agencia de marketing con IA (2027) | Markethink",
     description:
-      "Descubre qué hace una agencia de marketing con IA, qué deben seguir dirigiendo los expertos y cómo se conectan el sitio web, el contenido, las campañas, los prospectos, el CRM y el seguimiento.",
+      "Guía 2027 sobre qué hace una agencia de marketing con IA, precios reales frente a agencias tradicionales, qué revisan los expertos y cómo evaluar proveedores.",
     excerpt:
-      "Una guía práctica para entender qué debe gestionar una agencia de marketing con IA, dónde hace falta el criterio experto y cómo debe conectarse el trabajo con tu proceso comercial.",
-    label: "GUÍA PARA COMPRADORES",
+      "Una guía práctica actualizada para 2027 sobre qué gestiona una agencia de marketing con IA, referencias reales de costos, revisión experta y criterios de selección.",
+    label: "GUÍA PARA COMPRADORES 2027",
     ...editorialImage("/blog/what-is-an-ai-marketing-agency/"),
     imageAlt:
       "Escena editorial conceptual de un equipo de contenido documentando infraestructura tecnológica.",
     publishedDate: "2026-08-30",
-    updatedDate: "2026-09-19",
-    readingTime: "12 min de lectura",
+    updatedDate: "2026-12-22",
+    readingTime: "13 min de lectura",
     category: "Marketing con IA",
     keywords: [
+      "agencia de marketing con IA",
       "qué es una agencia de marketing con IA",
       "qué hace una agencia de marketing con IA",
       "servicios de una agencia de marketing con IA",
-      "responsabilidades de una agencia de marketing con IA",
+      "marketing con IA para pequeñas empresas",
       "agencia de marketing con IA frente a agencia tradicional",
       "marketing con IA gestionado",
     ],
@@ -856,6 +857,25 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
           "¿Qué acciones de publicación, presupuesto y comunicación con clientes requieren nuestra aprobación?",
           "¿Qué trabajo está incluido y qué implementación personalizada se cotiza por separado?",
           "¿Cómo revisaremos los resultados y elegiremos la siguiente prioridad?",
+        ],
+      },
+      {
+        heading: "Cómo evaluar costos y alcance de una agencia de marketing con IA en 2027",
+        body: [
+          "Antes de contratar, compara el costo mensual total con referencias públicas verificadas. Según la guía de precios 2026 de Clutch, las agencias digitales tradicionales suelen cobrar entre $5,000 y $50,000 USD al mes antes de pauta. Contratar a un especialista interno de marketing en EE. UU. ronda ~$9,376 USD al mes sumando salario mediano (BLS, mayo de 2025) y 30.0% de prestaciones privadas (BLS, junio de 2026). Por su parte, los planes gestionados de una agencia de marketing con IA diseñada para pequeñas empresas como Markethink comienzan desde $1,000 USD al mes, con inversión publicitaria facturada directamente en tus propias cuentas.",
+          "Pide claridad por escrito en cinco puntos antes de firmar: qué entregables exactos salen cada semana, qué expertos revisan el trabajo antes de que lo veas, si conservas el 100% de la propiedad de tu sitio web y cuentas publicitarias, cómo se aprueba cada publicación o cambio de pauta y cómo se vinculan las visitas con prospectos reales. Para ver comparativas detalladas con cifras, consulta nuestra guía de alternativas accesibles a una agencia de marketing o nuestra comparativa de mejores agencias AEO y SEO con IA.",
+        ],
+        links: [
+          {
+            paragraphIndex: 1,
+            anchor: "alternativas accesibles a una agencia de marketing",
+            href: "/es/comparar/alternativas-a-una-agencia-de-marketing/",
+          },
+          {
+            paragraphIndex: 1,
+            anchor: "mejores agencias AEO y SEO con IA",
+            href: "/es/comparar/mejores-agencias-aeo-y-seo-ia/",
+          },
         ],
       },
       {
