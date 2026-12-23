@@ -64,10 +64,16 @@ const staticPages: SitemapPage[] = [
     lastmod: "2026-12-22",
   },
   {
+    path: "/compare/fractional-marketing-team-vs-ai-marketing-agency/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-22",
+  },
+  {
     path: "/compare/alternatives-to-a-marketing-agency/",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/compare/alternatives-to-a-marketing-agency/", es: "/es/comparar/alternativas-a-una-agencia-de-marketing/" },
   },
   {
