@@ -137,7 +137,7 @@ const staticPages: SitemapPage[] = [
     path: "/",
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/", es: "/es/" },
   },
   {
@@ -283,7 +283,7 @@ const staticPages: SitemapPage[] = [
     path: "/seo-aio-strategy/",
     priority: "0.8",
     changefreq: "weekly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/seo-aio-strategy/", es: "/es/estrategia-seo-y-busqueda-con-ia/" },
   },
   {
@@ -367,7 +367,7 @@ const staticPages: SitemapPage[] = [
     path: "/ai-marketing-for-interior-designers/",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: sprintUpdateDate,
+    lastmod: "2026-12-22",
     alternates: { en: "/ai-marketing-for-interior-designers/", es: "/es/marketing-con-ia-para-disenadores-de-interiores/" },
   },
   {
