@@ -3,8 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 
-const pageTitle = "Law Firm Marketing, Powered by AI and Managed by Experts | Markethink";
-const pageDescription = "Law firm marketing for SEO, practice-area pages, Google Ads, local visibility, content, and intake follow-up, directed by expert marketers and approved by your firm.";
+const pageTitle = "Law Firm Marketing Agency, Powered by AI | Markethink";
+const pageDescription = "A law firm marketing agency powered by AI and directed by experts. SEO, practice-area pages, Google Ads, local visibility, content, and intake follow-up.";
 const lastUpdated = "December 2026";
 const canonicalUrl = "https://markethink.ai/ai-marketing-for-law-firms/";
 const walkthroughHref = "/schedule-a-walkthrough/?source=ai-marketing-for-law-firms";
@@ -80,6 +80,7 @@ const faqs = [
   { question: "How does expert review work?", answer: "AI can support research, outlines, drafting, and continuity across the work. Expert marketers set the priority, shape the message, review quality, and prepare the material for firm approval. The firm retains control over sensitive public language before it is published." },
   { question: "How does content stay in the firm's voice?", answer: "Work begins with the firm's existing pages, attorney input, approved language, audience, and prior edits. Those decisions guide future drafts so articles, practice-area pages, email, and social content sound consistent without forcing every piece through the same generic template." },
   { question: "What should happen after a prospective client submits an inquiry?", answer: "A practical intake workflow should preserve the inquiry source and service context, assign a response owner, and make the next step clear. Response drafts should acknowledge the inquiry and explain what happens next rather than offer legal advice. The firm's intake team decides how to respond and when an attorney should become involved." },
+  { question: "How does Markethink compare to a traditional legal marketing agency?", answer: "Traditional legal marketing agencies typically charge $5,000 to $50,000/month on retainer with periodic reporting. Markethink starts from $1,000/month with AI-supported execution directed by expert marketers, direct ad billing in your own accounts with zero markup, and review-card approval before sensitive public language is published." },
   { question: "How does a law firm get started with Markethink?", answer: "Request available walkthrough times. We will discuss the firm's current website, search visibility, content, paid campaigns, intake, and follow-up, then identify the clearest area where an expert-managed marketing workflow could help. Managed plans start from $1,000/month, with final scope confirmed in writing." },
 ];
 
@@ -95,7 +96,7 @@ const founderReviewer = {
 };
 
 const structuredData = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: "AI Marketing for Law Firms", description: pageDescription, url: canonicalUrl, inLanguage: "en", dateModified: "2026-12-16", lastReviewed: "2026-12-16", reviewedBy: founderReviewer, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
+  { "@context": "https://schema.org", "@type": "WebPage", name: "Law Firm Marketing Agency, Powered by AI", description: pageDescription, url: canonicalUrl, inLanguage: "en", dateModified: "2026-12-22", lastReviewed: "2026-12-22", reviewedBy: founderReviewer, publisher: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/", logo: "https://markethink.ai/images/logo.svg" } },
   { "@context": "https://schema.org", "@type": "Service", name: "AI Marketing for Law Firms", serviceType: "Expert-managed law firm marketing for SEO, content, paid search, local visibility, intake, and follow-up", areaServed: "United States", provider: { "@type": "Organization", name: "Markethink", url: "https://markethink.ai/" }, audience: { "@type": "Audience", audienceType: "Law firms, attorneys, and legal service practices" }, description: "Markethink supports law firm marketing across practice-area pages, SEO, Google Ads, local visibility, content, and intake follow-up, with AI-assisted production directed by expert marketers and approved by the firm." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" }, { "@type": "ListItem", position: 2, name: "AI Marketing for Law Firms", item: canonicalUrl }] },
@@ -108,10 +109,10 @@ const structuredData = [
     <section class="law-hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="subtitle animate-fade-up">AI MARKETING FOR LAW FIRMS</p>
-          <h1 class="animate-fade-up">Law firm marketing, powered by AI and managed by experts.</h1>
+          <p class="subtitle animate-fade-up">LAW FIRM MARKETING AGENCY · AI + EXPERTS</p>
+          <h1 class="animate-fade-up">A law firm marketing agency, powered by AI and managed by experts.</h1>
           <p class="hero-description animate-fade-up">
-            Markethink helps law firms turn attorney knowledge and business priorities into stronger practice-area pages, law firm SEO, Google Ads landing pages, local visibility, content, and intake follow-up. AI supports research and production. Expert marketers direct and review the work, and your firm approves sensitive public language.
+            Markethink works as a modern legal marketing agency for firms that want stronger practice-area pages, law firm SEO, Google Ads landing pages, local visibility, content, and intake follow-up. AI supports research and production, expert marketers direct and review every piece, and your firm approves sensitive public language.
           </p>
           <div class="button-group animate-fade-up">
             <a href={walkthroughHref} class="button">Request available times</a>
