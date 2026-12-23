@@ -1,0 +1,457 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const title = "Fractional Marketing Team vs. AI Marketing Agency (2027) | Markethink";
+const description =
+  "Compare a fractional marketing team or fractional CMO against an AI marketing agency for small business in 2027: real BLS, Clutch & fractional costs, execution tradeoffs and best fit.";
+const canonical = "https://markethink.ai/compare/fractional-marketing-team-vs-ai-marketing-agency/";
+
+const faqs = [
+  {
+    q: "What is the main difference between a fractional marketing team and an AI marketing agency?",
+    a: "A fractional marketing team gives you part-time senior human specialists (usually led by a fractional CMO) who own positioning, annual planning, and vendor or staff oversight. An AI marketing agency like Markethink pairs dedicated AI production with experienced human marketers to actually ship weekly assets across SEO, website updates, social media, email, ads, and reporting starting from $1,000 per month.",
+  },
+  {
+    q: "How much does a fractional marketing team cost compared to Markethink in 2027?",
+    a: "Fractional pricing has two layers: the senior strategy lead plus the execution seats or contractors that lead directs. Published B2B fractional CMO engagements can run $25,000 for 90 days (roughly $8,333 per month) for leadership alone before adding separate content, paid media, or marketing operations specialists (The Geisheker Group, December 2026). Markethink managed AI marketing plans start from $1,000 per month with expert human review built in and ad spend billed directly in your own accounts.",
+  },
+  {
+    q: "When is a fractional marketing team better than an AI marketing agency?",
+    a: "A fractional marketing team is usually the better fit once a business crosses $2M+ in annual revenue, already has internal marketers or contractors to direct, and needs an executive leader in weekly leadership meetings to fix positioning, board reporting, or sales-and-marketing alignment.",
+  },
+  {
+    q: "What is the best outsourced marketing model for a small business under $2M in revenue?",
+    a: "Most businesses under $2M do not have a surplus of internal marketers waiting for executive direction; their bottleneck is consistent weekly execution. An AI marketing agency with expert human oversight gives small businesses weekly website updates, search pages, emails, social posts, and ad management without paying for three or four separate fractional retainers or a full-time $9,376+/month hire.",
+  },
+  {
+    q: "Can you combine a fractional CMO with an AI marketing agency?",
+    a: "Yes. Many growing companies use a fractional CMO for quarterly positioning, offer architecture, and sales alignment, while using Markethink as the weekly execution engine that produces, updates, and ships pages, emails, social campaigns, and reports on an approval rhythm.",
+  },
+  {
+    q: "Is a fractional marketing agency the same as a traditional marketing agency?",
+    a: "Not quite. Traditional marketing agencies assign an internal account manager and deliver a fixed monthly retainer scope ($5,000 to $50,000 per month per Clutch). A fractional marketing agency embeds part-time specialists directly into your workflows and tools, though you still need clear leadership and a shared scorecard so specialists do not drift.",
+  },
+  {
+    q: "Who owns our website, ad accounts, and marketing history with Markethink?",
+    a: "You do. Your website, Google Search Console, analytics, Google Ads, Meta accounts, email list, and brand assets stay in accounts your company owns, and nothing goes live or spends budget without your approval on a review card.",
+  },
+];
+
+const structuredData = [
+  {
+    "@type": "Article",
+    "@id": "https://markethink.ai/compare/fractional-marketing-team-vs-ai-marketing-agency/#article",
+    headline: "Fractional marketing team vs. AI marketing agency (2027)",
+    description,
+    url: canonical,
+    inLanguage: "en",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    image: "https://markethink.ai/images/hero-image.png",
+    author: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      jobTitle: "Founder",
+      url: "https://markethink.ai/authors/santiago-sosa/",
+    },
+    about: [
+      { "@type": "Thing", name: "Fractional marketing team" },
+      { "@type": "Thing", name: "Fractional marketing" },
+      { "@type": "Thing", name: "Fractional marketing agency" },
+      { "@type": "Thing", name: "Outsourced marketing for small business" },
+      { "@type": "Thing", name: "AI marketing agency" },
+    ],
+    citation: [
+      "https://www.geisheker.com/fractional-marketing/",
+      "https://clutch.co/agencies/digital-marketing/pricing",
+      "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm",
+      "https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm",
+      "https://www.bls.gov/news.release/ecec.nr0.htm",
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": "https://markethink.ai/compare/fractional-marketing-team-vs-ai-marketing-agency/#faq",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://markethink.ai/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Alternatives to a marketing agency",
+        item: "https://markethink.ai/compare/alternatives-to-a-marketing-agency/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Fractional marketing team vs. AI marketing agency",
+        item: canonical,
+      },
+    ],
+  },
+];
+
+const contents = [
+  { label: "Side-by-side comparison", id: "side-by-side-comparison" },
+  { label: "What fractional marketing actually is", id: "what-a-fractional-marketing-team-is" },
+  { label: "The two-layer cost of fractional teams", id: "two-layer-cost-of-fractional-marketing" },
+  { label: "When a fractional marketing team wins", id: "when-a-fractional-marketing-team-wins" },
+  { label: "When an AI marketing agency wins", id: "when-an-ai-marketing-agency-wins" },
+  { label: "2027 sourced cost comparison", id: "sourced-cost-comparison" },
+  { label: "How small businesses combine both", id: "how-to-combine-both-models" },
+  { label: "6 questions before hiring", id: "questions-before-hiring" },
+  { label: "FAQ", id: "faq" },
+  { label: "Sources and limits", id: "sources-and-limits" },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={[]}
+  image="/images/hero-image.png"
+  type="article"
+  includeSiteEntities={true}
+  structuredData={structuredData}
+>
+  <Navbar alternatePath="/es/comparar/alternativas-a-una-agencia-de-marketing/" />
+  <main class="article-page">
+    <article>
+      <header class="article-hero">
+        <div class="container article-hero-copy">
+          <h1>Fractional marketing team vs. AI marketing agency (2027)</h1>
+          <p class="article-meta">By Santiago Sosa, Founder · Published 22 December 2026</p>
+          <p class="article-excerpt">
+            A fractional marketing team gives you part-time senior leadership and specialists without full-time executive payroll. An AI marketing agency pairs AI production with expert marketers to ship weekly outsourced marketing from $1,000/month. Here is how both models compare on real 2027 costs, weekly output, control, and company stage.
+          </p>
+          <div class="article-hero-actions">
+            <a class="button" href="/schedule-a-walkthrough/">Request a walkthrough</a>
+            <a class="button is-secondary" href="#sourced-cost-comparison">Compare 2027 costs</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="article-sidebar" aria-label="In this guide">
+          <nav class="sidebar-panel" aria-label="Article contents">
+            <p class="sidebar-label">In this guide</p>
+            <ol>
+              {contents.map((item) => (
+                <li><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <p>
+            Business owners evaluating <strong>outsourced marketing for small business</strong> usually narrow the field to two modern options: hiring a <strong>fractional marketing team</strong> (or fractional marketing agency) or hiring an <strong>AI marketing agency</strong>. Both exist to fix the same problem with traditional retainers: high fixed costs and slow execution.
+          </p>
+          <p>
+            The difference comes down to your actual bottleneck. A fractional marketing team is built to supply <em>part-time senior leadership</em> (often starting at $2M+ in revenue). An AI marketing agency like <a href="/">Markethink</a> is built to supply <em>consistent weekly execution reviewed by experienced marketers</em> at a small-business monthly budget.
+          </p>
+
+          <h2 id="side-by-side-comparison">
+            Fractional marketing team vs. AI marketing agency: side-by-side
+          </h2>
+          <p>
+            Here is how fractional marketing teams, solo fractional CMOs, AI marketing agencies, traditional agencies, and in-house hires compare across the six factors that decide whether marketing turns into revenue.
+          </p>
+
+          <div class="table-scroll table-scroll--overview" role="region" aria-label="Fractional marketing team vs AI marketing agency comparison table" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Factor</th>
+                  <th scope="col">Fractional marketing team</th>
+                  <th scope="col">AI marketing agency (Markethink)</th>
+                  <th scope="col">Traditional agency</th>
+                  <th scope="col">In-house hire</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary strength</strong></td>
+                  <td>Senior part-time leadership and multi-seat B2B strategy</td>
+                  <td>Consistent weekly multi-channel execution with expert human review</td>
+                  <td>Large creative shoots, PR, and heavy multi-region media buying</td>
+                  <td>Full-time daily presence next to sales and operations</td>
+                </tr>
+                <tr>
+                  <td><strong>Who sets direction</strong></td>
+                  <td>Part-time fractional CMO or strategy lead</td>
+                  <td>Expert human marketers + your business priorities</td>
+                  <td>Agency account strategist</td>
+                  <td>Founder or internal marketing manager</td>
+                </tr>
+                <tr>
+                  <td><strong>Who ships weekly work</strong></td>
+                  <td>Part-time specialists or separate contractors/staff</td>
+                  <td>Dedicated AI marketing system reviewed by human experts before your OK</td>
+                  <td>Agency junior/mid-level channel staff</td>
+                  <td>Your W-2 employee (often stretched across too many lanes)</td>
+                </tr>
+                <tr>
+                  <td><strong>Published cost benchmark</strong></td>
+                  <td>Leadership alone can run $25,000 per 90 days (~$8,333/mo) plus specialist fees (Geisheker, Dec 2026)</td>
+                  <td>From $1,000/month; ad spend billed directly in your own accounts</td>
+                  <td>$5,000 to $50,000/month retainer, ad spend separate (Clutch)</td>
+                  <td>~$9,376/mo specialist or ~$19,856/mo manager with 30% benefits (BLS)</td>
+                </tr>
+                <tr>
+                  <td><strong>Best company stage</strong></td>
+                  <td>$2M+ revenue with internal staff or budget for multiple specialist seats</td>
+                  <td>Small and growing businesses needing weekly shipping without headcount</td>
+                  <td>Established brands with $5,000 to $50,000+/month retainers</td>
+                  <td>40+ hours/week of steady internal workload and payroll headroom</td>
+                </tr>
+                <tr>
+                  <td><strong>Main risk</strong></td>
+                  <td>Paying for senior strategy while daily publishing and page edits still lag</td>
+                  <td>Not built for TV production, large photo shoots, or board-level executive presence</td>
+                  <td>High fixed retainers, long lock-ins, and account-team turnover</td>
+                  <td>High fixed payroll; one hire rarely masters SEO, ads, design, and copy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="what-a-fractional-marketing-team-is">
+            What a fractional marketing team (and fractional marketing agency) actually is
+          </h2>
+          <p>
+            <strong>Fractional marketing</strong> means hiring experienced marketers part-time instead of paying full-time executive salaries. A solo fractional CMO typically spends a few hours a week in your leadership meetings setting positioning, budgets, and scorecards. A full <strong>fractional marketing team</strong> (or fractional marketing agency) adds part-time specialists under that leader for demand generation, content, marketing operations, and design.
+          </p>
+          <p>
+            Unlike a random group of freelancers, a well-run fractional team operates under one strategy lead and one revenue scorecard. However, every specialist splits attention across multiple clients, so coordination discipline and clear briefs matter enormously.
+          </p>
+
+          <h2 id="two-layer-cost-of-fractional-marketing">
+            The hidden two-layer cost small businesses overlook in fractional marketing
+          </h2>
+          <p>
+            The most common surprise for small business owners pricing fractional marketing is that the quote comes in <strong>two separate layers</strong>:
+          </p>
+          <ul>
+            <li><strong>Layer 1: Senior leadership (Fractional CMO / Director).</strong> Published senior B2B fractional CMO packages can cost $25,000 for a 90-day engagement (around $8,333/month) just for the strategy leader (The Geisheker Group, December 2026). Smaller advisory retainers still typically cost thousands per month for a handful of hours.</li>
+            <li><strong>Layer 2: Execution seats (Content, SEO, Ads, Web, Ops).</strong> Strategy decks do not write landing pages, update websites, send email campaigns, or optimize Google Ads. Unless you already have internal marketers on payroll, you still pay separate monthly retainers to part-time specialists or contractors to ship the work.</li>
+          </ul>
+          <p>
+            That two-layer structure is why leading fractional CMO firms themselves note that a full fractional team usually fits companies at <strong>$2M+ in annual revenue</strong> rather than lean small businesses.
+          </p>
+
+          <h2 id="when-a-fractional-marketing-team-wins">
+            When a fractional marketing team is the right choice
+          </h2>
+          <p>Choose a fractional marketing team or fractional CMO when your real bottleneck is executive leadership rather than weekly production:</p>
+          <ul>
+            <li><strong>You already have executors who lack direction:</strong> You employ one or two in-house coordinators, an agency, or reliable freelancers, and you need a senior leader to unify them around one pipeline plan.</li>
+            <li><strong>You need board or leadership-team presence:</strong> You are preparing for fundraising, a major category pivot, or complex multi-quarter B2B enterprise sales alignment.</li>
+            <li><strong>Your budget supports both leadership and execution:</strong> You can comfortably fund senior part-time leadership plus the specialist seats or internal payroll required to implement every recommendation.</li>
+          </ul>
+
+          <h2 id="when-an-ai-marketing-agency-wins">
+            When an AI marketing agency is the better fit for small business
+          </h2>
+          <p>
+            Most small and growing businesses have the opposite problem: the owner already knows their customers and offers, yet website updates, <a href="/ai-search-optimization/">SEO and AI search optimization</a>, social posts, email campaigns, and ad adjustments stall every time client work gets busy.
+          </p>
+          <p>
+            An AI marketing agency like Markethink solves execution first without sacrificing senior oversight. A named AI marketing system learns your voice, offers, and approval rules, prepares your weekly campaigns and website updates, and experienced human marketers review every piece before it lands on your <a href="/docs/review-cards-and-approvals/">approval card</a>.
+          </p>
+          <ul>
+            <li><strong>One connected plan from $1,000/month:</strong> Covers website pages, SEO and AI search visibility, social content, email campaigns, paid ads, and plain-English weekly reporting without paying for four separate part-time seats.</li>
+            <li><strong>Zero black-box publishing:</strong> Nothing publishes, emails customers, or spends ad dollars until you click approve, and you keep 100% <a href="/docs/ownership-and-privacy/">account ownership and privacy</a>.</li>
+            <li><strong>Built to compound:</strong> Every edit and preference stays in your business memory so month six runs sharper than week one. Learn how the full model operates in <a href="/blog/what-is-an-ai-marketing-agency/">what is an AI marketing agency</a> and <a href="/ai-marketing-for-small-business/">AI marketing for small business</a>.</li>
+          </ul>
+
+          <h2 id="sourced-cost-comparison">
+            2027 sourced cost comparison: fractional vs. AI agency vs. in-house
+          </h2>
+          <p>
+            Compare every outsourced marketing option on the same 90-day deliverables (actual pages published, emails sent, campaigns launched, and leads tracked), not just hourly rate or title seniority.
+          </p>
+
+          <div class="table-scroll" role="region" aria-label="2027 sourced monthly cost comparison table" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Verified public benchmark</th>
+                  <th scope="col">What is still billed extra</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Markethink (AI marketing agency)</strong></td>
+                  <td>From $1,000/month</td>
+                  <td>Direct ad spend in your own accounts; brief weekly approval time</td>
+                  <td>Markethink (December 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>Fractional CMO / fractional team</strong></td>
+                  <td>Varies widely by hours and seats; published B2B senior 90-day CMO example is $25,000 (~$8,333/month)</td>
+                  <td>Separate execution specialists, contractors, ad spend, and tools unless explicitly bundled</td>
+                  <td>The Geisheker Group (December 2026); confirm itemized execution scope in writing</td>
+                </tr>
+                <tr>
+                  <td><strong>Traditional marketing agency</strong></td>
+                  <td>$5,000 to $50,000/month retainer</td>
+                  <td>Media ad spend and out-of-scope production</td>
+                  <td>Clutch Digital Marketing Agency Pricing Guide 2026 (Sep 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>In-house marketing specialist</strong></td>
+                  <td>$78,760/yr median wage ($6,563/mo); ~$9,376/mo directional total with 30.0% benefits share</td>
+                  <td>Recruiting, software stack, training, specialist contractors, ad spend</td>
+                  <td>U.S. BLS Occupational Outlook Handbook (May 2025) &amp; ECEC (June 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>In-house marketing manager</strong></td>
+                  <td>$166,790/yr median wage ($13,899/mo); ~$19,856/mo directional total with 30.0% benefits share</td>
+                  <td>Recruiting, execution team or contractors, software, ad spend</td>
+                  <td>U.S. BLS Occupational Outlook Handbook (May 2025) &amp; ECEC (June 2026)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Want to see all six options including freelancers, studios, and DIY tools? Read our full guide to <a href="/compare/alternatives-to-a-marketing-agency/">affordable alternatives to a marketing agency</a>.
+          </p>
+
+          <h2 id="how-to-combine-both-models">
+            Can a growing business combine fractional strategy with an AI marketing agency?
+          </h2>
+          <p>
+            Yes. One of the smartest setups for companies between $1M and $10M in revenue is separating occasional high-level strategy from daily execution: bring in a fractional CMO or advisor for quarterly positioning and sales alignment, and let an AI marketing agency like Markethink handle the weekly production calendar, website edits, SEO/AIO pages, email campaigns, and ad optimization.
+          </p>
+          <p>
+            That avoids the #1 fractional failure mode (paying senior rates for a great strategy deck that nobody has time to execute) while keeping your monthly overhead predictable.
+          </p>
+
+          <h2 id="questions-before-hiring">
+            6 questions to ask before hiring a fractional marketing team or outsourced provider
+          </h2>
+          <ol>
+            <li><strong>Does this fee include hands-on execution, or only strategy and oversight?</strong> Get an explicit list of what ships in the first 30 and 90 days.</li>
+            <li><strong>Who is the single accountable owner if results stall?</strong> Avoid hiring three disconnected part-time specialists with nobody owning the whole funnel.</li>
+            <li><strong>Who reviews every customer-facing page, email, and ad before it goes live?</strong> Verify both human quality control and your final approval rights.</li>
+            <li><strong>Do all logins, ad accounts, analytics, and website files stay under our company's ownership?</strong> Never let a fractional specialist or agency hold master admin keys.</li>
+            <li><strong>How are search visibility, AI search, and lead follow-up connected?</strong> Make sure traffic work ties directly to CRM routing and pipeline tracking.</li>
+            <li><strong>What is our total 90-day cash outlay including leadership, specialists, tools, and ad spend?</strong> Compare all-in totals rather than headline monthly fees.</li>
+          </ol>
+
+          <h2 id="faq">FAQ</h2>
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+
+          <h2 id="sources-and-limits">Sources and limits</h2>
+          <ul>
+            <li>
+              <a href="https://www.geisheker.com/fractional-marketing/" rel="noopener noreferrer" target="_blank">
+                The Geisheker Group, What Is a Fractional Marketing Team (updated December 17, 2026)
+              </a>
+            </li>
+            <li>
+              <a href="https://clutch.co/agencies/digital-marketing/pricing" rel="noopener noreferrer" target="_blank">
+                Clutch, Digital Marketing Agency Pricing Guide 2026 (updated September 21, 2026)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm" rel="noopener noreferrer" target="_blank">
+                U.S. Bureau of Labor Statistics, Market Research Analysts (May 2025 median wages)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm" rel="noopener noreferrer" target="_blank">
+                U.S. Bureau of Labor Statistics, Advertising, Promotions, and Marketing Managers (May 2025 median wages)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bls.gov/news.release/ecec.nr0.htm" rel="noopener noreferrer" target="_blank">
+                U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation (June 2026)
+              </a>
+            </li>
+          </ul>
+          <p>
+            Public salary medians, agency ranges, and published fractional engagement fees are directional benchmarks, not custom quotes for your market. Directional in-house totals apply the June 2026 BLS 30.0% private-industry benefits share to May 2025 median wages and exclude recruiting, software, and ad spend. Markethink pricing is current as of <time datetime="2026-12-22">December 22, 2026</time>.
+          </p>
+
+          <h2 id="decide-with-your-real-numbers">Not sure which model fits your stage?</h2>
+          <p>
+            Walk us through your current marketing workload, budget, and growth target. We will tell you plainly whether you need a fractional strategist, an in-house hire, or a managed AI marketing team. <a href="/schedule-a-walkthrough/">Request a walkthrough</a>.
+          </p>
+          <hr />
+          <p>
+            <strong>About the author:</strong> Santiago Sosa founded Markethink in 2026 in Miami. He has run digital marketing operations since 2004 and served as Marketing Director at a law office from 2010 to 2017. <a href="/authors/santiago-sosa/">More about Santiago</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .article-page { background: #F5F5F1; color: #0F1213; }
+  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 3rem; background: #0F1213; color: #F5F5F1; }
+  .article-hero-copy { max-width: 58rem; }
+  .article-hero h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+  .article-meta { margin-top: 1.3rem; color: #B4B6B6; font-size: .85rem; }
+  .article-excerpt { max-width: 48rem; margin-top: 1.5rem; color: #F5F5F1; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
+  .article-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
+  .article-layout { display: grid; grid-template-columns: minmax(13rem, 15rem) minmax(0, 44rem); gap: clamp(2.4rem, 5vw, 5rem); justify-content: center; padding-top: clamp(2.8rem, 5vw, 4.8rem); padding-bottom: 10rem; }
+  .article-sidebar { position: sticky; top: 6.5rem; align-self: start; }
+  .sidebar-panel { padding: 1.15rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .sidebar-label { margin-bottom: .9rem; font-size: .75rem; font-weight: 700; }
+  .sidebar-panel ol { display: grid; gap: .75rem; padding-left: 1rem; }
+  .sidebar-panel a { color: #0F1213; font-size: .8rem; line-height: 1.45; }
+  .article-content { max-width: 44rem; min-width: 0; }
+  .article-content :global(p), .article-content :global(li) { color: #0F1213; font-size: 1rem; line-height: 1.78; }
+  .article-content :global(p + p) { margin-top: 1.1rem; }
+  .article-content :global(h2) { margin: clamp(2.8rem, 5vw, 4.1rem) 0 1.15rem; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2.25rem, 4.3vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; scroll-margin-top: 6rem; }
+  .article-content :global(h2:first-child) { margin-top: 0; }
+  .article-content :global(a) { color: #0F1213; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .article-content :global(a:hover) { text-decoration-thickness: 2px; }
+  .article-content :global(ul), .article-content :global(ol) { display: grid; gap: .8rem; margin: 1.3rem 0; padding: 1.5rem 1.5rem 1.5rem 2.4rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .article-content :global(hr) { margin: 2rem 0; border: 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(.table-scroll) { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; }
+  .article-content :global(table) { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.6; }
+  .article-content :global(th), .article-content :global(td) { min-width: 9rem; padding: .9rem; border-bottom: 1px solid rgba(15,18,19,.14); vertical-align: top; text-align: left; }
+  .article-content :global(th) { background: #EDF4EA; font-weight: 700; }
+  .article-content :global(tr:last-child td) { border-bottom: 0; }
+  .article-content :global(details) { padding: 1.3rem 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(summary) { cursor: pointer; font-weight: 600; }
+  .article-content :global(details p) { margin-top: .8rem; }
+  .article-page :global(a:focus-visible), .article-content :global(summary:focus-visible), .article-content :global(.table-scroll:focus-visible) { outline: 2px solid #0F1213; outline-offset: 4px; }
+  @media (min-width: 1024px) {
+    .article-content :global(.table-scroll--overview table) { table-layout: fixed; }
+    .article-content :global(.table-scroll--overview th), .article-content :global(.table-scroll--overview td) { min-width: 0; padding: .8rem .5rem; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 991px) { .article-layout { grid-template-columns: minmax(0, 1fr); } .article-sidebar { position: static; order: 2; } .article-content { max-width: 46rem; } }
+  @media (max-width: 767px) { .article-hero { padding: 7.3rem 0 2.5rem; } .article-layout { gap: 2.4rem; padding-top: 2.6rem; } .article-hero h1 { font-size: clamp(2.5rem, 11vw, 3.45rem); } }
+</style>
