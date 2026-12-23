@@ -23,17 +23,17 @@ export const STATUS_DEFINITIONS = [
 
 export const ROADMAP_META = {
   canonical: "https://markethink.ai/seo-aio-strategy/",
-  title: "Our Ongoing SEO & AIO Strategy | Markethink",
-  description: "Follow Markethink's living SEO and AI-search strategy as we add scoped priorities, implementation work, evidence, lessons, and capacity-aware review cycles.",
-  headline: "Our SEO & AIO Strategy, Built in Public",
-  supportingLine: "A living implementation roadmap for Markethink.ai.",
+  title: "AIO Marketing & SEO Strategy: Our Living Playbook | Markethink",
+  description: "What AIO marketing (AI Optimization) looks like in practice: follow Markethink's living SEO and AIO strategy, live page upgrades, evidence, and honest measurement limits.",
+  headline: "Our SEO & AIO Marketing Strategy, Built in Public",
+  supportingLine: "A living AIO marketing and SEO implementation roadmap for Markethink.ai.",
   publishedDate: "2026-09-12",
-  lastSubstantiveUpdate: "2026-09-13",
-  latestUpdateId: "homepage-404-accessibility-verification-2026-09-13",
+  lastSubstantiveUpdate: "2026-12-22",
+  latestUpdateId: "december-2026-aio-commercial-sprint-2026-12-22",
   sharingImageUrl: "https://dashboard.markethink.ai/generated/landing/markethink/markethink/seo-aio-strategy-sharing-card-1200x630-20260912.png",
   sharingImageWidth: 1200,
   sharingImageHeight: 630,
-  sharingImageAlt: "Markethink living SEO and AIO strategy sharing card with initial foundation windows and ongoing review.",
+  sharingImageAlt: "Markethink living SEO and AIO marketing strategy sharing card with initial foundation windows and ongoing review.",
 };
 
 export const ONGOING_PROCESS = [
@@ -143,10 +143,11 @@ const rawRoadmapEntries = [
     ],
     targetPage: "https://markethink.ai/",
     targetUrl: "https://markethink.ai/",
-    status: "Planned",
-    verifiedDate: null,
-    evidenceUrl: null,
-    evidenceLabel: null,
+    status: "Live",
+    progressNote: "Updated homepage hero copy on December 22, 2026 to state expert oversight, AI daily production, and owner approval clearly, and added contextual links to /compare/alternatives-to-a-marketing-agency/. Ongoing conversion observation continues.",
+    verifiedDate: "2026-12-22",
+    evidenceUrl: "https://markethink.ai/",
+    evidenceLabel: "Open the updated Markethink homepage",
   },
   {
     id: "commercial-hub-comparisons",
@@ -164,12 +165,13 @@ const rawRoadmapEntries = [
       "The commercial hub answers the buyer questions assigned to it without taking the homepage primary term.",
       "Comparison content shows selection criteria and tradeoffs with working contextual links.",
     ],
-    targetPage: "https://markethink.ai/ai-marketing-for-small-business/",
-    targetUrl: "https://markethink.ai/ai-marketing-for-small-business/",
-    status: "Planned",
-    verifiedDate: null,
-    evidenceUrl: null,
-    evidenceLabel: null,
+    targetPage: "https://markethink.ai/compare/best-aeo-and-ai-seo-agencies/",
+    targetUrl: "https://markethink.ai/compare/best-aeo-and-ai-seo-agencies/",
+    status: "Live",
+    progressNote: "Published sourced comparison pages for agency alternatives (/compare/alternatives-to-a-marketing-agency/) and 2027 AEO and AI SEO agencies (/compare/best-aeo-and-ai-seo-agencies/), cross-linked into /ai-search-optimization/ and the site footer.",
+    verifiedDate: "2026-12-22",
+    evidenceUrl: "https://markethink.ai/compare/best-aeo-and-ai-seo-agencies/",
+    evidenceLabel: "Open the 2027 AEO & AI SEO agencies comparison",
   },
   {
     id: "agency-buyer-guide",
@@ -193,10 +195,11 @@ const rawRoadmapEntries = [
       label: "Optional separate agency-partner track",
       detail: "Evaluate a distinct agency-partner or white-label guide only if query evidence proves a separate audience need. It must not replace or blur the provider guide for businesses.",
     },
-    status: "Planned",
-    verifiedDate: null,
-    evidenceUrl: null,
-    evidenceLabel: null,
+    status: "Live",
+    progressNote: "Published the 2027 edition on December 22, 2026 with an answer-first opening, a 4-column Agency vs. Agent vs. Automation comparison, a dedicated Services section, proof links, 8 FAQs, and an interactive 8-question vetting scorecard.",
+    verifiedDate: "2026-12-22",
+    evidenceUrl: "https://markethink.ai/blog/what-is-an-ai-marketing-agency/",
+    evidenceLabel: "Open the updated 2027 AI marketing agency guide",
   },
   {
     id: "first-party-work-story",
@@ -514,9 +517,9 @@ export const measurementNotes = [
   {
     id: "organic-discovery",
     label: "Organic discovery",
-    currentValue: "Not yet measured",
-    measure: "Crawl and index state, search impressions, clicks, landing pages, and qualified organic visits for the approved URL set.",
-    limit: "Publication and crawl eligibility are not proof of impressions, clicks, rankings, or business impact.",
+    currentValue: "5,800 impressions · 27 clicks (28-day GSC)",
+    measure: "Google Search Console observation for markethink.ai (Nov 23 to Dec 20, 2026, 28 days): 5,800 impressions, 27 clicks (0.47% CTR), average position 18.9 (up from 1,389 impressions and 19 clicks in the prior 28 days). Most recent 7 days (Dec 14 to Dec 20): 2,093 impressions, 11 clicks, average position 14.4.",
+    limit: "Early impression growth is directional discovery evidence, not proof of sustained click-through or revenue. Clicks and qualified inquiries remain tracked separately.",
     futureObservationRequirements: ["source", "date", "scope", "denominator"],
   },
   {
@@ -538,6 +541,12 @@ export const measurementNotes = [
 ];
 
 export const changeLog = [
+  {
+    id: "december-2026-aio-commercial-sprint-2026-12-22",
+    date: "2026-12-22",
+    title: "December 2026 AIO marketing, comparison and vertical page upgrades shipped",
+    detail: "Recorded our first dated Google Search Console 28-day observation (Nov 23 to Dec 20, 2026: 5,800 impressions, 27 clicks, 0.47% CTR, avg position 18.9) and shipped targeted upgrades based on live search demand: refreshed the homepage hero clarity and added body links to /compare/alternatives-to-a-marketing-agency/, upgraded /blog/what-is-an-ai-marketing-agency/ for 2027 with an Agency vs. Agent vs. Automation comparison and interactive vetting scorecard, sharpened /ai-search-optimization/ for AEO, AI SEO and GEO agency buyers, published the objective comparison at /compare/best-aeo-and-ai-seo-agencies/ with footer and sitemap discovery, sharpened /ai-marketing-for-interior-designers/ for interior design marketing agency intent, and updated this living roadmap to define AIO marketing clearly.",
+  },
   {
     id: "homepage-404-accessibility-verification-2026-09-13",
     date: "2026-09-13",
