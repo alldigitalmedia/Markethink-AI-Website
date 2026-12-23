@@ -1,0 +1,491 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const title = "Best AEO & AI SEO Agencies for Small Businesses (2027) | Markethink";
+const description =
+  "Objective 2027 comparison of AEO, AI SEO and GEO agencies for small businesses: published pricing from $1,000/month to $50,000+, best fit, limits and a vetting checklist.";
+const canonical = "https://markethink.ai/compare/best-aeo-and-ai-seo-agencies/";
+
+const faqs = [
+  {
+    q: "What is the difference between an AEO agency, an AI SEO agency and a GEO agency?",
+    a: "In practice, most agencies use these three labels for the same core discipline: making your business easy for AI assistants such as ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot to find, verify, cite and recommend. AEO stands for answer engine optimization, GEO for generative engine optimization and AI SEO is the everyday shorthand. Evaluate what an agency actually ships (page fixes, technical readiness, entity clarity and original evidence) rather than which acronym appears in its headline.",
+  },
+  {
+    q: "How much does an AEO or AI SEO agency cost in 2027?",
+    a: "Published late-2026 and 2027 market pricing falls into four tiers. Managed AI search plans built for small businesses start from $1,000 per month at Markethink (or a fixed-quote one-time AI visibility audit). Senior B2B AEO consulting and audits start around $2,500 for an audit or $3,000 per month for ongoing advising (Optimist). Dedicated tactical AEO and B2B organic agencies commonly start around $5,000 to $5,500 per month (RevenueZen, Discovered Labs). Editorial B2B SaaS agencies typically start at $10,000 to $15,000+ per month (Omniscient Digital, Animalz), and enterprise technical search firms can start at $50,000 per project (iPullRank).",
+  },
+  {
+    q: "Why are most AEO agencies priced at $5,000 to $15,000+ per month?",
+    a: "Most specialist AEO and GEO agencies grew out of B2B SaaS content and enterprise SEO shops. Their delivery model relies on manual research, multiple senior strategists and custom content retainers designed for venture-backed software companies with large marketing budgets. Small businesses rarely need a $10,000 monthly editorial retainer; they need accurate service pages, clean technical signals, direct answers to buyer questions and steady weekly updates.",
+  },
+  {
+    q: "Should a small business hire a separate AEO agency alongside its SEO agency?",
+    a: "Usually no. AI assistants rely heavily on crawlable, authoritative web pages and trusted third-party mentions that strong traditional SEO builds. Splitting SEO and AEO across two separate retainers doubles management time and often creates conflicting page edits. Most small and growing businesses get better results from one combined search plan.",
+  },
+  {
+    q: "Can an AEO or GEO agency guarantee that ChatGPT or Google AI Overviews will recommend my business?",
+    a: "No. AI answers change by prompt wording, user location, date and model update, so no reputable agency can guarantee a fixed citation or recommendation. Look for a partner that locks a repeatable buyer question set, logs dated answers and cited sources before edits, ships concrete website and authority fixes, and tracks visits and inquiries from AI assistants separately from mentions.",
+  },
+  {
+    q: "Is a DIY AI visibility tracker enough instead of hiring an agency?",
+    a: "Only if you already have in-house writing, SEO and web development bandwidth every week. AI visibility software tells you where competitors appear and where your brand is missing, which is useful for monitoring. It does not rewrite vague service pages, add verified pricing and proof, resolve crawl issues or build third-party citations.",
+  },
+  {
+    q: "When is Markethink not the right AEO or AI SEO choice?",
+    a: "Markethink is built for small and growing businesses that want practical, ongoing SEO, AEO and GEO execution starting from $1,000 per month without a heavy agency retainer. If you are a large enterprise running custom multi-million-page search architecture or need a $50,000+ relevance engineering engagement, an enterprise technical firm like iPullRank or an in-house search engineering team is a better fit.",
+  },
+];
+
+const structuredData = [
+  {
+    "@type": "Article",
+    "@id": "https://markethink.ai/compare/best-aeo-and-ai-seo-agencies/#article",
+    headline: "Best AEO & AI SEO agencies for small businesses (2027)",
+    description,
+    url: canonical,
+    inLanguage: "en",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    image: "https://markethink.ai/images/ai-search/cover.webp",
+    author: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      jobTitle: "Founder",
+      url: "https://markethink.ai/authors/santiago-sosa/",
+    },
+    about: [
+      { "@type": "Thing", name: "AEO agency" },
+      { "@type": "Thing", name: "AI SEO agency" },
+      { "@type": "Thing", name: "GEO agency" },
+      { "@type": "Thing", name: "AI search optimization" },
+    ],
+    citation: [
+      "https://www.yesoptimist.com/best-aeo-agencies/",
+      "https://clutch.co/seo-firms/pricing",
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    "@id": "https://markethink.ai/compare/best-aeo-and-ai-seo-agencies/#faq",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://markethink.ai/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "AI Search Optimization",
+        item: "https://markethink.ai/ai-search-optimization/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Best AEO & AI SEO agencies (2027)",
+        item: canonical,
+      },
+    ],
+  },
+];
+
+const contents = [
+  { label: "Top AEO & AI SEO options compared", id: "top-aeo-and-ai-seo-options-compared" },
+  { label: "What separates real AEO from rebranded SEO", id: "what-separates-real-aeo-from-rebranded-seo" },
+  { label: "Small business managed tier ($1,000/mo)", id: "small-business-managed-tier" },
+  { label: "B2B advisory & mid-market AEO ($2,500 to $5,500+/mo)", id: "b2b-advisory-and-tactical-aeo-agencies" },
+  { label: "Editorial SaaS & enterprise firms ($10,000 to $50,000+)", id: "editorial-saas-and-enterprise-agencies" },
+  { label: "DIY AI visibility tools & in-house teams", id: "diy-ai-visibility-tools" },
+  { label: "2027 AEO & AI SEO pricing summary", id: "aeo-and-ai-seo-pricing-summary" },
+  { label: "Why SEO, AEO & GEO belong in one plan", id: "why-seo-aeo-and-geo-belong-in-one-plan" },
+  { label: "6-point agency vetting checklist & red flags", id: "agency-vetting-checklist" },
+  { label: "FAQ", id: "faq" },
+  { label: "Sources and limits", id: "sources-and-limits" },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={[]}
+  image="/images/ai-search/cover.webp"
+  imageAlt="Best AEO and AI SEO agencies for small businesses in 2027"
+  imageWidth={1200}
+  imageHeight={630}
+  type="article"
+  includeSiteEntities={true}
+  structuredData={structuredData}
+>
+  <Navbar ctaLabel="Request an audit" ctaHref="/ai-search-optimization/#audit" alternatePath="/es/optimizacion-busqueda-con-ia/" />
+  <main class="article-page">
+    <article>
+      <header class="article-hero">
+        <div class="container article-hero-copy">
+          <h1>Best AEO &amp; AI SEO agencies for small businesses (2027)</h1>
+          <p class="article-meta">By Santiago Sosa, Founder · Published 22 December 2026</p>
+          <p class="article-excerpt">
+            Most specialist AEO, AI SEO and GEO agencies publish retainers between $5,000 and $15,000+ per month because they are structured for funded B2B SaaS and enterprise teams. Here is an objective, sourced 2027 breakdown of the leading agencies, what each tier actually delivers, and where small businesses get the strongest return without overpaying.
+          </p>
+          <div class="article-hero-actions">
+            <a class="button" href="/ai-search-optimization/#audit">Request an AI visibility audit</a>
+            <a class="button is-secondary" href="#top-aeo-and-ai-seo-options-compared">Compare 2027 pricing</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="article-sidebar" aria-label="In this guide">
+          <nav class="sidebar-panel" aria-label="Article contents">
+            <p class="sidebar-label">In this guide</p>
+            <ol>
+              {contents.map((item) => (
+                <li><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <p>
+            When small business owners search for an <strong>AEO agency</strong>, <strong>AI SEO agency</strong> or <strong>GEO agency</strong>, almost every page-one list ranks the same handful of B2B SaaS content shops and enterprise consultancies. Those firms do strong work for their target clients, yet their starting retainers frequently run $5,500 to $15,000+ per month before broader website or marketing execution.
+          </p>
+          <p>
+            We built this comparison to give owners an honest map of the market in 2027, including Markethink alongside well-known public competitors. Every third-party pricing anchor below comes from published late-2026 agency disclosures and buyer guides, and we state both the strengths and honest limits of each option, including our own.
+          </p>
+
+          <h2 id="top-aeo-and-ai-seo-options-compared">
+            Top AEO, AI SEO &amp; GEO options compared (2027)
+          </h2>
+          <p>
+            The right provider depends less on whether they call the service AEO, GEO or AI SEO, and more on your monthly budget, whether you already have an internal team to implement fixes, and whether you need search combined with ongoing marketing execution.
+          </p>
+
+          <div class="table-scroll table-scroll--overview" role="region" aria-label="Best AEO and AI SEO agencies comparison table" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Provider / Option</th>
+                  <th scope="col">Published starting price</th>
+                  <th scope="col">Core focus</th>
+                  <th scope="col">Best fit</th>
+                  <th scope="col">Main limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Markethink</strong></td>
+                  <td>From $1,000/month (or fixed-quote one-time AI visibility audit)</td>
+                  <td>Combined SEO + AEO + GEO execution with expert human review and approval cards</td>
+                  <td>Small and growing service, local, ecommerce and B2B businesses that want fixes shipped weekly</td>
+                  <td>Not built for $50,000+ enterprise custom search engineering or large PR campaigns</td>
+                </tr>
+                <tr>
+                  <td><strong>Optimist</strong></td>
+                  <td>Audits/roadmaps from $2,500; ongoing AEO advising from $3,000/month</td>
+                  <td>Senior practitioner B2B SEO + AEO consulting and strategy</td>
+                  <td>B2B tech and SaaS teams that want senior direction alongside an existing internal team</td>
+                  <td>B2B tech focus; advisory tier assumes you have internal or separate writers and developers</td>
+                </tr>
+                <tr>
+                  <td><strong>RevenueZen</strong></td>
+                  <td>From $5,000/month</td>
+                  <td>Organic B2B SEO + GEO/AEO tied to sales pipeline</td>
+                  <td>B2B financial services, professional services and healthcare companies with $5,000+ search budgets</td>
+                  <td>Above typical small-business budgets; published case studies lean heavily toward classic B2B SEO</td>
+                </tr>
+                <tr>
+                  <td><strong>Discovered Labs</strong></td>
+                  <td>Around $5,500/month (month-to-month)</td>
+                  <td>Dedicated AEO-first optimization and high-cadence AI citation campaigns</td>
+                  <td>Growth-stage B2B SaaS teams wanting a specialized AEO-only partner</td>
+                  <td>AEO-first focus means smaller businesses may still need a separate SEO or website partner</td>
+                </tr>
+                <tr>
+                  <td><strong>Omniscient Digital</strong></td>
+                  <td>From $10,000/month full-service ($15,000/month SEO + content strategy)</td>
+                  <td>Editorial B2B SaaS content and authority-led AEO</td>
+                  <td>Funded B2B SaaS brands investing heavily in long-form editorial authority</td>
+                  <td>Mid-market and funded SaaS price tier, not small-business retainers</td>
+                </tr>
+                <tr>
+                  <td><strong>Animalz</strong></td>
+                  <td>Typically $10,000+/month</td>
+                  <td>SME-driven B2B SaaS thought leadership expanding into AEO</td>
+                  <td>Software companies competing on original research and expert editorial depth</td>
+                  <td>Content-led retainer rather than hands-on technical AEO or multi-channel small-business marketing</td>
+                </tr>
+                <tr>
+                  <td><strong>iPullRank</strong></td>
+                  <td>$50,000 minimum project size</td>
+                  <td>Enterprise technical SEO, AEO and Relevance Engineering</td>
+                  <td>Enterprise organizations with large sites and complex technical search needs</td>
+                  <td>Enterprise-only budget and scope</td>
+                </tr>
+                <tr>
+                  <td><strong>DIY AI visibility tools</strong></td>
+                  <td>Monthly software subscription + internal staff hours</td>
+                  <td>Prompt monitoring, share-of-voice dashboards and citation alerts</td>
+                  <td>In-house SEO teams with dedicated writers and engineers ready to ship edits</td>
+                  <td>Tracks visibility gaps only; does not edit pages, fix technical issues or build authority</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Several other well-known agencies appear frequently in AEO and GEO roundups, including First Page Sage, Siege Media, Graphite and NoGood. Because those firms do not publish public starting rates and generally quote for growth-stage or enterprise scopes (often with 6 to 12 month commitments), treat them as custom-quote mid-market or enterprise options and request an itemized 90-day deliverable list before comparing them against fixed-tier plans.
+          </p>
+
+          <h2 id="what-separates-real-aeo-from-rebranded-seo">
+            What separates a real AEO or AI SEO agency from rebranded SEO?
+          </h2>
+          <p>
+            In 2026 and 2027, hundreds of traditional SEO shops added "AEO" and "GEO" badges to their homepages without changing their workflow. Real AI search optimization builds on solid SEO, then adds four concrete steps that classic keyword retainers usually skip:
+          </p>
+          <ul>
+            <li><strong>Locked buyer-question testing across platforms:</strong> Testing real purchasing questions across ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot on a fixed schedule, saving dated answers and exact cited URLs rather than relying on a vague single visibility score.</li>
+            <li><strong>Source and entity gap auditing:</strong> Checking which competitors get named, which pages and third-party profiles the assistants trust, and where your own website leaves services, pricing, service area or credentials vague.</li>
+            <li><strong>Extractable page structure and technical access:</strong> Rewriting key commercial and comparison pages so direct answers, clean tables, verified facts and structured data are easy for search crawlers and AI systems to parse without relying on heavy client-side scripts.</li>
+            <li><strong>Separate tracking for mentions vs. revenue:</strong> Reporting AI citation accuracy alongside actual referral visits and qualified inquiries from AI assistants, so you know whether visibility turns into pipeline.</li>
+          </ul>
+          <p>
+            For a closer look at how those disciplines overlap, see our side-by-side breakdown on <a href="/ai-search-optimization/#ai-search-vs-seo">AI search optimization (AEO, GEO, AI SEO) vs. traditional SEO</a>.
+          </p>
+
+          <h2 id="small-business-managed-tier">
+            Small business managed tier (from $1,000/month): Markethink
+          </h2>
+          <p>
+            Small businesses usually hit a painful gap in the AEO market: DIY dashboards leave the work undone, while B2B SaaS AEO agencies start at $5,000 to $15,000 per month. Markethink was built specifically to close that gap.
+          </p>
+          <p>
+            Instead of billing for layers of account managers, Markethink pairs dedicated AI research and production with experienced human marketers who direct strategy and review every deliverable. You can start with a fixed-quote one-time <a href="/ai-search-optimization/#audit">AI visibility audit</a> (with zero ongoing contract required) or run ongoing managed SEO, AEO and GEO execution starting from <strong>$1,000/month</strong>.
+          </p>
+          <ul>
+            <li><strong>How execution works:</strong> We test your buyer questions across ChatGPT, Google AI Overviews, Gemini and Perplexity (plus Claude and Copilot where relevant), audit cited competitor sources, draft exact page edits and new buyer guides, and send every change to your <a href="/docs/review-cards-and-approvals/">approval card</a> before anything publishes live.</li>
+            <li><strong>What you keep:</strong> You keep 100% <a href="/docs/ownership-and-privacy/">ownership of your website, analytics, search console and content</a>, and you can keep your existing marketing team while hiring Markethink for AI search alone or across your full weekly marketing engine.</li>
+            <li><strong>Honest limits:</strong> Citation and search gains compound over months rather than overnight, and Markethink is not built for $50,000+ custom enterprise engineering engagements or national TV/PR campaigns.</li>
+          </ul>
+
+          <h2 id="b2b-advisory-and-tactical-aeo-agencies">
+            B2B advisory &amp; tactical AEO agencies ($2,500 to $5,500+/month)
+          </h2>
+          <p>
+            If you run a funded B2B software or professional services company with a dedicated search budget and want a specialist B2B team, three published options stand out in late-2026 market data:
+          </p>
+          <ul>
+            <li><strong>Optimist (audits from $2,500; ongoing advising from $3,000/month):</strong> A strong option for B2B tech and SaaS teams that already have internal writers or developers and want senior practitioner guidance on integrating AEO into an existing SEO program. The main trade-off for small businesses is that advisory retainers still require someone else to ship the weekly website edits and content.</li>
+            <li><strong>RevenueZen (from $5,000/month):</strong> Best suited for B2B companies in financial services, healthcare or professional services that want pipeline-focused organic search combining SEO and GEO/AEO. At $5,000/month minimum, it fits mid-market B2B budgets better than most local or small businesses.</li>
+            <li><strong>Discovered Labs (around $5,500/month, month-to-month):</strong> Built as a dedicated, high-cadence AEO-first agency primarily serving B2B SaaS. Month-to-month terms reduce lock-in risk, though small businesses often need traditional SEO, conversion fixes and broader marketing handled alongside AEO rather than paying $5,500+ for an AEO-only lane.</li>
+          </ul>
+
+          <h2 id="editorial-saas-and-enterprise-agencies">
+            Editorial SaaS &amp; enterprise AEO firms ($10,000 to $50,000+)
+          </h2>
+          <p>
+            At the upper end of the market, agencies bundle high-end editorial research, proprietary data studies or deep technical search engineering:
+          </p>
+          <ul>
+            <li><strong>Omniscient Digital (from $10,000/month; $15,000/month SEO + content strategy):</strong> A well-regarded B2B SaaS growth and editorial content partner for companies with mature teams and six-figure annual content budgets.</li>
+            <li><strong>Animalz (typically $10,000+/month):</strong> Known for subject-matter-expert B2B SaaS thought leadership that naturally attracts citations and links, rather than low-cost technical site optimization.</li>
+            <li><strong>iPullRank ($50,000 minimum project size):</strong> One of the strongest technical search and Relevance Engineering consultancies in the industry, purpose-built for enterprise brands with massive sites and internal engineering squads.</li>
+          </ul>
+          <p>
+            For most businesses under $10M in annual revenue, these tiers cost more than hiring a full-time marketing specialist. Compare total staffing and agency numbers in our guide to <a href="/compare/alternatives-to-a-marketing-agency/">affordable alternatives to a marketing agency</a>.
+          </p>
+
+          <h2 id="diy-ai-visibility-tools">
+            When DIY AI visibility tools make more sense than an agency
+          </h2>
+          <p>
+            If you already employ an in-house SEO specialist and a web developer who can ship page updates every week, you may not need an AEO agency at all. Running a structured prompt test manually (or subscribing to a visibility tracker) and fixing your top 10 commercial pages yourself keeps cash costs low.
+          </p>
+          <p>
+            Where DIY stalls is execution consistency: software dashboards flag missing citations, then sit untouched during busy months. If you want to test the DIY path first, start with our step-by-step guide on <a href="/blog/how-to-show-up-in-ai-search/">how to show up in AI search yourself</a>.
+          </p>
+
+          <h2 id="aeo-and-ai-seo-pricing-summary">
+            2027 AEO, AI SEO &amp; GEO pricing summary
+          </h2>
+          <p>
+            Always compare agencies on identical 90-day deliverables: how many commercial pages get rewritten, whether technical crawl and structured-data fixes are actually implemented, and whether reporting tracks leads alongside mentions.
+          </p>
+
+          <div class="table-scroll" role="region" aria-label="2027 AEO and AI SEO agency pricing tiers" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Tier</th>
+                  <th scope="col">Published benchmark</th>
+                  <th scope="col">Examples</th>
+                  <th scope="col">What you typically get</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>One-time AI visibility audit</td>
+                  <td>Fixed quote (or $2,500+ B2B consulting audit)</td>
+                  <td>Markethink audit, Optimist roadmap</td>
+                  <td>Baseline prompt testing, competitor citation map and prioritized fix list</td>
+                </tr>
+                <tr>
+                  <td>Small business managed AI SEO / AEO</td>
+                  <td>From $1,000/month</td>
+                  <td>Markethink managed plans</td>
+                  <td>Combined SEO + AEO + GEO page edits, new content, technical fixes, expert review and recurring checks</td>
+                </tr>
+                <tr>
+                  <td>B2B advisory / fractional AEO</td>
+                  <td>$3,000/month</td>
+                  <td>Optimist ongoing advising</td>
+                  <td>Senior search strategy and oversight for an existing internal execution team</td>
+                </tr>
+                <tr>
+                  <td>Dedicated tactical AEO / B2B organic retainer</td>
+                  <td>$5,000 to $5,500+/month</td>
+                  <td>RevenueZen, Discovered Labs</td>
+                  <td>Specialized B2B organic or AEO-first execution for growth-stage companies</td>
+                </tr>
+                <tr>
+                  <td>Editorial B2B SaaS content + AEO</td>
+                  <td>$10,000 to $15,000+/month</td>
+                  <td>Omniscient Digital, Animalz</td>
+                  <td>High-touch editorial strategy, SME articles and authority building for funded SaaS</td>
+                </tr>
+                <tr>
+                  <td>Enterprise technical search engineering</td>
+                  <td>$50,000+ project minimum</td>
+                  <td>iPullRank</td>
+                  <td>Custom technical architecture, enterprise research and Relevance Engineering</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="why-seo-aeo-and-geo-belong-in-one-plan">
+            Why SEO, AEO and GEO belong in one plan for small businesses
+          </h2>
+          <p>
+            AI assistants do not discover businesses in a vacuum. When ChatGPT, Perplexity or Google AI Overviews answer a commercial question, they ground their answers in live search indexes, clean structured web pages, reviews and third-party mentions.
+          </p>
+          <p>
+            That is why paying one vendor for traditional SEO and a second $5,500/month vendor for AEO rarely makes financial sense for a small business. One unified plan that keeps your site fast, crawlable, clearly priced, corroborated across trusted directories and updated every week lifts both Google rankings and AI recommendations together. Learn more about how full-service AI teams operate in <a href="/blog/what-is-an-ai-marketing-agency/">what is an AI marketing agency</a>.
+          </p>
+
+          <h2 id="agency-vetting-checklist">
+            6-point vetting checklist (and 4 red flags) before hiring an AEO agency
+          </h2>
+          <p>Ask any AEO, AI SEO or GEO agency these six questions before signing a contract:</p>
+          <ol>
+            <li><strong>Which AI assistants do you test, and do we get dated raw answers?</strong> Insist on real prompt outputs and cited source URLs across ChatGPT, Google AI Overviews, Gemini and Perplexity rather than a black-box score.</li>
+            <li><strong>Do you actually edit our website and publish fixes, or only send recommendations?</strong> Many retainers stop at slide decks and leave implementation to your team.</li>
+            <li><strong>How do you combine AEO with traditional Google SEO?</strong> Make sure your technical health, internal linking and commercial pages work together instead of fighting for priority.</li>
+            <li><strong>Who reviews every page before it goes live?</strong> Verify that experienced marketers inspect accuracy, brand tone and factual claims before publishing.</li>
+            <li><strong>How do you measure business impact beyond AI mentions?</strong> Ask how referral traffic, search impressions and qualified inquiries are separated from visibility counts.</li>
+            <li><strong>What are the minimum contract length and exit terms?</strong> Confirm you retain 100% ownership of your site, content, search console and analytics on day one.</li>
+          </ol>
+
+          <p><strong>Four red flags to walk away from:</strong></p>
+          <ul>
+            <li><strong>Guaranteed ChatGPT or AI Overview placements:</strong> No provider controls probabilistic AI outputs. Guarantees are a sales tactic, not a real methodology.</li>
+            <li><strong>"Schema-only" magic fixes:</strong> Clean structured data helps machines parse facts, but markup alone cannot rescue thin, vague or uncorroborated pages.</li>
+            <li><strong>Mass-generated AI blog spam:</strong> Publishing dozens of generic articles dilutes topical authority and rarely earns citations over specific, evidence-backed pages.</li>
+            <li><strong>Opaque 12-month lock-ins with no 30-day deliverable list:</strong> Reputable providers show exactly what ships in month one before you commit.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+
+          <h2 id="sources-and-limits">Sources and limits</h2>
+          <ul>
+            <li>
+              <a href="https://www.yesoptimist.com/best-aeo-agencies/" rel="noopener noreferrer" target="_blank">
+                Optimist, Best AEO Agencies Guide (published November 2026)
+              </a>
+            </li>
+            <li>
+              <a href="https://clutch.co/seo-firms/pricing" rel="noopener noreferrer" target="_blank">
+                Clutch, SEO Agency Pricing Guide (2026)
+              </a>
+            </li>
+          </ul>
+          <p>
+            Third-party agency pricing figures reflect published late-2026 market data and directional ranges, not formal quotes. Agencies adjust pricing, service tiers and minimum commitments over time; confirm current terms directly with each provider before signing. Markethink pricing is current as of <time datetime="2026-12-22">December 22, 2026</time>. No provider, including Markethink, can guarantee placement inside an AI answer.
+          </p>
+
+          <h2 id="start-with-real-evidence">Start with an objective baseline on your own site</h2>
+          <p>
+            Not sure whether you need a one-time fix list or ongoing AI search execution? Request a fixed-quote <a href="/ai-search-optimization/#audit">AI visibility audit</a> to see which competitors AI recommends in your market today, or <a href="/schedule-a-walkthrough/">schedule a walkthrough</a> to review whether Markethink fits your budget and goals.
+          </p>
+          <hr />
+          <p>
+            <strong>About the author:</strong> Santiago Sosa founded Markethink in 2026 in Miami. He has run digital marketing operations since 2004 and served as Marketing Director at a law office from 2010 to 2017. <a href="/authors/santiago-sosa/">More about Santiago</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .article-page { background: #F5F5F1; color: #0F1213; }
+  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 3rem; background: #0F1213; color: #F5F5F1; }
+  .article-hero-copy { max-width: 58rem; }
+  .article-hero h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+  .article-meta { margin-top: 1.3rem; color: #B4B6B6; font-size: .85rem; }
+  .article-excerpt { max-width: 48rem; margin-top: 1.5rem; color: #F5F5F1; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
+  .article-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
+  .article-layout { display: grid; grid-template-columns: minmax(13rem, 15rem) minmax(0, 44rem); gap: clamp(2.4rem, 5vw, 5rem); justify-content: center; padding-top: clamp(2.8rem, 5vw, 4.8rem); padding-bottom: 10rem; }
+  .article-sidebar { position: sticky; top: 6.5rem; align-self: start; }
+  .sidebar-panel { padding: 1.15rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .sidebar-label { margin-bottom: .9rem; font-size: .75rem; font-weight: 700; }
+  .sidebar-panel ol { display: grid; gap: .75rem; padding-left: 1rem; }
+  .sidebar-panel a { color: #0F1213; font-size: .8rem; line-height: 1.45; }
+  .article-content { max-width: 44rem; min-width: 0; }
+  .article-content :global(p), .article-content :global(li) { color: #0F1213; font-size: 1rem; line-height: 1.78; }
+  .article-content :global(p + p) { margin-top: 1.1rem; }
+  .article-content :global(h2) { margin: clamp(2.8rem, 5vw, 4.1rem) 0 1.15rem; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2.25rem, 4.3vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; scroll-margin-top: 6rem; }
+  .article-content :global(h2:first-child) { margin-top: 0; }
+  .article-content :global(a) { color: #0F1213; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .article-content :global(a:hover) { text-decoration-thickness: 2px; }
+  .article-content :global(ul), .article-content :global(ol) { display: grid; gap: .8rem; margin: 1.3rem 0; padding: 1.5rem 1.5rem 1.5rem 2.4rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .article-content :global(hr) { margin: 2rem 0; border: 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(.table-scroll) { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; }
+  .article-content :global(table) { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.6; }
+  .article-content :global(th), .article-content :global(td) { min-width: 9rem; padding: .9rem; border-bottom: 1px solid rgba(15,18,19,.14); vertical-align: top; text-align: left; }
+  .article-content :global(th) { background: #EDF4EA; font-weight: 700; }
+  .article-content :global(tr:last-child td) { border-bottom: 0; }
+  .article-content :global(details) { padding: 1.3rem 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(summary) { cursor: pointer; font-weight: 600; }
+  .article-content :global(details p) { margin-top: .8rem; }
+  .article-page :global(a:focus-visible), .article-content :global(summary:focus-visible), .article-content :global(.table-scroll:focus-visible) { outline: 2px solid #0F1213; outline-offset: 4px; }
+  @media (min-width: 1024px) {
+    .article-content :global(.table-scroll--overview table) { table-layout: fixed; }
+    .article-content :global(.table-scroll--overview th), .article-content :global(.table-scroll--overview td) { min-width: 0; padding: .8rem .5rem; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 991px) { .article-layout { grid-template-columns: minmax(0, 1fr); } .article-sidebar { position: static; order: 2; } .article-content { max-width: 46rem; } }
+  @media (max-width: 767px) { .article-hero { padding: 7.3rem 0 2.5rem; } .article-layout { gap: 2.4rem; padding-top: 2.6rem; } .article-hero h1 { font-size: clamp(2.5rem, 11vw, 3.45rem); } }
+</style>
