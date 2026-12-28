@@ -1110,9 +1110,9 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
     sourceSlug: "how-to-show-up-in-ai-search",
     slug: "como-lograr-que-tu-negocio-aparezca-en-busquedas-con-ia",
     title: "Cómo lograr que tu negocio aparezca en búsquedas con IA",
-    seoTitle: "Cómo aparecer en búsquedas con IA: guía práctica | Markethink",
+    seoTitle: "Cómo aparecer en búsquedas con IA y ChatGPT | Markethink",
     description:
-      "Aprende a mejorar la visibilidad en búsquedas con IA mediante contenido listo para responder, evidencia confiable, medición y un plan práctico de 30 días.",
+      "Aprende cómo aparecer en búsquedas con IA, ChatGPT y Google AI Overviews: guía 2027 de SEO para IA, posicionamiento en ChatGPT y visibilidad en IA.",
     excerpt:
       "Una guía práctica y respaldada por fuentes para evaluar la preparación, fortalecer la evidencia y conectar la visibilidad en búsquedas con IA con resultados de negocio.",
     label: "GUÍA INTERACTIVA",
@@ -1120,12 +1120,17 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
     imageAlt:
       "Escena editorial conceptual de un equipo que organiza fuentes, evidencia y medición para mejorar la visibilidad en búsquedas con IA.",
     publishedDate: "2026-07-17",
-    updatedDate: "2026-09-10",
-    readingTime: "16 min de lectura",
+    updatedDate: "2026-12-28",
+    readingTime: "17 min de lectura",
     category: "Búsqueda con IA",
     keywords: [
       "cómo aparecer en búsquedas con IA",
       "cómo lograr que un negocio aparezca en búsquedas con IA",
+      "cómo aparecer en ChatGPT",
+      "posicionamiento en ChatGPT",
+      "SEO para IA",
+      "visibilidad en IA",
+      "cómo salir en las respuestas de ChatGPT",
       "AEO para pequeñas empresas",
       "optimización para motores de respuesta",
       "optimización para motores generativos",
@@ -1154,6 +1159,7 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
     },
     relatedSlugs: [],
     sections: [
+      { heading: "Cómo aparecer en búsquedas con IA y ChatGPT: 7 pasos", body: [] },
       { heading: "Qué significa aparecer en búsquedas con IA", body: [] },
       { heading: "SEO, AEO y GEO: qué cambia realmente", body: [] },
       { heading: "Evalúa tu preparación para las búsquedas con IA", body: [] },
@@ -1192,6 +1198,21 @@ export const spanishInsightPosts: SpanishBlogPost[] = [
         question: "¿Necesito un archivo especial para IA como llms.txt?",
         answer:
           "Google indica que sus funciones de IA no requieren un archivo nuevo legible por máquinas. Usa controles estándar de rastreo y vista previa, mapas del sitio precisos, contenido visible útil y las instrucciones para rastreadores publicadas por cada plataforma. Un archivo especial por sí solo no crea visibilidad ni autoridad.",
+      },
+      {
+        question: "¿Cómo aparecer en búsquedas con IA y Google AI Overviews?",
+        answer:
+          "Permite el acceso a Googlebot, OAI-SearchBot, PerplexityBot y Claude-SearchBot, verifica la indexación en Google Search Console y Bing Webmaster Tools, responde preguntas concretas de clientes en las dos primeras frases de cada página clave, usa encabezados claros y tablas comparativas, publica evidencia propia con expertos nombrados y mantén reseñas y perfiles consistentes fuera de tu sitio.",
+      },
+      {
+        question: "¿Cómo lograr que ChatGPT recomiende mi negocio?",
+        answer:
+          "Para mejorar el posicionamiento en ChatGPT, permite OAI-SearchBot en tu archivo robots.txt, asegúrate de que tus páginas clave estén indexadas en Bing y Google, explica con claridad qué haces, a quién ayudas y dónde operas, y respalda esa información con perfiles consistentes, reseñas reales y menciones independientes.",
+      },
+      {
+        question: "¿Cómo se llama el SEO para IA (AEO, GEO, AIO o visibilidad en IA)?",
+        answer:
+          "En el mercado, el SEO para IA también se conoce como AEO (optimización para motores de respuesta), GEO (optimización para motores generativos), AIO (optimización para IA) o visibilidad en IA. Todos parten de una buena base de SEO técnico y buscan que los sistemas de respuesta encuentren, verifiquen y citen tu negocio con confianza.",
       },
     ],
   },

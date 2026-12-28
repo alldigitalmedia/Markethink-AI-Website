@@ -1050,20 +1050,29 @@ export const insightPosts: BlogPost[] = [
   {
     slug: "how-to-show-up-in-ai-search",
     title: "How to Get Your Business to Show Up in AI Search",
-    seoTitle: "AI Search Optimization: How to Show Up in AI Search | Markethink",
+    seoTitle: "How to Show Up in AI Search & AI Visibility | Markethink",
     description:
-      "Learn AI search optimization with a practical guide to answer-ready content, credible evidence, measurement, and a focused 30-day plan.",
+      "Learn how to show up in AI search results (ChatGPT, Google AI Overviews, Perplexity) with our 2027 AI search optimization and AI visibility optimization guide.",
     excerpt:
       "A practical, source-backed guide to improving AI-search visibility, auditing readiness, strengthening evidence, and connecting visibility to pipeline outcomes.",
     label: "INTERACTIVE GUIDE",
     ...editorialImage("/blog/how-to-show-up-in-ai-search/"),
     publishedDate: "2026-07-17",
-    updatedDate: "2026-09-10",
-    readingTime: "16 min read",
+    updatedDate: "2026-12-28",
+    readingTime: "17 min read",
     category: "AI Search",
     keywords: [
       "how to get your business to show up in AI search",
       "how to show up in AI search",
+      "how to show up in AI search results",
+      "AI visibility optimization",
+      "AI search visibility",
+      "SEO for AI search",
+      "optimize website for AI search",
+      "how to rank in AI search",
+      "how to show up in ChatGPT",
+      "how to get recommended by ChatGPT",
+      "what is AI search optimization called",
       "AEO for small business",
       "answer engine optimization",
       "generative engine optimization",
@@ -1097,38 +1106,52 @@ export const insightPosts: BlogPost[] = [
     ],
     sections: [
       {
+        id: "how-to-show-up-in-ai-search",
+        heading: "How to show up in AI search: 7-step checklist",
+        body: [
+          "Follow seven practical steps to optimize your website for AI search results and build durable AI visibility.",
+        ],
+      },
+      {
+        id: "section-1",
         heading: "What it means to appear in AI search",
         body: [
           "Understand the path from a customer question to sources, an answer, and a potential business visit.",
         ],
       },
       {
+        id: "section-2",
         heading: "SEO, AEO, and GEO: what actually changes",
         body: [
           "Keep SEO as the foundation and improve answer and evidence quality.",
         ],
       },
       {
+        id: "section-3",
         heading: "Check your AI-search readiness",
         body: ["Score eight practical signals and find the first constraint."],
       },
       {
+        id: "section-4",
         heading: "Build pages that are easy to answer from",
         body: [
           "Structure direct answers with context, evidence, and a useful next step.",
         ],
       },
       {
+        id: "section-5",
         heading: "Strengthen the evidence beyond your website",
         body: ["Connect first-party facts to credible external corroboration."],
       },
       {
+        id: "section-6",
         heading: "Measure citations, visits, and business outcomes",
         body: [
           "Track discoverability, citations, referrals, inquiries, and pipeline outcomes.",
         ],
       },
       {
+        id: "section-7",
         heading: "A practical 30-day AI-search plan",
         body: [
           "Build one complete operating loop from foundation through measurement.",
@@ -1165,6 +1188,21 @@ export const insightPosts: BlogPost[] = [
         question: "Do I need a special AI file such as llms.txt?",
         answer:
           "Google says no new machine-readable file is required for its AI features. Use standard crawl and preview controls, accurate sitemaps, useful visible content, and the crawler guidance published by each platform. A special file alone does not create visibility or authority.",
+      },
+      {
+        question: "How do I show up in AI search results and Google AI Overviews?",
+        answer:
+          "Allow Googlebot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot to crawl your site, verify indexation in Google Search Console and Bing Webmaster Tools, answer real buyer questions in the first two sentences of key pages, include scannable headings and comparison tables, publish original proof with named experts, and keep business facts and customer reviews consistent across trusted profiles.",
+      },
+      {
+        question: "How do I get my business recommended by ChatGPT?",
+        answer:
+          "Allow OAI-SearchBot in robots.txt, make sure your core service and guide pages are indexed in Bing as well as Google, clearly state what you do, who you help, and where you operate, and back up those claims with consistent profiles, authentic reviews, and independent mentions that ChatGPT search can verify.",
+      },
+      {
+        question: "What is AI search optimization called?",
+        answer:
+          "AI search optimization is also called AEO (answer engine optimization), GEO (generative engine optimization), AIO (AI optimization), or AI visibility optimization. All four labels extend core SEO fundamentals and focus on making your pages and brand facts easy for AI search systems to crawl, verify, and cite.",
       },
     ],
   },
