@@ -133,6 +133,12 @@
     Content-Type = "application/zip"
     Content-Disposition = "attachment; filename=\"markethink-new-website-launch-checklist.zip\""
 
+# The new homepage as a test page: out of search engines until it replaces the homepage.
+[[headers]]
+  for = "/new-homepage/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Private prospect presentation: reinforce page-level noindex at the edge.
 [[headers]]
   for = "/presentation-marketing-operation/*"
