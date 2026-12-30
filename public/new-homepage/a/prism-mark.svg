@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 360">
+  <title>MarkeThink</title>
+  <g style="isolation:isolate" transform="translate(0 17.1) scale(1 0.905)">
+    <path style="mix-blend-mode:multiply" fill="#42e865" d="M194 44C194 -20 39 -10 31 85C26 141 82 178 130 172C179 154 194 106 194 44Z"/>
+    <path style="mix-blend-mode:multiply" fill="#00dfc4" d="M194 44C182 120 136 128 105 181Q198 163 194 44Z"/>
+    <path style="mix-blend-mode:multiply" fill="#00dfc4" d="M184 119C139 62 12 105 2 186C-6 268 125 278 178 227C164 201 138 184 105 181C146 175 170 155 184 119Z"/>
+    <path style="mix-blend-mode:multiply" fill="#0055fe" d="M108 190C58 194 11 231 16 284C22 372 188 381 194 308C185 252 134 231 108 190Z"/>
+    <path style="mix-blend-mode:multiply" fill="#ae8afe" d="M198 44C197 -28 356 0 361 85C365 138 311 176 263 172C212 154 198 106 198 44Z"/>
+    <path style="mix-blend-mode:multiply" fill="#0840f5" d="M198 44C210 120 256 128 286 181Q194 163 198 44Z"/>
+    <path style="mix-blend-mode:multiply" fill="#00baff" d="M208 119C253 62 380 105 390 186C398 268 267 280 210 233C224 202 250 185 286 181C247 175 222 156 208 119Z"/>
+    <path style="mix-blend-mode:multiply" fill="#a780fc" d="M280 190C335 194 380 236 376 282C371 370 207 382 198 308C211 254 260 230 280 190Z"/>
+    <path style="mix-blend-mode:multiply" fill="#00dfc4" d="M105 181C119 224 181 249 194 309C194 228 167 188 105 181"/>
+    <path style="mix-blend-mode:multiply" fill="#0840f5" d="M286 181C273 224 210 249 198 309C197 228 224 188 286 181"/>
+  </g>
+</svg>
