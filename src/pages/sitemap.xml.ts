@@ -58,6 +58,30 @@ const staticPages: SitemapPage[] = [
     alternates: { en: "/integrations/google-ads/", es: "/es/integraciones/google-ads/" },
   },
   {
+    path: "/compare/best-ai-marketing-agencies-for-small-businesses/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-31",
+  },
+  {
+    path: "/compare/markethink-vs-webfx/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-31",
+  },
+  {
+    path: "/compare/markethink-vs-marketengine/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-31",
+  },
+  {
+    path: "/compare/alternatives-to-diy-ai-marketing-tools/",
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: "2026-12-31",
+  },
+  {
     path: "/compare/best-aeo-and-ai-seo-agencies/",
     priority: "0.8",
     changefreq: "monthly",
