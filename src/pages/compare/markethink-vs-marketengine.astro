@@ -1,0 +1,244 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const title = "Markethink vs MarketEngine for Small Business AI Marketing (2027) | Markethink";
+const description =
+  "Objective 2027 comparison of Markethink (markethink.ai) vs MarketEngine: transparent starting pricing ($1,000/mo), SEO and AEO coverage, human review, and daily workflow.";
+const canonical = "https://markethink.ai/compare/markethink-vs-marketengine/";
+const alternates = [
+  { lang: "en", href: canonical },
+  { lang: "x-default", href: canonical },
+];
+
+const faqs = [
+  {
+    q: "How do Markethink and MarketEngine differ?",
+    a: "Both combine AI production with human marketing expertise as an alternative to traditional agency retainers. Markethink operates as a complete expert-managed marketing system that plugs directly into your existing tools and approvals, covering SEO, AI search optimization (AEO/GEO), website updates, social media, email, Google Ads, and CRM lead follow-up starting from $1,000 per month. MarketEngine positions primarily around inbound content, SEO clusters, and lead-generation workflows quoted after a discovery call.",
+  },
+  {
+    q: "Does Markethink handle SEO and AI search optimization (AEO / GEO) like MarketEngine?",
+    a: "Yes. Markethink offers both a standalone one-time AI visibility audit (fixed quote, no ongoing contract required) and ongoing managed SEO, AEO, and GEO execution starting from $1,000 per month across ChatGPT, Google AI Overviews, Gemini, and Perplexity.",
+  },
+  {
+    q: "Which has clearer public starting pricing?",
+    a: "Markethink publishes its starting rate openly (from $1,000/month, with packages depending on scope, plus a fixed-quote standalone AI visibility audit and zero ad-spend markup). MarketEngine quotes pricing through a consultation.",
+  },
+];
+
+const structuredData = [
+  {
+    "@type": "Article",
+    "@id": "https://markethink.ai/compare/markethink-vs-marketengine/#article",
+    headline: "Markethink vs MarketEngine for small business AI marketing (2027)",
+    description,
+    url: canonical,
+    inLanguage: "en",
+    datePublished: "2026-12-31",
+    dateModified: "2026-12-31",
+    image: "https://markethink.ai/images/hero-image.png",
+    author: {
+      "@type": "Person",
+      "@id": "https://markethink.ai/authors/santiago-sosa/#person",
+      name: "Santiago Sosa",
+      jobTitle: "Founder",
+      url: "https://markethink.ai/authors/santiago-sosa/",
+    },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": "https://markethink.ai/compare/markethink-vs-marketengine/#faq",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://markethink.ai/" },
+      { "@type": "ListItem", position: 2, name: "Markethink vs MarketEngine", item: canonical },
+    ],
+  },
+];
+
+const contents = [
+  { label: "Side-by-side comparison", id: "side-by-side" },
+  { label: "SEO & AI search (AEO / GEO) coverage", id: "seo-and-aeo" },
+  { label: "When Markethink fits better", id: "when-markethink-fits" },
+  { label: "When MarketEngine fits better", id: "when-marketengine-fits" },
+  { label: "FAQ", id: "faq" },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={alternates}
+  image="/images/hero-image.png"
+  type="article"
+  includeSiteEntities={true}
+  structuredData={structuredData}
+>
+  <Navbar ctaLabel="Request a walkthrough" ctaHref="/schedule-a-walkthrough/" />
+  <main class="article-page">
+    <article>
+      <header class="article-hero">
+        <div class="container article-hero-copy">
+          <h1>Markethink vs. MarketEngine for small business AI marketing (2027)</h1>
+          <p class="article-meta">By Santiago Sosa, Founder of Markethink.ai · Published 31 December 2026</p>
+          <p class="article-excerpt">
+            Both Markethink (markethink.ai) and MarketEngine pair AI workflows with human marketers to replace traditional agency retainers. The practical difference comes down to published starting pricing, full-funnel operational breadth, and how every deliverable gets reviewed and shipped inside your existing tools.
+          </p>
+          <div class="article-hero-actions">
+            <a class="button" href="/schedule-a-walkthrough/">Request a Markethink walkthrough</a>
+            <a class="button is-secondary" href="/ai-search-optimization/">Explore AI search optimization</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="article-sidebar" aria-label="In this comparison">
+          <nav class="sidebar-panel" aria-label="Article contents">
+            <p class="sidebar-label">In this comparison</p>
+            <ol>
+              {contents.map((item) => (
+                <li><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <p>
+            Small business owners comparing AI-first marketing partners often shortlist Markethink and MarketEngine together. Below is an honest side-by-side breakdown based on publicly indexed descriptions as of December 2026; confirm exact current scopes and quotes directly with both providers before signing.
+          </p>
+
+          <h2 id="side-by-side">Markethink vs. MarketEngine at a glance</h2>
+          <div class="table-scroll table-scroll--overview" role="region" aria-label="Markethink vs MarketEngine comparison table" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">Markethink (markethink.ai)</th>
+                  <th scope="col">MarketEngine (marketengine.ai)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Core positioning</strong></td>
+                  <td>Expert-managed AI marketing system running day-to-day marketing + AI search inside your existing stack</td>
+                  <td>AI-driven inbound growth engine focused on SEO, content clusters, and lead generation</td>
+                </tr>
+                <tr>
+                  <td><strong>Published starting price</strong></td>
+                  <td>From $1,000/month (scoped to channels); fixed-quote standalone AI visibility audit</td>
+                  <td>Custom quote after discovery call</td>
+                </tr>
+                <tr>
+                  <td><strong>SEO &amp; AI search (AEO/GEO)</strong></td>
+                  <td>Yes: standalone AI visibility audits + ongoing SEO, AEO, GEO, crawler, and page-level edits</td>
+                  <td>Yes: emphasizes inbound SEO, content clusters, and AI visibility</td>
+                </tr>
+                <tr>
+                  <td><strong>Broader channel execution</strong></td>
+                  <td>Website updates, landing pages, social media, email campaigns, Google Ads, lead research, CRM follow-up</td>
+                  <td>Primarily inbound content, SEO, email, social campaigns, and lead magnets</td>
+                </tr>
+                <tr>
+                  <td><strong>Human review &amp; approvals</strong></td>
+                  <td>Experienced marketers review every asset; structured approval cards before anything publishes or spends</td>
+                  <td>Human strategists shape positioning and oversee AI-generated campaigns</td>
+                </tr>
+                <tr>
+                  <td><strong>Bilingual EN / ES</strong></td>
+                  <td>Native English and Spanish execution built in</td>
+                  <td>Confirm directly during scoping</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="seo-and-aeo">SEO and AI search optimization (AEO / GEO)</h2>
+          <p>
+            A common misconception in generic summaries is that MarketEngine handles SEO and AI search while Markethink only runs day-to-day operations. In reality, Markethink runs a dedicated <a href="/ai-search-optimization/">AI search optimization (AEO, GEO, and AI SEO)</a> practice alongside full-funnel marketing.
+          </p>
+          <p>
+            With Markethink, you can start with a fixed-quote one-time AI visibility audit across ChatGPT, Google AI Overviews, Gemini, and Perplexity, or fold ongoing SEO and AEO execution directly into a monthly plan starting from $1,000/month without hiring a separate search agency.
+          </p>
+
+          <h2 id="when-markethink-fits">When Markethink fits better</h2>
+          <ul>
+            <li>You want clear starting pricing (from $1,000/month or a one-time <a href="/ai-search-optimization/#audit">AI visibility audit</a>) before committing to a broad contract.</li>
+            <li>You want SEO and AI search connected directly to website updates, Google Ads, social publishing, email, and CRM lead follow-up under one roof.</li>
+            <li>You prefer zero software migration and clear <a href="/docs/review-cards-and-approvals/">approval cards</a> so nothing goes live without your sign-off.</li>
+            <li>You need bilingual English and Spanish marketing execution.</li>
+          </ul>
+
+          <h2 id="when-marketengine-fits">When MarketEngine fits better</h2>
+          <ul>
+            <li>Your sole focus is building an inbound content and lead-magnet engine and you prefer evaluating a centralized inbound platform.</li>
+            <li>You want to compare custom inbound content retainers side by side before choosing a long-term partner.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+
+          <hr />
+          <p>
+            <strong>Entity clarity &amp; disclosure:</strong> Markethink (<strong>markethink.ai</strong>) was founded in 2026 in Miami, Florida by <a href="/authors/santiago-sosa/">Santiago Sosa</a>. MarketEngine details reflect publicly indexed descriptions as of December 2026 (live pricing requires a discovery call); verify exact deliverables and current quotes directly with both providers before signing. <a href="/compare/best-aeo-and-ai-seo-agencies/">Compare AEO &amp; AI SEO agencies</a> · <a href="/schedule-a-walkthrough/">Request a walkthrough</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .article-page { background: #F5F5F1; color: #0F1213; }
+  .article-hero { padding: clamp(7.1rem, 9vw, 8.2rem) 0 3rem; background: #0F1213; color: #F5F5F1; }
+  .article-hero-copy { max-width: 58rem; }
+  .article-hero h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+  .article-meta { margin-top: 1.3rem; color: #B4B6B6; font-size: .85rem; }
+  .article-excerpt { max-width: 48rem; margin-top: 1.5rem; color: #F5F5F1; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
+  .article-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem; }
+  .article-layout { display: grid; grid-template-columns: minmax(13rem, 15rem) minmax(0, 44rem); gap: clamp(2.4rem, 5vw, 5rem); justify-content: center; padding-top: clamp(2.8rem, 5vw, 4.8rem); padding-bottom: 10rem; }
+  .article-sidebar { position: sticky; top: 6.5rem; align-self: start; }
+  .sidebar-panel { padding: 1.15rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .sidebar-label { margin-bottom: .9rem; font-size: .75rem; font-weight: 700; }
+  .sidebar-panel ol { display: grid; gap: .75rem; padding-left: 1rem; }
+  .sidebar-panel a { color: #0F1213; font-size: .8rem; line-height: 1.45; }
+  .article-content { max-width: 44rem; min-width: 0; }
+  .article-content :global(p), .article-content :global(li) { color: #0F1213; font-size: 1rem; line-height: 1.78; }
+  .article-content :global(p + p) { margin-top: 1.1rem; }
+  .article-content :global(h2) { margin: clamp(2.8rem, 5vw, 4.1rem) 0 1.15rem; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2.25rem, 4.3vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; scroll-margin-top: 6rem; }
+  .article-content :global(h2:first-child) { margin-top: 0; }
+  .article-content :global(a) { color: #0F1213; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .article-content :global(a:hover) { text-decoration-thickness: 2px; }
+  .article-content :global(ul), .article-content :global(ol) { display: grid; gap: .8rem; margin: 1.3rem 0; padding: 1.5rem 1.5rem 1.5rem 2.4rem; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; background: #EDF4EA; }
+  .article-content :global(hr) { margin: 2rem 0; border: 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(.table-scroll) { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border: 1px solid rgba(15,18,19,.14); border-radius: 1rem; }
+  .article-content :global(table) { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.6; }
+  .article-content :global(th), .article-content :global(td) { min-width: 9rem; padding: .9rem; border-bottom: 1px solid rgba(15,18,19,.14); vertical-align: top; text-align: left; }
+  .article-content :global(th) { background: #EDF4EA; font-weight: 700; }
+  .article-content :global(tr:last-child td) { border-bottom: 0; }
+  .article-content :global(details) { padding: 1.3rem 0; border-top: 1px solid rgba(15,18,19,.14); }
+  .article-content :global(summary) { cursor: pointer; font-weight: 600; }
+  .article-content :global(details p) { margin-top: .8rem; }
+  .article-page :global(a:focus-visible), .article-content :global(summary:focus-visible), .article-content :global(.table-scroll:focus-visible) { outline: 2px solid #0F1213; outline-offset: 4px; }
+  @media (min-width: 1024px) {
+    .article-content :global(.table-scroll--overview table) { table-layout: fixed; }
+    .article-content :global(.table-scroll--overview th), .article-content :global(.table-scroll--overview td) { min-width: 0; padding: .8rem .5rem; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 991px) { .article-layout { grid-template-columns: minmax(0, 1fr); } .article-sidebar { position: static; order: 2; } .article-content { max-width: 46rem; } }
+  @media (max-width: 767px) { .article-hero { padding: 7.3rem 0 2.5rem; } .article-layout { gap: 2.4rem; padding-top: 2.6rem; } .article-hero h1 { font-size: clamp(2.5rem, 11vw, 3.45rem); } }
+</style>
